@@ -1,0 +1,30 @@
+package com.volio.vn.boom_project.engine.record
+
+import android.content.Context
+import android.content.Intent
+
+interface RecordController {
+
+    fun onPreparing()
+
+    fun onStart(state: StateAction): Boolean?
+
+    fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (String) -> Unit, onReCapture: () -> Unit)
+
+    fun startWithCountdown()
+
+    fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent)
+
+    fun onPause()
+
+    fun onResume()
+
+    fun onStop()
+
+    fun onExit()
+
+    fun stateRecord(): StateRecord
+
+    fun getPath(): String?
+
+}

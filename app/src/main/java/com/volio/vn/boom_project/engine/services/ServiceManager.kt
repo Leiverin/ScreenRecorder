@@ -1,0 +1,52 @@
+package com.volio.vn.boom_project.engine.services
+
+import android.app.Application
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Bundle
+import androidx.core.content.ContextCompat
+import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.utils.Constants
+import javax.inject.Inject
+
+class ServiceManager @Inject constructor(
+    private val application: Application
+): RecordServiceController {
+
+    override fun startService() {
+        // Start service without notification
+        if (!RecordService.isRunning){
+            application.startService(Intent(application, RecordService::class.java))
+        }
+    }
+
+    override fun startForegroundService() {
+        // Start foreground service with type media projection
+        if (!RecordService.isRunning){
+            application.startService(Intent(application, RecordService::class.java).apply {
+                action = application.packageName.plusAction(Constants.ACTION_START_FOREGROUND)
+            })
+        }
+    }
+
+    override fun startRecording(isReal: Boolean) {
+        // Start recording service
+        // If isReal is true, start a real recording service
+        // If isReal is false, start a mock recording service to check projection
+
+
+    }
+
+    override fun startScreenShot() {
+
+    }
+
+    override fun startEnableFab(isVisible: Boolean) {
+
+    }
+
+    override fun stopRecording(stopService: Boolean) {
+
+    }
+
+}

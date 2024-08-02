@@ -2,15 +2,21 @@ package com.volio.vn.boom_project
 
 import android.app.Application
 import com.tencent.mmkv.MMKV
+import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
 import com.zxy.recovery.callback.RecoveryCallback
 import com.zxy.recovery.core.Recovery
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
+import javax.inject.Inject
 
 
 @HiltAndroidApp
 class VolioApplication : Application() {
+
+    @Inject
+    lateinit var notificationController: NotificationController
+
     override fun onCreate() {
         super.onCreate()
 
@@ -21,6 +27,8 @@ class VolioApplication : Application() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
+
+        notificationController.createChannel()
 
         Recovery.getInstance()
             .debug(BuildConfig.DEBUG)
