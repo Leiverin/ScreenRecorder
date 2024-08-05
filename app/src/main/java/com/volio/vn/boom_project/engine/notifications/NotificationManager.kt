@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.engine.notifications
 
+import android.annotation.SuppressLint
 import android.app.Application
 import android.app.Notification
 import android.app.NotificationChannel
@@ -47,6 +48,7 @@ class NotificationManager @Inject constructor(
         PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
+    @SuppressLint("RemoteViewLayout")
     override fun createNotification(
         mainActivity: Class<*>,
         backgroundService: Class<*>,

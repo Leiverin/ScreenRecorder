@@ -22,19 +22,18 @@ class ServiceManager @Inject constructor(
 
     override fun startForegroundService() {
         // Start foreground service with type media projection
-        if (!RecordService.isRunning){
-            application.startService(Intent(application, RecordService::class.java).apply {
-                action = application.packageName.plusAction(Constants.ACTION_START_FOREGROUND)
-            })
-        }
+        application.startService(Intent(application, RecordService::class.java).apply {
+            action = application.packageName.plusAction(Constants.ACTION_START_FOREGROUND)
+        })
     }
 
     override fun startRecording(isReal: Boolean) {
         // Start recording service
         // If isReal is true, start a real recording service
         // If isReal is false, start a mock recording service to check projection
-
-
+        application.startService(Intent(application, RecordService::class.java).apply {
+            action = application.packageName.plusAction(Constants.ACTION_START_RECORDING)
+        })
     }
 
     override fun startScreenShot() {
@@ -46,7 +45,16 @@ class ServiceManager @Inject constructor(
     }
 
     override fun stopRecording(stopService: Boolean) {
-
+        // Stop recording service
+        // If stopService is true, stop the service immediately
+        // If stopService is false, just stop recording
+        if (stopService){
+            application.stopService(Intent(application, RecordService::class.java))
+        } else {
+            application.stopService(Intent(application, RecordService::class.java).apply {
+                action = application.packageName.plusAction(Constants.ACTION_STOP_RECORDING)
+            })
+        }
     }
 
 }

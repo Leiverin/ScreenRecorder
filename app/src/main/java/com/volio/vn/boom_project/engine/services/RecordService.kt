@@ -8,9 +8,13 @@ import android.util.SparseIntArray
 import android.view.Surface
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
+import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateAction
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.hasStoragePermission
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.utils.Constants
@@ -29,12 +33,13 @@ class RecordService : LifecycleService(){
     override fun onCreate() {
         super.onCreate()
         isRunning = true
-        updateForeground(recordController.stateRecord())
+//        updateForeground(recordController.stateRecord().value!!)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        super.onStartCommand(intent, flags, startId)
         handleStartCommand(intent)
-        recordController.onPreparing()
+
         return START_STICKY
     }
 
@@ -42,10 +47,44 @@ class RecordService : LifecycleService(){
         intent?.let {
             when(it.action){
                 this.packageName.plusAction(Constants.ACTION_START_FOREGROUND) -> {
-                    updateForeground(recordController.stateRecord())
+                    updateForeground(recordController.stateRecord().value!!)
+                }
+                this.packageName.plusAction(Constants.ACTION_START_RECORDING) -> {
+                    startRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_STOP_RECORDING) -> {
+                    stopRecording()
                 }
             }
         }
+    }
+
+    private fun startRecording() {
+        if (recordController.stateRecord().value != StateRecord.STOPPED){
+            return
+        }
+        if (!hasStoragePermission()){
+            startActivity(Intent(this, PermissionActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_STORAGE)
+            })
+            return
+        }
+        if (!hasNotificationPermission()){
+            startActivity(Intent(this, PermissionActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_NOTIFICATION)
+            })
+            return
+        }
+        if (recordController.onStart(StateAction.RECORD) == true){
+            recordController.startWithCountdown()
+            updateForeground(StateRecord.RECORDING)
+        }
+    }
+
+    private fun stopRecording() {
+        recordController.onStop()
     }
 
     private fun updateForeground(stateRecord: StateRecord) {

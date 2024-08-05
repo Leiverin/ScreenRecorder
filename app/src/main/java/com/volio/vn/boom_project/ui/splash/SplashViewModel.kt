@@ -15,6 +15,5 @@ class SplashViewModel @Inject constructor(
 ) : BaseViewModel() {
 
     val loading = MutableLiveData(false)
-    val stateCurrent = MutableLiveData(recordController.stateRecord())
 
 }

@@ -2,6 +2,7 @@ package com.volio.vn.boom_project.engine.record
 
 import android.content.Context
 import android.content.Intent
+import androidx.lifecycle.MutableLiveData
 
 interface RecordController {
 
@@ -23,7 +24,7 @@ interface RecordController {
 
     fun onExit()
 
-    fun stateRecord(): StateRecord
+    fun stateRecord(): MutableLiveData<StateRecord>
 
     fun getPath(): String?
 
