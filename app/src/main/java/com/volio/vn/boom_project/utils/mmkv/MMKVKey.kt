@@ -7,5 +7,6 @@ object MMKVKey {
     const val TIME_COUNTDOWN = "time_countdown"
     const val RESOLUTION = "resolution"
     const val ENABLED_FAB = "enabled_fab"
+    const val FPS = "fps"
 
 }

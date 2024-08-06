@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.services.RecordServiceController
+import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.storagePermission
@@ -29,6 +30,9 @@ class PermissionActivity : AppCompatActivity() {
         if (it.values.all { granted -> granted }) {
             // All permissions granted
             serviceController.startRecording(true)
+            if (!isUpsideDownCake()){
+                if (hasNotificationPermission()) serviceController.startRecording(true)
+            }
         } else {
             // At least one permission denied
 //            serviceController.startRecording(true)

@@ -51,7 +51,7 @@ class ServiceManager @Inject constructor(
         if (stopService){
             application.stopService(Intent(application, RecordService::class.java))
         } else {
-            application.stopService(Intent(application, RecordService::class.java).apply {
+            application.startService(Intent(application, RecordService::class.java).apply {
                 action = application.packageName.plusAction(Constants.ACTION_STOP_RECORDING)
             })
         }

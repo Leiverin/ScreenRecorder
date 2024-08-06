@@ -102,6 +102,7 @@ class RecordService : LifecycleService(){
 
     override fun onDestroy() {
         super.onDestroy()
+        recordController.onExit()
         isRunning = false
     }
 

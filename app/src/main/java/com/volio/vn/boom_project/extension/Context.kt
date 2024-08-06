@@ -1,10 +1,39 @@
 package com.volio.vn.boom_project.extension
 
 import android.Manifest
+import android.app.Activity
+import android.app.Service
 import android.content.Context
+import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.media.projection.MediaProjectionManager
 import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import android.widget.Toast
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+fun Context.toast(int: Int, length: Int = Toast.LENGTH_SHORT){
+    toast(getString(int), length)
+}
+
+fun Context.toast(msg: String, length: Int = Toast.LENGTH_SHORT){
+    doToast(this@toast, msg, length)
+}
+
+private fun doToast(context: Context, msg: String, length: Int){
+    CoroutineScope(Dispatchers.Main).launch {
+        if (context is Activity){
+            if (!context.isDestroyed && !context.isFinishing){
+                Toast.makeText(context, msg, length).show()
+            }
+        }else{
+            Toast.makeText(context, msg, length).show()
+        }
+    }
+}
 
 val Context.projectionManager: MediaProjectionManager
     get() = this.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
@@ -12,8 +41,39 @@ val Context.projectionManager: MediaProjectionManager
 val Context.displayManager: DisplayManager
     get() = this.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
 
-val Context.storagePermission: Array<String>
+val Context.windowManager: WindowManager
+    get() = this.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
+val storagePermission: Array<String>
     get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
         arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
     }else
         arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+inline fun <reified T : Activity> Context.startActivity(
+    flags: Int? = null,
+    extras: Bundle? = null
+) {
+    this.startActivity(
+        Intent(this, T::class.java)
+            .applyIf(this is Service) {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            .applyIf(flags != null) {
+                addFlags(flags!!)
+            }
+            .applyIf(extras != null) {
+                putExtras(extras!!)
+            }
+    )
+}
+
+fun <T> T.applyIf(
+    condition: Boolean,
+    block: T.() -> Unit
+): T {
+    if (condition) {
+        return apply(block)
+    }
+    return this
+}

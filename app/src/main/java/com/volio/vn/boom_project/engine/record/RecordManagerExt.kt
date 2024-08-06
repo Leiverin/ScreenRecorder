@@ -1,0 +1,211 @@
+package com.volio.vn.boom_project.engine.record
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
+import android.hardware.display.VirtualDisplay
+import android.media.Image
+import android.media.ImageReader
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.util.DisplayMetrics
+import android.util.Log
+import android.util.Size
+import android.util.TypedValue
+import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.base.getScreenWidth
+import com.volio.vn.boom_project.extension.windowManager
+import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.SizeEncoderUtils
+import com.volio.vn.common.utils.getScreenHeight
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.nio.ByteBuffer
+
+internal class RecordingInfo(
+    val windowSize: Size,
+    val rotation: Int,
+    val density: Int
+)
+
+internal fun RecordManager.getRecordingInfo(): RecordingInfo{
+    return RecordingInfo(
+        windowSize = windowSize(),
+        rotation = screenRotation(),
+        density = screenDensity()
+    )
+}
+
+fun RecordManager.screenRotation(): Int {
+    return application.windowManager.defaultDisplay.rotation
+}
+
+fun RecordManager.screenDensity(): Int {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        val floatDensity = application.windowManager.currentWindowMetrics.density
+        val floatDpi = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            floatDensity,
+            application.resources.displayMetrics
+        )
+        floatDpi.toInt()
+    }else {
+        val displayMetrics = DisplayMetrics()
+        application.windowManager.defaultDisplay.getMetrics(displayMetrics)
+        displayMetrics.densityDpi
+    }
+}
+
+fun RecordManager.windowSize(): Size {
+    val displayMetrics = DisplayMetrics()
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        val bounds = application.windowManager.maximumWindowMetrics.bounds
+        Size(bounds.width(), bounds.height())
+    }else{
+        application.windowManager.defaultDisplay.getMetrics(displayMetrics)
+        Size(displayMetrics.widthPixels, displayMetrics.heightPixels)
+    }
+}
+
+fun RecordManager.createVisualDisplayAndStart(){
+    display = createVisualDisplay()
+    Handler(Looper.getMainLooper()).postDelayed({
+        try {
+            stateRecordCurrent.value = StateRecord.RECORDING
+            recorder?.start()
+        }catch (ex: Exception){
+            ex.printStackTrace()
+        }
+    },150)
+}
+
+fun RecordManager.createVisualDisplay(): VirtualDisplay? {
+    runCatching {
+        val recordingInfo = getRecordingInfo()
+        val size = SizeEncoderUtils.getSizeSupport(Size(getScreenWidth(), getScreenHeight()))
+        val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
+        return projection?.createVirtualDisplay(
+            application.resources.getString(R.string.app_name),
+            size?.width ?: compatibleScreenSize.width,
+            size?.height ?: compatibleScreenSize.height,
+            recordingInfo.density,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            recorder?.surface,
+            null,
+            handler
+        )
+    }.onFailure {
+        return null
+    }
+    return null
+}
+
+fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDisplay? {
+    runCatching {
+        val recordingInfo = getRecordingInfo()
+        val size = SizeEncoderUtils.getSizeSupport(Size(getScreenWidth(), getScreenHeight()))
+        val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
+        imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 1)
+        return projection?.createVirtualDisplay(
+            context.resources.getString(R.string.app_name),
+            size?.width ?: compatibleScreenSize.width,
+            size?.height ?: compatibleScreenSize.height,
+            recordingInfo.density,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            imageReader?.surface,
+            null,
+            handler
+        )
+    }
+    return null
+}
+
+
+private val validWidthSizes = listOf(
+    4320,
+    2160,
+    1440,
+    1080,
+    1088,
+    720,
+    480,
+).sortedDescending()
+
+private val validHeightSizes = listOf(
+    7680,
+    4096,
+    3840,
+    2560,
+    2048,
+    1280,
+    720,
+    704,
+    640,
+).sortedDescending()
+
+fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) -> Unit, onFail: (Int) -> Unit) {
+    CoroutineScope(Dispatchers.IO).launch {
+        runCatching {
+            val file = File(
+                FileUtils.getFolderSaved(), "screenshot_${System.currentTimeMillis()}.png"
+            )
+            file.createNewFile()
+            FileOutputStream(file).apply {
+                bm.compress(Bitmap.CompressFormat.JPEG, 100, this)
+            }.close()
+            withContext(Dispatchers.Main){
+                FileUtils.exportFileToGallery(context, file.absolutePath)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    onSuccess(file.absolutePath)
+                },150)
+            }
+        }.onFailure {
+            Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
+            onFail(Constants.TYPE_ERROR_PROJECTION)
+            it.printStackTrace()
+        }
+    }
+}
+
+fun RecordManager.imageToBitmap(image: Image): Bitmap {
+    val planes = image.planes
+    val buffer: ByteBuffer = planes[0].buffer
+    val pixelStride: Int = planes[0].pixelStride
+    val rowStride: Int = planes[0].rowStride
+    val rowPadding = rowStride - pixelStride * image.width
+    val bitmap = Bitmap.createBitmap(
+        image.width + rowPadding / pixelStride,
+        image.height,
+        Bitmap.Config.ARGB_8888
+    )
+    // Copy the image data to the bitmap
+    bitmap.copyPixelsFromBuffer(buffer)
+    return bitmap
+}
+
+fun compatibleScreenSize(width: Int, height: Int): Size {
+    var outWidth = width
+    var outHeight = height
+    for (validWidth in validWidthSizes) {
+        if (outWidth >= validWidth) {
+            outWidth = validWidth
+            break
+        }
+    }
+    for (validHeight in validHeightSizes) {
+        if (outHeight >= validHeight) {
+            outHeight = validHeight
+            break
+        }
+    }
+    return Size(outWidth, outHeight)
+}
+
+

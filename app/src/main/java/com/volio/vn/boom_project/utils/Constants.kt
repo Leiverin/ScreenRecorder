@@ -3,7 +3,7 @@ package com.volio.vn.boom_project.utils
 object Constants {
     const val FULL_SCREEN = true
     const val DIRECTORY = "ScreenRecorder"
-    const val bppForH264 = 0.7
+    const val bppForH264 = 0.07
 
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
@@ -18,4 +18,5 @@ object Constants {
     const val REGISTER_NOTIFICATION = "register_notification"
     const val REGISTER_CAPTURE_INTENT = "register_capture_intent"
 
+    const val TYPE_ERROR_PROJECTION = 0
 }
