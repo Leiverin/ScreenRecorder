@@ -9,12 +9,18 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageButton
+import androidx.appcompat.widget.AppCompatTextView
+import androidx.databinding.DataBindingUtil
 import com.aminography.floatingwindowapp.canDrawOverlays
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.databinding.LayoutFloatingWindowBinding
 import kotlin.math.abs
 
 class SimpleFloatingWindow constructor(private val context: Context) {
-
+    lateinit var binding:LayoutFloatingWindowBinding
     private var windowManager: WindowManager? = null
         get() {
             if (field == null) field = (context.getSystemService(WINDOW_SERVICE) as WindowManager)
@@ -75,10 +81,10 @@ class SimpleFloatingWindow constructor(private val context: Context) {
     }
 
     init {
-        with(floatView) {
-//            closeImageButton.setOnClickListener { dismiss() }
-//            textView.text = "I'm a float view!"
-        }
+        val closeImageButton = floatView.findViewById<AppCompatImageButton>(R.id.closeImageButton)
+        val textView = floatView.findViewById<AppCompatTextView>(R.id.textView)
+        closeImageButton.setOnClickListener { dismiss() }
+        textView.text = "view"
 
         floatView.setOnTouchListener(onTouchListener)
 
