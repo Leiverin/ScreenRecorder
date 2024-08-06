@@ -4,5 +4,8 @@ object MMKVKey {
 
     const val FIRST_OPEN = "first_open"
     const val HAS_RECORD = "has_record"
+    const val TIME_COUNTDOWN = "time_countdown"
+    const val RESOLUTION = "resolution"
+    const val ENABLED_FAB = "enabled_fab"
 
 }

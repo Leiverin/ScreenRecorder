@@ -112,9 +112,12 @@ class RecordManager @Inject constructor(
     private fun prepareVideoEncoder(width: Int, height: Int) {
         val fps = 30
         val size = SizeEncoderUtils.getSizeSupport(Size(width, height))
-        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, size?.width ?: 720, size?.height ?: 1492)
+        val mWidth = size?.width ?: 720
+        val mHeight = size?.height ?: 1492
+        val bitRate = (mWidth * mHeight * fps * Constants.bppForH264).toInt() / 1000
+        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-        format.setInteger(MediaFormat.KEY_BIT_RATE, 16000000) // 16Mbps
+        format.setInteger(MediaFormat.KEY_BIT_RATE, bitRate) // 16Mbps
         format.setInteger(MediaFormat.KEY_FRAME_RATE, size?.frameRate ?: fps) // 30fps
         format.setInteger(MediaFormat.KEY_CAPTURE_RATE, size?.frameRate ?: fps) // 30fps
         // Microsecond time for repeating current frame if no new frame is available

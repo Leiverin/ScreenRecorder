@@ -9,16 +9,16 @@ import kotlin.math.abs
 object SizeEncoderUtils {
     fun getSizeSupport(ratioModel: Size): SizeVideo? {
         val listSize: MutableList<SizeVideo> = mutableListOf()
-        listSize.add(createVideoSize(ratioModel, 1440, "Max (2k)"))
-        listSize.add(createVideoSize(ratioModel, 1080, "1080p"))
-        listSize.add(createVideoSize(ratioModel, 720, "720p"))
-        listSize.add(createVideoSize(ratioModel, 480, "480p"))
+        listSize.add(createVideoSize(ratioModel, 1440, "Max (2k)", 1440))
+        listSize.add(createVideoSize(ratioModel, 1080, "1080p", 1080))
+        listSize.add(createVideoSize(ratioModel, 720, "720p", 720))
+        listSize.add(createVideoSize(ratioModel, 480, "480p", 480))
         val listSizeSupport =  checkSupport(listSize)
         return listSizeSupport.minByOrNull { abs(it.width - ratioModel.width) }
     }
 
 
-    private fun createVideoSize(ratioModel: Size, size: Int, name: String): SizeVideo {
+    private fun createVideoSize(ratioModel: Size, size: Int, name: String, targetPixel: Int): SizeVideo {
         var width = size
         var height = size
         if (ratioModel.width < ratioModel.height) {
@@ -28,7 +28,7 @@ object SizeEncoderUtils {
             width = (size * ratioModel.width / ratioModel.height)
             if (width % 2 == 1) width += 1
         }
-        return SizeVideo(width, height, false, name)
+        return SizeVideo(width, height, false, name, targetPixel)
     }
 
     private fun checkSupport(listSize: List<SizeVideo>): List<SizeVideo> {
@@ -80,6 +80,7 @@ object SizeEncoderUtils {
         val height: Int,
         var isSupport: Boolean = false,
         var name: String = "",
+        var targetPixel: Int,
         var frameRate: Int = 60
     )
 }

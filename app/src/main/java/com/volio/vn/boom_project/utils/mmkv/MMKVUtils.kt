@@ -16,4 +16,22 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.HAS_RECORD, value)
         }
 
+    var enableFab: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLED_FAB, false)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLED_FAB, value)
+        }
+
+    var timeCountDown: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.TIME_COUNTDOWN, 0)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.TIME_COUNTDOWN, value)
+        }
+
+    var resolution: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.RESOLUTION, 0)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.RESOLUTION, value)
+        }
+
 }
