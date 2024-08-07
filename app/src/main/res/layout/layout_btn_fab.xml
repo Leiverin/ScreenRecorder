@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+    </data>
+
+    <FrameLayout
+        android:id="@+id/viewWrap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+
+        <RelativeLayout
+            android:id="@+id/btnFab"
+            android:layout_width="@dimen/_42sdp"
+            android:layout_height="@dimen/_42sdp"
+            android:background="@drawable/bg_btn_circle_transparent"
+            >
+
+            <ImageView
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:layout_centerInParent="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_bg_fab"
+                />
+
+            <TextView
+                android:id="@+id/tvTimeCounting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/text_style_10_medium"
+                android:textSize="@dimen/_8ssp"
+                android:layout_centerInParent="true"
+                android:textColor="@color/white"
+                android:visibility="gone"
+                android:text="00:00"
+                />
+
+            <ImageView
+                android:id="@+id/imgFab"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:src="@drawable/ic_record_fab"
+                />
+
+        </RelativeLayout>
+
+<!--        <RelativeLayout-->
+<!--            android:id="@+id/viewHideFab"-->
+<!--            android:layout_width="@dimen/_42sdp"-->
+<!--            android:layout_gravity="bottom|center"-->
+<!--            android:layout_height="@dimen/_42sdp"-->
+<!--            android:background="@drawable/bg_btn_circle_transparent"-->
+<!--            >-->
+
+<!--            <ImageView-->
+<!--                android:layout_width="@dimen/_36sdp"-->
+<!--                android:layout_height="@dimen/_36sdp"-->
+<!--                android:layout_centerInParent="true"-->
+<!--                android:scaleType="centerCrop"-->
+<!--                android:src="@drawable/ic_bg_fab"-->
+<!--                />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvX"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                style="@style/text_style_10_medium"-->
+<!--                android:textSize="@dimen/_8ssp"-->
+<!--                android:layout_centerInParent="true"-->
+<!--                android:textColor="@color/white"-->
+<!--                android:text="X"-->
+<!--                />-->
+
+<!--        </RelativeLayout>-->
+
+    </FrameLayout>
+
+</layout>

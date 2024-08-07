@@ -16,6 +16,7 @@ object Constants {
     const val EXTRA_TO_REGISTER_PERMISSION = "extra_to_register_permission"
     const val REGISTER_STORAGE = "register_storage"
     const val REGISTER_NOTIFICATION = "register_notification"
+    const val REGISTER_OVERLAY = "register_overlay"
     const val REGISTER_CAPTURE_INTENT = "register_capture_intent"
 
     const val TYPE_ERROR_PROJECTION = 0

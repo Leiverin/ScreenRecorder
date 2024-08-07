@@ -5,8 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.hasNotificationPermission
@@ -60,6 +62,13 @@ class PermissionActivity : AppCompatActivity() {
         }
     }
 
+    private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+        if (Settings.canDrawOverlays(this)){
+
+        }
+        finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         intent.extras?.let {
@@ -69,6 +78,10 @@ class PermissionActivity : AppCompatActivity() {
                 }
                 Constants.REGISTER_NOTIFICATION -> {
                     launchPer.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+                }
+                Constants.REGISTER_OVERLAY -> {
+                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
+                    launchResultOverlay.launch(intent)
                 }
                 Constants.REGISTER_CAPTURE_INTENT -> {
                     launchIntent.launch(projectionManager.createScreenCaptureIntent())

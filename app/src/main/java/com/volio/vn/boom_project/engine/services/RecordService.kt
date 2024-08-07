@@ -3,6 +3,7 @@ package com.volio.vn.boom_project.engine.services
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import android.util.SparseIntArray
 import android.view.Surface
@@ -10,6 +11,7 @@ import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateAction
 import com.volio.vn.boom_project.engine.record.StateRecord
@@ -18,6 +20,7 @@ import com.volio.vn.boom_project.extension.hasStoragePermission
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -29,6 +32,9 @@ class RecordService : LifecycleService(){
 
     @Inject
     lateinit var notificationController: NotificationController
+
+    @Inject
+    lateinit var overlayManager: OverlayManager
 
     override fun onCreate() {
         super.onCreate()
@@ -47,6 +53,7 @@ class RecordService : LifecycleService(){
         intent?.let {
             when(it.action){
                 this.packageName.plusAction(Constants.ACTION_START_FOREGROUND) -> {
+                    updateStatusFab()
                     updateForeground(recordController.stateRecord().value!!)
                 }
                 this.packageName.plusAction(Constants.ACTION_START_RECORDING) -> {
@@ -56,6 +63,14 @@ class RecordService : LifecycleService(){
                     stopRecording()
                 }
             }
+        }
+    }
+
+    private fun updateStatusFab() {
+        if (Settings.canDrawOverlays(this)){
+            overlayManager.statusFab(MMKVUtils.enableFab)
+        }else{
+            overlayManager.statusFab(false)
         }
     }
 
@@ -74,6 +89,13 @@ class RecordService : LifecycleService(){
             startActivity(Intent(this, PermissionActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_NOTIFICATION)
+            })
+            return
+        }
+        if (!Settings.canDrawOverlays(this)){
+            startActivity(Intent(this, PermissionActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_OVERLAY)
             })
             return
         }

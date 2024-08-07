@@ -2,9 +2,6 @@ package com.volio.vn.boom_project.engine.services
 
 import android.app.Application
 import android.content.Intent
-import android.content.pm.ServiceInfo
-import android.os.Bundle
-import androidx.core.content.ContextCompat
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.utils.Constants
 import javax.inject.Inject

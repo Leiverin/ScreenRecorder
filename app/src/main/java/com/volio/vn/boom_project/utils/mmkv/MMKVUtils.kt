@@ -11,13 +11,13 @@ object MMKVUtils {
         }
 
     var hasRecord: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.HAS_RECORD, false)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.HAS_RECORD, true)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.HAS_RECORD, value)
         }
 
     var enableFab: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLED_FAB, false)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLED_FAB, true)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.ENABLED_FAB, value)
         }

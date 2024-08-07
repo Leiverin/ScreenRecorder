@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.hardware.display.VirtualDisplay
-import android.media.CamcorderProfile
 import android.media.ImageReader
 import android.media.MediaRecorder
 import android.media.projection.MediaProjection
@@ -30,15 +29,11 @@ import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.getScreenHeight
 import java.io.File
-import java.lang.Long.toHexString
 import javax.inject.Inject
-
 
 class RecordManager @Inject constructor(
     val application: Application
 ): RecordController {
-
-
 
     val handler = Handler(Looper.getMainLooper())
     private var outputFile: File? = null
@@ -55,10 +50,15 @@ class RecordManager @Inject constructor(
 
 
     override fun onPreparing() {
+        // Get size video recording
         val size = SizeEncoderUtils.getSizeSupport(Size(getScreenWidth(), getScreenHeight()))
         val mWidth = size?.width ?: 720
         val mHeight = size?.height?: 1492
         val bitRate = (mWidth * mHeight * MMKVUtils.fps * Constants.bppForH264).toInt()
+        val resourceId = application.resources.getIdentifier("status_bar_height", "dimen", "android")
+        val result = if (resourceId > 0) (application.resources.getDimensionPixelSize(resourceId)) else 0
+        val statusBarSize = if (result % 2 == 0) result else 0
+
         outputFile = File(Environment.getExternalStoragePublicDirectory(PARENT_DIRECTORY), Constants.DIRECTORY + File.separator + System.currentTimeMillis().toString().appendMp4())
         if (outputFile?.parentFile?.exists() == false) {
             outputFile?.parentFile?.mkdirs()
@@ -69,9 +69,9 @@ class RecordManager @Inject constructor(
         recorder?.setVideoSource(MediaRecorder.VideoSource.SURFACE)
         recorder?.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
         recorder?.setVideoFrameRate(MMKVUtils.fps)
-        recorder?.setVideoSize(mWidth, mHeight)
+        recorder?.setVideoSize(mWidth - statusBarSize, mHeight - statusBarSize)
         recorder?.setVideoEncodingBitRate(bitRate)
-        if (MMKVUtils.hasRecord) recorder?.setAudioEncoder(MediaRecorder.AudioEncoder.DEFAULT)
+        if (MMKVUtils.hasRecord) recorder?.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
         recorder?.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
         val orientation = ORIENTATIONS[getRecordingInfo().rotation + 90]
         recorder?.setOrientationHint(orientation)
@@ -137,11 +137,11 @@ class RecordManager @Inject constructor(
 
     private fun initProjection() {
         if (resultCode != null && intent != null && !application.isUpsideDownCake()){
-//            runCatching {
+            runCatching {
                 projection = application.projectionManager.getMediaProjection(resultCode!!, intent!!).apply {
                     this.registerCallback(projectionCallback, handler)
                 }
-//            }
+            }
         }
     }
 
@@ -180,49 +180,52 @@ class RecordManager @Inject constructor(
     }
 
     override fun onStop() {
-//        runCatching {
-            if (stateRecordCurrent.value != StateRecord.STOPPED){
-                stateRecordCurrent.value = StateRecord.STOPPED
-                try {
-                    // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
-                    recorder?.stop()
-                    application.toast("Saved to: ${outputFile?.absolutePath}")
-                }catch (ex: Exception){
-                    ex.printStackTrace()
-                    application.toast("Video stopped ")
-                    if (outputFile?.exists() == true) outputFile?.delete()
-                }finally {
-                    recorder?.release()
-                    recorder = null
-                    display?.release()
-                    display = null
-                    if (application.isUpsideDownCake()){
-                        projection?.stop()
-                        projection = null
-                    }else{
-                        projection?.stop()
-                    }
-                }
-            }
-//        }.onFailure {
-//            it.printStackTrace()
-//        }
-    }
-
-    override fun onExit() {
-//        runCatching {
-            if (stateRecordCurrent.value != StateRecord.STOPPED) {
-                stateRecordCurrent.value = StateRecord.STOPPED
+        if (stateRecordCurrent.value != StateRecord.STOPPED){
+            stateRecordCurrent.value = StateRecord.STOPPED
+            try {
+                // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
                 recorder?.stop()
+                application.toast("Saved to: ${outputFile?.absolutePath}")
+            }catch (ex: Exception){
+                ex.printStackTrace()
+                application.toast("Failed to generate video by too short")
+                if (outputFile?.exists() == true) outputFile?.delete()
+            }finally{
                 recorder?.release()
                 recorder = null
                 display?.release()
                 display = null
-                projection?.unregisterCallback(projectionCallback)
+                if (application.isUpsideDownCake()){
+                    projection?.stop()
+                    projection = null
+                }else{
+                    projection?.stop()
+                }
+            }
+        }
+    }
+
+    override fun onExit() {
+        if (stateRecordCurrent.value != StateRecord.STOPPED) {
+            stateRecordCurrent.value = StateRecord.STOPPED
+            try {
+                // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
+                recorder?.stop()
+                application.toast("Saved to: ${outputFile?.absolutePath}")
+            }catch (ex: Exception){
+                application.toast("Failed to generate video by too short")
+                ex.printStackTrace()
+                if (outputFile?.exists() == true) outputFile?.delete()
+            }finally {
+                recorder?.release()
+                recorder = null
+                display?.release()
+                display = null
+                projection?.stop()
                 projection = null
             }
-//        }
-    }
+        }
+}
 
     override fun stateRecord(): MutableLiveData<StateRecord> = stateRecordCurrent
 
