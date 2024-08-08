@@ -12,10 +12,10 @@ class RecordManager @Inject constructor(
     private var typeStatusRecord: StateRecord = StateRecord.STOPPED
 
     override fun onPreparing() {
-        typeStatusRecord = StateRecord.RECORDING
+
     }
 
-    override fun onStart(state: StateAction): Boolean? = false
+    override fun onStart(state: StateAction): Boolean = false
 
     override fun takeScreenShot(
         onSuccess: (String) -> Unit,
@@ -51,6 +51,6 @@ class RecordManager @Inject constructor(
 
     override fun stateRecord(): StateRecord = typeStatusRecord
 
-    override fun getPath(): String? = ""
+    override fun getPath(): String = ""
 
 }
