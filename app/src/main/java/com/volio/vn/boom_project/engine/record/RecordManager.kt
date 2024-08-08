@@ -3,23 +3,28 @@ package com.volio.vn.boom_project.engine.record
 import android.app.Application
 import android.content.Context
 import android.content.Intent
-import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
-import android.media.MediaRecorder
+import android.media.MediaCodec
+import android.media.MediaCodecInfo
+import android.media.MediaCodecList
+import android.media.MediaFormat
+import android.media.MediaMuxer
 import android.media.projection.MediaProjection
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.util.DisplayMetrics
 import android.util.Log
 import android.util.Size
 import android.util.SparseIntArray
+import android.view.Display
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
-import com.volio.vn.boom_project.base.getScreenWidth
+import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
-import com.volio.vn.boom_project.extension.appendMp4
+import com.volio.vn.boom_project.extension.displayManager
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.startActivity
@@ -27,59 +32,77 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
-import com.volio.vn.common.utils.getScreenHeight
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
+
 
 class RecordManager @Inject constructor(
     val application: Application
 ): RecordController {
 
     val handler = Handler(Looper.getMainLooper())
-    private var outputFile: File? = null
-    internal var recorder: MediaRecorder? = null
-    internal var display: VirtualDisplay? = null
-    internal var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
+    internal var outputFile: File? = null
+
+    var videoEncoder: MediaCodec? = null
+    var mediaMuxer: MediaMuxer? = null
+    internal var surface: Surface? = null
+
+    private var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
     internal var projection: MediaProjection? = null
     internal var imageReader: ImageReader? = null
     private var wasCaptured = false
 
+    var videoTrack = -1
+    var audioTrack = -1
+    var muxerStarted = false
+    var encoderCallback: MediaCodec.Callback? = null
+
     // With api lower 33 (With api > 33 must be register intent projection for each times record)
     private var intent: Intent? = null
     private var resultCode: Int? = null
+    private var size: Size = Size(720, 1492)
 
+    init {
+        // Get size of screen
+        val display = application.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
+        val metrics = DisplayMetrics()
+        display.getRealMetrics(metrics)
+        size = Size(metrics.widthPixels, metrics.heightPixels)
+    }
 
     override fun onPreparing() {
         // Get size video recording
-        val size = SizeEncoderUtils.getSizeSupport(Size(getScreenWidth(), getScreenHeight()))
+        val size = SizeEncoderUtils.getSizeSupport(size)
         val mWidth = size?.width ?: 720
-        val mHeight = size?.height?: 1492
-        val bitRate = (mWidth * mHeight * MMKVUtils.fps * Constants.bppForH264).toInt()
-        val resourceId = application.resources.getIdentifier("status_bar_height", "dimen", "android")
-        val result = if (resourceId > 0) (application.resources.getDimensionPixelSize(resourceId)) else 0
-        val statusBarSize = if (result % 2 == 0) result else 0
+        val mHeight = size?.height ?: 1492
+        val frameRate = size?.frameRate ?: MMKVUtils.fps
 
-        outputFile = File(Environment.getExternalStoragePublicDirectory(PARENT_DIRECTORY), Constants.DIRECTORY + File.separator + System.currentTimeMillis().toString().appendMp4())
-        if (outputFile?.parentFile?.exists() == false) {
-            outputFile?.parentFile?.mkdirs()
-        }
         // Initial recording
-        recorder = if (Build.VERSION.SDK_INT > Build.VERSION_CODES.R) MediaRecorder(application) else MediaRecorder()
-        if (MMKVUtils.hasRecord) recorder?.setAudioSource(MediaRecorder.AudioSource.MIC)
-        recorder?.setVideoSource(MediaRecorder.VideoSource.SURFACE)
-        recorder?.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-        recorder?.setVideoFrameRate(MMKVUtils.fps)
-        recorder?.setVideoSize(mWidth - statusBarSize, mHeight - statusBarSize)
-        recorder?.setVideoEncodingBitRate(bitRate)
-        if (MMKVUtils.hasRecord) recorder?.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-        recorder?.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
-        val orientation = ORIENTATIONS[getRecordingInfo().rotation + 90]
-        recorder?.setOrientationHint(orientation)
+        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
+        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+        format.setInteger(MediaFormat.KEY_BIT_RATE, calBitrate(mWidth, mHeight, frameRate)) // auto Mbps
+        format.setInteger(MediaFormat.KEY_FRAME_RATE, frameRate) // fps
+        format.setInteger(MediaFormat.KEY_CAPTURE_RATE, frameRate) // fps
+        // Microsecond time for repeating current frame if no new frame is available
+        format.setInteger(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 1000000 / frameRate)
+        format.setInteger(MediaFormat.KEY_CHANNEL_COUNT, 1)
+        format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
 
-        recorder?.setOutputFile(outputFile?.absolutePath)
-        recorder?.prepare()
+        // Create instance MediaCodec and config it, take Surface to record
+        try {
+            videoEncoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+            videoEncoder?.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            surface = videoEncoder?.createInputSurface()
+            videoEncoder?.setCallback(encoderCallback)
+            videoEncoder?.start()
+            stateRecordCurrent.value = StateRecord.RECORDING
+        } catch (e: IOException) {
+            releaseEncoders(application.isUpsideDownCake())
+        }
+
+
     }
-
 
     override fun onStart(state: StateAction): Boolean?{
         if (stateRecordCurrent.value != StateRecord.STOPPED) return null
@@ -104,10 +127,10 @@ class RecordManager @Inject constructor(
     }
 
     override fun startWithCountdown() {
-        runCatching {
-            onPreparing()
-            createVisualDisplayAndStart()
-        }
+        initCallback()
+        onPreparing()
+        initMuxer()
+        createVisualDisplayAndStart()
     }
 
     override fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent) {
@@ -125,11 +148,7 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
-            recorder?.stop()
-            recorder?.release()
-            recorder = null
-            display?.release()
-            display = null
+            releaseEncoders(application.isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
         }
@@ -151,6 +170,34 @@ class RecordManager @Inject constructor(
 
     override fun onResume() {
 
+    }
+
+    private fun releaseEncoders(isExit: Boolean = false) {
+        stateRecordCurrent.value = StateRecord.STOPPED
+        if (mediaMuxer != null) {
+            if (muxerStarted) {
+                mediaMuxer?.stop()
+            }
+            mediaMuxer?.release()
+            mediaMuxer = null
+            muxerStarted = false
+        }
+        if (videoEncoder != null) {
+            videoEncoder?.stop()
+            videoEncoder?.release()
+            videoEncoder = null
+        }
+        if (surface != null) {
+            surface?.release()
+            surface = null
+        }
+        if (projection != null) {
+            projection?.stop()
+            if (isExit){
+                projection = null
+            }
+        }
+        videoTrack = -1
     }
 
     private fun captureScreenshot(context: Context, onSuccess: (String) -> Unit, onFail: (Int) -> Unit, onReCapture: (() -> Unit)? = null) {
@@ -184,23 +231,12 @@ class RecordManager @Inject constructor(
             stateRecordCurrent.value = StateRecord.STOPPED
             try {
                 // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
-                recorder?.stop()
+                releaseEncoders(application.isUpsideDownCake())
                 application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
                 application.toast("Failed to generate video by too short")
                 if (outputFile?.exists() == true) outputFile?.delete()
-            }finally{
-                recorder?.release()
-                recorder = null
-                display?.release()
-                display = null
-                if (application.isUpsideDownCake()){
-                    projection?.stop()
-                    projection = null
-                }else{
-                    projection?.stop()
-                }
             }
         }
     }
@@ -208,28 +244,43 @@ class RecordManager @Inject constructor(
     override fun onExit() {
         if (stateRecordCurrent.value != StateRecord.STOPPED) {
             stateRecordCurrent.value = StateRecord.STOPPED
-            try {
-                // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
-                recorder?.stop()
-                application.toast("Saved to: ${outputFile?.absolutePath}")
-            }catch (ex: Exception){
-                application.toast("Failed to generate video by too short")
-                ex.printStackTrace()
-                if (outputFile?.exists() == true) outputFile?.delete()
-            }finally {
-                recorder?.release()
-                recorder = null
-                display?.release()
-                display = null
-                projection?.stop()
-                projection = null
-            }
+            releaseEncoders(application.isUpsideDownCake())
         }
 }
 
     override fun stateRecord(): MutableLiveData<StateRecord> = stateRecordCurrent
 
     override fun getPath(): String? = outputFile?.absolutePath
+
+    private fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int{
+        val bitrate = if(MMKVUtils.bitRate != 0) (mWidth * mHeight * frameRate * Constants.bppForH264).toInt() else MMKVUtils.bitRate
+        Log.i("TAGGGGGG", String.format("bitrate=%5.2f[Mbps]", bitrate / 1024f / 1024f))
+        return bitrate
+    }
+
+    private fun selectAudioCodec(mimeType: String): MediaCodecInfo? {
+        if (BuildConfig.DEBUG) Log.v("TAGGGG", "selectAudioCodec:")
+        var result: MediaCodecInfo? = null
+        // get the list of available codecs
+        val numCodecs = MediaCodecList.getCodecCount()
+        for (i in 0 until numCodecs) {
+            val codecInfo = MediaCodecList.getCodecInfoAt(i)
+            if (!codecInfo.isEncoder) {    // skipp decoder
+                continue
+            }
+            val types = codecInfo.supportedTypes
+            for (j in types.indices) {
+                if (BuildConfig.DEBUG) Log.i("TAGGGGGG", "supportedType:" + codecInfo.name + ",MIME=" + types[j])
+                if (types[j].equals(mimeType, ignoreCase = true)) {
+                    if (result == null) {
+                        result = codecInfo
+                        break
+                    }
+                }
+            }
+        }
+        return result
+    }
 
     companion object{
         var PARENT_DIRECTORY: String = Environment.DIRECTORY_DOCUMENTS

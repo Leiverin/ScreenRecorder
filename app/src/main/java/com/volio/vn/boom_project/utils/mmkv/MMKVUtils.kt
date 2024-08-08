@@ -34,8 +34,14 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.RESOLUTION, value)
         }
 
+    var bitRate: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.BITRATE, 0)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.BITRATE, value)
+        }
+
     var fps: Int
-        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.FPS, 24)
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.FPS, 30)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.FPS, value)
         }
