@@ -1,10 +1,9 @@
-package com.volio.vn.boom_project.ui.policy
+package com.volio.vn.boom_project.ui.setting.setting_audio
 
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
-import com.volio.vn.boom_project.ui.policy.PolicyFragment
 
-class PolicyNavigation(val fragment: PolicyFragment) : BaseNavigation() {
+class SettingAudioNavigation(val fragment: SettingAudioFragment) : BaseNavigation() {
 
     override fun fragment(): BaseFragment<*, *> {
         return fragment

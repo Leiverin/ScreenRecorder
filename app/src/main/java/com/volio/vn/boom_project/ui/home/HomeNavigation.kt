@@ -8,13 +8,16 @@ import com.volio.vn.boom_project.ui.home.HomeFragment
 
 class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
 
-    fun gotoSetting() {
+    fun navToSetting() {
         val directions = HomeFragmentDirections.actionHomeFragmentToSettingFragment()
         navigateTo(R.id.homeFragment, directions)
     }
-
-    fun gotoPolicy() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToPolicyFragment()
+    fun navToVideoRecorder() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToVideoRecorderFragment()
+        navigateTo(R.id.homeFragment, directions)
+    }
+    fun navToScreenShort() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToImageScreenShortFragment()
         navigateTo(R.id.homeFragment, directions)
     }
 

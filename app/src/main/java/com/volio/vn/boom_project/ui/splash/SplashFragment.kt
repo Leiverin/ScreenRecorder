@@ -1,12 +1,10 @@
 package com.volio.vn.boom_project.ui.splash
 
-import android.util.Log
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentSplashBinding
 import com.volio.vn.boom_project.engine.record.RecordController
-import com.volio.vn.boom_project.engine.record.RecordManager
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
@@ -24,21 +22,27 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     override val navigation = SplashNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_splash
+    override fun initListener() {
+        binding.btn.setPreventDoubleClick {
+            navigation.navToHome()
+        }
+    }
 
     override fun observersData() {
-        recordController.stateRecord().observe(viewLifecycleOwner){
-            binding.btnGoToHome.text = if (it != StateRecord.STOPPED) "Stop recording" else "Start recording"
+        recordController.stateRecord().observe(viewLifecycleOwner) {
+            binding.btnGoToHome.text =
+                if (it != StateRecord.STOPPED) "Stop recording" else "Start recording"
         }
     }
 
     override fun onViewReady() {
-        if (context?.hasNotificationPermission() == true && context?.isUpsideDownCake() == false){
+        if (context?.hasNotificationPermission() == true && context?.isUpsideDownCake() == false) {
             viewModel.serviceManager.startForegroundService()
         }
         binding.btnGoToHome.setPreventDoubleClick {
-            if (recordController.stateRecord().value != StateRecord.STOPPED){
+            if (recordController.stateRecord().value != StateRecord.STOPPED) {
                 viewModel.serviceManager.stopRecording(false)
-            }else{
+            } else {
                 viewModel.serviceManager.startRecording(true)
             }
         }
