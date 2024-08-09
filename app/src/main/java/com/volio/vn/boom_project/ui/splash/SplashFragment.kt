@@ -11,6 +11,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentSplashBinding
 import com.volio.vn.boom_project.overlay.SimpleFloatingWindow
+import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -30,7 +31,9 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
         context?.applicationContext?.let {
             simpleFloatingWindow = SimpleFloatingWindow(it)
         }
-
+        binding.btnGoToEdit.setPreventDoubleClick {
+            navigation.navToEdit()
+        }
         binding.btnGoToHome.setOnClickListener {
             if (requireContext().canDrawOverlays) {
                 simpleFloatingWindow.show()
