@@ -88,61 +88,6 @@ fun RecordManager.createVisualDisplayAndStart(){
     createVisualDisplay()
 }
 
-fun RecordManager.initCallback() {
-    encoderCallback = object : MediaCodec.Callback() {
-        override fun onInputBufferAvailable(codec: MediaCodec, index: Int) {
-            Log.d("TAGGGGG", "Input Buffer Avail")
-        }
-
-        override fun onOutputBufferAvailable(
-            codec: MediaCodec,
-            index: Int,
-            info: MediaCodec.BufferInfo
-        ) {
-            Log.d("TAGGGGG", "onOutputBufferAvailable: $index")
-            val encodedData = videoEncoder?.getOutputBuffer(index)
-                ?: throw RuntimeException("couldn't fetch buffer at index $index")
-
-            if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
-                info.size = 0
-            }
-
-            if (info.size != 0) {
-                if (muxerStarted) {
-                    encodedData.position(info.offset)
-                    encodedData.limit(info.offset + info.size)
-                    mediaMuxer?.writeSampleData(videoTrack, encodedData, info)
-                }
-            }
-
-            videoEncoder?.releaseOutputBuffer(index, false)
-        }
-
-        override fun onError(
-            codec: MediaCodec,
-            e: MediaCodec.CodecException
-        ) {
-            Log.e("TAGGGGG", "MediaCodec " + codec.name + " onError:", e)
-        }
-
-        override fun onOutputFormatChanged(
-            codec: MediaCodec,
-            format: MediaFormat
-        ) {
-            Log.d("TAGGGGG", "Output Format changed")
-            if (videoTrack >= 0) {
-                throw RuntimeException("format changed twice")
-            }
-            videoTrack = mediaMuxer?.addTrack(videoEncoder!!.outputFormat) ?: -1
-            audioTrack = mediaMuxer?.addTrack(videoEncoder!!.outputFormat) ?: -1
-            if (!muxerStarted && videoTrack >= 0) {
-                mediaMuxer?.start()
-                muxerStarted = true
-            }
-        }
-    }
-}
-
 fun RecordManager.createVisualDisplay(): VirtualDisplay? {
     runCatching {
         val recordingInfo = getRecordingInfo()
@@ -153,7 +98,7 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
             recordingInfo.windowSize.height ?: compatibleScreenSize.height,
             recordingInfo.density,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            surface,
+            videoEncoder.surface,
             null,
             handler
         )

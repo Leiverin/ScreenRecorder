@@ -9,5 +9,6 @@ object MMKVKey {
     const val ENABLED_FAB = "enabled_fab"
     const val BITRATE = "bitrate"
     const val FPS = "fps"
+    const val CHANNEL_AUDIO = "channel_audio"
 
 }

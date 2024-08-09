@@ -1,19 +1,26 @@
 package com.volio.vn.boom_project.engine.record
 
+import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioPlaybackCaptureConfiguration
+import android.media.AudioRecord
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaMuxer
+import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.util.DisplayMetrics
 import android.util.Log
@@ -24,6 +31,8 @@ import android.view.Surface
 import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
+import com.volio.vn.boom_project.engine.record.encoder.audio.AudioEncoder
+import com.volio.vn.boom_project.engine.record.encoder.video.VideoEncoder
 import com.volio.vn.boom_project.extension.displayManager
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
@@ -32,8 +41,12 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
 import javax.inject.Inject
 
 
@@ -43,25 +56,25 @@ class RecordManager @Inject constructor(
 
     val handler = Handler(Looper.getMainLooper())
     internal var outputFile: File? = null
-
-    var videoEncoder: MediaCodec? = null
+    var videoEncoder = VideoEncoder()
+    var audioEncoder = AudioEncoder(application)
     var mediaMuxer: MediaMuxer? = null
-    internal var surface: Surface? = null
 
     private var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
     internal var projection: MediaProjection? = null
     internal var imageReader: ImageReader? = null
     private var wasCaptured = false
 
-    var videoTrack = -1
-    var audioTrack = -1
     var muxerStarted = false
-    var encoderCallback: MediaCodec.Callback? = null
+    val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
 
     // With api lower 33 (With api > 33 must be register intent projection for each times record)
     private var intent: Intent? = null
     private var resultCode: Int? = null
     private var size: Size = Size(720, 1492)
+
+    private val codecHandlerThread = HandlerThread("CodecHandlerThread")
+
 
     init {
         // Get size of screen
@@ -72,36 +85,54 @@ class RecordManager @Inject constructor(
     }
 
     override fun onPreparing() {
-        // Get size video recording
-        val size = SizeEncoderUtils.getSizeSupport(size)
-        val mWidth = size?.width ?: 720
-        val mHeight = size?.height ?: 1492
-        val frameRate = size?.frameRate ?: MMKVUtils.fps
+        audioEncoder.onEventCodecCallback = audioEncoderCallback
+        videoEncoder.onCodecCallback = videoEncoderCallback
+        audioEncoder.prepare(projection)
+        videoEncoder.prepare(projection)
+        audioEncoder.startRecording()
+        videoEncoder.startRecording()
+    }
 
-        // Initial recording
-        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
-        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-        format.setInteger(MediaFormat.KEY_BIT_RATE, calBitrate(mWidth, mHeight, frameRate)) // auto Mbps
-        format.setInteger(MediaFormat.KEY_FRAME_RATE, frameRate) // fps
-        format.setInteger(MediaFormat.KEY_CAPTURE_RATE, frameRate) // fps
-        // Microsecond time for repeating current frame if no new frame is available
-        format.setInteger(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 1000000 / frameRate)
-        format.setInteger(MediaFormat.KEY_CHANNEL_COUNT, 1)
-        format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
-
-        // Create instance MediaCodec and config it, take Surface to record
-        try {
-            videoEncoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-            videoEncoder?.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-            surface = videoEncoder?.createInputSurface()
-            videoEncoder?.setCallback(encoderCallback)
-            videoEncoder?.start()
-            stateRecordCurrent.value = StateRecord.RECORDING
-        } catch (e: IOException) {
-            releaseEncoders(application.isUpsideDownCake())
+    private val audioEncoderCallback = object : AudioEncoder.IOnEventCodecCallback{
+        override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
+            audioEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
+            if (audioEncoder.trackIndex >= 0) {
+//                throw RuntimeException("format changed twice")
+            }
+            if (!muxerStarted){
+                stateRecordCurrent.value = StateRecord.RECORDING
+                mediaMuxer?.start()
+                muxerStarted = true
+            }
         }
 
+        override fun onOutputBufferAvailable(
+            outputBuffer: ByteBuffer,
+            bufferInfo: MediaCodec.BufferInfo
+        ) {
+            mediaMuxer?.writeSampleData(audioEncoder.trackIndex, outputBuffer, bufferInfo)
+        }
+    }
 
+    private val videoEncoderCallback = object : VideoEncoder.IOnCodecCallback{
+        override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
+            videoEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
+            if (videoEncoder.trackIndex >= 0) {
+//                throw RuntimeException("format changed twice")
+            }
+            if (!muxerStarted && videoEncoder.trackIndex >= 0) {
+                stateRecordCurrent.value = StateRecord.RECORDING
+                mediaMuxer?.start()
+                muxerStarted = true
+            }
+        }
+
+        override fun onOutputBufferAvailable(
+            outputBuffer: ByteBuffer,
+            bufferInfo: MediaCodec.BufferInfo
+        ) {
+            mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+        }
     }
 
     override fun onStart(state: StateAction): Boolean?{
@@ -127,7 +158,6 @@ class RecordManager @Inject constructor(
     }
 
     override fun startWithCountdown() {
-        initCallback()
         onPreparing()
         initMuxer()
         createVisualDisplayAndStart()
@@ -182,22 +212,14 @@ class RecordManager @Inject constructor(
             mediaMuxer = null
             muxerStarted = false
         }
-        if (videoEncoder != null) {
-            videoEncoder?.stop()
-            videoEncoder?.release()
-            videoEncoder = null
-        }
-        if (surface != null) {
-            surface?.release()
-            surface = null
-        }
+        audioEncoder.stopRecording()
+        videoEncoder.stopRecording()
         if (projection != null) {
             projection?.stop()
             if (isExit){
                 projection = null
             }
         }
-        videoTrack = -1
     }
 
     private fun captureScreenshot(context: Context, onSuccess: (String) -> Unit, onFail: (Int) -> Unit, onReCapture: (() -> Unit)? = null) {
@@ -246,41 +268,11 @@ class RecordManager @Inject constructor(
             stateRecordCurrent.value = StateRecord.STOPPED
             releaseEncoders(application.isUpsideDownCake())
         }
-}
+    }
 
     override fun stateRecord(): MutableLiveData<StateRecord> = stateRecordCurrent
 
     override fun getPath(): String? = outputFile?.absolutePath
-
-    private fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int{
-        val bitrate = if(MMKVUtils.bitRate != 0) (mWidth * mHeight * frameRate * Constants.bppForH264).toInt() else MMKVUtils.bitRate
-        Log.i("TAGGGGGG", String.format("bitrate=%5.2f[Mbps]", bitrate / 1024f / 1024f))
-        return bitrate
-    }
-
-    private fun selectAudioCodec(mimeType: String): MediaCodecInfo? {
-        if (BuildConfig.DEBUG) Log.v("TAGGGG", "selectAudioCodec:")
-        var result: MediaCodecInfo? = null
-        // get the list of available codecs
-        val numCodecs = MediaCodecList.getCodecCount()
-        for (i in 0 until numCodecs) {
-            val codecInfo = MediaCodecList.getCodecInfoAt(i)
-            if (!codecInfo.isEncoder) {    // skipp decoder
-                continue
-            }
-            val types = codecInfo.supportedTypes
-            for (j in types.indices) {
-                if (BuildConfig.DEBUG) Log.i("TAGGGGGG", "supportedType:" + codecInfo.name + ",MIME=" + types[j])
-                if (types[j].equals(mimeType, ignoreCase = true)) {
-                    if (result == null) {
-                        result = codecInfo
-                        break
-                    }
-                }
-            }
-        }
-        return result
-    }
 
     companion object{
         var PARENT_DIRECTORY: String = Environment.DIRECTORY_DOCUMENTS
