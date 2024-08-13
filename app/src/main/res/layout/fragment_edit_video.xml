@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.volio.vn.boom_project.ui.editVideo.EditVideoFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/player_exo_input"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginBottom="16dp"
+                app:resize_mode="fixed_height"
+                app:show_buffering="when_playing"
+                app:show_fastforward_button="true"
+                app:show_next_button="false"
+                app:show_previous_button="false"
+                app:show_rewind_button="true"
+                app:show_subtitle_button="true"
+                app:use_artwork="true"
+                app:use_controller="true" />
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/player_exo_output"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginBottom="20dp"
+                android:visibility="gone"
+                app:resize_mode="fixed_height"
+                app:show_buffering="when_playing"
+                app:show_fastforward_button="true"
+                app:show_next_button="false"
+                app:show_previous_button="false"
+                app:show_rewind_button="true"
+                app:show_subtitle_button="true"
+                app:use_artwork="true"
+                app:use_controller="true" />
+            <CheckBox
+                android:id="@+id/btn_trim"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_trim_starting_3_sec" />
+            <Button
+                android:id="@+id/btn_transform_video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_transform_media" />
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
