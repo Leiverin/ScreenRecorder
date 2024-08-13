@@ -7,6 +7,7 @@ import kotlin.math.abs
 //import com.volio.vn.models.RatioModel
 
 object SizeEncoderUtils {
+
     fun getSizeSupport(ratioModel: Size): SizeVideo? {
         val listSize: MutableList<SizeVideo> = mutableListOf()
         listSize.add(createVideoSize(ratioModel, 1440, "Max (2k)", 1440))

@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.utils.mmkv
 
+import android.media.AudioFormat
 import com.tencent.mmkv.MMKV
 
 object MMKVUtils {
@@ -44,6 +45,24 @@ object MMKVUtils {
         get() = MMKV.defaultMMKV().decodeInt(MMKVKey.FPS, 30)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.FPS, value)
+        }
+
+    var channelAudioCurrent: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.CHANNEL_AUDIO, AudioFormat.CHANNEL_IN_MONO)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.CHANNEL_AUDIO, value)
+        }
+
+    var voiceVolume: Float
+        get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.AUDIO_VOICE_VOLUME, 1.0f)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.AUDIO_VOICE_VOLUME, value)
+        }
+
+    var appVolume: Float
+        get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.APP_VOICE_VOLUME, 1.0f)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.APP_VOICE_VOLUME, value)
         }
 
 }
