@@ -1,6 +1,7 @@
 package com.volio.vn.boom_project
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
@@ -23,6 +24,7 @@ class VolioApplication : Application() {
         // Init MMKV - Key_value storage like SharePreferences
         // https://github.com/Tencent/MMKV/wiki/android_tutorial
         MMKV.initialize(this)
+        foreSetLightMode()
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
@@ -60,5 +62,12 @@ class VolioApplication : Application() {
             })
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
+    }
+    private fun foreSetLightMode(){
+        kotlin.runCatching {
+            if(AppCompatDelegate.getDefaultNightMode() != AppCompatDelegate.MODE_NIGHT_NO){
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
     }
 }

@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <application
         android:name=".VolioApplication"
         android:allowBackup="true"
@@ -27,6 +29,11 @@
         android:allowAudioPlaybackCapture="true"
         android:theme="@style/Theme.ScreenRecorder"
         tools:targetApi="31">
+        <activity
+            android:name=".ui.TestActivity"
+            android:exported="true">
+
+        </activity>
 
         <activity
             android:name=".ui.MainActivity"
