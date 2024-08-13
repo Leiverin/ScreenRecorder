@@ -1,26 +1,17 @@
 package com.volio.vn.boom_project.engine.record
 
-import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import android.content.Intent
-import android.media.AudioAttributes
-import android.media.AudioFormat
-import android.media.AudioPlaybackCaptureConfiguration
-import android.media.AudioRecord
 import android.media.ImageReader
 import android.media.MediaCodec
-import android.media.MediaCodecInfo
-import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaMuxer
-import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
-import android.os.HandlerThread
 import android.os.Looper
 import android.util.DisplayMetrics
 import android.util.Log
@@ -29,23 +20,19 @@ import android.util.SparseIntArray
 import android.view.Display
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
-import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
-import com.volio.vn.boom_project.engine.record.encoder.audio.AudioEncoder
+import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder
+import com.volio.vn.boom_project.engine.record.encoder.audio.AudioMicEncoder
 import com.volio.vn.boom_project.engine.record.encoder.video.VideoEncoder
 import com.volio.vn.boom_project.extension.displayManager
+import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.startActivity
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
-import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import java.io.File
-import java.io.IOException
 import java.nio.ByteBuffer
 import javax.inject.Inject
 
@@ -56,8 +43,9 @@ class RecordManager @Inject constructor(
 
     val handler = Handler(Looper.getMainLooper())
     internal var outputFile: File? = null
-    var videoEncoder = VideoEncoder()
-    var audioEncoder = AudioEncoder(application)
+    var videoEncoder = VideoEncoder(application)
+    var audioCaptureEncoder = AudioCaptureEncoder(application)
+    var audioMicEncoder = AudioMicEncoder(application)
     var mediaMuxer: MediaMuxer? = null
 
     private var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
@@ -66,15 +54,11 @@ class RecordManager @Inject constructor(
     private var wasCaptured = false
 
     var muxerStarted = false
-    val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
 
     // With api lower 33 (With api > 33 must be register intent projection for each times record)
     private var intent: Intent? = null
     private var resultCode: Int? = null
     private var size: Size = Size(720, 1492)
-
-    private val codecHandlerThread = HandlerThread("CodecHandlerThread")
-
 
     init {
         // Get size of screen
@@ -85,42 +69,54 @@ class RecordManager @Inject constructor(
     }
 
     override fun onPreparing() {
-        audioEncoder.onEventCodecCallback = audioEncoderCallback
+        audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
+        audioMicEncoder.onEventAudioMicCodecCallback = audioMicCaptureEncoderCallback
         videoEncoder.onCodecCallback = videoEncoderCallback
-        audioEncoder.prepare(projection)
+        if (application.hasRecordPermission()){
+            audioCaptureEncoder.prepare(projection)
+            audioMicEncoder.prepare(null)
+        }
         videoEncoder.prepare(projection)
-        audioEncoder.startRecording()
+        audioCaptureEncoder.startRecording()
+        audioMicEncoder.startRecording()
         videoEncoder.startRecording()
     }
 
-    private val audioEncoderCallback = object : AudioEncoder.IOnEventCodecCallback{
-        override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
-            audioEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
-            if (audioEncoder.trackIndex >= 0) {
-//                throw RuntimeException("format changed twice")
+    /**
+     * Codec callback to mux audio data from mic
+     * */
+    private val audioMicCaptureEncoderCallback = object : AudioMicEncoder.IOnEventAudioMicCodecCallback{
+        override fun onOutputBufferAvailable(
+            buffer: ByteBuffer,
+            bufferInfo: MediaCodec.BufferInfo
+        ) {
+            if (muxerStarted){
+                mediaMuxer?.writeSampleData(audioMicEncoder.trackIndex, buffer, bufferInfo)
             }
-            if (!muxerStarted){
+            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to audio mic track")
+        }
+
+        override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
+            if (audioMicEncoder.trackIndex < 0) {
+                audioMicEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat)?: -1
+            }
+            if (!muxerStarted && makeSureAudioMicPrepared() && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
                 stateRecordCurrent.value = StateRecord.RECORDING
                 mediaMuxer?.start()
                 muxerStarted = true
             }
-        }
-
-        override fun onOutputBufferAvailable(
-            outputBuffer: ByteBuffer,
-            bufferInfo: MediaCodec.BufferInfo
-        ) {
-            mediaMuxer?.writeSampleData(audioEncoder.trackIndex, outputBuffer, bufferInfo)
         }
     }
 
-    private val videoEncoderCallback = object : VideoEncoder.IOnCodecCallback{
+    /**
+     * Codec callback to mux capture audio data
+     * */
+    private val audioCaptureEncoderCallback = object : AudioCaptureEncoder.IOnEventCodecCallback{
         override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
-            videoEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
-            if (videoEncoder.trackIndex >= 0) {
-//                throw RuntimeException("format changed twice")
+            if (audioCaptureEncoder.trackIndex < 0) {
+                audioCaptureEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
             }
-            if (!muxerStarted && videoEncoder.trackIndex >= 0) {
+            if (!muxerStarted && makeSureAudioCapturePrepared() && makeSureAudioMicPrepared() && videoEncoder.trackIndex >= 0){
                 stateRecordCurrent.value = StateRecord.RECORDING
                 mediaMuxer?.start()
                 muxerStarted = true
@@ -131,7 +127,35 @@ class RecordManager @Inject constructor(
             outputBuffer: ByteBuffer,
             bufferInfo: MediaCodec.BufferInfo
         ) {
-            mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+            if (muxerStarted){
+                mediaMuxer?.writeSampleData(audioCaptureEncoder.trackIndex, outputBuffer, bufferInfo)
+            }
+            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to audio track")
+        }
+    }
+
+    /**
+     * Codec callback to mux capture video data
+     * */
+    private val videoEncoderCallback = object : VideoEncoder.IOnCodecCallback{
+        override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
+            if (videoEncoder.trackIndex < 0) {
+                videoEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
+            }
+            if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared() && makeSureAudioMicPrepared()) {
+                stateRecordCurrent.value = StateRecord.RECORDING
+                mediaMuxer?.start()
+                muxerStarted = true
+            }
+        }
+
+        override fun onOutputBufferAvailable(
+            outputBuffer: ByteBuffer,
+            bufferInfo: MediaCodec.BufferInfo
+        ) {
+            if (muxerStarted){
+                mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+            }
         }
     }
 
@@ -158,8 +182,8 @@ class RecordManager @Inject constructor(
     }
 
     override fun startWithCountdown() {
-        onPreparing()
         initMuxer()
+        onPreparing()
         createVisualDisplayAndStart()
     }
 
@@ -212,7 +236,8 @@ class RecordManager @Inject constructor(
             mediaMuxer = null
             muxerStarted = false
         }
-        audioEncoder.stopRecording()
+        audioCaptureEncoder.stopRecording()
+        audioMicEncoder.stopRecording()
         videoEncoder.stopRecording()
         if (projection != null) {
             projection?.stop()

@@ -2,69 +2,50 @@ package com.volio.vn.boom_project.engine.record.encoder.audio
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaRecorder
 import android.media.projection.MediaProjection
-import android.os.Build
 import android.util.Log
-import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
-import com.volio.vn.boom_project.extension.hasRecordPermission
+import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder.Companion.SAMPLE_RATE
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.nio.ByteBuffer
 
-class AudioEncoder(
-    private val context: Context
+class AudioMicEncoder(
+    context: Context
 ): MediaEncoder() {
 
     val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
     private var audioRecord: AudioRecord? = null
-    var onEventCodecCallback: IOnEventCodecCallback? = null
-    private var allowCallback = true
+
+    var onEventAudioMicCodecCallback: IOnEventAudioMicCodecCallback? = null
 
     override fun prepare(projection: MediaProjection?) {
-        prepareRecorder(projection)
-        prepareEncoder()
-    }
-
-    fun setEnableCallback(allowCallback: Boolean){
-       this.allowCallback = allowCallback
+        if (MMKVUtils.voiceVolume > 0){
+            prepareRecorder()
+            prepareEncoder()
+        }
     }
 
     @SuppressLint("MissingPermission")
-    private fun prepareRecorder(projection: MediaProjection?){
-        // Configure audio record
-        val config = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            projection?.let {
-                AudioPlaybackCaptureConfiguration.Builder(it)
-                    .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
-                    .build()
-            }
-        } else { null }
+    private fun prepareRecorder() {
         val audioFormat = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setSampleRate(SAMPLE_RATE)
             .setChannelMask(MMKVUtils.channelAudioCurrent)
             .build()
 
-        val builder = AudioRecord.Builder()
+        audioRecord = AudioRecord.Builder()
+            .setAudioSource(MediaRecorder.AudioSource.MIC)
             .setAudioFormat(audioFormat)
-            .setBufferSizeInBytes(AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT))
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-            config?.let { builder.setAudioPlaybackCaptureConfig(config) }
-        if (context.hasRecordPermission()){
-            audioRecord = builder.build()
-        }
+            .build()
     }
 
-    private fun prepareEncoder(){
+    private fun prepareEncoder() {
         // setup audio encoder
         val audioEncoderFormat = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, SAMPLE_RATE, MMKVUtils.channelAudioCurrent)
         audioEncoderFormat.setInteger(MediaFormat.KEY_BIT_RATE, 64 * 1024) // 64Kbps
@@ -78,17 +59,9 @@ class AudioEncoder(
         codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
     }
 
-    override fun startRecording() {
-        runCatching {
-            codec?.start()
-            audioRecord?.startRecording()
-        }.onFailure {
-            stopRecording()
-        }
-    }
-
     private val audioEncoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, inputBufferId: Int) {
+            Log.d("asasas", "onInputBufferAvailable: ${inputBufferId}")
             val inputBuffer = codec.getInputBuffer(inputBufferId)
             inputBuffer?.clear()
 
@@ -106,6 +79,8 @@ class AudioEncoder(
             outputBufferId: Int,
             bufferInfo: MediaCodec.BufferInfo
         ) {
+//            Log.d("TAGGGG", "onOutputBufferAvailable: ${codec.hashCode()}")
+            Log.d("asasas", "onOutputBufferAvailable: ${outputBufferId}")
             val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
             if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
@@ -114,10 +89,8 @@ class AudioEncoder(
 
             if (bufferInfo.size != 0) {
                 outputBuffer?.let {
-                    onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                    onEventAudioMicCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
                 }
-//                mediaMuxer?.writeSampleData(trackIndex, outputBuffer!!, bufferInfo)
-                Log.d("TAGGGGG", "sent " + bufferInfo.size + " bytes to muxer")
             }
             codec.releaseOutputBuffer(outputBufferId, false)
             Log.d("TAGGGGG", "onOutputBufferAvailable: audio ${outputBuffer}")
@@ -135,13 +108,12 @@ class AudioEncoder(
             format: MediaFormat
         ) {
             Log.d("TAGGGGG", "Output Format changed audio")
-            onEventCodecCallback?.onOutputFormatChanged(format)
-//            trackIndex = mediaMuxer?.addTrack(format) ?: -1
-//            if (trackIndex >= 0) {
-////                throw RuntimeException("format changed twice")
-//            }
-//            mediaMuxer?.start()
+            onEventAudioMicCodecCallback?.onOutputFormatChanged(format)
         }
+    }
+
+    override fun startRecording() {
+
     }
 
     override fun stopRecording() {
@@ -151,13 +123,8 @@ class AudioEncoder(
         release()
     }
 
-    companion object{
-        const val SAMPLE_RATE = 44100
-    }
-
-    interface IOnEventCodecCallback{
-        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
+    interface IOnEventAudioMicCodecCallback{
+        fun onOutputBufferAvailable(buffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }
-
 }

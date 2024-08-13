@@ -24,10 +24,12 @@ import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.engine.record.RecordManager.Companion.PARENT_DIRECTORY
 import com.volio.vn.boom_project.extension.appendMp4
 import com.volio.vn.boom_project.extension.displayManager
+import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.SizeEncoderUtils
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.getScreenHeight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -220,6 +222,21 @@ fun compatibleScreenSize(width: Int, height: Int): Size {
         }
     }
     return Size(outWidth, outHeight)
+}
+
+
+fun RecordManager.makeSureAudioCapturePrepared(): Boolean{
+    if (application.hasRecordPermission() && MMKVUtils.appVolume > 0){
+        return audioCaptureEncoder.trackIndex >= 0
+    }
+    return true
+}
+
+fun RecordManager.makeSureAudioMicPrepared(): Boolean{
+    if (application.hasRecordPermission() && MMKVUtils.voiceVolume > 0){
+        return audioMicEncoder.trackIndex >= 0
+    }
+    return true
 }
 
 

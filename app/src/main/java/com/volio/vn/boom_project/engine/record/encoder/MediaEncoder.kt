@@ -11,14 +11,19 @@ abstract class MediaEncoder {
         const val TIMEOUT_USEC = 10000
     }
     var codec: MediaCodec? = null
+    protected var allowCallback = true
 
-    var trackIndex = 0
+    var trackIndex = -1
 
     abstract fun prepare(projection: MediaProjection?)
 
     abstract fun startRecording()
 
     abstract fun stopRecording()
+
+    fun setEnableCallback(allowCallback: Boolean){
+        this.allowCallback = allowCallback
+    }
 
     fun release(){
         codec?.stop()
