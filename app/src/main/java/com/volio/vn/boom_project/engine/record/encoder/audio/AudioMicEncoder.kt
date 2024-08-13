@@ -12,14 +12,15 @@ import android.media.projection.MediaProjection
 import android.util.Log
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder.Companion.SAMPLE_RATE
+import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.nio.ByteBuffer
 
 class AudioMicEncoder(
-    context: Context
+    private val context: Context
 ): MediaEncoder() {
 
-    val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
+    val bufferSize = AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
     private var audioRecord: AudioRecord? = null
 
     var onEventAudioMicCodecCallback: IOnEventAudioMicCodecCallback? = null
@@ -33,15 +34,14 @@ class AudioMicEncoder(
 
     @SuppressLint("MissingPermission")
     private fun prepareRecorder() {
-        val audioFormat = AudioFormat.Builder()
-            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-            .setSampleRate(SAMPLE_RATE)
-            .setChannelMask(MMKVUtils.channelAudioCurrent)
-            .build()
-
         audioRecord = AudioRecord.Builder()
             .setAudioSource(MediaRecorder.AudioSource.MIC)
-            .setAudioFormat(audioFormat)
+            .setAudioFormat(AudioFormat.Builder()
+                .setSampleRate(SAMPLE_RATE)
+                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                .setChannelMask(MMKVUtils.channelAudioCurrent)
+                .build())
+            .setBufferSizeInBytes(bufferSize)
             .build()
     }
 
@@ -53,6 +53,7 @@ class AudioMicEncoder(
         audioEncoderFormat.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 192000)
 
         codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
+
         if (allowCallback){
             codec?.setCallback(audioEncoderCallback)
         }
@@ -61,15 +62,17 @@ class AudioMicEncoder(
 
     private val audioEncoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, inputBufferId: Int) {
-            Log.d("asasas", "onInputBufferAvailable: ${inputBufferId}")
+
             val inputBuffer = codec.getInputBuffer(inputBufferId)
             inputBuffer?.clear()
 
-            val readBytes = audioRecord?.read(inputBuffer!!, bufferSize)
+            val audioData = ShortArray(bufferSize / 2)
+            val readBytes = audioRecord?.read(audioData, 0, audioData.size)
             readBytes?.let {
                 if (readBytes > 0) {
-                    codec.queueInputBuffer(inputBufferId, 0, readBytes, System.nanoTime() / 1000, 0)
-                    Log.d("TAGGGGG", "Bytes readed: $readBytes")
+                    inputBuffer?.asShortBuffer()?.put(audioData)
+                    codec.queueInputBuffer(inputBufferId, 0, readBytes * 2, System.nanoTime() / 1000, 0)
+                    Log.d("TAGGGG", "Bytes readed: $readBytes")
                 }
             }
         }
@@ -79,8 +82,6 @@ class AudioMicEncoder(
             outputBufferId: Int,
             bufferInfo: MediaCodec.BufferInfo
         ) {
-//            Log.d("TAGGGG", "onOutputBufferAvailable: ${codec.hashCode()}")
-            Log.d("asasas", "onOutputBufferAvailable: ${outputBufferId}")
             val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
             if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
@@ -93,27 +94,34 @@ class AudioMicEncoder(
                 }
             }
             codec.releaseOutputBuffer(outputBufferId, false)
-            Log.d("TAGGGGG", "onOutputBufferAvailable: audio ${outputBuffer}")
         }
 
         override fun onError(
             codec: MediaCodec,
             e: MediaCodec.CodecException
         ) {
-            Log.e("TAGGGGG", "MediaCodec " + codec.name + " onError:", e)
+            Log.e("TAGGGG", "MediaCodec " + codec.name + " onError:", e)
         }
 
         override fun onOutputFormatChanged(
             codec: MediaCodec,
             format: MediaFormat
         ) {
-            Log.d("TAGGGGG", "Output Format changed audio")
+            Log.d("TAGGGG", "Output Format changed audio")
             onEventAudioMicCodecCallback?.onOutputFormatChanged(format)
         }
     }
 
     override fun startRecording() {
-
+        runCatching {
+            if (context.hasRecordPermission()){
+                codec?.start()
+                audioRecord?.startRecording()
+            }
+        }.onFailure {
+            it.printStackTrace()
+            stopRecording()
+        }
     }
 
     override fun stopRecording() {

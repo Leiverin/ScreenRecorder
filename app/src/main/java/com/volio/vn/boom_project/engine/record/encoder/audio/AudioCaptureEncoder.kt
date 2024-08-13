@@ -10,6 +10,7 @@ import android.media.AudioRecord
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
+import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.os.Build
 import android.util.Log
@@ -74,17 +75,13 @@ class AudioCaptureEncoder(
 
     override fun startRecording() {
         runCatching {
-            codec?.start()
-            audioRecord?.startRecording()
+            if (context.hasRecordPermission()){
+                codec?.start()
+                audioRecord?.startRecording()
+            }
         }.onFailure {
+            it.printStackTrace()
             stopRecording()
-        }
-    }
-
-    fun adjustVolume(audioData: ShortArray, volumeFactor: Float) {
-        for (i in audioData.indices) {
-            val adjustedSample = (audioData[i] * volumeFactor).toInt()
-            audioData[i] = adjustedSample.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
         }
     }
 
@@ -94,17 +91,14 @@ class AudioCaptureEncoder(
             val inputBuffer = codec.getInputBuffer(inputBufferId)
             inputBuffer?.clear()
 
-            inputBuffer?.let {
-                val readBytes = audioRecord?.read(inputBuffer, bufferSize)
-                readBytes?.let {
-                    if (readBytes > 0) {
-
-                        codec.queueInputBuffer(inputBufferId, 0, readBytes, System.nanoTime() / 1000, 0)
-                        Log.d("TAGGGGG", "Bytes readed: $readBytes")
-                    }
+            val audioData = ShortArray(bufferSize / 2)
+            val readBytes = audioRecord?.read(audioData, 0, audioData.size)
+            readBytes?.let {
+                if (readBytes > 0) {
+                    inputBuffer?.asShortBuffer()?.put(audioData)
+                    codec.queueInputBuffer(inputBufferId, 0, readBytes * 2, System.nanoTime() / 1000, 0)
                 }
             }
-
         }
 
         override fun onOutputBufferAvailable(

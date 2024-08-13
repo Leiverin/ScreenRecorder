@@ -77,8 +77,8 @@ class RecordManager @Inject constructor(
             audioMicEncoder.prepare(null)
         }
         videoEncoder.prepare(projection)
-        audioCaptureEncoder.startRecording()
         audioMicEncoder.startRecording()
+        audioCaptureEncoder.startRecording()
         videoEncoder.startRecording()
     }
 
@@ -93,7 +93,7 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 mediaMuxer?.writeSampleData(audioMicEncoder.trackIndex, buffer, bufferInfo)
             }
-            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to audio mic track")
+            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to track ${audioMicEncoder.trackIndex}")
         }
 
         override fun onOutputFormatChanged(mediaFormat: MediaFormat) {
@@ -130,7 +130,7 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 mediaMuxer?.writeSampleData(audioCaptureEncoder.trackIndex, outputBuffer, bufferInfo)
             }
-            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to audio track")
+            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to track ${audioCaptureEncoder.trackIndex}")
         }
     }
 
@@ -155,6 +155,7 @@ class RecordManager @Inject constructor(
         ) {
             if (muxerStarted){
                 mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+                Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to track ${videoEncoder.trackIndex}")
             }
         }
     }

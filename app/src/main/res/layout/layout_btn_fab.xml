@@ -13,14 +13,14 @@
 
         <RelativeLayout
             android:id="@+id/btnFab"
-            android:layout_width="@dimen/_42sdp"
-            android:layout_height="@dimen/_42sdp"
+            android:layout_width="@dimen/_56sdp"
+            android:layout_height="@dimen/_56sdp"
             android:background="@drawable/bg_btn_circle_transparent"
             >
 
             <ImageView
-                android:layout_width="@dimen/_42sdp"
-                android:layout_height="@dimen/_42sdp"
+                android:layout_width="@dimen/_56sdp"
+                android:layout_height="@dimen/_56sdp"
                 android:layout_centerInParent="true"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_bg_fab"
@@ -40,10 +40,10 @@
 
             <ImageView
                 android:id="@+id/imgFab"
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="wrap_content"
+                android:layout_width="@dimen/_31sdp"
+                android:layout_height="@dimen/_21sdp"
                 android:layout_centerInParent="true"
-                android:src="@drawable/ic_record_fab"
+                android:src="@drawable/ic_cam_fab"
                 />
 
         </RelativeLayout>

@@ -76,7 +76,6 @@ class VideoEncoder(
             index: Int,
             info: MediaCodec.BufferInfo
         ) {
-            Log.d("TAGGGGG", "onOutputBufferAvailable: $index")
             val encodedData = codec.getOutputBuffer(index)
                 ?: throw RuntimeException("couldn't fetch buffer at index $index")
 
@@ -112,6 +111,7 @@ class VideoEncoder(
         runCatching {
             codec?.start()
         }.onFailure {
+            it.printStackTrace()
             stopRecording()
         }
     }
