@@ -234,7 +234,8 @@ fun RecordManager.makeSureAudioCapturePrepared(): Boolean{
 
 fun RecordManager.makeSureAudioMicPrepared(): Boolean{
     if (application.hasRecordPermission() && MMKVUtils.voiceVolume > 0){
-        return audioMicEncoder.trackIndex >= 0
+//        return audioMicEncoder.trackIndex >= 0
+        return true
     }
     return true
 }

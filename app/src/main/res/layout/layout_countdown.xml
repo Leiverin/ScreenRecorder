@@ -1,20 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
     </data>
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
         >
-        <TextView
-            android:id="@+id/tvCountdown"
-            style="@style/text_style_32_bold"
-            android:text="0"
-            android:textColor="@color/black"
+        
+        <ImageView
+            android:layout_width="@dimen/_280sdp"
+            android:layout_height="@dimen/_280sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_bg_countdown"
+            android:scaleType="centerCrop"
             />
-    </LinearLayout>
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            >
+
+            <com.volio.vn.boom_project.ui.views.OutlineTextView
+                android:id="@+id/tvCountdown"
+                style="@style/text_style_32_bold"
+                android:textSize="@dimen/_160sdp"
+                android:layout_marginBottom="@dimen/_16sdp"
+                tools:text="0"
+                android:layout_gravity="center"
+                android:textColor="@color/color_FF472E"
+                />
+
+            <TextView
+                android:id="@+id/btnStartNow"
+                style="@style/text_style_16_bold"
+                marquee="@{true}"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_btn_ff472e_stroke_white"
+                android:elevation="0dp"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_20sdp"
+                android:paddingVertical="@dimen/_10sdp"
+                android:text="@string/start_now"
+                android:textColor="@color/white" />
+        </FrameLayout>
+
+    </FrameLayout>
 </layout>

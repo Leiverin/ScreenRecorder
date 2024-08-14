@@ -16,7 +16,9 @@ import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateAction
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.extension.hasStoragePermission
+import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.utils.Constants
@@ -39,7 +41,10 @@ class RecordService : LifecycleService(){
     override fun onCreate() {
         super.onCreate()
         isRunning = true
-//        updateForeground(recordController.stateRecord().value!!)
+        if (!isUpsideDownCake()){
+            updateForeground(recordController.stateRecord().value!!)
+        }
+        updateStatusFab()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -100,13 +105,16 @@ class RecordService : LifecycleService(){
             return
         }
         if (recordController.onStart(StateAction.RECORD) == true){
-            recordController.startWithCountdown()
-            updateForeground(StateRecord.RECORDING)
+            overlayManager.countDown {
+                recordController.startWithCountdown()
+                updateForeground(StateRecord.RECORDING)
+            }
         }
     }
 
     private fun stopRecording() {
         recordController.onStop()
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
     }
 
     private fun updateForeground(stateRecord: StateRecord) {
@@ -118,13 +126,19 @@ class RecordService : LifecycleService(){
                 this::class.java,
                 stateRecord
             ),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                if (hasRecordPermission())
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                else
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+            else 0
         )
     }
 
     override fun onDestroy() {
         super.onDestroy()
         recordController.onExit()
+        overlayManager.onStop()
         isRunning = false
     }
 

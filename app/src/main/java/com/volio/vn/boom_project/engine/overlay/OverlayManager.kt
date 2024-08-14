@@ -15,12 +15,14 @@ class OverlayManager @Inject constructor(
 ): OverlayController {
 
     private var isCountingDown = false
+    private var stateRecord = StateRecord.STOPPED
+    private var timeCounting = 0L
 
     private val fab by lazy {
         OverlayButtonFab(application).apply {
             onClickFab = {
 //                controller.show()
-                hide()
+//                hide()
             }
         }
     }
@@ -34,8 +36,9 @@ class OverlayManager @Inject constructor(
 
         val timeCountdown = MMKVUtils.timeCountDown
         if (timeCountdown <= 0){
+            this.stateRecord = StateRecord.RECORDING
+            setStatusRecord(this.stateRecord)
             isCountingDown = false
-            fab.show()
             countDownView.hide()
             finished.invoke()
             return
@@ -50,9 +53,10 @@ class OverlayManager @Inject constructor(
     ) {
         countDownView.update(timeCountdown.toString())
         if (timeCountdown <= 0){
+            this.stateRecord = StateRecord.RECORDING
+            setStatusRecord(this.stateRecord)
             isCountingDown = false
             countDownView.hide()
-            fab.show()
             finished.invoke()
             return
         }
@@ -68,7 +72,28 @@ class OverlayManager @Inject constructor(
     override fun enableFab(): Boolean = MMKVUtils.enableFab
 
     override fun setStatusRecord(stateRecord: StateRecord) {
+        this.stateRecord = stateRecord
+        setCountingTime(stateRecord)
+        if (MMKVUtils.enableFab) fab.show() else fab.hide()
+    }
 
+    private fun setCountingTime(stateRecord: StateRecord) {
+        if (stateRecord == StateRecord.RECORDING){
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (this.stateRecord == StateRecord.RECORDING){
+                    timeCounting += 1000L
+                    setCountingTime(stateRecord)
+                    fab.setTimeCounting(stateRecord, timeCounting)
+                }
+                if (this.stateRecord == StateRecord.STOPPED){
+                    timeCounting = 0L
+                }
+            },1000)
+        }
+        if (stateRecord == StateRecord.STOPPED){
+            timeCounting = 0L
+            fab.setTimeCounting(stateRecord, timeCounting)
+        }
     }
 
     override fun statusFab(isVisible: Boolean) {

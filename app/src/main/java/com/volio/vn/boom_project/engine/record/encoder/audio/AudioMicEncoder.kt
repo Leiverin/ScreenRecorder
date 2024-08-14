@@ -9,6 +9,7 @@ import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaRecorder
 import android.media.projection.MediaProjection
+import android.os.Handler
 import android.util.Log
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder.Companion.SAMPLE_RATE
@@ -22,10 +23,12 @@ class AudioMicEncoder(
 
     val bufferSize = AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
     private var audioRecord: AudioRecord? = null
+    private var handler: Handler? = null
 
     var onEventAudioMicCodecCallback: IOnEventAudioMicCodecCallback? = null
 
-    override fun prepare(projection: MediaProjection?) {
+    override fun prepare(projection: MediaProjection?, handler: Handler) {
+        this.handler = handler
         if (MMKVUtils.voiceVolume > 0){
             prepareRecorder()
             prepareEncoder()
@@ -55,7 +58,7 @@ class AudioMicEncoder(
         codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
 
         if (allowCallback){
-            codec?.setCallback(audioEncoderCallback)
+            codec?.setCallback(audioEncoderCallback, handler)
         }
         codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
     }

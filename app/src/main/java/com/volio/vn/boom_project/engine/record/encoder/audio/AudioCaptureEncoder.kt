@@ -13,25 +13,44 @@ import android.media.MediaFormat
 import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
 import android.util.Log
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 class AudioCaptureEncoder(
     private val context: Context
 ): MediaEncoder() {
-
     val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
-    private var audioRecord: AudioRecord? = null
+    private var internalRecord: AudioRecord? = null
+    private var voiceRecord: AudioRecord? = null
     var onEventCodecCallback: IOnEventCodecCallback? = null
+    private var handler: Handler? = null
 
-    override fun prepare(projection: MediaProjection?) {
-        if (MMKVUtils.appVolume > 0){
-            prepareRecorder(projection)
-            prepareEncoder()
-        }
+    override fun prepare(projection: MediaProjection?, handler: Handler) {
+        this.handler = handler
+        if (MMKVUtils.appVolume > 0) prepareRecorder(projection)
+        if (MMKVUtils.voiceVolume > 0) prepareVoiceRecorder()
+        if (MMKVUtils.appVolume > 0 || MMKVUtils.voiceVolume > 0) prepareEncoder()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun prepareVoiceRecorder() {
+        voiceRecord = AudioRecord.Builder()
+            .setAudioSource(MediaRecorder.AudioSource.MIC)
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(SAMPLE_RATE)
+                    .setChannelMask(MMKVUtils.channelAudioCurrent)
+                    .build()
+            )
+            .setBufferSizeInBytes(AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT))
+            .build()
     }
 
     @SuppressLint("MissingPermission")
@@ -56,7 +75,7 @@ class AudioCaptureEncoder(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
             config?.let { builder.setAudioPlaybackCaptureConfig(config) }
         if (context.hasRecordPermission()){
-            audioRecord = builder.build()
+            internalRecord = builder.build()
         }
     }
 
@@ -68,7 +87,7 @@ class AudioCaptureEncoder(
         audioEncoderFormat.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 192000)
         codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
         if (allowCallback){
-            codec?.setCallback(audioEncoderCallback)
+            codec?.setCallback(audioEncoderCallback, handler)
         }
         codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
     }
@@ -77,7 +96,8 @@ class AudioCaptureEncoder(
         runCatching {
             if (context.hasRecordPermission()){
                 codec?.start()
-                audioRecord?.startRecording()
+                internalRecord?.startRecording()
+                voiceRecord?.startRecording()
             }
         }.onFailure {
             it.printStackTrace()
@@ -87,17 +107,26 @@ class AudioCaptureEncoder(
 
     private val audioEncoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, inputBufferId: Int) {
-            Log.d("asasas", "onInputBufferAvailable: ${inputBufferId}")
-            val inputBuffer = codec.getInputBuffer(inputBufferId)
-            inputBuffer?.clear()
+            runCatching {
+                val inputBuffer = codec.getInputBuffer(inputBufferId)
 
-            val audioData = ShortArray(bufferSize / 2)
-            val readBytes = audioRecord?.read(audioData, 0, audioData.size)
-            readBytes?.let {
-                if (readBytes > 0) {
-                    inputBuffer?.asShortBuffer()?.put(audioData)
-                    codec.queueInputBuffer(inputBufferId, 0, readBytes * 2, System.nanoTime() / 1000, 0)
-                }
+                val internalData = ShortArray(bufferSize / 2)
+                val voiceData = ShortArray(bufferSize / 2)
+
+                internalRecord?.read(internalData, 0, internalData.size)
+                voiceRecord?.read(voiceData, 0, voiceData.size)
+
+                // Mix the audio data
+                val mixData = mixAudio(voiceData, internalData)
+
+                // Convert short array to byte buffer
+                inputBuffer?.clear()
+                val byteBuffer = ByteBuffer.allocate(mixData.size * 2)
+                byteBuffer.order(ByteOrder.nativeOrder())
+                byteBuffer.asShortBuffer().put(mixData)
+
+                inputBuffer?.put(byteBuffer)
+                codec.queueInputBuffer(inputBufferId, 0, byteBuffer.position(), System.nanoTime() / 1000, 0)
             }
         }
 
@@ -106,21 +135,24 @@ class AudioCaptureEncoder(
             outputBufferId: Int,
             bufferInfo: MediaCodec.BufferInfo
         ) {
-//            Log.d("TAGGGG", "onOutputBufferAvailable: ${codec.hashCode()}")
-            Log.d("asasas", "onOutputBufferAvailable: ${outputBufferId}")
-            val outputBuffer = codec.getOutputBuffer(outputBufferId)
+            runCatching {
+                val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
-            if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
-                bufferInfo.size = 0
-            }
-
-            if (bufferInfo.size != 0) {
-                outputBuffer?.let {
-                    onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                    bufferInfo.size = 0
                 }
+
+                if (bufferInfo.size != 0) {
+                    outputBuffer?.let {
+                        val encodedData = ByteArray(bufferInfo.size)
+                        outputBuffer.get(encodedData)
+
+                        onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                    }
+                }
+                codec.releaseOutputBuffer(outputBufferId, false)
+                Log.d("TAGGGGG", "onOutputBufferAvailable: audio ${outputBuffer}")
             }
-            codec.releaseOutputBuffer(outputBufferId, false)
-            Log.d("TAGGGGG", "onOutputBufferAvailable: audio ${outputBuffer}")
         }
 
         override fun onError(
@@ -139,10 +171,22 @@ class AudioCaptureEncoder(
         }
     }
 
+    fun mixAudio(micData: ShortArray, internalData: ShortArray): ShortArray {
+        val mixedData = ShortArray(bufferSize / 2)
+        for (i in internalData.indices) {
+            val mixedSample = (micData[i].toInt() + internalData[i].toInt()) / 2
+            mixedData[i] = mixedSample.toShort()
+        }
+        return mixedData
+    }
+
     override fun stopRecording() {
-        audioRecord?.stop()
-        audioRecord?.release()
-        audioRecord = null
+        internalRecord?.stop()
+        voiceRecord?.stop()
+        internalRecord?.release()
+        voiceRecord?.release()
+        internalRecord = null
+        voiceRecord = null
         release()
     }
 

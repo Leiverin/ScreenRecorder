@@ -24,6 +24,8 @@ import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.databinding.LayoutBtnFabBinding
 import com.volio.vn.boom_project.databinding.LayoutBtnFabBindingImpl
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.beVisible
+import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.toTimeString
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.ui.visible
@@ -57,7 +59,7 @@ class OverlayButtonFab(
     // Handle anim fade out to left or right of screen
     private val runnable = Runnable {
         params?.let {
-            animFade = ValueAnimator.ofFloat(1f, 0.7f)
+            animFade = ValueAnimator.ofFloat(1f, 0.6f)
             animFade?.addUpdateListener { animate ->
                 val value = animate.animatedValue as Float
                 setValueFab(value)
@@ -82,9 +84,10 @@ class OverlayButtonFab(
     private fun updateViewBegin() {
         binding.btnFab.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener{
             override fun onGlobalLayout() {
+                // Configure the position of the floating button's first appearance
                 binding.btnFab.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 realWidth = size.width - binding.btnFab.width
-                params?.x = realWidth - padding.toInt()
+                params?.x = padding.toInt()
                 handle.removeCallbacks(runnable)
                 handle.postDelayed(runnable, 2000)
                 context.windowManager.updateViewLayout(binding.root, params)
@@ -103,11 +106,12 @@ class OverlayButtonFab(
             , WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         )
-        params?.gravity = Gravity.START or Gravity.TOP
 
-        params?.y = size.height / 5
+        // Configure the position of the floating button's first appearance
+        params?.gravity = Gravity.START or Gravity.TOP
+        params?.y = size.height / 2
         realWidth = size.width - binding.btnFab.width / 2
-        params?.x = realWidth - padding.toInt()
+        params?.x = padding.toInt()
     }
 
     fun show(){
@@ -131,9 +135,9 @@ class OverlayButtonFab(
     }
 
     fun setTimeCounting(stateRecord: StateRecord, time: Long){
-        binding.tvTimeCounting.visible(stateRecord != StateRecord.STOPPED)
-        binding.imgFab.visible(stateRecord == StateRecord.STOPPED)
-        binding.tvTimeCounting.text = time.toTimeString()
+        binding.viewTime.visible(stateRecord != StateRecord.STOPPED)
+        binding.viewNormal.visible(stateRecord == StateRecord.STOPPED)
+        binding.tvTimeCounting.text = time.getFormattedDuration(true)
     }
 
     // Handle action of floating button
@@ -207,6 +211,6 @@ class OverlayButtonFab(
     }
 
     companion object{
-        const val DURATION_ANIM = 500L
+        const val DURATION_ANIM = 300L
     }
 }

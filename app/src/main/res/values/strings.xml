@@ -6,4 +6,5 @@
     <string name="label_rotate">Rotate</string>
     <string name="label_grayscale">GrayScale</string>
     <string name="label_transform_media">Transform Media</string>
+    <string name="start_now">Start now</string>
 </resources>
