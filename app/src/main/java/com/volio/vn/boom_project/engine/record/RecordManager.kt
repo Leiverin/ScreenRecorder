@@ -41,7 +41,7 @@ import javax.inject.Inject
 class RecordManager @Inject constructor(
     val application: Application
 ): RecordController {
-    private val codecThread = HandlerThread("CodecThread")
+    private var codecThread: HandlerThread? = null
 
     val handler = Handler(Looper.getMainLooper())
     private var codecHandler: Handler? = null
@@ -74,8 +74,9 @@ class RecordManager @Inject constructor(
     override fun onPreparing() {
         audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
         videoEncoder.onCodecCallback = videoEncoderCallback
-        codecThread.start()
-        codecHandler = Handler(codecThread.looper)
+        codecThread = HandlerThread("RecordManager")
+        codecThread?.start()
+        codecHandler = Handler(codecThread?.looper!!)
         if (application.hasRecordPermission()){
             audioCaptureEncoder.prepare(projection, codecHandler!!)
         }
@@ -227,8 +228,11 @@ class RecordManager @Inject constructor(
                 projection = null
             }
         }
-        codecThread.quitSafely()
-        codecHandler?.removeCallbacks(codecThread)
+        codecThread?.quitSafely()
+        codecThread?.let {
+            codecHandler?.removeCallbacks(it)
+            codecThread = null
+        }
     }
 
     private fun captureScreenshot(context: Context, onSuccess: (String) -> Unit, onFail: (Int) -> Unit, onReCapture: (() -> Unit)? = null) {

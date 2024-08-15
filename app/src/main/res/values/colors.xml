@@ -10,4 +10,6 @@
     <color name="color_ripple">#CCE1E1E1</color>
     <color name="color_FF7C0F">#FF7C0F</color>
     <color name="color_FF472E">#FF472E</color>
+    <color name="black_40">#66000000</color>
+    <color name="transparent">#00FFFFFF</color>
 </resources>

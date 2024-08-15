@@ -21,7 +21,7 @@ fun Long.getFormattedDuration(forceShowHours: Boolean = false): String {
     if (this >= 3600) {
         sb.append(String.format(Locale.getDefault(), "%02d", hours)).append(":")
     } else if (forceShowHours) {
-        sb.append("0:")
+        sb.append("00:")
     }
 
     sb.append(String.format(Locale.getDefault(), "%02d", minutes))

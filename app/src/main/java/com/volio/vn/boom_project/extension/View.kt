@@ -1,5 +1,7 @@
 package com.volio.vn.boom_project.extension
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -33,5 +35,25 @@ fun View.setOnPreventDoubleClick(timeDelay: Long = 500, action: (View) -> Unit){
             action(it)
             this.postDelayed({this.isEnabled = true}, timeDelay)
         }
+    }
+}
+fun View.visibleTranslateAlpha(isVisible: Boolean, x: Int, y: Int) {
+    animate().cancel()
+    if (isVisible) {
+        visibility = View.VISIBLE
+        animate()
+            .alpha(1f)
+            .setDuration(300)
+            .setListener(null)
+    } else {
+        animate()
+            .alpha(0.0f)
+            .setDuration(300)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    visibility = View.GONE
+                }
+            })
     }
 }

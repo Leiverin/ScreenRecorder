@@ -6,23 +6,31 @@ import android.os.Handler
 import android.os.Looper
 import com.volio.vn.boom_project.engine.overlay.views.OverlayButtonFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayCountdownView
+import com.volio.vn.boom_project.engine.overlay.views.OverlayOptionView
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import javax.inject.Inject
 
 class OverlayManager @Inject constructor(
-    application: Application
+    private val application: Application
 ): OverlayController {
 
     private var isCountingDown = false
     private var stateRecord = StateRecord.STOPPED
     private var timeCounting = 0L
 
+    private val optionsView by lazy { OverlayOptionView(application) }
+
     private val fab by lazy {
         OverlayButtonFab(application).apply {
-            onClickFab = {
-//                controller.show()
-//                hide()
+            onClickFab = { view, x, y ->
+                optionsView.show(stateRecord, x, y)
+            }
+            onPosFabChanged = { x, y ->
+                optionsView.updatePosOptions(x, y)
+            }
+            onFabCollapse = {
+                optionsView.hide()
             }
         }
     }

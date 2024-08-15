@@ -3,6 +3,7 @@ package com.volio.vn.boom_project.engine.overlay.views
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
@@ -18,6 +19,7 @@ import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
 import androidx.core.animation.doOnEnd
+import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.getScreenWidth
@@ -44,7 +46,9 @@ class OverlayButtonFab(
     private var padding = 0f
     private var params: WindowManager.LayoutParams? = null
     val size = Size(getScreenWidth(), getScreenHeight())
-    var onClickFab: (View) -> Unit = {}
+    var onClickFab: (View, Int, Int) -> Unit = { _, _, _ ->}
+    var onPosFabChanged: (Int, Int) -> Unit = { _, _ -> }
+    var onFabCollapse: () -> Unit = { }
     private var anim: ValueAnimator? = null
     private val handle = Handler(Looper.getMainLooper())
     private var animFade: ValueAnimator?= null
@@ -71,6 +75,7 @@ class OverlayButtonFab(
             }
             animFade?.duration = 450
             animFade?.interpolator = LinearInterpolator()
+            onFabCollapse.invoke()
             animFade?.start()
         }
     }
@@ -111,7 +116,6 @@ class OverlayButtonFab(
         params?.gravity = Gravity.START or Gravity.TOP
         params?.y = size.height / 2
         realWidth = size.width - binding.btnFab.width / 2
-        params?.x = padding.toInt()
     }
 
     fun show(){
@@ -137,7 +141,7 @@ class OverlayButtonFab(
     fun setTimeCounting(stateRecord: StateRecord, time: Long){
         binding.viewTime.visible(stateRecord != StateRecord.STOPPED)
         binding.viewNormal.visible(stateRecord == StateRecord.STOPPED)
-        binding.tvTimeCounting.text = time.getFormattedDuration(true)
+        binding.tvTimeCounting.text = (time / 1000).getFormattedDuration(true)
     }
 
     // Handle action of floating button
@@ -160,6 +164,7 @@ class OverlayButtonFab(
                     val pointX = initialX + (dx - initialTouchX)
                     params?.x = if (pointX > realWidth) realWidth else pointX.toInt()
                     params?.y = initialY.toInt() + (dy - initialTouchY).toInt()
+                    onPosFabChanged.invoke(params?.x ?: 0, params?.y ?: 0)
                     context.windowManager.updateViewLayout(binding.root, params)
                 }
                 MotionEvent.ACTION_UP -> {
@@ -167,8 +172,8 @@ class OverlayButtonFab(
                     params?.let {
                         handleMove()
                     }
-                    if (event.downTime - event.eventTime > 120){
-                        onClickFab.invoke(v)
+                    if (event.eventTime - event.downTime < 120){
+                        onClickFab.invoke(binding.btnFab, params?.x ?: 0, params?.y ?: (size.height / 2))
                     }
                 }
             }

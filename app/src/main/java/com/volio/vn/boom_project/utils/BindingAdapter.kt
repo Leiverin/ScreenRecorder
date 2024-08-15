@@ -1,5 +1,7 @@
 package com.volio.vn.boom_project.ui
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
@@ -91,4 +93,27 @@ fun TextView.setMarquee(isMarquee: Boolean?) {
         isSelected = true
     }
 }
+
+@BindingAdapter("visibleAnimAlpha")
+fun View.visibleAnimAlpha(isVisible: Boolean) {
+    animate().cancel()
+    if (isVisible) {
+        visibility = View.VISIBLE
+        animate()
+            .alpha(1f)
+            .setDuration(300)
+            .setListener(null)
+    } else {
+        animate()
+            .alpha(0.0f)
+            .setDuration(300)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    visibility = View.GONE
+                }
+            })
+    }
+}
+
 

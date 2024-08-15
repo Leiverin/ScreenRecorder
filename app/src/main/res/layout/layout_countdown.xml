@@ -29,7 +29,7 @@
                 android:id="@+id/tvCountdown"
                 style="@style/text_style_32_bold"
                 android:textSize="@dimen/_160sdp"
-                android:layout_marginBottom="@dimen/_16sdp"
+                android:layout_marginBottom="@dimen/_18sdp"
                 tools:text="0"
                 android:layout_gravity="center"
                 android:textColor="@color/color_FF472E"
@@ -41,12 +41,11 @@
                 marquee="@{true}"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
-                android:layout_gravity="bottom"
+                android:layout_gravity="bottom|center"
                 android:background="@drawable/bg_btn_ff472e_stroke_white"
                 android:elevation="0dp"
+                android:paddingHorizontal="@dimen/_22sdp"
                 android:gravity="center"
-                android:paddingHorizontal="@dimen/_20sdp"
-                android:paddingVertical="@dimen/_10sdp"
                 android:text="@string/start_now"
                 android:textColor="@color/white" />
         </FrameLayout>
