@@ -22,13 +22,13 @@ import java.io.IOException
 import java.nio.ByteBuffer
 
 class VideoEncoder(
-    private val context: Context,
+    private val context: Context
 ): MediaEncoder() {
     var surface: Surface? = null
     var onCodecCallback: IOnCodecCallback? = null
+    private var handler: Handler? = null
 
-
-    override fun prepare(projection: MediaProjection?) {
+    override fun prepare(projection: MediaProjection?, handler: Handler) {
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
         val metrics = DisplayMetrics()
         display.getRealMetrics(metrics)
@@ -54,7 +54,7 @@ class VideoEncoder(
             codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             codec?.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             surface = codec?.createInputSurface()
-            codec?.setCallback(encoderCallback)
+            codec?.setCallback(encoderCallback, handler)
         } catch (e: IOException) {
             release()
         }
@@ -76,21 +76,22 @@ class VideoEncoder(
             index: Int,
             info: MediaCodec.BufferInfo
         ) {
-            Log.d("TAGGGGG", "onOutputBufferAvailable: $index")
-            val encodedData = codec.getOutputBuffer(index)
-                ?: throw RuntimeException("couldn't fetch buffer at index $index")
+            runCatching {
+                val encodedData = codec.getOutputBuffer(index)
+                    ?: throw RuntimeException("couldn't fetch buffer at index $index")
 
-            if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
-                info.size = 0
+                if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
+                    info.size = 0
+                }
+
+                if (info.size != 0) {
+                    encodedData.position(info.offset)
+                    encodedData.limit(info.offset + info.size)
+                    onCodecCallback?.onOutputBufferAvailable(encodedData, info)
+                }
+
+                codec.releaseOutputBuffer(index, false)
             }
-
-            if (info.size != 0) {
-                encodedData.position(info.offset)
-                encodedData.limit(info.offset + info.size)
-                onCodecCallback?.onOutputBufferAvailable(encodedData, info)
-            }
-
-            codec.releaseOutputBuffer(index, false)
         }
 
         override fun onError(
@@ -112,6 +113,7 @@ class VideoEncoder(
         runCatching {
             codec?.start()
         }.onFailure {
+            it.printStackTrace()
             stopRecording()
         }
     }

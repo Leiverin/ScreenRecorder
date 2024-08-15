@@ -1,6 +1,7 @@
 package com.volio.vn.boom_project.engine.overlay.views
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -21,7 +22,13 @@ class OverlayCountdownView(
     private var params: WindowManager.LayoutParams? = null
 
     init {
+        initDataView()
         getParams()
+    }
+
+    private fun initDataView() {
+        binding.tvCountdown.setStrokeWidth(context.resources.getDimension(R.dimen._16sdp))
+        binding.tvCountdown.setOutlineColor(Color.WHITE)
     }
 
     private fun getParams() {

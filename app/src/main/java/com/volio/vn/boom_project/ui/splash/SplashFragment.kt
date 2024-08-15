@@ -40,9 +40,16 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     }
 
     override fun onViewReady() {
-        if (context?.hasNotificationPermission() == true && context?.isUpsideDownCake() == false){
-            viewModel.serviceManager.startForegroundService()
+        if (context?.hasNotificationPermission() == true){
+            context?.let {
+                if (!it.isUpsideDownCake()){
+                    viewModel.serviceManager.startForegroundService()
+                }else{
+                    viewModel.serviceManager.startService()
+                }
+            }
         }
+
         binding.btnGoToHome.setPreventDoubleClick {
             if (recordController.stateRecord().value != StateRecord.STOPPED){
                 viewModel.serviceManager.stopRecording(false)

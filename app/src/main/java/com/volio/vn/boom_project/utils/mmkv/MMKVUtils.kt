@@ -24,7 +24,7 @@ object MMKVUtils {
         }
 
     var timeCountDown: Int
-        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.TIME_COUNTDOWN, 0)
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.TIME_COUNTDOWN, 5)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.TIME_COUNTDOWN, value)
         }

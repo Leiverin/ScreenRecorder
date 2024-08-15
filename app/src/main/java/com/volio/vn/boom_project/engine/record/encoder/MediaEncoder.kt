@@ -4,6 +4,7 @@ import android.media.MediaCodec
 import android.media.MediaCodec.Callback
 import android.media.MediaFormat
 import android.media.projection.MediaProjection
+import android.os.Handler
 
 abstract class MediaEncoder {
 
@@ -15,7 +16,7 @@ abstract class MediaEncoder {
 
     var trackIndex = -1
 
-    abstract fun prepare(projection: MediaProjection?)
+    abstract fun prepare(projection: MediaProjection?, handler: Handler)
 
     abstract fun startRecording()
 

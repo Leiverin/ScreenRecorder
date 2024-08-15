@@ -17,4 +17,5 @@
     <string name="failed_to_delete">Failed to delete</string>
     <string name="deleted">Deleted</string>
     <string name="file_not_found">File not found</string>
+    <string name="start_now">Start now</string>
 </resources>
