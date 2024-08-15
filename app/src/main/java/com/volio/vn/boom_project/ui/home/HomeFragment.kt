@@ -1,6 +1,10 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.view.LayoutInflater
+import android.widget.PopupWindow
+import android.widget.RelativeLayout
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
@@ -16,12 +20,12 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
-
+    var popupWindow: PopupWindow? = null
     val viewModel: HomeViewModel by viewModels()
     val mediaViewModel: MediaViewModel by viewModels()
     override val navigation = HomeNavigation(this)
 
-    override fun getLayoutId() = R.layout.fragment_home
+    override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
     override fun observersData() {
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
@@ -36,7 +40,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             settingClick = {
                 navigation.navToSetting()
             }
-            tutorialClick = {}
+            tutorialClick = {
+                showPopupMenu()
+            }
             startRecordClick = {}
         }
         binding.btnVideo.setPreventDoubleClick {
@@ -46,11 +52,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             navigation.navToScreenShort()
         }
     }
-
+    fun showPopupMenu(){
+//        val popup = PopupMenu(requireContext(), binding.bottomNav)
+//        popup.menuInflater.inflate(com.volio.vn.boom_project.R.menu.menu_image_popup, popup.menu)
+//        popup.setOnMenuItemClickListener { true }
+//        popup.show()
+        popupWindow?.showAsDropDown(binding.bottomNav)
+    }
     override fun onViewReady() {
         initData()
         initRcv()
         getPermission()
+    }
+    fun setPopup(){
+        context?.let {
+            val inflater = it.applicationContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val view = inflater.inflate(R.layout.layout_countdown, null)
+
+//            Start = view!!.findViewById(android.R.id.start_btn) as RelativeLayout
+//            Pause = view!!.findViewById(android.R.id.pause_btn) as RelativeLayout
+//            Stop = view!!.findViewById(android.R.id.stop_btn) as RelativeLayout
+
+            popupWindow = PopupWindow(view, 300, RelativeLayout.LayoutParams.WRAP_CONTENT, true)
+        }
     }
 
     private fun initRcv() {

@@ -25,19 +25,20 @@ class MediaViewModel @Inject constructor(
     fun getListMediaHome(context: Context) = CoroutineScope(Dispatchers.IO).launch {
         val list = arrayListOf<MediaModel>()
         FileUtils.getListMediaOfApp(context, MediaModel.IS_ALL) {
-            it.forEachIndexed { index, mediaModel ->
-                if (index < 9) {
-                    list.add(mediaModel)
+            CoroutineScope(Dispatchers.IO).launch{
+                it.forEachIndexed { index, mediaModel ->
+                    if (index < 9) {
+                        list.add(mediaModel)
+                    }
+                }
+                withContext(Dispatchers.Main) {
+                    listMedia.postValue(list)
                 }
             }
-        }
-        withContext(Dispatchers.Main) {
-            listMedia.postValue(list)
         }
     }
 
     fun getListMedia(context: Context, type: Int) = CoroutineScope(Dispatchers.IO).launch {
-        Log.d("ngoc", "getListMedia: ")
         val section = arrayListOf<SectionMediaModel>()
         FileUtils.getListMediaOfApp(context, type) {
             CoroutineScope(Dispatchers.Default).launch {

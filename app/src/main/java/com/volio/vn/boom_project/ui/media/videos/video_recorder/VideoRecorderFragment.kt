@@ -45,6 +45,8 @@ class VideoRecorderFragment :
     override fun observersData() {
         viewModel.viewMode.observe(viewLifecycleOwner) {
             MMKVUtils.isViewBoxMode = it
+            binding.ercRecord.scrollTo(0,0)
+            binding.ercRecordBox.scrollTo(0,0)
             binding.ercRecord.gone(it)
             binding.ercRecordBox.visible(it)
             binding.ivMode.loadImage(drawableRes = if (it) R.drawable.ic_mode_box else R.drawable.ic_mode_list)

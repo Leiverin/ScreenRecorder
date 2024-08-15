@@ -20,4 +20,9 @@
     <string name="start_now">Start now</string>
     <string name="quickly_to_record_screenshot"><![CDATA[Quickly to Record & Screenshot]]></string>
     <string name="videos_recorded">Videos recorded</string>
+    <string name="screenshots">Screenshots</string>
+    <string name="infomation">Infomation</string>
+    <string name="trim">Trim</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
 </resources>
