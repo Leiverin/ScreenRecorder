@@ -1,10 +1,12 @@
 package com.volio.vn.boom_project.ui.home
 
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
+import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -23,8 +25,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun initListener() {
-        binding.btnSetting.setPreventDoubleClick {
-            navigation.navToSetting()
+        binding.bottomNav.apply {
+            settingClick = {
+                navigation.navToSetting()
+            }
+            tutorialClick = {}
+            startRecordClick = {}
         }
         binding.btnVideo.setPreventDoubleClick {
             navigation.navToVideoRecorder()
@@ -35,13 +41,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
-        initEvents()
+        initData()
     }
 
-    private fun initEvents() {
-        binding.btnSetting.setPreventDoubleClick {
-            viewModel.serviceManager.startForegroundService()
-        }
+    @SuppressLint("SetTextI18n")
+    private fun initData() {
+        binding.pgStorage.setProgress(0.7f)
+        binding.tvStorage.text = FileUtils.getStorateValue()
     }
 
     override fun screenName(): String = ""
