@@ -22,6 +22,7 @@ class VideoRecorderFragment :
             navigation.navToPreview()
         }
     }
+
     override fun observersData() {
 
     }
