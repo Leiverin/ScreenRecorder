@@ -181,11 +181,13 @@
             android:id="@+id/ercMedia"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginHorizontal="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginHorizontal="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_16sdp"
             android:layout_marginBottom="@dimen/_88sdp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             app:layout_constraintBottom_toTopOf="@id/layoutAds"
-            app:layout_constraintTop_toBottomOf="@id/layout_button" />
+            app:layout_constraintTop_toBottomOf="@id/layout_button"
+            app:spanCount="3" />
 
         <com.volio.vn.boom_project.ui.home.CustomBottomNavigation
             android:id="@+id/bottom_nav"

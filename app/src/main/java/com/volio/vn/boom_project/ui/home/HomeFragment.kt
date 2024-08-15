@@ -1,14 +1,17 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
+import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
+
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
@@ -20,7 +23,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun observersData() {
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
-            Log.d("TAGGGGG", "observersData: ${it}")
+        }
+        viewModel.listMedia.observe(viewLifecycleOwner) {
+            binding.ercMedia.requestModelBuild()
         }
     }
 
@@ -42,6 +47,35 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun onViewReady() {
         initData()
+        initRcv()
+        getPermission()
+    }
+
+    private fun initRcv() {
+        binding.ercMedia.withModels {
+            viewModel.listMedia.value?.forEachIndexed { index, mediaModel ->
+                itemMedia {
+                    id(mediaModel.id)
+                    setPath(mediaModel.path)
+                    isVideo(mediaModel.typeFile == MediaModel.VIDEO)
+                    onClickListener { _ ->
+
+                    }
+                }
+            }
+        }
+    }
+
+    fun getPermission() {
+        if (viewModel.permissionManager.hasReadStoragePermission()) {
+            context?.let { viewModel.getListMedia(it) }
+        } else {
+            askWriteStoragePermission {
+                if (it.isAccepted) {
+                    context?.let { viewModel.getListMedia(it) }
+                }
+            }
+        }
     }
 
     @SuppressLint("SetTextI18n")

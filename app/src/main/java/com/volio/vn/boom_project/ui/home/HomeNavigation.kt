@@ -3,8 +3,6 @@ package com.volio.vn.boom_project.ui.home
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
-import com.volio.vn.boom_project.ui.home.HomeFragmentDirections
-import com.volio.vn.boom_project.ui.home.HomeFragment
 
 class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
 
@@ -12,10 +10,12 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         val directions = HomeFragmentDirections.actionHomeFragmentToSettingFragment()
         navigateTo(R.id.homeFragment, directions)
     }
+
     fun navToVideoRecorder() {
         val directions = HomeFragmentDirections.actionHomeFragmentToVideoRecorderFragment()
         navigateTo(R.id.homeFragment, directions)
     }
+
     fun navToScreenShort() {
         val directions = HomeFragmentDirections.actionHomeFragmentToImageScreenShortFragment()
         navigateTo(R.id.homeFragment, directions)

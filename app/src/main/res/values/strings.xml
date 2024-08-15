@@ -13,4 +13,8 @@
     <string name="tutorial">Tutorial</string>
     <string name="start_recording">Start Recording</string>
     <string name="loading_ads">Loading ads …</string>
+    <string name="delete_successfully">Delete successfully</string>
+    <string name="failed_to_delete">Failed to delete</string>
+    <string name="deleted">Deleted</string>
+    <string name="file_not_found">File not found</string>
 </resources>
