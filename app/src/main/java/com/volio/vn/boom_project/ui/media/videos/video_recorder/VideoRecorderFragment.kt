@@ -1,10 +1,22 @@
 package com.volio.vn.boom_project.ui.media.videos.video_recorder
 
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
+import com.volio.vn.boom_project.databinding.ItemSectionMediaBinding
+import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.itemMediaList
+import com.volio.vn.boom_project.itemSectionMedia
+import com.volio.vn.boom_project.ui.loadImage
+import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -12,23 +24,90 @@ class VideoRecorderFragment :
     BaseFragment<FragmentVideoRecorderBinding, VideoRecorderNavigation>() {
 
     val viewModel: VideoRecorderViewModel by viewModels()
+    val mediaViewModel: MediaViewModel by viewModels()
 
     override val navigation = VideoRecorderNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_video_recorder
 
     override fun initListener() {
-        binding.btnPreview.setPreventDoubleClick {
-            navigation.navToPreview()
+        setBackPressListener(binding.ivBack){
+            navigation.popBackStack()
+        }
+        binding.ivMode.setPreventDoubleClick {
+            viewModel.changeMode()
         }
     }
 
     override fun observersData() {
-
+        viewModel.viewMode.observe(viewLifecycleOwner) {
+            MMKVUtils.isViewBoxMode = it
+            binding.ercRecord.requestModelBuild()
+            binding.ivMode.loadImage(drawableRes = if (it) R.drawable.ic_mode_box else R.drawable.ic_mode_list)
+        }
+        mediaViewModel.videoList.observe(viewLifecycleOwner) {
+            binding.ercRecord.requestModelBuild()
+        }
     }
 
     override fun onViewReady() {
+        initRcv()
+        getPermission()
+    }
 
+    private fun getPermission() {
+        if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
+            context?.let { mediaViewModel.getListMedia(it, MediaModel.IS_VIDEO) }
+        } else {
+            askWriteStoragePermission {
+                if (it.isAccepted) {
+                    context?.let { mediaViewModel.getListMedia(it, MediaModel.IS_VIDEO) }
+                }
+            }
+        }
+    }
+
+    private fun initRcv() {
+        binding.ercRecord.withModels {
+            mediaViewModel.videoList.value?.forEachIndexed { index, sectionMediaModel ->
+                itemSectionMedia {
+                    id(sectionMediaModel.id)
+                    onBind { model, view, position ->
+                        val itemBinding = view.dataBinding
+                        if (itemBinding is ItemSectionMediaBinding) {
+                            itemBinding.tvDay.text = sectionMediaModel.name
+                            itemBinding.ercMedia.layoutManager =
+                                if (viewModel.viewMode.value == true) {
+                                    GridLayoutManager(requireContext(), 3)
+                                } else {
+                                    LinearLayoutManager(requireContext())
+                                }
+                            itemBinding.ercMedia.withModels {
+                                sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
+                                    if (viewModel.viewMode.value == true) {
+                                        itemMedia {
+                                            id(mediaModel.id)
+                                            setPath(mediaModel.path)
+                                            isVideo(mediaModel.typeFile == MediaModel.VIDEO)
+                                            onClickListener { _ -> }
+                                        }
+                                    } else {
+                                        itemMediaList {
+                                            id(mediaModel.id)
+                                            setPath(mediaModel.path)
+                                            name(mediaModel.name)
+                                            des(mediaModel.getDate())
+                                            onClickListener { _ -> }
+                                            moreOnClickListener { _ -> }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun screenName(): String = ""

@@ -18,23 +18,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    val permissionManager: PermissionManager,
     private val recordController: RecordController,
     val serviceManager: ServiceManager
 ) : BaseViewModel() {
-    val listMedia = MutableLiveData<List<MediaModel>>()
     val stateCurrent = MutableLiveData(recordController.stateRecord())
-    fun getListMedia(context:Context) = CoroutineScope(Dispatchers.IO).launch {
-        val list = arrayListOf<MediaModel>()
-        FileUtils.getListMediaOfApp(context, MediaModel.IS_ALL){
-            it.forEachIndexed { index, mediaModel ->
-                if (index<9){
-                    list.add(mediaModel)
-                }
-            }
-        }
-        withContext(Dispatchers.Main){
-            listMedia.postValue(list)
-        }
-    }
 }

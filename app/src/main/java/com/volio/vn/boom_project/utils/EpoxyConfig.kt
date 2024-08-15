@@ -5,7 +5,9 @@ import com.volio.vn.boom_project.R
 
 @EpoxyDataBindingLayouts(
     value = [
-        R.layout.item_media
+        R.layout.item_media,
+        R.layout.item_media_list,
+        R.layout.item_section_media
     ]
 )
 interface EpoxyConfig

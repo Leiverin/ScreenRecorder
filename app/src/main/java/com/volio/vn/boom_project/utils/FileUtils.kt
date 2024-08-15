@@ -351,7 +351,7 @@ object FileUtils {
                 cursor.close()
             }
             withContext(Dispatchers.Main) {
-                onComplete(arrMediaModel.sortedBy { it.timeCreated })
+                onComplete(arrMediaModel.sortedBy { it.timeCreated }.reversed())
             }
         }
     }

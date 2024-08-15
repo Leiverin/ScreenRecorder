@@ -7,6 +7,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
@@ -17,6 +18,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     val viewModel: HomeViewModel by viewModels()
+    val mediaViewModel: MediaViewModel by viewModels()
     override val navigation = HomeNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_home
@@ -24,7 +26,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     override fun observersData() {
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
         }
-        viewModel.listMedia.observe(viewLifecycleOwner) {
+        mediaViewModel.listMedia.observe(viewLifecycleOwner) {
             binding.ercMedia.requestModelBuild()
         }
     }
@@ -53,13 +55,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     private fun initRcv() {
         binding.ercMedia.withModels {
-            viewModel.listMedia.value?.forEachIndexed { index, mediaModel ->
+            mediaViewModel.listMedia.value?.forEach { mediaModel ->
                 itemMedia {
                     id(mediaModel.id)
                     setPath(mediaModel.path)
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->
-
+                        if (mediaModel.typeFile == MediaModel.IS_VIDEO){
+                            navigation.navToVideoRecorder()
+                        }else{
+                            navigation.navToScreenShort()
+                        }
                     }
                 }
             }
@@ -67,12 +73,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     fun getPermission() {
-        if (viewModel.permissionManager.hasReadStoragePermission()) {
-            context?.let { viewModel.getListMedia(it) }
+        if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
+            context?.let { mediaViewModel.getListMediaHome(it) }
         } else {
             askWriteStoragePermission {
                 if (it.isAccepted) {
-                    context?.let { viewModel.getListMedia(it) }
+                    context?.let { mediaViewModel.getListMediaHome(it) }
                 }
             }
         }

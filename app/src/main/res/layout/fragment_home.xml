@@ -102,7 +102,7 @@
                 tools:ignore="UseSwitchCompatOrMaterialXml" />
 
             <TextView
-                style="@style/Mulish_600_14ssp"
+                style="@style/inter_600_14ssp"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_marginStart="@dimen/_8sdp"
@@ -115,12 +115,12 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                style="@style/Mulish_500_12ssp"
+                style="@style/inter_500_12ssp"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:gravity="center_vertical"
-                android:text="@string/floating_record_tool"
+                android:text="@string/quickly_to_record_screenshot"
                 android:textColor="#2B3A4C"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/switchFloatingButton"
@@ -146,7 +146,7 @@
                 android:gravity="center">
 
                 <TextView
-                    style="@style/Mulish_600_16ssp"
+                    style="@style/inter_600_16ssp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawablePadding="@dimen/_4sdp"
@@ -166,7 +166,7 @@
                 android:gravity="center">
 
                 <TextView
-                    style="@style/Mulish_600_16ssp"
+                    style="@style/inter_600_16ssp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawablePadding="@dimen/_4sdp"

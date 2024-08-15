@@ -18,4 +18,6 @@
     <string name="deleted">Deleted</string>
     <string name="file_not_found">File not found</string>
     <string name="start_now">Start now</string>
+    <string name="quickly_to_record_screenshot"><![CDATA[Quickly to Record & Screenshot]]></string>
+    <string name="videos_recorded">Videos recorded</string>
 </resources>

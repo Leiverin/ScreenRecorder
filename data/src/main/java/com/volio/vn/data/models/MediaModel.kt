@@ -1,7 +1,11 @@
 package com.volio.vn.data.models
 
+import android.annotation.SuppressLint
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
+import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
+import java.util.Date
 
 @Parcelize
 data class MediaModel(
@@ -22,7 +26,11 @@ data class MediaModel(
         const val IS_IMAGE = 2
         const val IS_ALL = 3
     }
-
+    @SuppressLint("SimpleDateFormat")
+    fun getDate():String{
+        val format = SimpleDateFormat("dd/MM/yyyy")
+        return format.format(Date(timeCreated))
+    }
     override fun equals(other: Any?): Boolean {
         other ?: return false
         return if (other !is MediaModel) {

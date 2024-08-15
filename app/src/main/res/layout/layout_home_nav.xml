@@ -36,7 +36,7 @@
                     android:src="@drawable/ic_setting" />
 
                 <TextView
-                    style="@style/Mulish_600_12ssp"
+                    style="@style/inter_600_12ssp"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
@@ -60,7 +60,7 @@
                     android:src="@drawable/ic_tutorial" />
 
                 <TextView
-                    style="@style/Mulish_600_12ssp"
+                    style="@style/inter_600_12ssp"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
@@ -87,7 +87,7 @@
 
                 <TextView
                     android:id="@+id/tv_start_record"
-                    style="@style/Mulish_700_14ssp"
+                    style="@style/inter_700_14ssp"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
