@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import android.os.StatFs
+import android.util.Log
 import java.io.File
 
 object FileUtils {
@@ -22,25 +23,56 @@ object FileUtils {
             null, null
         )
     }
-    fun getStorateValue():String{
-        return "${getAvailableStorage()}/\n${getTotalStorage()}"
+
+    fun getStorateValue(): String {
+        return "${getUsedStorage()}/\n${getTotalStorage()}"
     }
-    fun getTotalStorage():String{
+
+    fun getStoragePercent(): Float {
+        val used = getUsedStorageValue()
+        val total = getTotalStorageValue()
+        val percent:Float = used/total.toFloat()
+        return percent
+    }
+
+    fun getTotalStorage(): String {
+        return formatSize(getTotalStorageValue())
+    }
+
+    fun getTotalStorageValue(): Long {
         val iPath: File = Environment.getDataDirectory()
         val iStat = StatFs(iPath.path)
         val iBlockSize = iStat.blockSizeLong
         val iTotalBlocks = iStat.blockCountLong
-        val iTotalSpace = formatSize(iTotalBlocks * iBlockSize)
-        return iTotalSpace
+        return iTotalBlocks * iBlockSize
     }
-    fun getAvailableStorage():String{
+
+    fun getAvailableStorage(): String {
+        return formatSize(getAvailableStorageValue())
+    }
+
+    fun getAvailableStorageValue(): Long {
         val iPath: File = Environment.getDataDirectory()
         val iStat = StatFs(iPath.path)
         val iBlockSize = iStat.blockSizeLong
         val iAvailableBlocks = iStat.availableBlocksLong
-        val iAvailableSpace = formatSize(iAvailableBlocks * iBlockSize)
-        return iAvailableSpace
+        return iAvailableBlocks * iBlockSize
     }
+
+    fun getUsedStorage(): String {
+        return formatSize(getUsedStorageValue())
+    }
+
+    fun getUsedStorageValue(): Long {
+        val iPath: File = Environment.getDataDirectory()
+        val iStat = StatFs(iPath.path)
+        val iBlockSize = iStat.blockSizeLong
+        val iAvailableBlocks = iStat.availableBlocksLong
+        val iTotalBlocks = iStat.blockCountLong
+        val iUsedSpace = (iTotalBlocks - iAvailableBlocks) * iBlockSize
+        return iUsedSpace
+    }
+
     private fun formatSize(size: Long): String {
         var size = size
         var suffix: String? = null

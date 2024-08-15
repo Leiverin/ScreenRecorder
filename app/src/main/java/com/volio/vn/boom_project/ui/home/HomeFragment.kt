@@ -46,7 +46,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     @SuppressLint("SetTextI18n")
     private fun initData() {
-        binding.pgStorage.setProgress(0.7f)
+        binding.pgStorage.setProgress(FileUtils.getStoragePercent())
         binding.tvStorage.text = FileUtils.getStorateValue()
     }
 
