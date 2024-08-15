@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.ui.media.videos.video_recorder
 
+import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -11,8 +12,10 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.itemSectionMedia
+import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -31,7 +34,7 @@ class VideoRecorderFragment :
     override fun getLayoutId() = R.layout.fragment_video_recorder
 
     override fun initListener() {
-        setBackPressListener(binding.ivBack){
+        setBackPressListener(binding.ivBack) {
             navigation.popBackStack()
         }
         binding.ivMode.setPreventDoubleClick {
@@ -42,11 +45,14 @@ class VideoRecorderFragment :
     override fun observersData() {
         viewModel.viewMode.observe(viewLifecycleOwner) {
             MMKVUtils.isViewBoxMode = it
-            binding.ercRecord.requestModelBuild()
+            binding.ercRecord.gone(it)
+            binding.ercRecordBox.visible(it)
             binding.ivMode.loadImage(drawableRes = if (it) R.drawable.ic_mode_box else R.drawable.ic_mode_list)
         }
         mediaViewModel.videoList.observe(viewLifecycleOwner) {
+            Log.d("ngoc", "observersData: ${it.size}")
             binding.ercRecord.requestModelBuild()
+            binding.ercRecordBox.requestModelBuild()
         }
     }
 
@@ -68,6 +74,31 @@ class VideoRecorderFragment :
     }
 
     private fun initRcv() {
+        binding.ercRecordBox.withModels {
+            mediaViewModel.videoList.value?.forEachIndexed { index, sectionMediaModel ->
+                itemSectionMedia {
+                    id(sectionMediaModel.id)
+                    onBind { model, view, position ->
+                        val itemBinding = view.dataBinding
+                        if (itemBinding is ItemSectionMediaBinding) {
+                            itemBinding.tvDay.text = sectionMediaModel.name
+                            itemBinding.ercMedia.layoutManager =
+                                GridLayoutManager(requireContext(), 3)
+                            itemBinding.ercMedia.withModels {
+                                sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
+                                    itemMedia {
+                                        id(mediaModel.id)
+                                        setPath(mediaModel.path)
+                                        isVideo(mediaModel.typeFile == MediaModel.VIDEO)
+                                        onClickListener { _ -> }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         binding.ercRecord.withModels {
             mediaViewModel.videoList.value?.forEachIndexed { index, sectionMediaModel ->
                 itemSectionMedia {
@@ -77,29 +108,16 @@ class VideoRecorderFragment :
                         if (itemBinding is ItemSectionMediaBinding) {
                             itemBinding.tvDay.text = sectionMediaModel.name
                             itemBinding.ercMedia.layoutManager =
-                                if (viewModel.viewMode.value == true) {
-                                    GridLayoutManager(requireContext(), 3)
-                                } else {
-                                    LinearLayoutManager(requireContext())
-                                }
+                                LinearLayoutManager(requireContext())
                             itemBinding.ercMedia.withModels {
                                 sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
-                                    if (viewModel.viewMode.value == true) {
-                                        itemMedia {
-                                            id(mediaModel.id)
-                                            setPath(mediaModel.path)
-                                            isVideo(mediaModel.typeFile == MediaModel.VIDEO)
-                                            onClickListener { _ -> }
-                                        }
-                                    } else {
-                                        itemMediaList {
-                                            id(mediaModel.id)
-                                            setPath(mediaModel.path)
-                                            name(mediaModel.name)
-                                            des(mediaModel.getDate())
-                                            onClickListener { _ -> }
-                                            moreOnClickListener { _ -> }
-                                        }
+                                    itemMediaList {
+                                        id(mediaModel.id)
+                                        setPath(mediaModel.path)
+                                        name(mediaModel.name)
+                                        des(mediaModel.getDate())
+                                        onClickListener { _ -> }
+                                        moreOnClickListener { _ -> }
                                     }
                                 }
                             }

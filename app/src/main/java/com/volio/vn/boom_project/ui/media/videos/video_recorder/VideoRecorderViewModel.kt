@@ -9,7 +9,7 @@ import javax.inject.Inject
 @HiltViewModel
 class VideoRecorderViewModel @Inject constructor() : BaseViewModel() {
     val viewMode = MutableLiveData(MMKVUtils.isViewBoxMode)
-    fun changeMode(){
+    fun changeMode() {
         viewMode.postValue(!viewMode.value!!)
     }
 }
