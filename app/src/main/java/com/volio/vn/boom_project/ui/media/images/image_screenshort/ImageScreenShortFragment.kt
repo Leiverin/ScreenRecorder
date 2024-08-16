@@ -16,6 +16,9 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.getDay
+import com.volio.vn.boom_project.utils.getToday
+import com.volio.vn.boom_project.utils.getYesterday
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -44,14 +47,13 @@ class ImageScreenShortFragment :
     override fun observersData() {
         viewModel.viewMode.observe(viewLifecycleOwner) {
             MMKVUtils.isViewBoxMode = it
-            binding.ercRecord.scrollTo(0,0)
-            binding.ercRecordBox.scrollTo(0,0)
+            binding.ercRecord.scrollTo(0, 0)
+            binding.ercRecordBox.scrollTo(0, 0)
             binding.ercRecord.gone(it)
             binding.ercRecordBox.visible(it)
             binding.ivMode.loadImage(drawableRes = if (it) R.drawable.ic_mode_box else R.drawable.ic_mode_list)
         }
         mediaViewModel.imageList.observe(viewLifecycleOwner) {
-            Log.d("ngoc", "observersData: ${it.size}")
             binding.ercRecord.requestModelBuild()
             binding.ercRecordBox.requestModelBuild()
         }
@@ -61,6 +63,7 @@ class ImageScreenShortFragment :
         initRcv()
         getPermission()
     }
+
     private fun getPermission() {
         if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
             context?.let { mediaViewModel.getListMedia(it, MediaModel.IS_IMAGE) }
@@ -78,10 +81,10 @@ class ImageScreenShortFragment :
             mediaViewModel.imageList.value?.forEachIndexed { index, sectionMediaModel ->
                 itemSectionMedia {
                     id(sectionMediaModel.id)
-                    onBind { model, view, position ->
+                    onBind { _, view, _ ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = sectionMediaModel.name
+                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 GridLayoutManager(requireContext(), 3)
                             itemBinding.ercMedia.withModels {
@@ -90,7 +93,9 @@ class ImageScreenShortFragment :
                                         id(mediaModel.id)
                                         setPath(mediaModel.path)
                                         isVideo(mediaModel.typeFile == MediaModel.VIDEO)
-                                        onClickListener { _ -> }
+                                        onClickListener { v ->
+                                            showPopup(false, v, {}, {}, {}, {})
+                                        }
                                     }
                                 }
                             }
@@ -103,10 +108,10 @@ class ImageScreenShortFragment :
             mediaViewModel.imageList.value?.forEachIndexed { index, sectionMediaModel ->
                 itemSectionMedia {
                     id(sectionMediaModel.id)
-                    onBind { model, view, position ->
+                    onBind { _, view, _ ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = sectionMediaModel.name
+                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 LinearLayoutManager(requireContext())
                             itemBinding.ercMedia.withModels {
@@ -117,7 +122,9 @@ class ImageScreenShortFragment :
                                         name(mediaModel.name)
                                         des(mediaModel.getDate())
                                         onClickListener { _ -> }
-                                        moreOnClickListener { _ -> }
+                                        moreOnClickListener { v ->
+                                            showPopup(false, v, {}, {}, {}, {})
+                                        }
                                     }
                                 }
                             }

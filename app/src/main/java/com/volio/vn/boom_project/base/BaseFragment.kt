@@ -8,12 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowManager
+import android.widget.PopupWindow
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
 import com.volio.vn.boom_project.utils.Constants.FULL_SCREEN
+import com.volio.vn.boom_project.utils.popup.openPopup
 
 /**
  * BaseFragment define một số function cơ bản
@@ -31,6 +33,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
     lateinit var binding: V
         private set
 
+    val popupWindow by lazy { context?.let { PopupWindow() } }
 
     abstract val navigation: N
 
@@ -99,11 +102,11 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
 
     override fun onResume() {
         super.onResume()
-        setFullScreen()
+//        setFullScreen()
     }
 
     private fun setFullScreen() {
-        if (!FULL_SCREEN){
+        if (!FULL_SCREEN) {
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -124,12 +127,36 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         }
     }
 
+    fun showPopup(
+        isVideo: Boolean, view: View,
+        info: () -> Unit,
+        edit: () -> Unit,
+        delete: () -> Unit,
+        share: () -> Unit
+    ) {
+        context?.let {
+            popupWindow?.openPopup(it, view, isVideo,
+                { info.invoke() },
+                { edit.invoke() },
+                { delete.invoke() },
+                { share.invoke() })
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        if (popupWindow?.isShowing == true) {
+            popupWindow?.dismiss()
+        }
+    }
+
     /**
      * Xử lý backPress cho fragment, nếu return false sẽ tự popBackStack, return true thì tự xử lý
      */
     open fun onBackPressed(): Boolean {
         return false
     }
+
     abstract fun screenName(): String
 
 }

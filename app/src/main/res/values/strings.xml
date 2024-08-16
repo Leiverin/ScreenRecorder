@@ -25,4 +25,7 @@
     <string name="trim">Trim</string>
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
+    <string name="share">Share</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
 </resources>
