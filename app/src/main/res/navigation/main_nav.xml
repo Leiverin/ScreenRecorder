@@ -23,8 +23,7 @@
     <fragment
         android:id="@+id/editVideoFragment"
         android:name="com.volio.vn.boom_project.ui.editVideo.EditVideoFragment"
-        android:label="EditVideoFragment" >
-    </fragment>
+        android:label="EditVideoFragment"></fragment>
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.volio.vn.boom_project.ui.home.HomeFragment"
@@ -49,7 +48,7 @@
         android:id="@+id/settingFragment"
         android:name="com.volio.vn.boom_project.ui.setting.setting.SettingFragment"
         android:label="SettingFragment"
-        tools:layout="@layout/fragment_setting" >
+        tools:layout="@layout/fragment_setting">
         <action
             android:id="@+id/action_settingFragment_to_settingAudioFragment"
             app:destination="@id/settingAudioFragment" />
@@ -73,7 +72,7 @@
         android:id="@+id/languageFragment"
         android:name="com.volio.vn.boom_project.ui.language.LanguageFragment"
         android:label="LanguageFragment"
-        tools:layout="@layout/fragment_language" >
+        tools:layout="@layout/fragment_language">
         <action
             android:id="@+id/action_languageFragment_to_onboardingFragment"
             app:destination="@id/onboardingFragment" />
@@ -82,7 +81,7 @@
         android:id="@+id/onboardingFragment"
         android:name="com.volio.vn.boom_project.ui.onboarding.OnboardingFragment"
         android:label="OnboardingFragment"
-        tools:layout="@layout/fragment_onboarding" >
+        tools:layout="@layout/fragment_onboarding">
         <action
             android:id="@+id/action_onboardingFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
@@ -114,6 +113,9 @@
         <argument
             android:name="mediaModel"
             app:argType="com.volio.vn.data.models.MediaModel" />
+        <action
+            android:id="@+id/action_videoPreviewFragment_to_VideoPlayFragment"
+            app:destination="@id/VideoPlayFragment" />
     </fragment>
     <fragment
         android:id="@+id/videoEditFragment"
@@ -123,12 +125,20 @@
         <action
             android:id="@+id/action_videoEditFragment_to_VideoPlayFragment"
             app:destination="@id/VideoPlayFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
     </fragment>
     <fragment
         android:id="@+id/VideoPlayFragment"
         android:name="com.volio.vn.boom_project.ui.media.videos.video_play.VideoPlayFragment"
         android:label="VideoPlayFragment"
-        tools:layout="@layout/fragment_video_play" />
+        tools:layout="@layout/fragment_video_play">
+
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
 
 
     <fragment
@@ -148,6 +158,12 @@
         <action
             android:id="@+id/action_imagePreviewFragment_to_imageEditFragment"
             app:destination="@id/imageEditFragment" />
+        <action
+            android:id="@+id/action_imagePreviewFragment_to_imageViewFragment"
+            app:destination="@id/imageViewFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
     </fragment>
     <fragment
         android:id="@+id/imageEditFragment"
@@ -157,10 +173,17 @@
         <action
             android:id="@+id/action_imageEditFragment_to_imageViewFragment"
             app:destination="@id/imageViewFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
     </fragment>
     <fragment
         android:id="@+id/imageViewFragment"
         android:name="com.volio.vn.boom_project.ui.media.images.image_view.ImageViewFragment"
         android:label="ImageViewFragment"
-        tools:layout="@layout/fragment_image_view" />
+        tools:layout="@layout/fragment_image_view">
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
 </navigation>

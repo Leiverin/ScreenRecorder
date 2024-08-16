@@ -29,9 +29,11 @@
                 android:layout_marginEnd="@dimen/_8sdp"
                 android:padding="@dimen/_16sdp"
                 android:src="@drawable/ic_info"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
+                android:singleLine="true"
                 android:id="@+id/tvTitle"
                 style="@style/inter_500_14ssp"
                 android:layout_width="0dp"

@@ -37,7 +37,7 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
             }
         }
         binding.btnTrim.setPreventDoubleClick {
-            navigation.navToEdit()
+            navigation.navToEdit(args.mediaModel)
         }
         binding.btnDelete.setPreventDoubleClick {
             dialogDelete?.openDialogDelete { }
@@ -48,6 +48,9 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
                     it.shareVideoFile(it.packageName, media.path)
                 }
             }
+        }
+        binding.ivPreview.setPreventDoubleClick {
+            navigation.navToPlay(args.mediaModel)
         }
     }
 

@@ -8,7 +8,7 @@ import com.volio.vn.data.models.MediaModel
 class ImageScreenShortNavigation(val fragment: ImageScreenShortFragment) : BaseNavigation() {
     fun navToPreview(mediaModel: MediaModel) {
         val directions =
-            ImageScreenShortFragmentDirections.actionImageScreenShortFragmentToImagePreviewFragment()
+            ImageScreenShortFragmentDirections.actionImageScreenShortFragmentToImagePreviewFragment(mediaModel)
         navigateTo(R.id.imageScreenShortFragment, directions)
     }
 
