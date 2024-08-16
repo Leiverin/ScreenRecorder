@@ -5,19 +5,57 @@
     tools:context="com.volio.vn.boom_project.ui.media.videos.video_edit.VideoEditFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/color_F5F5F5">
 
-        <TextView
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="VideoEditFragment" />
-        <Button
-            android:id="@+id/btnPlay"
-            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_56sdp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/_56sdp"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_close"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivInfo"
+                android:layout_width="@dimen/_56sdp"
+                android:layout_height="@dimen/_56sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:src="@drawable/ic_done"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:singleLine="true"
+                android:id="@+id/tvTitle"
+                style="@style/inter_700_18ssp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:textColor="@color/color_2b3a4c"
+                app:layout_constraintEnd_toStartOf="@id/ivInfo"
+                app:layout_constraintStart_toEndOf="@id/ivBack"
+                android:text="@string/trim_video" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <FrameLayout
+            android:id="@+id/layoutAds"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:text="Play"/>
+            android:background="#CECECE"
+            android:paddingTop="@dimen/_4sdp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/loading_ads"
+                android:textColor="@color/black" />
+        </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
