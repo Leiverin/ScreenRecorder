@@ -3,9 +3,10 @@ package com.volio.vn.boom_project.ui.media.images.image_screenshort
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
+import com.volio.vn.data.models.MediaModel
 
 class ImageScreenShortNavigation(val fragment: ImageScreenShortFragment) : BaseNavigation() {
-    fun navToPreview() {
+    fun navToPreview(mediaModel: MediaModel) {
         val directions =
             ImageScreenShortFragmentDirections.actionImageScreenShortFragmentToImagePreviewFragment()
         navigateTo(R.id.imageScreenShortFragment, directions)

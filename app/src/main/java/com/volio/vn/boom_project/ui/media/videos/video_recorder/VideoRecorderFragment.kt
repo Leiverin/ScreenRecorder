@@ -1,6 +1,5 @@
 package com.volio.vn.boom_project.ui.media.videos.video_recorder
 
-import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -9,6 +8,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
 import com.volio.vn.boom_project.databinding.ItemSectionMediaBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.shareVideoFile
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.itemSectionMedia
@@ -93,14 +93,25 @@ class VideoRecorderFragment :
                                 sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
                                     itemMedia {
                                         id(mediaModel.id)
+                                        isShowMore(true)
                                         setPath(mediaModel.path)
                                         isVideo(mediaModel.typeFile == MediaModel.VIDEO)
-                                        onClickListener { v ->
+                                        onClickListener { _ ->
+                                            navigation.navToPreview(mediaModel)
+                                        }
+                                        moreOnClickListener { v ->
                                             showPopup(true, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
                                             }, {}, {
                                                 dialogDelete?.openDialogDelete { }
-                                            }, {})
+                                            }, {
+                                                context?.let {
+                                                    it.shareVideoFile(
+                                                        it.packageName,
+                                                        mediaModel.path
+                                                    )
+                                                }
+                                            })
                                         }
                                     }
                                 }
@@ -128,13 +139,22 @@ class VideoRecorderFragment :
                                         setPath(mediaModel.path)
                                         name(mediaModel.name)
                                         des(mediaModel.getDate())
-                                        onClickListener { _ -> }
+                                        onClickListener { _ ->
+                                            navigation.navToPreview(mediaModel)
+                                        }
                                         moreOnClickListener { v ->
                                             showPopup(true, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
                                             }, {}, {
                                                 dialogDelete?.openDialogDelete { }
-                                            }, {})
+                                            }, {
+                                                context?.let {
+                                                    it.shareVideoFile(
+                                                        it.packageName,
+                                                        mediaModel.path
+                                                    )
+                                                }
+                                            })
                                         }
                                     }
                                 }

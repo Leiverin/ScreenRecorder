@@ -8,6 +8,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageScreenShortBinding
 import com.volio.vn.boom_project.databinding.ItemSectionMediaBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.shareImage
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.itemSectionMedia
@@ -15,6 +16,7 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -90,12 +92,25 @@ class ImageScreenShortFragment :
                                 sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
                                     itemMedia {
                                         id(mediaModel.id)
+                                        isShowMore(true)
                                         setPath(mediaModel.path)
                                         isVideo(mediaModel.typeFile == MediaModel.VIDEO)
-                                        onClickListener { v ->
+                                        onClickListener { _ ->
+                                            navigation.navToPreview(mediaModel)
+                                        }
+                                        moreOnClickListener { v ->
                                             showPopup(false, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {}, {})
+                                            }, {}, {
+                                                dialogDelete?.openDialogDelete { }
+                                            }, {
+                                                context?.let {
+                                                    it.shareImage(
+                                                        it.packageName,
+                                                        mediaModel.path
+                                                    )
+                                                }
+                                            })
                                         }
                                     }
                                 }
@@ -123,11 +138,20 @@ class ImageScreenShortFragment :
                                         setPath(mediaModel.path)
                                         name(mediaModel.name)
                                         des(mediaModel.getDate())
-                                        onClickListener { _ -> }
+                                        onClickListener { _ ->
+                                            navigation.navToPreview(mediaModel)
+                                        }
                                         moreOnClickListener { v ->
                                             showPopup(false, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {}, {})
+                                            }, {}, {}, {
+                                                context?.let {
+                                                    it.shareImage(
+                                                        it.packageName,
+                                                        mediaModel.path
+                                                    )
+                                                }
+                                            })
                                         }
                                     }
                                 }

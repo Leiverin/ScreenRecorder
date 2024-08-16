@@ -111,6 +111,9 @@
         <action
             android:id="@+id/action_videoPreviewFragment_to_videoEditFragment"
             app:destination="@id/videoEditFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
     </fragment>
     <fragment
         android:id="@+id/videoEditFragment"

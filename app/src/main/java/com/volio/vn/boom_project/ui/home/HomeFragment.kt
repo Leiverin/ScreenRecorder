@@ -59,6 +59,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             mediaViewModel.listMedia.value?.forEach { mediaModel ->
                 itemMedia {
                     id(mediaModel.id)
+                    isShowMore(false)
                     setPath(mediaModel.path)
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->
