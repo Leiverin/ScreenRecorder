@@ -1,25 +1,36 @@
 package com.volio.vn.boom_project.engine.overlay.views
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.util.Size
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowManager
+import android.view.animation.LinearInterpolator
+import androidx.core.animation.doOnEnd
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.databinding.LayoutOverlayOptionBinding
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
+import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.visibleTranslateAlpha
 import com.volio.vn.boom_project.extension.windowManager
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.common.utils.getScreenHeight
 import com.volio.vn.common.utils.setPreventDoubleClick
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 class OverlayOptionView(
@@ -29,6 +40,14 @@ class OverlayOptionView(
     private val size = Size(getScreenWidth(), getScreenHeight())
     private var initialPos = Pair(0, 0)
     private var padding = context.resources.getDimension(R.dimen._8sdp)
+    private var yDisplayRange = Pair(0f, 0f)
+    private var windowHeight = getScreenHeight()
+    private var alreadyHidden = false
+    private var stateCurrent = StateRecord.STOPPED
+    private var numViewDisplay = 4
+
+    var onEventOptionsListener: IOnEventOptionsListener? = null
+    var onOptionsHidden: (Int, Int) -> Unit = {_, _ -> }
 
     private var binding: LayoutOverlayOptionBinding =
         DataBindingUtil.inflate(LayoutInflater.from(context), R.layout.layout_overlay_option, null, true)
@@ -40,10 +59,28 @@ class OverlayOptionView(
 
     private fun initActions() {
         binding.viewContainer.setPreventDoubleClick {
-            hide()
+            hide(true)
         }
         binding.btnClose.setPreventDoubleClick {
-            hide()
+            hide(true)
+        }
+        binding.btnHome.setPreventDoubleClick {
+            onEventOptionsListener?.onHome()
+        }
+        binding.btnSetting.setPreventDoubleClick {
+            onEventOptionsListener?.onSetting()
+        }
+        binding.btnScreenShot.setPreventDoubleClick {
+            onEventOptionsListener?.onScreenShot()
+        }
+        binding.btnRecord.setPreventDoubleClick {
+            onEventOptionsListener?.onStartRecording()
+        }
+        binding.btnPause.setPreventDoubleClick {
+            onEventOptionsListener?.onPause()
+        }
+        binding.btnStop.setPreventDoubleClick {
+            onEventOptionsListener?.onStop()
         }
     }
 
@@ -63,68 +100,141 @@ class OverlayOptionView(
     }
 
     fun updatePosOptions(x: Int, y: Int){
-        // Update the position of options button
-        binding.viewIdle.x = x.toFloat()
-        binding.viewIdle.y = y.toFloat()
-        binding.btnClose.x = y.toFloat()
-        binding.btnClose.y = y.toFloat()
+//        initialPos = Pair(x, y)
+//        updatePosView(x, y)
     }
 
-    fun show(stateRecord: StateRecord, x: Int, y: Int){
+    fun show(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit){
         runCatching {
             if (binding.root.windowToken == null){
-                updatePosOptions(x, y)
-                showOptions(stateRecord, x, y)
                 context.windowManager.addView(binding.root, params)
-            }
-        }.onFailure {
-            it.printStackTrace()
-        }
-    }
-
-    fun hide(){
-        runCatching {
-            if (binding.root.windowToken != null){
-                context.windowManager.removeView(binding.root)
-            }
-        }.onFailure {
-            it.printStackTrace()
-        }
-    }
-
-    private fun showOptions(stateRecord: StateRecord, x: Int, y: Int){
-        initialPos = Pair(x, y)
-        if(stateRecord == StateRecord.STOPPED){
-            binding.viewIdle.beVisible()
-            val distance = max(y - (binding.btnClose.height + padding), (binding.btnClose.height + padding))
-            // Update position of fab btn when it in the corner of the screen
-            if (binding.btnClose.y < distance){
-                binding.btnClose.y = distance
-                binding.viewIdle.y = distance
-            }
-            // Update position of options button when visible
-            val startAngle = -Math.PI / 2
-            if (x < size.width / 2){
-                for (i in 0 until binding.viewIdle.childCount) {
-                    var angleCurrent = 0.0
-                    if (i == 0){
-                        angleCurrent = startAngle + (Math.PI / binding.viewIdle.childCount)
-                    }
-                    val xPos: Int = (binding.btnClose.x + cos(angleCurrent) * (distance)).toInt()
-                    val yPos: Int = (binding.btnClose.y + sin(angleCurrent) * (distance)).toInt()
-
-                    binding.viewIdle.getChildAt(i).visibleTranslateAlpha(true, xPos, distance.toInt())
+                alreadyHidden = false
+                binding.btnClose.beVisible()
+                binding.root.onGlobalLayoutListener {
+                    initialPos = Pair(x, y)
+                    updatePosView(x, y)
+                    stateCurrent = stateRecord
+                    numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 3
+                    showOptions(stateRecord, x, y, onPosChanged)
                 }
-            }else{
+            }
+        }.onFailure {
+            it.printStackTrace()
+        }
+    }
 
+    fun hide(fromUser: Boolean){
+        runCatching {
+            if (!alreadyHidden){
+                alreadyHidden = true
+                binding.btnClose.beGone()
+                hideOptions{
+                    if (fromUser){
+                        onOptionsHidden.invoke(initialPos.first, initialPos.second)
+                    }
+                    if (binding.root.windowToken != null){
+                        context.windowManager.removeView(binding.root)
+                    }
+                }
+            }
+        }.onFailure {
+            it.printStackTrace()
+        }
+    }
+
+    private fun showOptions(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit) {
+        yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding))
+
+        // Update position of fab btn when it in the corner of the screen
+        val yValidDisplay = if (y < windowHeight / 2)
+            max(y.toFloat(), yDisplayRange.first)
+        else
+            min(y.toFloat(), yDisplayRange.second)
+
+        onPosChanged.invoke(x, yValidDisplay.toInt())
+        initialPos = Pair(x, yValidDisplay.toInt())
+        updatePosView(x, yValidDisplay.toInt(), true)
+        val radius = binding.btnClose.width + padding
+
+        // Handle display options
+        if(stateRecord == StateRecord.STOPPED){
+            //  Handle display options when not recorded
+            val startAngle = -Math.PI / 2
+            for (i in 0 until numViewDisplay) {
+                val angleCurrent = if (i == 0){ startAngle }else{
+                    if (x < size.width / 2) startAngle + (Math.PI / (numViewDisplay - 1)) * i else startAngle - (Math.PI / (numViewDisplay - 1)) * i
+                }
+                val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
+                val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
+                moveOptions(i,1, xDst, yDst, true)
             }
         }else{
-
+            // Handle display options when recording
+            val startAngle = -Math.PI / 4
+            for (i in 0 until numViewDisplay) {
+                val angleCurrent = if (i == 0){ startAngle }else{
+                    if (x < size.width / 2) startAngle + (Math.PI / 2 / (numViewDisplay - 1)) * i else startAngle - (Math.PI / (numViewDisplay - 1)) * i
+                }
+                val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
+                val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
+                moveOptions(i,4, xDst, yDst, true)
+            }
         }
 
     }
 
-    fun hideOptions(){
+    private fun moveOptions(i: Int, posPlus: Int, xDst: Int, yDst: Int, isShowing: Boolean, onEnd: ((Int) -> Unit)? = null) {
+        val xCurrent = binding.viewContainer.getChildAt(i + posPlus).x
+        val yCurrent = binding.viewContainer.getChildAt(i + posPlus).y
+        val animMove = ValueAnimator.ofFloat(0f, 1f)
+        animMove.addUpdateListener {
+            val value = it.animatedValue as Float
+            val viewMoving = binding.viewContainer.getChildAt(i + posPlus)
+            viewMoving?.let {
+                viewMoving.beVisible()
+                viewMoving.x = xCurrent + (xDst - xCurrent) * value
+                viewMoving.y = yCurrent + (yDst - yCurrent) * value
+                if (isShowing){
+                    viewMoving.alpha = value
+                }else{
+                    viewMoving.alpha = 1f - value
+                }
+            }
+        }
+        animMove.duration = 300
+        animMove.doOnEnd {
+            onEnd?.invoke(i)
+        }
+        animMove.interpolator = LinearInterpolator()
+        animMove.start()
+    }
 
+    private fun updatePosView(x: Int, y: Int, onlyY: Boolean = false){
+        for (i in 0 until binding.viewContainer.childCount) {
+            if (!onlyY){
+                binding.viewContainer.getChildAt(i).x = x.toFloat()
+            }
+            binding.viewContainer.getChildAt(i).y = y.toFloat()
+        }
+    }
+
+    private fun hideOptions(onEnd: () -> Unit){
+        for (i in 0 until numViewDisplay) {
+            moveOptions(i, if(stateCurrent == StateRecord.STOPPED) 1 else 4, initialPos.first, initialPos.second, false){ pos ->
+               if (pos == numViewDisplay - 1){
+                   onEnd.invoke()
+               }
+            }
+        }
+    }
+
+    interface IOnEventOptionsListener{
+        fun onHome()
+        fun onSetting()
+        fun onStartRecording()
+        fun onPause()
+        fun onStop()
+        fun onResume()
+        fun onScreenShot()
     }
 }

@@ -4,10 +4,13 @@ import android.app.Application
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import com.volio.vn.boom_project.engine.overlay.views.OverlayButtonFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayCountdownView
+import com.volio.vn.boom_project.engine.overlay.views.OverlayExitFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayOptionView
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import javax.inject.Inject
 
@@ -18,24 +21,83 @@ class OverlayManager @Inject constructor(
     private var isCountingDown = false
     private var stateRecord = StateRecord.STOPPED
     private var timeCounting = 0L
+    var onEventOverlayListener: IOnEventOverlayListener? = null
 
-    private val optionsView by lazy { OverlayOptionView(application) }
+    private val optionsView by lazy { OverlayOptionView(application).apply {
+        onOptionsHidden = { x, y ->
+            handleUpdatePosFab(x, y, true)
+        }
+        onEventOptionsListener = onEventOptions
+    }}
 
     private val fab by lazy {
         OverlayButtonFab(application).apply {
-            onClickFab = { view, x, y ->
-                optionsView.show(stateRecord, x, y)
-            }
-            onPosFabChanged = { x, y ->
-                optionsView.updatePosOptions(x, y)
-            }
-            onFabCollapse = {
-                optionsView.hide()
-            }
+            onEventStatusFabListener = onStatusFabListener
         }
     }
 
     private val countDownView by lazy { OverlayCountdownView(application) }
+
+    private val fabExitView by lazy { OverlayExitFab(application) }
+
+    private fun handleUpdatePosFab(x: Int, y: Int, moveImmediately: Boolean) {
+        fab.updatePosFab(x, y, moveImmediately)
+    }
+
+    private val onStatusFabListener = object : OverlayButtonFab.IOnEventStatusFabListener{
+        override fun onFabCollapse() {
+            optionsView.hide(false)
+        }
+
+        override fun onPosFabChanged(x: Int, y: Int) {
+            optionsView.updatePosOptions(x, y)
+        }
+
+        override fun onClickFab(view: View, x: Int, y: Int) {
+            optionsView.show(stateRecord, x, y){ xPos, yPos ->
+                // Trường hợp người dùng click vào fab khi nó đang move về góc màn hình
+                handleUpdatePosFab(xPos, yPos, false)
+            }
+        }
+
+        override fun onFocusChanged(isFocus: Boolean) {
+            if (isFocus){
+                fabExitView.show()
+            }else{
+                fabExitView.hide()
+            }
+        }
+    }
+
+    private val onEventOptions = object: OverlayOptionView.IOnEventOptionsListener{
+        override fun onHome() {
+            onEventOverlayListener?.onMoveToHome()
+        }
+
+        override fun onSetting() {
+            onEventOverlayListener?.onMoveToSettings()
+        }
+
+        override fun onStartRecording() {
+            onEventOverlayListener?.onStartRecording()
+        }
+
+        override fun onPause() {
+            onEventOverlayListener?.onPause()
+        }
+
+        override fun onStop() {
+            onEventOverlayListener?.onStopRecording()
+        }
+
+        override fun onResume() {
+            onEventOverlayListener?.onResume()
+        }
+
+        override fun onScreenShot() {
+            onEventOverlayListener?.onCaptureScreenShot()
+        }
+    }
 
     override fun countDown(finished: () -> Unit) {
         isCountingDown = true
@@ -113,9 +175,22 @@ class OverlayManager @Inject constructor(
         countDownView.hide()
     }
 
+    private fun moveToHome(){
+
+    }
+
     override fun onStop() {
         fab.hide()
         countDownView.hide()
     }
 
+    interface IOnEventOverlayListener{
+        fun onMoveToHome()
+        fun onMoveToSettings()
+        fun onStartRecording()
+        fun onStopRecording()
+        fun onCaptureScreenShot()
+        fun onPause()
+        fun onResume()
+    }
 }

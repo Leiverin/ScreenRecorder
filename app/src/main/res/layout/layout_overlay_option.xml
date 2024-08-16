@@ -35,84 +35,112 @@
                 />
         </RelativeLayout>
 
+<!--        View idle -->
+
         <RelativeLayout
-            android:id="@+id/viewIdle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:id="@+id/btnHome"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
 
-            <RelativeLayout
-                android:id="@+id/btnHome"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_margin="@dimen/_8sdp"
-                android:layout_centerInParent="true"
-                android:visibility="gone"
-                android:alpha="0"
-                >
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_home_record" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/btnSetting"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_centerInParent="true"
-                android:layout_margin="@dimen/_8sdp"
-                android:visibility="gone"
-                android:alpha="0"
-                >
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_setting_fab" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/btnRecord"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_centerInParent="true"
-                android:layout_margin="@dimen/_8sdp"
-                android:visibility="gone"
-                android:alpha="0"
-                >
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_capture_fab" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/btnScreenShot"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_centerInParent="true"
-                android:layout_margin="@dimen/_8sdp"
-                android:visibility="gone"
-                android:alpha="0"
-                >
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_screenshot_fab" />
-
-            </RelativeLayout>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_home_record" />
 
         </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/btnSetting"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_setting_fab" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/btnRecord"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_capture_fab" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/btnScreenShot"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_screenshot_fab" />
+
+        </RelativeLayout>
+
+<!--        View when starting record -->
+
+        <RelativeLayout
+            android:id="@+id/btnPause"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_pause_fab" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/btnStop"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:visibility="gone"
+            android:alpha="0"
+            >
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_stop_fab" />
+
+        </RelativeLayout>
+
 
     </RelativeLayout>
 </layout>

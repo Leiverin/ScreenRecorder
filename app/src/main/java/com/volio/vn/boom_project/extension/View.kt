@@ -3,9 +3,11 @@ package com.volio.vn.boom_project.extension
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.view.View
+import android.view.ViewTreeObserver
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 
 
 fun View.beGone(){
@@ -17,7 +19,9 @@ fun View.beInvisible(){
 }
 
 fun View.beVisible(){
-    this.visibility = View.VISIBLE
+    if (!this.isVisible){
+        this.visibility = View.VISIBLE
+    }
 }
 
 fun TextView.setColorRes(resId: Int){
@@ -40,13 +44,17 @@ fun View.setOnPreventDoubleClick(timeDelay: Long = 500, action: (View) -> Unit){
 fun View.visibleTranslateAlpha(isVisible: Boolean, x: Int, y: Int) {
     animate().cancel()
     if (isVisible) {
-        visibility = View.VISIBLE
         animate()
             .alpha(1f)
+            .translationXBy(x.toFloat())
+            .translationYBy(y.toFloat())
             .setDuration(300)
             .setListener(null)
+        visibility = View.VISIBLE
     } else {
         animate()
+            .translationZ(0f)
+            .translationY(0f)
             .alpha(0.0f)
             .setDuration(300)
             .setListener(object : AnimatorListenerAdapter() {
@@ -56,4 +64,13 @@ fun View.visibleTranslateAlpha(isVisible: Boolean, x: Int, y: Int) {
                 }
             })
     }
+}
+
+fun View.onGlobalLayoutListener(action: () -> Unit){
+    this.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
+        override fun onGlobalLayout() {
+            this@onGlobalLayoutListener.viewTreeObserver.removeOnGlobalLayoutListener(this)
+            action.invoke()
+        }
+    })
 }

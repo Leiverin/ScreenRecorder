@@ -38,6 +38,7 @@ class RecordService : LifecycleService(){
     @Inject
     lateinit var overlayManager: OverlayManager
 
+
     override fun onCreate() {
         super.onCreate()
         isRunning = true
@@ -45,13 +46,45 @@ class RecordService : LifecycleService(){
             updateForeground(recordController.stateRecord().value!!)
         }
         updateStatusFab()
+        initEventOverlay()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
         handleStartCommand(intent)
-
         return START_STICKY
+    }
+
+    private fun initEventOverlay() {
+        overlayManager.onEventOverlayListener = object: OverlayManager.IOnEventOverlayListener{
+            override fun onResume() {
+
+            }
+
+            override fun onPause() {
+
+            }
+
+            override fun onCaptureScreenShot() {
+
+            }
+
+            override fun onStopRecording() {
+
+            }
+
+            override fun onStartRecording() {
+
+            }
+
+            override fun onMoveToSettings() {
+
+            }
+
+            override fun onMoveToHome() {
+
+            }
+        }
     }
 
     private fun handleStartCommand(intent: Intent?) {
