@@ -16,6 +16,8 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.dialog.openDialogDelete
+import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
@@ -83,7 +85,8 @@ class VideoRecorderFragment :
                     onBind { model, view, position ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
+                            itemBinding.tvDay.text =
+                                getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 GridLayoutManager(requireContext(), 3)
                             itemBinding.ercMedia.withModels {
@@ -93,7 +96,11 @@ class VideoRecorderFragment :
                                         setPath(mediaModel.path)
                                         isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                                         onClickListener { v ->
-                                            showPopup(true, v, {}, {}, {}, {})
+                                            showPopup(true, v, {
+                                                dialogInfor?.openDialogInfo(mediaModel)
+                                            }, {}, {
+                                                dialogDelete?.openDialogDelete { }
+                                            }, {})
                                         }
                                     }
                                 }
@@ -110,7 +117,8 @@ class VideoRecorderFragment :
                     onBind { model, view, position ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
+                            itemBinding.tvDay.text =
+                                getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 LinearLayoutManager(requireContext())
                             itemBinding.ercMedia.withModels {
@@ -122,7 +130,11 @@ class VideoRecorderFragment :
                                         des(mediaModel.getDate())
                                         onClickListener { _ -> }
                                         moreOnClickListener { v ->
-                                            showPopup(true, v, {}, {}, {}, {})
+                                            showPopup(true, v, {
+                                                dialogInfor?.openDialogInfo(mediaModel)
+                                            }, {}, {
+                                                dialogDelete?.openDialogDelete { }
+                                            }, {})
                                         }
                                     }
                                 }

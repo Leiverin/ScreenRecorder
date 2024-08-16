@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.base
 
+import android.app.Dialog
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
@@ -34,6 +35,9 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         private set
 
     val popupWindow by lazy { context?.let { PopupWindow() } }
+    val dialogInfor by lazy { context?.let { Dialog(it) } }
+    val dialogDelete by lazy { context?.let { Dialog(it) } }
+    val dialogCancelEdit by lazy { context?.let { Dialog(it) } }
 
     abstract val navigation: N
 
@@ -147,6 +151,15 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         super.onDestroyView()
         if (popupWindow?.isShowing == true) {
             popupWindow?.dismiss()
+        }
+        if (dialogInfor?.isShowing == true) {
+            dialogInfor?.dismiss()
+        }
+        if (dialogDelete?.isShowing == true) {
+            dialogDelete?.dismiss()
+        }
+        if (dialogCancelEdit?.isShowing == true) {
+            dialogCancelEdit?.dismiss()
         }
     }
 

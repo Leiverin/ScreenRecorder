@@ -1,6 +1,5 @@
 package com.volio.vn.boom_project.ui.media.images.image_screenshort
 
-import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,9 +15,8 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
-import com.volio.vn.boom_project.utils.getToday
-import com.volio.vn.boom_project.utils.getYesterday
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -84,7 +82,8 @@ class ImageScreenShortFragment :
                     onBind { _, view, _ ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
+                            itemBinding.tvDay.text =
+                                getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 GridLayoutManager(requireContext(), 3)
                             itemBinding.ercMedia.withModels {
@@ -94,7 +93,9 @@ class ImageScreenShortFragment :
                                         setPath(mediaModel.path)
                                         isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                                         onClickListener { v ->
-                                            showPopup(false, v, {}, {}, {}, {})
+                                            showPopup(false, v, {
+                                                dialogInfor?.openDialogInfo(mediaModel)
+                                            }, {}, {}, {})
                                         }
                                     }
                                 }
@@ -111,7 +112,8 @@ class ImageScreenShortFragment :
                     onBind { _, view, _ ->
                         val itemBinding = view.dataBinding
                         if (itemBinding is ItemSectionMediaBinding) {
-                            itemBinding.tvDay.text = getDay(sectionMediaModel.name, requireContext())
+                            itemBinding.tvDay.text =
+                                getDay(sectionMediaModel.name, requireContext())
                             itemBinding.ercMedia.layoutManager =
                                 LinearLayoutManager(requireContext())
                             itemBinding.ercMedia.withModels {
@@ -123,7 +125,9 @@ class ImageScreenShortFragment :
                                         des(mediaModel.getDate())
                                         onClickListener { _ -> }
                                         moreOnClickListener { v ->
-                                            showPopup(false, v, {}, {}, {}, {})
+                                            showPopup(false, v, {
+                                                dialogInfor?.openDialogInfo(mediaModel)
+                                            }, {}, {}, {})
                                         }
                                     }
                                 }
