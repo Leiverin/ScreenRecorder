@@ -22,10 +22,10 @@ import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
-import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.databinding.LayoutBtnFabBinding
 import com.volio.vn.boom_project.databinding.LayoutBtnFabBindingImpl
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
@@ -34,6 +34,7 @@ import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.common.utils.dp
 import com.volio.vn.common.utils.getScreenHeight
+import com.volio.vn.common.utils.getScreenWidth
 import com.volio.vn.common.utils.px
 import kotlin.math.max
 import kotlin.math.min
@@ -112,7 +113,7 @@ class OverlayButtonFab(
             params?.x = padding.toInt()
             xPosBtnDelete = (size.width - binding.btnFab.width) / 2
             rangeXToClose = Pair(xPosBtnDelete - binding.btnFab.width / 2, xPosBtnDelete + binding.btnFab.width + binding.btnFab.width / 2)
-            rangeYToClose = Pair(yPosBtnDelete, yPosBtnDelete + 9 * binding.btnFab.height / 4)
+            rangeYToClose = Pair(yPosBtnDelete + binding.btnFab.height / 2, yPosBtnDelete + 9 * binding.btnFab.height / 4)
             handle.removeCallbacks(runnable)
             handle.postDelayed(runnable, 2000)
             context.windowManager.updateViewLayout(binding.root, params)
@@ -139,8 +140,13 @@ class OverlayButtonFab(
 
     fun show(){
         runCatching {
-            if (binding.root.windowToken == null){
+            if (binding.root.windowToken == null) {
+                binding.btnFab.beVisible()
+                setValueFab(1f)
+                binding.btnFab.x = 0f
                 context.windowManager.addView(binding.root, params)
+                handle.removeCallbacks(runnable)
+                handle.postDelayed(runnable, 2000)
             }
         }.onFailure {
             it.printStackTrace()
@@ -164,22 +170,24 @@ class OverlayButtonFab(
     }
 
     fun updatePosFab(x: Int, y: Int, moveImmediately: Boolean = false){
-        allowMove = false
-        anim?.pause()
-        anim?.removeAllUpdateListeners()
-        anim?.removeAllListeners()
-        anim = null
-        params?.x = x
-        params?.y = y
-        setValueFab(1f)
-        context.windowManager.updateViewLayout(binding.root, params)
-        // Sau 2 giây tiếp tục di chuyển về góc màn hình
-        handlerMove.removeCallbacks(runnableMove)
-        if (moveImmediately){
-            allowMove = true
-            handleMove()
-        }else{
-            handlerMove.postDelayed(runnableMove, 2000)
+        runCatching {
+            allowMove = false
+            anim?.pause()
+            anim?.removeAllUpdateListeners()
+            anim?.removeAllListeners()
+            anim = null
+            params?.x = x
+            params?.y = y
+            setValueFab(1f)
+            context.windowManager.updateViewLayout(binding.root, params)
+            // Sau 2 giây tiếp tục di chuyển về góc màn hình
+            handlerMove.removeCallbacks(runnableMove)
+            if (moveImmediately){
+                allowMove = true
+                handleMove()
+            }else{
+                handlerMove.postDelayed(runnableMove, 2000)
+            }
         }
     }
 
@@ -209,6 +217,7 @@ class OverlayButtonFab(
         realWidth = size.width - binding.btnFab.width
         params?.let {
             if (event.rawX.toInt() in rangeXToClose.first..rangeXToClose.second && event.rawY in rangeYToClose.first..rangeYToClose.second){
+                resetToFirstPos()
                 hide()
             }else{
                 handleMove()
@@ -220,39 +229,50 @@ class OverlayButtonFab(
         }
     }
 
+    private fun resetToFirstPos(){
+        binding.btnFab.beGone()
+        params?.x = padding.toInt()
+        params?.y = size.height / 2
+        context.windowManager.updateViewLayout(binding.root, params)
+    }
+
     private fun actionDown(dx: Float, dy: Float) {
-        initialX = params?.x?.toFloat() ?: dx
-        initialY = params?.y?.toFloat() ?: dy
-        initialTouchX = dx
-        initialTouchY = dy
-        animFade?.removeAllUpdateListeners()
-        anim?.pause()
-        anim?.removeAllUpdateListeners()
-        anim?.removeAllListeners()
-        handle.removeCallbacks(runnable)
-        setValueFab(1f)
-        onEventStatusFabListener?.onFocusChanged(true)
-        binding.btnFab.x = 0f
+        runCatching {
+            initialX = params?.x?.toFloat() ?: dx
+            initialY = params?.y?.toFloat() ?: dy
+            initialTouchX = dx
+            initialTouchY = dy
+            animFade?.removeAllUpdateListeners()
+            anim?.pause()
+            anim?.removeAllUpdateListeners()
+            anim?.removeAllListeners()
+            handle.removeCallbacks(runnable)
+            setValueFab(1f)
+            onEventStatusFabListener?.onFocusChanged(true)
+            binding.btnFab.x = 0f
+        }
     }
 
     private fun actionMove(dx: Float, dy: Float) {
-        val pointX = initialX + (dx - initialTouchX)
-        params?.let {
-            if (dx.toInt() in rangeXToClose.first..rangeXToClose.second && dy in rangeYToClose.first..rangeYToClose.second){
-                it.x = rangeXToClose.first + binding.btnFab.width / 2
-                it.y = rangeYToClose.first.toInt() + binding.btnFab.height / 4
-                if (!makeVibrate){
-                    makeVibrate = true
-                    onEventStatusFabListener?.onMakeVibrate()
+        runCatching {
+            val pointX = initialX + (dx - initialTouchX)
+            params?.let {
+                if (dx.toInt() in rangeXToClose.first..rangeXToClose.second && dy in rangeYToClose.first..rangeYToClose.second){
+                    it.x = rangeXToClose.first + binding.btnFab.width / 2
+                    it.y = rangeYToClose.first.toInt() - binding.btnFab.height / 4
+                    if (!makeVibrate){
+                        makeVibrate = true
+                        onEventStatusFabListener?.onMakeVibrate()
+                    }
+                }else{
+                    makeVibrate = false
+                    it.x = if (pointX > realWidth) realWidth else pointX.toInt()
+                    it.y = initialY.toInt() + (dy - initialTouchY).toInt()
                 }
-            }else{
-                makeVibrate = false
-                it.x = if (pointX > realWidth) realWidth else pointX.toInt()
-                it.y = initialY.toInt() + (dy - initialTouchY).toInt()
             }
+            onEventStatusFabListener?.onPosFabChanged(params?.x ?: 0, params?.y ?: 0)
+            context.windowManager.updateViewLayout(binding.root, params)
         }
-        onEventStatusFabListener?.onPosFabChanged(params?.x ?: 0, params?.y ?: 0)
-        context.windowManager.updateViewLayout(binding.root, params)
     }
 
     private fun setValueFab(value: Float){
@@ -270,7 +290,11 @@ class OverlayButtonFab(
                 val value = it.animatedValue as Int
                 if (allowMove){
                     params?.x = value
-                    context.windowManager.updateViewLayout(binding.root, params)
+                    runCatching {
+                        if (binding.root.isAttachedToWindow){
+                            context.windowManager.updateViewLayout(binding.root, params)
+                        }
+                    }
                     if (params?.x == realWidth - padding.toInt()){
                         handle.removeCallbacks(runnable)
                         handle.postDelayed(runnable, 2000)
@@ -285,7 +309,11 @@ class OverlayButtonFab(
                 val value = it.animatedValue as Int
                 if(allowMove){
                     params?.x = value
-                    context.windowManager.updateViewLayout(binding.root, params)
+                    runCatching {
+                        if (binding.root.isAttachedToWindow){
+                            context.windowManager.updateViewLayout(binding.root, params)
+                        }
+                    }
                     if (params?.x == padding.toInt()){
                         handle.removeCallbacks(runnable)
                         handle.postDelayed(runnable, 2000)
@@ -299,7 +327,7 @@ class OverlayButtonFab(
     }
 
     companion object{
-        const val DURATION_ANIM = 300L
+        const val DURATION_ANIM = 220L
     }
 
     interface IOnEventStatusFabListener{

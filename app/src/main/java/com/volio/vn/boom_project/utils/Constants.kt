@@ -8,9 +8,18 @@ object Constants {
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
     const val ACTION_START_RECORDING = "action_start_recording"
+    const val ACTION_TAKE_SCREENSHOT = "action_take_screenshot"
     const val ACTION_STOP_RECORDING = "action_stop_recording"
     const val ACTION_FROM_BROADCAST = "action_from_broadcast"
     const val ACTION_STATE_RECORD = "action_state_record"
+
+    // Action broadcast
+    const val ACTION_STOP = "action_stop"
+    const val ACTION_EXIT = "action_exit"
+    const val ACTION_PAUSE = "action_pause"
+    const val ACTION_RESUME = "action_resume"
+    const val ACTION_TO_HOME = "action_to_home"
+    const val ACTION_TO_SETTING = "action_to_setting"
 
     // Register actions
     const val EXTRA_TO_REGISTER_PERMISSION = "extra_to_register_permission"

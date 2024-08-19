@@ -1,19 +1,92 @@
 package com.volio.vn.boom_project.engine.activities
 
+import android.app.Activity
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.volio.vn.boom_project.extension.mimeType
+import com.volio.vn.boom_project.ui.dialog.ResultCaptureDialog
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.FileUtils
+import kotlin.system.exitProcess
 
 class CapturedScreenActivity: AppCompatActivity() {
 
+    private var resultCaptureDialog: ResultCaptureDialog? = null
+    private var path: String? = ""
+
+    private val launchDelete = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){
+        if (it.resultCode == Activity.RESULT_OK){
+            Handler(Looper.getMainLooper()).postDelayed({
+                resultCaptureDialog?.dismissDialog()
+                finish()
+            }, 100)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
         getDataResult()
     }
 
     private fun getDataResult() {
         intent.extras?.let {
-            val data = it.getString(Constants.EXTRA_PATH_TO_RESULT)
+            path = it.getString(Constants.EXTRA_PATH_TO_RESULT)
+            path?.let {
+                resultCaptureDialog?.apply {
+                    setPath(path!!)
+                    onEventResultCapturedListener = onEventCapturedListener
+                    showDialog()
+                }
+            }
+        }
+    }
+
+    private val onEventCapturedListener = object : ResultCaptureDialog.IOnResultCapturedListener{
+        override fun onMoveToDetail() {
+
+            finish()
+        }
+
+        override fun onShare() {
+            path?.let {
+                if (FileUtils.isImage(it.mimeType())){
+                    FileUtils.shareImage(this@CapturedScreenActivity, it)
+                }else{
+                    FileUtils.shareVideo(this@CapturedScreenActivity, it)
+                }
+            }
+        }
+
+        override fun onDelete() {
+            path?.let {
+                FileUtils.deleteFile(this@CapturedScreenActivity, it, launchDelete, onSuccess = {
+                    resultCaptureDialog?.dismissDialog()
+                    finish()
+                }, onFailed = {})
+            }
+        }
+
+        override fun onMoveToCut() {
+
+            finish()
+        }
+
+        override fun onMoveToEdit() {
+
+            finish()
+        }
+
+        override fun onMoveToHome() {
+
+            finish()
+        }
+
+        override fun onClose() {
+            finish()
         }
     }
 

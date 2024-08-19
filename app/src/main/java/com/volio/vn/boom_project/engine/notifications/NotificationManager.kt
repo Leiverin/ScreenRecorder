@@ -55,26 +55,44 @@ class NotificationManager @Inject constructor(
         stateRecord: StateRecord?
     ): Notification {
 
+        val recordIntent = PendingIntent.getService(
+            application,
+            RECORD_REQUEST,
+            Intent(application, backgroundService).apply {
+                this.action = application.packageName.plusAction(Constants.ACTION_START_RECORDING)
+            },
+            PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val screenshotIntent = PendingIntent.getService(
+            application,
+            SCREENSHOT_REQUEST,
+            Intent(application, backgroundService).apply {
+                this.action = application.packageName.plusAction(Constants.ACTION_TAKE_SCREENSHOT)
+            },
+            PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+
         // Normal notification
         val remoteViews = RemoteViews(
             application.packageName,
             R.layout.layout_notification
         ).apply {
-//            setTextViewText(R.id.notification_text, contentText)
-//            setOnClickPendingIntent(R.id.btnRecord, recordIntent)
-//            setViewVisibility(R.id.btnRecord, statusRecord == TypeStatusRecord.STOP)
-//            setViewVisibility(R.id.btnStop, statusRecord == TypeStatusRecord.START)
-//            setViewVisibility(R.id.btnResume, statusRecord == TypeStatusRecord.PAUSE)
-//            setViewVisibility(R.id.btnPause, statusRecord == TypeStatusRecord.START)
-//            setViewVisibility(R.id.btnExit, statusRecord == TypeStatusRecord.STOP)
+            setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnStop, stateRecord == StateRecord.RECORDING)
+            setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
+            setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
+            setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
             // Event
-//            setOnClickPendingIntent(R.id.btnScreenshot, screenshotIntent)
-//            onClickView(R.id.btnStop, STOP_REQUEST_NORMAL, Constants.ACTION_STOP)
-//            onClickView(R.id.btnExitNormal, EXIT_REQUEST_LAYOUT_NORMAL, Constants.ACTION_EXIT)
-//            onClickView(R.id.btnPause, PAUSE_REQUEST_NORMAL, Constants.ACTION_PAUSE)
-//            onClickView(R.id.btnResume, RESUME_REQUEST_NORMAL, Constants.ACTION_RESUME)
-//            onClickView(R.id.btnHome, GO_HOME_REQUEST_NORMAL, Constants.ACTION_TO_HOME)
-//            onClickView(R.id.btnSetting, GO_SETTING_REQUEST_NORMAL, Constants.ACTION_TO_SETTING)
+            setOnClickPendingIntent(R.id.btnRecord, recordIntent)
+            setOnClickPendingIntent(R.id.btnScreenshot, screenshotIntent)
+            onClickView(R.id.btnStop, STOP_REQUEST_NORMAL, Constants.ACTION_STOP)
+            onClickView(R.id.btnExitNormal, EXIT_REQUEST_LAYOUT_NORMAL, Constants.ACTION_EXIT)
+            onClickView(R.id.btnPause, PAUSE_REQUEST_NORMAL, Constants.ACTION_PAUSE)
+            onClickView(R.id.btnResume, RESUME_REQUEST_NORMAL, Constants.ACTION_RESUME)
+            onClickView(R.id.btnHome, GO_HOME_REQUEST_NORMAL, Constants.ACTION_TO_HOME)
+            onClickView(R.id.btnSetting, GO_SETTING_REQUEST_NORMAL, Constants.ACTION_TO_SETTING)
         }
 
         // Expand notification
@@ -84,11 +102,11 @@ class NotificationManager @Inject constructor(
         ).apply {
 //            setTextViewText(R.id.notification_text, contentText)
 //            setOnClickPendingIntent(R.id.btnRecord, recordIntent)
-//            setViewVisibility(R.id.btnRecord, statusRecord == TypeStatusRecord.STOP)
-//            setViewVisibility(R.id.btnStop, statusRecord == TypeStatusRecord.START)
-//            setViewVisibility(R.id.btnResume, statusRecord == TypeStatusRecord.PAUSE)
-//            setViewVisibility(R.id.btnPause, statusRecord == TypeStatusRecord.START)
-//            setViewVisibility(R.id.btnExit, statusRecord == TypeStatusRecord.STOP)
+//            setViewVisibility(R.id.btnRecord, stateRecord == TypestateRecord.STOP)
+//            setViewVisibility(R.id.btnStop, stateRecord == TypestateRecord.START)
+//            setViewVisibility(R.id.btnResume, stateRecord == TypestateRecord.PAUSE)
+//            setViewVisibility(R.id.btnPause, stateRecord == TypestateRecord.START)
+//            setViewVisibility(R.id.btnExit, stateRecord == TypestateRecord.STOP)
 //            setOnClickPendingIntent(R.id.btnScreenshot, screenshotIntent)
 //            onClickView(R.id.btnStop, STOP_REQUEST, Constants.ACTION_STOP)
 //            onClickView(R.id.btnExit, EXIT_REQUEST, Constants.ACTION_EXIT)
@@ -134,6 +152,14 @@ class NotificationManager @Inject constructor(
     companion object{
         const val CHANNEL_ID = "ScreenRecorderChannel"
         private const val MAIN_ACTIVITY_REQUEST = 20
+        private const val RECORD_REQUEST = 100
+        private const val SCREENSHOT_REQUEST = 200
+        private const val GO_HOME_REQUEST_NORMAL = 101
+        private const val GO_SETTING_REQUEST_NORMAL = 102
+        private const val EXIT_REQUEST_LAYOUT_NORMAL = 103
+        private const val STOP_REQUEST_NORMAL = 104
+        private const val PAUSE_REQUEST_NORMAL = 105
+        private const val RESUME_REQUEST_NORMAL = 106
     }
 
 }

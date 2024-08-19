@@ -185,6 +185,7 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
+            Log.d("TAGGGGGG", "onStop: Stop projection")
             releaseEncoders(application.isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
@@ -210,6 +211,7 @@ class RecordManager @Inject constructor(
     }
 
     private fun releaseEncoders(isExit: Boolean = false) {
+        Log.d("TAGGGGGG", "releaseEncoders: Release")
         stateRecordCurrent.value = StateRecord.STOPPED
         if (mediaMuxer != null) {
             if (muxerStarted) {
@@ -241,7 +243,7 @@ class RecordManager @Inject constructor(
             handler.postDelayed({
                 val image = reader.acquireLatestImage()
                 if (image == null) {
-                    onFail(Constants.TYPE_ERROR_PROJECTION)
+                    onFail.invoke(Constants.TYPE_ERROR_PROJECTION)
                 }
                 image?.let {
                     // Process the screenshot
@@ -267,6 +269,7 @@ class RecordManager @Inject constructor(
             try {
                 // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
                 releaseEncoders(application.isUpsideDownCake())
+                Log.d("TAGGGGGG", "onStop: Stop by user")
                 application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()

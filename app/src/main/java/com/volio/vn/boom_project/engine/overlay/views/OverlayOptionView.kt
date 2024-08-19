@@ -17,16 +17,14 @@ import android.view.animation.LinearInterpolator
 import androidx.core.animation.doOnEnd
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
-import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.databinding.LayoutOverlayOptionBinding
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
-import com.volio.vn.boom_project.extension.visibleTranslateAlpha
 import com.volio.vn.boom_project.extension.windowManager
-import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.common.utils.getScreenHeight
+import com.volio.vn.common.utils.getScreenWidth
 import com.volio.vn.common.utils.setPreventDoubleClick
 import kotlin.math.cos
 import kotlin.math.max

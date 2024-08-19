@@ -108,6 +108,9 @@ class RecordService : LifecycleService(){
                 this.packageName.plusAction(Constants.ACTION_START_RECORDING) -> {
                     startRecording()
                 }
+                this.packageName.plusAction(Constants.ACTION_TAKE_SCREENSHOT) -> {
+                    takeScreenshot()
+                }
                 this.packageName.plusAction(Constants.ACTION_STOP_RECORDING) -> {
                     stopRecording()
                 }
@@ -121,6 +124,10 @@ class RecordService : LifecycleService(){
         }else{
             overlayManager.statusFab(false)
         }
+    }
+
+    private fun takeScreenshot(){
+
     }
 
     private fun startRecording() {

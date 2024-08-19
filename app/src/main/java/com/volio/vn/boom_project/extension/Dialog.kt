@@ -12,29 +12,8 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.DialogResultCapturedBinding
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.common.utils.setPreventDoubleClick
 
-fun Dialog.showResultDialog(path: String){
-    val binding = DialogResultCapturedBinding.inflate(layoutInflater)
-    setContentView(binding.root)
-    binding.imgResult.loadImage(url = path)
-//    if (FileUtils)
-    window?.setWindowAnimations(R.style.dialog_animation_fade)
-    runCatching {
-        window?.apply {
-            setLayout(
-                WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT
-            )
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            attributes.apply {
-                gravity = Gravity.CENTER
-            }
-            setCancelable(false)
-            setCanceledOnTouchOutside(false)
-            showDialog()
-        }
-    }
-}
 
 fun Dialog?.dismissDialog(){
     runCatching {
