@@ -20,4 +20,7 @@ object Constants {
     const val REGISTER_CAPTURE_INTENT = "register_capture_intent"
 
     const val TYPE_ERROR_PROJECTION = 0
+
+    // Extra
+    const val EXTRA_PATH_TO_RESULT = "extra_path_to_result"
 }

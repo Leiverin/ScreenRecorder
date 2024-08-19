@@ -11,10 +11,13 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
+import androidx.core.animation.doOnEnd
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.getScreenWidth
 import com.volio.vn.boom_project.databinding.LayoutOverlayExitFabBinding
+import com.volio.vn.boom_project.extension.beGone
+import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.common.utils.getScreenHeight
@@ -51,14 +54,28 @@ class OverlayExitFab(
 
         // Configure the position of the floating button's first appearance
         params?.gravity = Gravity.START or Gravity.TOP
+        params?.x = (size.width - binding.btnExit.width) / 2
+        params?.y = size.height - binding.btnExit.height
     }
 
-    fun show(){
+    fun show(withAnim: Boolean){
+        if (withAnim){
+            runCatching {
+                binding.root.beVisible()
+                val yDst = size.height - size.height / 2.5f
+                handleMove(yDst)
+            }.onFailure {
+                it.printStackTrace()
+            }
+        }else{
+            show()
+        }
+    }
+
+    private fun show(){
         runCatching {
             if (binding.root.windowToken == null){
-                val yDst = size.height - size.height / 2.5f
-                Log.d("TAGGGGGG", "show: ${yDst}")
-                handleMove(yDst, true)
+                binding.root.beGone()
                 context.windowManager.addView(binding.root, params)
             }
         }.onFailure {
@@ -66,11 +83,21 @@ class OverlayExitFab(
         }
     }
 
-    fun hide(){
+    fun hide(withAnim: Boolean){
+        if (withAnim){
+            runCatching {
+                val yDst = size.height - binding.btnExit.height
+                handleMove(yDst.toFloat(), true)
+            }.onFailure {
+                it.printStackTrace()
+            }
+        }else{
+            hide()
+        }
+    }
+    private fun hide(){
         runCatching {
             if (binding.root.windowToken != null){
-                val yDst = size.height - binding.btnExit.height
-                handleMove(yDst.toFloat())
                 context.windowManager.removeView(binding.root)
             }
         }.onFailure {
@@ -78,16 +105,21 @@ class OverlayExitFab(
         }
     }
 
-    private fun handleMove(yDst: Float, isRemoveAllUpdate: Boolean = false){
-        if (isRemoveAllUpdate){
-            anim.removeAllUpdateListeners()
-        }
+    private fun handleMove(yDst: Float, isRemove: Boolean = false){
+        anim.removeAllUpdateListeners()
+        anim.cancel()
         val yCurrent = params?.y?.toFloat()
         anim.addUpdateListener {
             val value = it.animatedValue as Float
             yCurrent?.let {
                 val yPos = yCurrent + (yDst - yCurrent) * value
                 params?.y = yPos.toInt()
+                context.windowManager.updateViewLayout(binding.root, params)
+                if (params?.y?.toFloat() == yDst){
+                    if (isRemove){
+                        binding.root.beGone()
+                    }
+                }
             }
         }
         anim.duration = 200

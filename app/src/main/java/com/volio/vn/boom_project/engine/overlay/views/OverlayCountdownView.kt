@@ -12,6 +12,7 @@ import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutCountdownBinding
 import com.volio.vn.boom_project.extension.windowManager
+import com.volio.vn.common.utils.setPreventDoubleClick
 
 class OverlayCountdownView(
     private val context: Context
@@ -21,6 +22,8 @@ class OverlayCountdownView(
         DataBindingUtil.inflate(LayoutInflater.from(context), R.layout.layout_countdown, null, true)
     private var params: WindowManager.LayoutParams? = null
 
+    var onStartImmediately: () -> Unit = {}
+
     init {
         initDataView()
         getParams()
@@ -29,6 +32,9 @@ class OverlayCountdownView(
     private fun initDataView() {
         binding.tvCountdown.setStrokeWidth(context.resources.getDimension(R.dimen._16sdp))
         binding.tvCountdown.setOutlineColor(Color.WHITE)
+        binding.btnStartNow.setPreventDoubleClick {
+            onStartImmediately.invoke()
+        }
     }
 
     private fun getParams() {

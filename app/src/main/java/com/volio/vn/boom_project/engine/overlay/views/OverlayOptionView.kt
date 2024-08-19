@@ -66,21 +66,27 @@ class OverlayOptionView(
         }
         binding.btnHome.setPreventDoubleClick {
             onEventOptionsListener?.onHome()
+            hide(true)
         }
         binding.btnSetting.setPreventDoubleClick {
             onEventOptionsListener?.onSetting()
+            hide(true)
         }
         binding.btnScreenShot.setPreventDoubleClick {
             onEventOptionsListener?.onScreenShot()
+            hide(true)
         }
         binding.btnRecord.setPreventDoubleClick {
             onEventOptionsListener?.onStartRecording()
+            hide(true)
         }
         binding.btnPause.setPreventDoubleClick {
             onEventOptionsListener?.onPause()
+            hide(true)
         }
         binding.btnStop.setPreventDoubleClick {
             onEventOptionsListener?.onStop()
+            hide(true)
         }
     }
 
@@ -162,6 +168,7 @@ class OverlayOptionView(
             val startAngle = -Math.PI / 2
             for (i in 0 until numViewDisplay) {
                 val angleCurrent = if (i == 0){ startAngle }else{
+                    // Xử lý khi fab đang ở bên trái hay bên phải của màn hình khi chưa quay
                     if (x < size.width / 2) startAngle + (Math.PI / (numViewDisplay - 1)) * i else startAngle - (Math.PI / (numViewDisplay - 1)) * i
                 }
                 val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
@@ -170,10 +177,13 @@ class OverlayOptionView(
             }
         }else{
             // Handle display options when recording
-            val startAngle = -Math.PI / 4
+            val startAngle = if (x < size.width / 2) - Math.PI / 4 else - 3 * Math.PI / 4
             for (i in 0 until numViewDisplay) {
-                val angleCurrent = if (i == 0){ startAngle }else{
-                    if (x < size.width / 2) startAngle + (Math.PI / 2 / (numViewDisplay - 1)) * i else startAngle - (Math.PI / (numViewDisplay - 1)) * i
+                // Xử lý khi fab đang ở bên trái hay bên phải của màn hình khi đang quay
+                val angleCurrent = if (i == 0){
+                    startAngle
+                }else{
+                    if (x < size.width / 2) startAngle + (Math.PI / 2 / (numViewDisplay - 1)) * i else startAngle - (Math.PI / 2 / (numViewDisplay - 1)) * i
                 }
                 val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
                 val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()

@@ -3,12 +3,15 @@ package com.volio.vn.boom_project.engine.services
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import android.util.SparseIntArray
 import android.view.Surface
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
+import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.engine.overlay.OverlayManager
@@ -20,10 +23,13 @@ import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.extension.hasStoragePermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.extension.startActivity
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -45,6 +51,7 @@ class RecordService : LifecycleService(){
         if (!isUpsideDownCake()){
             updateForeground(recordController.stateRecord().value!!)
         }
+        overlayManager.onCreate()
         updateStatusFab()
         initEventOverlay()
     }
@@ -70,11 +77,11 @@ class RecordService : LifecycleService(){
             }
 
             override fun onStopRecording() {
-
+                stopRecording()
             }
 
             override fun onStartRecording() {
-
+                startRecording()
             }
 
             override fun onMoveToSettings() {
@@ -83,6 +90,10 @@ class RecordService : LifecycleService(){
 
             override fun onMoveToHome() {
 
+            }
+
+            override fun onStartImmediately() {
+                startImmediately()
             }
         }
     }
@@ -139,15 +150,35 @@ class RecordService : LifecycleService(){
         }
         if (recordController.onStart(StateAction.RECORD) == true){
             overlayManager.countDown {
-                recordController.startWithCountdown()
-                updateForeground(StateRecord.RECORDING)
+                startImmediately()
             }
         }
     }
 
+    private fun startImmediately(){
+        recordController.startWithCountdown()
+        updateForeground(StateRecord.RECORDING)
+    }
+
     private fun stopRecording() {
         recordController.onStop()
+        recordController.getPath()?.let {
+            if (File(it).exists()){
+                moveToCapturedScreen(it)
+            }else{
+                application.toast(resources.getString(R.string.file_not_found))
+            }
+        }
         overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+    }
+
+    private fun moveToCapturedScreen(path: String) {
+        application.startActivity<CapturedScreenActivity>(
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            extras = Bundle().apply {
+                putString(Constants.EXTRA_PATH_TO_RESULT, path)
+            }
+        )
     }
 
     private fun updateForeground(stateRecord: StateRecord) {

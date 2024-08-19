@@ -9,6 +9,8 @@ import android.hardware.display.DisplayManager
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.view.WindowManager
 import android.widget.Toast
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +45,14 @@ val Context.displayManager: DisplayManager
 
 val Context.windowManager: WindowManager
     get() = this.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
+val Context.vibratorManager: VibratorManager?
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        this.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+    }else{ null }
+
+val Context.vibrator: Vibrator
+    get() = this.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
 val storagePermission: Array<String>
     get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){

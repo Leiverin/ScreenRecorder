@@ -61,6 +61,13 @@ class OverlayButtonFab(
     private var initialTouchY = 0f
     private var realWidth = 0
 
+    // Pos to close fab
+    private var xPosBtnDelete = (size.width - binding.btnFab.width) / 2
+    private val yPosBtnDelete = size.height - size.height / 2.5f
+    private var rangeXToClose = Pair(xPosBtnDelete - binding.btnFab.width / 2, xPosBtnDelete + binding.btnFab.width + binding.btnFab.width / 2)
+    private var rangeYToClose = Pair(yPosBtnDelete, yPosBtnDelete + 9 * binding.btnFab.height / 4)
+    private var makeVibrate = false
+
     private val runnableMove = Runnable {
         // Call back để ẩn view control
         onEventStatusFabListener?.onFabCollapse()
@@ -103,6 +110,9 @@ class OverlayButtonFab(
         binding.btnFab.onGlobalLayoutListener {
             realWidth = size.width - binding.btnFab.width
             params?.x = padding.toInt()
+            xPosBtnDelete = (size.width - binding.btnFab.width) / 2
+            rangeXToClose = Pair(xPosBtnDelete - binding.btnFab.width / 2, xPosBtnDelete + binding.btnFab.width + binding.btnFab.width / 2)
+            rangeYToClose = Pair(yPosBtnDelete, yPosBtnDelete + 9 * binding.btnFab.height / 4)
             handle.removeCallbacks(runnable)
             handle.postDelayed(runnable, 2000)
             context.windowManager.updateViewLayout(binding.root, params)
@@ -176,44 +186,73 @@ class OverlayButtonFab(
     // Handle action of floating button
     @SuppressLint("ClickableViewAccessibility")
     private fun initAction() {
-        binding.btnFab.setOnTouchListener { v, event ->
+
+        binding.btnFab.setOnTouchListener { _, event ->
             val dx = event.rawX
             val dy = event.rawY
             when(event.action){
                 MotionEvent.ACTION_DOWN -> {
-                    initialX = params?.x?.toFloat() ?: dx
-                    initialY = params?.y?.toFloat() ?: dy
-                    initialTouchX = dx
-                    initialTouchY = dy
-                    animFade?.removeAllUpdateListeners()
-                    anim?.pause()
-                    anim?.removeAllUpdateListeners()
-                    anim?.removeAllListeners()
-                    handle.removeCallbacks(runnable)
-                    setValueFab(1f)
-                    onEventStatusFabListener?.onFocusChanged(true)
-                    binding.btnFab.x = 0f
+                    actionDown(dx, dy)
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    val pointX = initialX + (dx - initialTouchX)
-                    params?.x = if (pointX > realWidth) realWidth else pointX.toInt()
-                    params?.y = initialY.toInt() + (dy - initialTouchY).toInt()
-                    onEventStatusFabListener?.onPosFabChanged(params?.x ?: 0, params?.y ?: 0)
-                    context.windowManager.updateViewLayout(binding.root, params)
+                    actionMove(dx, dy)
                 }
                 MotionEvent.ACTION_UP -> {
-                    realWidth = size.width - binding.btnFab.width
-                    params?.let {
-                        handleMove()
-                    }
-                    onEventStatusFabListener?.onFocusChanged(false)
-                    if (event.eventTime - event.downTime < 120){
-                        onEventStatusFabListener?.onClickFab(binding.btnFab, params?.x ?: 0, params?.y ?: (size.height / 2))
-                    }
+                    actionUp(event)
                 }
             }
             true
         }
+    }
+
+    private fun actionUp(event: MotionEvent) {
+        realWidth = size.width - binding.btnFab.width
+        params?.let {
+            if (event.rawX.toInt() in rangeXToClose.first..rangeXToClose.second && event.rawY in rangeYToClose.first..rangeYToClose.second){
+                hide()
+            }else{
+                handleMove()
+            }
+            onEventStatusFabListener?.onFocusChanged(false)
+            if (event.eventTime - event.downTime < 120){
+                onEventStatusFabListener?.onClickFab(binding.btnFab, params?.x ?: 0, params?.y ?: (size.height / 2))
+            }
+        }
+    }
+
+    private fun actionDown(dx: Float, dy: Float) {
+        initialX = params?.x?.toFloat() ?: dx
+        initialY = params?.y?.toFloat() ?: dy
+        initialTouchX = dx
+        initialTouchY = dy
+        animFade?.removeAllUpdateListeners()
+        anim?.pause()
+        anim?.removeAllUpdateListeners()
+        anim?.removeAllListeners()
+        handle.removeCallbacks(runnable)
+        setValueFab(1f)
+        onEventStatusFabListener?.onFocusChanged(true)
+        binding.btnFab.x = 0f
+    }
+
+    private fun actionMove(dx: Float, dy: Float) {
+        val pointX = initialX + (dx - initialTouchX)
+        params?.let {
+            if (dx.toInt() in rangeXToClose.first..rangeXToClose.second && dy in rangeYToClose.first..rangeYToClose.second){
+                it.x = rangeXToClose.first + binding.btnFab.width / 2
+                it.y = rangeYToClose.first.toInt() + binding.btnFab.height / 4
+                if (!makeVibrate){
+                    makeVibrate = true
+                    onEventStatusFabListener?.onMakeVibrate()
+                }
+            }else{
+                makeVibrate = false
+                it.x = if (pointX > realWidth) realWidth else pointX.toInt()
+                it.y = initialY.toInt() + (dy - initialTouchY).toInt()
+            }
+        }
+        onEventStatusFabListener?.onPosFabChanged(params?.x ?: 0, params?.y ?: 0)
+        context.windowManager.updateViewLayout(binding.root, params)
     }
 
     private fun setValueFab(value: Float){
@@ -268,6 +307,7 @@ class OverlayButtonFab(
         fun onPosFabChanged(x: Int, y: Int)
         fun onFabCollapse()
         fun onFocusChanged(isFocus: Boolean)
+        fun onMakeVibrate()
     }
 
 }
