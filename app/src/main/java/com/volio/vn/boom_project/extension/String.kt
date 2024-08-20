@@ -8,3 +8,11 @@ fun String.appendMp4(): String{
     return if (this.contains(".mp4")) this
     else this.plus(".mp4")
 }
+
+fun String.mimeType(): String {
+    val texts = this.split(".")
+    if (texts.isNotEmpty()){
+        return texts[texts.size - 1]
+    }
+    return ""
+}

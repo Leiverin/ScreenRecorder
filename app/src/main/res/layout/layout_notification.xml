@@ -7,7 +7,242 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_34sdp">
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/btnRecord"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_record"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/record"
+                android:src="@drawable/ic_record_notifcation"/>
+            <TextView
+                android:id="@+id/tvRecord"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_2sdp"
+                android:singleLine="true"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/record" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnScreenshot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_shot"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/screenshot"
+                android:src="@drawable/ic_screenshot_notification" />
+
+            <TextView
+                android:id="@+id/tvScreenshot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_2B3A4C"
+                android:singleLine="true"
+                android:paddingVertical="@dimen/_2sdp"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/screenshot" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnPause"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/actionPause"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/pause"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_pause_notification" />
+
+            <TextView
+                android:id="@+id/tvPause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_2B3A4C"
+                android:singleLine="true"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textSize="@dimen/_8ssp"
+                style="@style/text_style_10_bold"
+                android:text="@string/pause" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnResume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/actionResume"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/resume"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_resume_notification" />
+
+            <TextView
+                android:id="@+id/tvResume"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_2B3A4C"
+                android:singleLine="true"
+                android:paddingVertical="@dimen/_2sdp"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/resume" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_stop"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/stop"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_stop_notification" />
+
+            <TextView
+                android:id="@+id/tvStop"
+                android:layout_width="wrap_content"
+                android:singleLine="true"
+                android:paddingVertical="@dimen/_2sdp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_2B3A4C"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/stop" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_home"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/home"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_home_notification" />
+
+            <TextView
+                android:id="@+id/tvHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textColor="@color/color_2B3A4C"
+                android:singleLine="true"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/home" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnSetting"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_setting"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/settings"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_settings_notification" />
+            <TextView
+                android:id="@+id/tvSetting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_2sdp"
+                android:singleLine="true"
+                style="@style/text_style_10_bold"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/settings" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnExitNormal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/action_exit"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/exit"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_exit_notification" />
+            <TextView
+                android:id="@+id/tvExit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_2sdp"
+                android:singleLine="true"
+                android:textColor="@color/color_2B3A4C"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/exit" />
+        </LinearLayout>
 
 
     </LinearLayout>

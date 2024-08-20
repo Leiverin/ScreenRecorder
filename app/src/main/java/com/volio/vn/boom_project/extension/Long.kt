@@ -12,7 +12,8 @@ fun Long?.toTimeString(): String {
     return String.format("%02d:%02d:%02d",hours, minutes, seconds)
 }
 
-fun Long.getFormattedDuration(forceShowHours: Boolean = false): String {
+fun Long?.getFormattedDuration(forceShowHours: Boolean = false): String {
+    if (this == null) return "null"
     val sb = StringBuilder(8)
     val hours = this / 3600
     val minutes = this % 3600 / 60
@@ -21,7 +22,7 @@ fun Long.getFormattedDuration(forceShowHours: Boolean = false): String {
     if (this >= 3600) {
         sb.append(String.format(Locale.getDefault(), "%02d", hours)).append(":")
     } else if (forceShowHours) {
-        sb.append("0:")
+        sb.append("00:")
     }
 
     sb.append(String.format(Locale.getDefault(), "%02d", minutes))

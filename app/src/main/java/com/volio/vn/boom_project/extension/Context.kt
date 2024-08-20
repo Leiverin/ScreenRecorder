@@ -2,6 +2,7 @@ package com.volio.vn.boom_project.extension
 
 import android.Manifest
 import android.app.Activity
+import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -10,6 +11,8 @@ import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.app.ShareCompat
@@ -47,6 +50,17 @@ val Context.displayManager: DisplayManager
 
 val Context.windowManager: WindowManager
     get() = this.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
+val Context.notificationManager: NotificationManager
+    get() = this.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+val Context.vibratorManager: VibratorManager?
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        this.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+    }else{ null }
+
+val Context.vibrator: Vibrator
+    get() = this.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
 val storagePermission: Array<String>
     get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

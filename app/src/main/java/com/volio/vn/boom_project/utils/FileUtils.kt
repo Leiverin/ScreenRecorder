@@ -4,11 +4,14 @@ package com.volio.vn.boom_project.utils
 
 import android.content.ContentUris
 import android.content.Context
+import android.content.Intent
 import android.database.MergeCursor
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import androidx.core.net.toUri
+import com.volio.vn.boom_project.extension.toast
 import android.os.StatFs
 import android.provider.MediaStore
 import androidx.activity.result.ActivityResultLauncher
@@ -48,6 +51,77 @@ object FileUtils {
             context, arrayOf(filePath),
             null, null
         )
+    }
+
+    fun isImage(mimeType: String): Boolean {
+        val list: MutableList<String> = mutableListOf()
+        list.add("jpg")
+        list.add("jpeg")
+        list.add("gif")
+        list.add("png")
+        list.add("svg")
+        list.add("webp")
+        list.add("pds")
+        list.add("ai")
+        list.find { it.equals(mimeType, ignoreCase = true) }?.let {
+            return true
+        }
+        return false
+    }
+
+    fun deleteFile(context: Context?, filePath: String, launchIntent: ActivityResultLauncher<IntentSenderRequest>, onSuccess: () -> Unit, onFailed: () -> Unit){
+        context?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                MediaScannerConnection.scanFile(
+                    it,
+                    arrayOf(filePath),
+                    null
+                ) { _: String, uri: Uri ->
+                    val pendingIntent =
+                        MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
+                    val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+                    launchIntent.launch(intentSenderRequest)
+                }
+            } else {
+                val file = File(filePath)
+                if (file.exists()) {
+                    if (file.delete()) {
+                        exportFileToGallery(context, filePath)
+                        it.toast(context.resources.getString(R.string.delete_successfully))
+                        onSuccess()
+                    } else {
+                        it.toast(context.resources.getString(R.string.failed_to_delete))
+                        onFailed.invoke()
+                    }
+                } else {
+                    it.toast(context.resources.getString(R.string.file_not_found))
+                    onFailed.invoke()
+                }
+            }
+        }
+    }
+
+    fun shareVideo(context: Context?, path: String){
+        context?.let {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "video/*"
+                putExtra(Intent.EXTRA_STREAM, path.toUri())
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val chooser = Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+            context.startActivity(chooser)
+        }
+    }
+    fun shareImage(context: Context?, path: String){
+        context?.let {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "image/*"
+                putExtra(Intent.EXTRA_STREAM, path.toUri())
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val chooser = Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+            context.startActivity(chooser)
+        }
     }
 
     private val projectionPhoto = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) arrayOf(
@@ -359,7 +433,7 @@ object FileUtils {
         }
     }
 
-    fun isImage(typeMedia: String): Int {
+    fun isImageValue(typeMedia: String): Int {
         val list: MutableList<String> = mutableListOf()
         list.add("jpg")
         list.add("jpeg")
@@ -380,42 +454,42 @@ object FileUtils {
         val cr = context.contentResolver
         return cr.getType(uri)?.substringBefore("/")
     }
-
-    fun deleteFile(
-        context: Context?,
-        filePath: String,
-        launchIntent: ActivityResultLauncher<IntentSenderRequest>,
-        onSuccess: () -> Unit,
-        onFailed: () -> Unit
-    ) {
-        context?.let {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                MediaScannerConnection.scanFile(
-                    it,
-                    arrayOf(filePath),
-                    null
-                ) { _: String, uri: Uri ->
-                    val pendingIntent =
-                        MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
-                    val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
-                    launchIntent.launch(intentSenderRequest)
-                }
-            } else {
-                val file = File(filePath)
-                if (file.exists()) {
-                    if (file.delete()) {
-                        exportFileToGallery(context, filePath)
-                        onSuccess()
-                        it.toast(context.resources.getString(R.string.delete_successfully))
-                    } else {
-                        it.toast(context.resources.getString(R.string.failed_to_delete))
-                    }
-                } else {
-                    it.toast(context.resources.getString(R.string.file_not_found))
-                }
-            }
-        }
-    }
+//
+//    fun deleteFile(
+//        context: Context?,
+//        filePath: String,
+//        launchIntent: ActivityResultLauncher<IntentSenderRequest>,
+//        onSuccess: () -> Unit,
+//        onFailed: () -> Unit
+//    ) {
+//        context?.let {
+//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//                MediaScannerConnection.scanFile(
+//                    it,
+//                    arrayOf(filePath),
+//                    null
+//                ) { _: String, uri: Uri ->
+//                    val pendingIntent =
+//                        MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
+//                    val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+//                    launchIntent.launch(intentSenderRequest)
+//                }
+//            } else {
+//                val file = File(filePath)
+//                if (file.exists()) {
+//                    if (file.delete()) {
+//                        exportFileToGallery(context, filePath)
+//                        onSuccess()
+//                        it.toast(context.resources.getString(R.string.delete_successfully))
+//                    } else {
+//                        it.toast(context.resources.getString(R.string.failed_to_delete))
+//                    }
+//                } else {
+//                    it.toast(context.resources.getString(R.string.file_not_found))
+//                }
+//            }
+//        }
+//    }
 
     fun getStorateValue(): String {
         return "${getUsedStorage()}/\n${getTotalStorage()}"

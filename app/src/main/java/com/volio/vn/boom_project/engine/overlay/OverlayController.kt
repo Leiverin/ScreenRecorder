@@ -4,6 +4,8 @@ import com.volio.vn.boom_project.engine.record.StateRecord
 
 interface OverlayController {
 
+    fun onCreate()
+
     fun countDown(finished: () -> Unit)
 
     fun willCountDown(): Boolean

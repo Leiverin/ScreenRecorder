@@ -12,4 +12,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
     }
+
+    companion object{
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+    }
+
 }

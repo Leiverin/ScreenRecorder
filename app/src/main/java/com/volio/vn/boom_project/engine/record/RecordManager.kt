@@ -34,6 +34,7 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.io.File
+import java.lang.Thread.State
 import java.nio.ByteBuffer
 import javax.inject.Inject
 
@@ -41,9 +42,9 @@ import javax.inject.Inject
 class RecordManager @Inject constructor(
     val application: Application
 ): RecordController {
-    private val codecThread = HandlerThread("CodecThread")
-
+    private var codecThread: HandlerThread? = null
     val handler = Handler(Looper.getMainLooper())
+
     private var codecHandler: Handler? = null
     internal var outputFile: File? = null
     var videoEncoder = VideoEncoder(application)
@@ -74,8 +75,9 @@ class RecordManager @Inject constructor(
     override fun onPreparing() {
         audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
         videoEncoder.onCodecCallback = videoEncoderCallback
-        codecThread.start()
-        codecHandler = Handler(codecThread.looper)
+        codecThread = HandlerThread("RecordManager")
+        codecThread?.start()
+        codecHandler = Handler(codecThread?.looper!!)
         if (application.hasRecordPermission()){
             audioCaptureEncoder.prepare(projection, codecHandler!!)
         }
@@ -93,7 +95,7 @@ class RecordManager @Inject constructor(
             if (audioCaptureEncoder.trackIndex < 0) {
                 audioCaptureEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
             }
-            if (!muxerStarted && makeSureAudioCapturePrepared() && makeSureAudioMicPrepared() && videoEncoder.trackIndex >= 0){
+            if (!muxerStarted && makeSureAudioCapturePrepared() && videoEncoder.trackIndex >= 0){
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
                 mediaMuxer?.start()
                 muxerStarted = true
@@ -107,9 +109,9 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 runCatching {
                     mediaMuxer?.writeSampleData(audioCaptureEncoder.trackIndex, outputBuffer, bufferInfo)
+                    Log.d("asasas", "Write ${bufferInfo.size} bytes to audio track")
                 }
             }
-            Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to track ${audioCaptureEncoder.trackIndex}")
         }
     }
 
@@ -121,7 +123,7 @@ class RecordManager @Inject constructor(
             if (videoEncoder.trackIndex < 0) {
                 videoEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
             }
-            if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared() && makeSureAudioMicPrepared()) {
+            if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
                 mediaMuxer?.start()
                 muxerStarted = true
@@ -135,8 +137,8 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 runCatching {
                     mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+                    Log.d("asasas", "Write ${bufferInfo.size} bytes to video track")
                 }
-                Log.d("TAGGGG", "Write ${bufferInfo.size} bytes to track ${videoEncoder.trackIndex}")
             }
         }
     }
@@ -170,11 +172,11 @@ class RecordManager @Inject constructor(
     }
 
     override fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent) {
-        if (this.resultCode == null && !context.isUpsideDownCake()){
+        if (this.resultCode == null && !isUpsideDownCake()){
             this.resultCode = resultCode
             this.intent = intent
         }
-        projection = if (!context.isUpsideDownCake()){
+        projection = if (!isUpsideDownCake()){
             context.projectionManager.getMediaProjection(this.resultCode!!, this.intent!!)
         }else{
             context.projectionManager.getMediaProjection(resultCode, intent)
@@ -184,14 +186,15 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
-            releaseEncoders(application.isUpsideDownCake())
+            Log.d("TAGGGGGG", "onStop: Stop projection")
+            releaseEncoders(isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
         }
     }
 
     private fun initProjection() {
-        if (resultCode != null && intent != null && !application.isUpsideDownCake()){
+        if (resultCode != null && intent != null && !isUpsideDownCake()){
             runCatching {
                 projection = application.projectionManager.getMediaProjection(resultCode!!, intent!!).apply {
                     this.registerCallback(projectionCallback, handler)
@@ -201,14 +204,25 @@ class RecordManager @Inject constructor(
     }
 
     override fun onPause() {
-
+        if (stateRecordCurrent.value != StateRecord.RECORDING){
+            return
+        }
+        audioCaptureEncoder.onPause()
+        videoEncoder.onPause()
+        stateRecordCurrent.value = StateRecord.PAUSED
     }
 
     override fun onResume() {
-
+        if (stateRecordCurrent.value != StateRecord.PAUSED){
+            return
+        }
+        audioCaptureEncoder.onResume()
+        videoEncoder.onResume()
+        stateRecordCurrent.value = StateRecord.RECORDING
     }
 
     private fun releaseEncoders(isExit: Boolean = false) {
+        Log.d("TAGGGGGG", "releaseEncoders: Release")
         stateRecordCurrent.value = StateRecord.STOPPED
         if (mediaMuxer != null) {
             if (muxerStarted) {
@@ -227,8 +241,11 @@ class RecordManager @Inject constructor(
                 projection = null
             }
         }
-        codecThread.quitSafely()
-        codecHandler?.removeCallbacks(codecThread)
+        codecThread?.quitSafely()
+        codecThread?.let {
+            codecHandler?.removeCallbacks(it)
+            codecThread = null
+        }
     }
 
     private fun captureScreenshot(context: Context, onSuccess: (String) -> Unit, onFail: (Int) -> Unit, onReCapture: (() -> Unit)? = null) {
@@ -237,7 +254,7 @@ class RecordManager @Inject constructor(
             handler.postDelayed({
                 val image = reader.acquireLatestImage()
                 if (image == null) {
-                    onFail(Constants.TYPE_ERROR_PROJECTION)
+                    onFail.invoke(Constants.TYPE_ERROR_PROJECTION)
                 }
                 image?.let {
                     // Process the screenshot
@@ -262,7 +279,8 @@ class RecordManager @Inject constructor(
             stateRecordCurrent.value = StateRecord.STOPPED
             try {
                 // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
-                releaseEncoders(application.isUpsideDownCake())
+                releaseEncoders(isUpsideDownCake())
+                Log.d("TAGGGGGG", "onStop: Stop by user")
                 application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
@@ -275,7 +293,7 @@ class RecordManager @Inject constructor(
     override fun onExit() {
         if (stateRecordCurrent.value != StateRecord.STOPPED) {
             stateRecordCurrent.value = StateRecord.STOPPED
-            releaseEncoders(application.isUpsideDownCake())
+            releaseEncoders(isUpsideDownCake())
         }
     }
 
