@@ -2,7 +2,15 @@
 
 package com.volio.vn.boom_project.ui.media.videos.video_edit
 
+import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.transformer.Composition
+import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.ExportException
+import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.Transformer
 import androidx.navigation.fragment.navArgs
 import com.android.example.baseprojecthd.utils.exo.CurrentPositionCallback
 import com.android.example.baseprojecthd.utils.exo.ExoPlayer
@@ -12,15 +20,21 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.FileUtils.getFolderSaved
 import com.volio.vn.boom_project.utils.exo_player.VideoCutterView
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
+import java.io.IOException
 
+@UnstableApi
 @AndroidEntryPoint
-class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNavigation>() {
+class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNavigation>(),
+    Transformer.Listener {
     val viewModel: VideoEditViewModel by viewModels()
 
+    private var transformer: Transformer? = null
     private val onPositionExoChangedListener by lazy {
         object : CurrentPositionCallback {
             override fun onCurrentPositionChanged(duration: Long) {
@@ -69,6 +83,9 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         setBackPressListener(binding.ivBack) {
             navigation.popBackStack()
         }
+        binding.ivSave.setPreventDoubleClick {
+            transformVideo()
+        }
         binding.playerView.setPreventDoubleClick {
             if (exoPlayer?.isPlaying() == true) {
                 pauseVideo()
@@ -110,6 +127,26 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
                 }
             }
         })
+    }
+
+    private fun transformVideo() {
+        transformer = with(Transformer.Builder(requireContext())) {
+            addListener(this@VideoEditFragment)
+            build()
+        }
+        val inputMediaItem = MediaItem.Builder().apply {
+            setUri(args.mediaModel.path)
+            setClippingConfiguration(
+                MediaItem.ClippingConfiguration.Builder()
+                    .setStartPositionMs(viewModel.startTime.value!!)
+                    .setEndPositionMs(viewModel.endTime.value!!)
+                    .build()
+            )
+        }.build()
+        val editedMediaItem =
+            EditedMediaItem.Builder(inputMediaItem).setRemoveAudio(viewModel.isMute.value ?: false)
+        val filePath = createExternalFile()
+        transformer!!.start(editedMediaItem.build(), filePath.absolutePath)
     }
 
     override fun observersData() {
@@ -159,6 +196,35 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         viewModel.startTime.value?.let {
             exoPlayer?.onSeekChanged(it)
         }
+    }
+
+    @Throws(IOException::class)
+    private fun createExternalFile(): File {
+        val file = File(getFolderSaved(), "Edit_${System.currentTimeMillis()}.mp4")
+        check(!(file.exists() && !file.delete())) { "Could not delete the previous transformer output file" }
+        check(file.createNewFile()) { "Could not create the transformer output file" }
+        return file
+    }
+
+    override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+        super.onCompleted(composition, exportResult)
+        navigation.popBackStack()
+        Toast.makeText(requireContext(), "Transformation Completed", Toast.LENGTH_SHORT).show()
+    }
+
+
+    override fun onError(
+        composition: Composition,
+        exportResult: ExportResult,
+        exportException: ExportException
+    ) {
+        super.onError(composition, exportResult, exportException)
+        Toast.makeText(
+            requireContext(),
+            "Transformation Failed${exportException.errorCodeName}",
+            Toast.LENGTH_SHORT
+        ).show()
+        navigation.popBackStack()
     }
 
     override fun screenName(): String = ""
