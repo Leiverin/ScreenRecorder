@@ -24,8 +24,12 @@ import java.nio.ByteOrder
 
 class AudioCaptureEncoder(
     private val context: Context
-): MediaEncoder() {
-    val bufferSize = AudioRecord.getMinBufferSize(44100, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT)
+) : MediaEncoder() {
+    val bufferSize = AudioRecord.getMinBufferSize(
+        44100,
+        MMKVUtils.channelAudioCurrent,
+        AudioFormat.ENCODING_PCM_16BIT
+    )
     private var internalRecord: AudioRecord? = null
     private var voiceRecord: AudioRecord? = null
     var onEventCodecCallback: IOnEventCodecCallback? = null
@@ -49,12 +53,18 @@ class AudioCaptureEncoder(
                     .setChannelMask(MMKVUtils.channelAudioCurrent)
                     .build()
             )
-            .setBufferSizeInBytes(AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT))
+            .setBufferSizeInBytes(
+                AudioRecord.getMinBufferSize(
+                    SAMPLE_RATE,
+                    MMKVUtils.channelAudioCurrent,
+                    AudioFormat.ENCODING_PCM_16BIT
+                )
+            )
             .build()
     }
 
     @SuppressLint("MissingPermission")
-    private fun prepareRecorder(projection: MediaProjection?){
+    private fun prepareRecorder(projection: MediaProjection?) {
         // Configure audio record
         val config = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             projection?.let {
@@ -62,7 +72,9 @@ class AudioCaptureEncoder(
                     .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
                     .build()
             }
-        } else { null }
+        } else {
+            null
+        }
         val audioFormat = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setSampleRate(SAMPLE_RATE)
@@ -70,23 +82,36 @@ class AudioCaptureEncoder(
             .build()
         val builder = AudioRecord.Builder()
             .setAudioFormat(audioFormat)
-            .setBufferSizeInBytes(AudioRecord.getMinBufferSize(SAMPLE_RATE, MMKVUtils.channelAudioCurrent, AudioFormat.ENCODING_PCM_16BIT))
+            .setBufferSizeInBytes(
+                AudioRecord.getMinBufferSize(
+                    SAMPLE_RATE,
+                    MMKVUtils.channelAudioCurrent,
+                    AudioFormat.ENCODING_PCM_16BIT
+                )
+            )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
             config?.let { builder.setAudioPlaybackCaptureConfig(config) }
-        if (context.hasRecordPermission()){
+        if (context.hasRecordPermission()) {
             internalRecord = builder.build()
         }
     }
 
-    private fun prepareEncoder(){
+    private fun prepareEncoder() {
         // setup audio encoder
-        val audioEncoderFormat = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, SAMPLE_RATE, MMKVUtils.channelAudioCurrent)
+        val audioEncoderFormat = MediaFormat.createAudioFormat(
+            MediaFormat.MIMETYPE_AUDIO_AAC,
+            SAMPLE_RATE,
+            MMKVUtils.channelAudioCurrent
+        )
         audioEncoderFormat.setInteger(MediaFormat.KEY_BIT_RATE, 64 * 1024) // 64Kbps
-        audioEncoderFormat.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
+        audioEncoderFormat.setInteger(
+            MediaFormat.KEY_AAC_PROFILE,
+            MediaCodecInfo.CodecProfileLevel.AACObjectLC
+        )
         audioEncoderFormat.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 192000)
         codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
-        if (allowCallback){
+        if (allowCallback) {
             codec?.setCallback(audioEncoderCallback, handler)
         }
         codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
@@ -94,7 +119,7 @@ class AudioCaptureEncoder(
 
     override fun startRecording() {
         runCatching {
-            if (context.hasRecordPermission()){
+            if (context.hasRecordPermission()) {
                 codec?.start()
                 internalRecord?.startRecording()
                 voiceRecord?.startRecording()
@@ -126,7 +151,13 @@ class AudioCaptureEncoder(
                 byteBuffer.asShortBuffer().put(mixData)
 
                 inputBuffer?.put(byteBuffer)
-                codec.queueInputBuffer(inputBufferId, 0, byteBuffer.position(), System.nanoTime() / 1000, 0)
+                codec.queueInputBuffer(
+                    inputBufferId,
+                    0,
+                    byteBuffer.position(),
+                    System.nanoTime() / 1000,
+                    0
+                )
             }
         }
 
@@ -136,23 +167,23 @@ class AudioCaptureEncoder(
             bufferInfo: MediaCodec.BufferInfo
         ) {
             runCatching {
-                val outputBuffer = codec.getOutputBuffer(outputBufferId)
+//                if (!wasPaused) {
+                    val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
-                if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
-                    bufferInfo.size = 0
-                }
-
-                if (bufferInfo.size != 0) {
-                    outputBuffer?.let {
-                        val encodedData = ByteArray(bufferInfo.size)
-                        outputBuffer.get(encodedData)
-
-                        onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                        bufferInfo.size = 0
                     }
+
+                    if (bufferInfo.size != 0) {
+                        outputBuffer?.let {
+                            val encodedData = ByteArray(bufferInfo.size)
+                            outputBuffer.get(encodedData)
+                            onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                        }
+                    }
+                    codec.releaseOutputBuffer(outputBufferId, false)
                 }
-                codec.releaseOutputBuffer(outputBufferId, false)
-                Log.d("TAGGGGG", "onOutputBufferAvailable: audio ${outputBuffer}")
-            }
+//            }
         }
 
         override fun onError(
@@ -190,11 +221,11 @@ class AudioCaptureEncoder(
         release()
     }
 
-    companion object{
+    companion object {
         const val SAMPLE_RATE = 44100
     }
 
-    interface IOnEventCodecCallback{
+    interface IOnEventCodecCallback {
         fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }

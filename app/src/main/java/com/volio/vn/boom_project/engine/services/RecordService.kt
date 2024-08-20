@@ -22,6 +22,7 @@ import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.hasRecordPermission
 import com.volio.vn.boom_project.extension.hasStoragePermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.notificationManager
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.extension.startActivity
 import com.volio.vn.boom_project.extension.toast
@@ -30,6 +31,7 @@ import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
+import java.lang.Thread.State
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -50,6 +52,8 @@ class RecordService : LifecycleService(){
         isRunning = true
         if (!isUpsideDownCake()){
             updateForeground(recordController.stateRecord().value!!)
+        }else{
+            pushControllerNotification(recordController.stateRecord().value!!)
         }
         overlayManager.onCreate()
         updateStatusFab()
@@ -65,11 +69,11 @@ class RecordService : LifecycleService(){
     private fun initEventOverlay() {
         overlayManager.onEventOverlayListener = object: OverlayManager.IOnEventOverlayListener{
             override fun onResume() {
-
+                resumeRecording()
             }
 
             override fun onPause() {
-
+                pauseRecording()
             }
 
             override fun onCaptureScreenShot() {
@@ -114,8 +118,31 @@ class RecordService : LifecycleService(){
                 this.packageName.plusAction(Constants.ACTION_STOP_RECORDING) -> {
                     stopRecording()
                 }
+                this.packageName.plusAction(Constants.ACTION_EXIT_RECORDING) -> {
+                    exitRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_PAUSE) -> {
+                    pauseRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_RESUME) -> {
+                    resumeRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_TO_HOME) -> {
+                    moveToHome()
+                }
+                this.packageName.plusAction(Constants.ACTION_TO_SETTING) -> {
+                    moveToSettings()
+                }
             }
         }
+    }
+
+    private fun moveToSettings() {
+
+    }
+
+    private fun moveToHome() {
+
     }
 
     private fun updateStatusFab() {
@@ -128,6 +155,18 @@ class RecordService : LifecycleService(){
 
     private fun takeScreenshot(){
 
+    }
+
+    private fun pauseRecording(){
+        recordController.onPause()
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+        updateForeground(recordController.stateRecord().value!!)
+    }
+
+    private fun resumeRecording(){
+        recordController.onResume()
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+        updateForeground(recordController.stateRecord().value!!)
     }
 
     private fun startRecording() {
@@ -168,6 +207,10 @@ class RecordService : LifecycleService(){
     }
 
     private fun stopRecording() {
+        if (recordController.stateRecord().value == StateRecord.STOPPED){
+            return
+        }
+        updateForeground(StateRecord.STOPPED)
         recordController.onStop()
         recordController.getPath()?.let {
             if (File(it).exists()){
@@ -188,6 +231,14 @@ class RecordService : LifecycleService(){
         )
     }
 
+    private fun pushControllerNotification(stateRecord: StateRecord){
+        notificationManager.notify(ID, notificationController.createNotification(
+            MainActivity::class.java,
+            this::class.java,
+            stateRecord
+        ))
+    }
+
     private fun updateForeground(stateRecord: StateRecord) {
         ServiceCompat.startForeground(
             this,
@@ -204,6 +255,14 @@ class RecordService : LifecycleService(){
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
             else 0
         )
+    }
+
+    private fun exitRecording(){
+        stopRecording()
+        if (isUpsideDownCake()){
+            notificationManager.cancel(ID)
+        }
+        stopSelf()
     }
 
     override fun onDestroy() {

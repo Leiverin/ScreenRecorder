@@ -69,8 +69,8 @@
             android:id="@+id/btnPause"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:visibility="gone"
+            android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
             android:background="?android:selectableItemBackground"
@@ -93,6 +93,37 @@
                 android:textSize="@dimen/_8ssp"
                 style="@style/text_style_10_bold"
                 android:text="@string/pause" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnResume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?android:selectableItemBackground"
+            >
+            <ImageView
+                android:id="@+id/actionResume"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:contentDescription="@string/resume"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_resume_notification" />
+
+            <TextView
+                android:id="@+id/tvResume"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_2B3A4C"
+                android:singleLine="true"
+                android:paddingVertical="@dimen/_2sdp"
+                style="@style/text_style_10_bold"
+                android:textSize="@dimen/_8ssp"
+                android:text="@string/resume" />
 
         </LinearLayout>
 
@@ -124,37 +155,6 @@
                 style="@style/text_style_10_bold"
                 android:textSize="@dimen/_8ssp"
                 android:text="@string/stop" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/btnResume"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="?android:selectableItemBackground"
-            >
-            <ImageView
-                android:id="@+id/actionResume"
-                android:layout_width="@dimen/_24sdp"
-                android:layout_height="@dimen/_24sdp"
-                android:contentDescription="@string/resume"
-                android:scaleType="centerCrop"
-                android:src="@drawable/ic_resume_notification" />
-
-            <TextView
-                android:id="@+id/tvResume"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/color_2B3A4C"
-                android:singleLine="true"
-                android:paddingVertical="@dimen/_2sdp"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/resume" />
 
         </LinearLayout>
 

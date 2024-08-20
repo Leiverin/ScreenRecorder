@@ -79,7 +79,13 @@ class OverlayOptionView(
             hide(true)
         }
         binding.btnPause.setPreventDoubleClick {
-            onEventOptionsListener?.onPause()
+            if (stateCurrent == StateRecord.PAUSED){
+                onEventOptionsListener?.onResume()
+                binding.imgPause.setImageResource(R.drawable.ic_resume_fab)
+            }else{
+                onEventOptionsListener?.onPause()
+                binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
+            }
             hide(true)
         }
         binding.btnStop.setPreventDoubleClick {
@@ -118,6 +124,11 @@ class OverlayOptionView(
                     initialPos = Pair(x, y)
                     updatePosView(x, y)
                     stateCurrent = stateRecord
+                    if (stateCurrent == StateRecord.PAUSED){
+                        binding.imgPause.setImageResource(R.drawable.ic_resume_fab)
+                    }else{
+                        binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
+                    }
                     numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 3
                     showOptions(stateRecord, x, y, onPosChanged)
                 }

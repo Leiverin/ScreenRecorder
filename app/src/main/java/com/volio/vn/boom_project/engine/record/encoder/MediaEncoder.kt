@@ -13,6 +13,7 @@ abstract class MediaEncoder {
     }
     var codec: MediaCodec? = null
     protected var allowCallback = true
+    var wasPaused = false
 
     var trackIndex = -1
 
@@ -25,6 +26,15 @@ abstract class MediaEncoder {
     fun setEnableCallback(allowCallback: Boolean){
         this.allowCallback = allowCallback
     }
+
+    fun onPause(){
+        this.wasPaused = true
+    }
+
+    fun onResume(){
+        this.wasPaused = false
+    }
+
 
     fun release(){
         codec?.stop()

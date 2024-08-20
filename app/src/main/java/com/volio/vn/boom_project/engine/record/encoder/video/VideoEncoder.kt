@@ -23,12 +23,16 @@ import java.nio.ByteBuffer
 
 class VideoEncoder(
     private val context: Context
-): MediaEncoder() {
+) : MediaEncoder() {
+
     var surface: Surface? = null
     var onCodecCallback: IOnCodecCallback? = null
     private var handler: Handler? = null
+    private var projection: MediaProjection? = null
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
+        this.projection = projection
+        this.handler = handler
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
         val metrics = DisplayMetrics()
         display.getRealMetrics(metrics)
@@ -40,8 +44,14 @@ class VideoEncoder(
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
-        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-        format.setInteger(MediaFormat.KEY_BIT_RATE, calBitrate(mWidth, mHeight, frameRate)) // auto Mbps
+        format.setInteger(
+            MediaFormat.KEY_COLOR_FORMAT,
+            MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface
+        )
+        format.setInteger(
+            MediaFormat.KEY_BIT_RATE,
+            calBitrate(mWidth, mHeight, frameRate)
+        ) // auto Mbps
         format.setInteger(MediaFormat.KEY_FRAME_RATE, frameRate) // fps
         format.setInteger(MediaFormat.KEY_CAPTURE_RATE, frameRate) // fps
         // Microsecond time for repeating current frame if no new frame is available
@@ -60,15 +70,15 @@ class VideoEncoder(
         }
     }
 
-    private fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int{
-        val bitrate = if(MMKVUtils.bitRate == 0) (mWidth * mHeight * frameRate * Constants.bppForH264).toInt() else MMKVUtils.bitRate
+    private fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int {
+        val bitrate =
+            if (MMKVUtils.bitRate == 0) (mWidth * mHeight * frameRate * Constants.bppForH264).toInt() else MMKVUtils.bitRate
         Log.i("TAGGGGGG", String.format("bitrate=%5.2f[Mbps]", bitrate / 1024f / 1024f))
         return bitrate
     }
 
     private val encoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, index: Int) {
-            Log.d("TAGGGGG", "Input Buffer Avail")
         }
 
         override fun onOutputBufferAvailable(
@@ -77,20 +87,22 @@ class VideoEncoder(
             info: MediaCodec.BufferInfo
         ) {
             runCatching {
-                val encodedData = codec.getOutputBuffer(index)
-                    ?: throw RuntimeException("couldn't fetch buffer at index $index")
+//                if (!wasPaused) {
+                    val encodedData = codec.getOutputBuffer(index)
+                        ?: throw RuntimeException("couldn't fetch buffer at index $index")
 
-                if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
-                    info.size = 0
-                }
+                    if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
+                        info.size = 0
+                    }
 
-                if (info.size != 0) {
-                    encodedData.position(info.offset)
-                    encodedData.limit(info.offset + info.size)
-                    onCodecCallback?.onOutputBufferAvailable(encodedData, info)
-                }
+                    if (info.size != 0) {
+                        encodedData.position(info.offset)
+                        encodedData.limit(info.offset + info.size)
+                        onCodecCallback?.onOutputBufferAvailable(encodedData, info)
+                    }
 
-                codec.releaseOutputBuffer(index, false)
+                    codec.releaseOutputBuffer(index, false)
+//                }
             }
         }
 
@@ -124,7 +136,7 @@ class VideoEncoder(
         surface = null
     }
 
-    interface IOnCodecCallback{
+    interface IOnCodecCallback {
         fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }

@@ -10,10 +10,10 @@ object Constants {
     const val ACTION_START_RECORDING = "action_start_recording"
     const val ACTION_TAKE_SCREENSHOT = "action_take_screenshot"
     const val ACTION_STOP_RECORDING = "action_stop_recording"
+    const val ACTION_EXIT_RECORDING = "action_exit_recording"
     const val ACTION_FROM_BROADCAST = "action_from_broadcast"
     const val ACTION_STATE_RECORD = "action_state_record"
 
-    // Action broadcast
     const val ACTION_STOP = "action_stop"
     const val ACTION_EXIT = "action_exit"
     const val ACTION_PAUSE = "action_pause"
