@@ -1,0 +1,17 @@
+package com.volio.vn.boom_project.ui.media.videos.video_edit
+
+import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.base.BaseFragment
+import com.volio.vn.boom_project.base.BaseNavigation
+import com.volio.vn.data.models.MediaModel
+
+class VideoEditNavigation(val fragment: VideoEditFragment) : BaseNavigation() {
+    fun navToPlay(mediaModel: MediaModel) {
+        val directions = VideoEditFragmentDirections.actionVideoEditFragmentToVideoPlayFragment(mediaModel)
+        navigateTo(R.id.videoEditFragment, directions)
+    }
+
+    override fun fragment(): BaseFragment<*, *> {
+        return fragment
+    }
+}

@@ -5,6 +5,12 @@ import com.tencent.mmkv.MMKV
 
 object MMKVUtils {
 
+    var isViewBoxMode: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.VIEW_MODE, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.VIEW_MODE, value)
+        }
+
     var firstOpen: Boolean
         get() = MMKV.defaultMMKV().decodeBool(MMKVKey.FIRST_OPEN, true)
         set(value) {

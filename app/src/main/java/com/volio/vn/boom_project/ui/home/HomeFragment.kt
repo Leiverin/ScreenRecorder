@@ -1,37 +1,98 @@
 package com.volio.vn.boom_project.ui.home
 
-import android.util.Log
+import android.annotation.SuppressLint
+import android.widget.PopupWindow
 import androidx.fragment.app.viewModels
-import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
-import com.volio.vn.boom_project.ui.home.HomeNavigation
-import com.volio.vn.boom_project.ui.home.HomeViewModel
+import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.popup.openPopup
 import com.volio.vn.common.utils.setPreventDoubleClick
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
+
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
-
     val viewModel: HomeViewModel by viewModels()
-    override val navigation=  HomeNavigation(this)
+    val mediaViewModel: MediaViewModel by viewModels()
+    override val navigation = HomeNavigation(this)
 
-    override fun getLayoutId() = R.layout.fragment_home
+    override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
     override fun observersData() {
-        viewModel.stateCurrent.observe(viewLifecycleOwner){
-            Log.d("TAGGGGG", "observersData: ${it}")
+        viewModel.stateCurrent.observe(viewLifecycleOwner) {
+        }
+        mediaViewModel.listMedia.observe(viewLifecycleOwner) {
+            binding.ercMedia.requestModelBuild()
+        }
+    }
+
+    override fun initListener() {
+        binding.bottomNav.apply {
+            settingClick = {
+                navigation.navToSetting()
+            }
+            tutorialClick = {
+                navigation.navToOnboard()
+            }
+            startRecordClick = {
+
+            }
+        }
+        binding.btnVideo.setPreventDoubleClick {
+            navigation.navToVideoRecorder()
+        }
+        binding.btnImages.setPreventDoubleClick {
+            navigation.navToScreenShort()
         }
     }
 
     override fun onViewReady() {
-        initEvents()
+        initData()
+        initRcv()
+        getPermission()
     }
 
-    private fun initEvents() {
-        binding.btnSetting.setPreventDoubleClick {
-            viewModel.serviceManager.startForegroundService()
+    private fun initRcv() {
+        binding.ercMedia.withModels {
+            mediaViewModel.listMedia.value?.forEach { mediaModel ->
+                itemMedia {
+                    id(mediaModel.id)
+                    isShowMore(false)
+                    setPath(mediaModel.path)
+                    isVideo(mediaModel.typeFile == MediaModel.VIDEO)
+                    onClickListener { _ ->
+                        if (mediaModel.typeFile == MediaModel.IS_VIDEO) {
+                            navigation.navToVideoRecorder()
+                        } else {
+                            navigation.navToScreenShort()
+                        }
+                    }
+                }
+            }
         }
+    }
+
+    fun getPermission() {
+        if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
+            context?.let { mediaViewModel.getListMediaHome(it) }
+        } else {
+            askWriteStoragePermission {
+                if (it.isAccepted) {
+                    context?.let { mediaViewModel.getListMediaHome(it) }
+                }
+            }
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun initData() {
+        binding.pgStorage.setProgress(FileUtils.getStoragePercent())
+        binding.tvStorage.text = FileUtils.getStorateValue()
     }
 
     override fun screenName(): String = ""

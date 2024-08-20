@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="information"
+            type="String" />
+        <variable
+            name="size"
+            type="String" />
+        <variable
+            name="type"
+            type="String" />
+        <variable
+            name="date"
+            type="String" />
+        <variable
+            name="path"
+            type="String" />
+        <variable
+            name="closeOnClick"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:background="@color/color_2b3a4c">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/_16sdp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.8">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_16sdp">
+
+                <ImageView
+                    android:id="@+id/ivInfo"
+                    android:layout_width="24sp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:src="@drawable/ic_info"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/inter_600_16ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:text="@string/infomation"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toEndOf="@id/ivInfo"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvDesc"
+                    style="@style/inter_500_14ssp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="@{information}"
+                    tools:text="@string/info_des"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintTop_toBottomOf="@id/ivInfo" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:background="#E1E1E1"
+                    app:layout_constraintTop_toBottomOf="@id/tvDesc" />
+
+                <TextView
+                    android:id="@+id/tv_size"
+                    style="@style/inter_500_14ssp"
+                    android:layout_width="wrap_content"
+                    android:text="@{size}"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDesc"
+                    tools:text="15 MB" />
+
+                <TextView
+                    style="@style/inter_400_14ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:text="@string/size"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDesc" />
+
+                <TextView
+                    android:id="@+id/tv_type"
+                    style="@style/inter_500_14ssp"
+                    android:text="@{type}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_size"
+                    tools:text="Mp4" />
+
+                <TextView
+                    style="@style/inter_400_14ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:text="@string/format"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_size" />
+
+                <TextView
+                    android:text="@{date}"
+                    android:id="@+id/tv_date"
+                    style="@style/inter_500_14ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_type"
+                    tools:text="10/12/2020-15:30" />
+
+                <TextView
+                    style="@style/inter_400_14ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:text="@string/date_created"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_type" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:background="#E1E1E1"
+                    app:layout_constraintTop_toBottomOf="@id/tv_date" />
+
+                <TextView
+                    android:id="@+id/tvTitlePath"
+                    style="@style/inter_400_14ssp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:gravity="center"
+                    android:text="Saved path:"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_date" />
+
+                <TextView
+                    android:id="@+id/tvPath"
+                    style="@style/inter_500_14ssp"
+                    android:text="@{path}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/color_2b3a4c"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvTitlePath"
+                    tools:text="Storage/emulated/0/File/ImgtoPDF/img_topdf_06/01/2021_11:30:50.pdf" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:background="#E1E1E1"
+                    app:layout_constraintTop_toBottomOf="@id/tvPath" />
+
+                <TextView
+                    style="@style/inter_600_16ssp"
+                    android:onClick="@{closeOnClick}"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:background="@drawable/bg_f0_radius_8"
+                    android:gravity="center"
+                    android:text="@string/close"
+                    android:textColor="@color/black"
+                    app:cardCornerRadius="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvPath" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

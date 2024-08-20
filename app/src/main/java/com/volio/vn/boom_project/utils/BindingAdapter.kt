@@ -20,6 +20,11 @@ fun View.visible(isVisible: Boolean) {
     visibility = if (isVisible) View.VISIBLE else View.GONE
 }
 
+@BindingAdapter("visibleOrInvisible")
+fun View.visibleOrInvisible(isVisible: Boolean) {
+    visibility = if (isVisible) View.VISIBLE else View.INVISIBLE
+}
+
 
 @BindingAdapter("invisible")
 fun View.invisible(isInvisible: Boolean) {

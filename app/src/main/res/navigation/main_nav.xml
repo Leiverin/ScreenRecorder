@@ -3,49 +3,193 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav"
-    app:startDestination="@id/splashFragment">
+    app:startDestination="@id/homeFragment">
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.volio.vn.boom_project.ui.splash.SplashFragment"
         android:label="SplashFragment"
-        tools:layout="@layout/fragment_splash"
-        >
+        tools:layout="@layout/fragment_splash">
         <action
             android:id="@+id/action_splashFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
         <action
             android:id="@+id/action_splashFragment_to_editVideoFragment"
             app:destination="@id/editVideoFragment" />
+        <action
+            android:id="@+id/action_splashFragment_to_languageFragment"
+            app:destination="@id/languageFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/editVideoFragment"
         android:name="com.volio.vn.boom_project.ui.editVideo.EditVideoFragment"
-        android:label="EditVideoFragment" >
-    </fragment>
+        android:label="EditVideoFragment"></fragment>
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.volio.vn.boom_project.ui.home.HomeFragment"
         android:label="HomeFragment"
-        tools:layout="@layout/fragment_home"
-        >
-        <action
-            android:id="@+id/action_homeFragment_to_policyFragment"
-            app:destination="@id/policyFragment" />
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_settingFragment"
             app:destination="@id/settingFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_videoRecorderFragment"
+            app:destination="@id/videoRecorderFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_imageScreenShortFragment"
+            app:destination="@id/imageScreenShortFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_tutorialFragment"
+            app:destination="@id/tutorialFragment" />
     </fragment>
+
+
     <fragment
         android:id="@+id/settingFragment"
-        android:name="com.volio.vn.boom_project.ui.setting.SettingFragment"
+        android:name="com.volio.vn.boom_project.ui.setting.setting.SettingFragment"
         android:label="SettingFragment"
-        tools:layout="@layout/fragment_policy"
-        />
+        tools:layout="@layout/fragment_setting">
+        <action
+            android:id="@+id/action_settingFragment_to_settingAudioFragment"
+            app:destination="@id/settingAudioFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_settingVideoQualityFragment"
+            app:destination="@id/settingVideoQualityFragment" />
+    </fragment>
     <fragment
-        android:id="@+id/policyFragment"
-        android:name="com.volio.vn.boom_project.ui.policy.PolicyFragment"
-        android:label="PolicyFragment"
-        tools:layout="@layout/fragment_policy"
-        />
+        android:id="@+id/settingAudioFragment"
+        android:name="com.volio.vn.boom_project.ui.setting.setting_audio.SettingAudioFragment"
+        android:label="SettingAudioFragment"
+        tools:layout="@layout/fragment_setting_audio" />
+    <fragment
+        android:id="@+id/settingVideoQualityFragment"
+        android:name="com.volio.vn.boom_project.ui.setting.setting_video_quality.SettingVideoQualityFragment"
+        android:label="SettingVideoQualityFragment"
+        tools:layout="@layout/fragment_setting_video_quality" />
+
+
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.volio.vn.boom_project.ui.language.LanguageFragment"
+        android:label="LanguageFragment"
+        tools:layout="@layout/fragment_language">
+        <action
+            android:id="@+id/action_languageFragment_to_onboardingFragment"
+            app:destination="@id/onboardingFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.volio.vn.boom_project.ui.onboarding.OnboardingFragment"
+        android:label="OnboardingFragment"
+        tools:layout="@layout/fragment_onboarding">
+        <action
+            android:id="@+id/action_onboardingFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/tutorialFragment"
+        android:name="com.volio.vn.boom_project.ui.tutorial.TutorialFragment"
+        android:label="TutorialFragment"
+        tools:layout="@layout/fragment_tutorial" />
+
+
+    <fragment
+        android:id="@+id/videoRecorderFragment"
+        android:name="com.volio.vn.boom_project.ui.media.videos.video_recorder.VideoRecorderFragment"
+        android:label="VideoRecorderFragment"
+        tools:layout="@layout/fragment_video_recorder">
+        <action
+            android:id="@+id/action_videoRecorderFragment_to_videoPreviewFragment"
+            app:destination="@id/videoPreviewFragment" />
+        <action
+            android:id="@+id/action_videoRecorderFragment_to_videoEditFragment"
+            app:destination="@id/videoEditFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/videoPreviewFragment"
+        android:name="com.volio.vn.boom_project.ui.media.videos.video_preview.VideoPreviewFragment"
+        android:label="VideoPreviewFragment"
+        tools:layout="@layout/fragment_video_preview">
+        <action
+            android:id="@+id/action_videoPreviewFragment_to_videoEditFragment"
+            app:destination="@id/videoEditFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+        <action
+            android:id="@+id/action_videoPreviewFragment_to_VideoPlayFragment"
+            app:destination="@id/VideoPlayFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/videoEditFragment"
+        android:name="com.volio.vn.boom_project.ui.media.videos.video_edit.VideoEditFragment"
+        android:label="VideoEditFragment"
+        tools:layout="@layout/fragment_video_edit">
+        <action
+            android:id="@+id/action_videoEditFragment_to_VideoPlayFragment"
+            app:destination="@id/VideoPlayFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
+    <fragment
+        android:id="@+id/VideoPlayFragment"
+        android:name="com.volio.vn.boom_project.ui.media.videos.video_play.VideoPlayFragment"
+        android:label="VideoPlayFragment"
+        tools:layout="@layout/fragment_video_play">
+
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/imageScreenShortFragment"
+        android:name="com.volio.vn.boom_project.ui.media.images.image_screenshort.ImageScreenShortFragment"
+        android:label="ImageScreenShortFragment"
+        tools:layout="@layout/fragment_image_screen_short">
+        <action
+            android:id="@+id/action_imageScreenShortFragment_to_imagePreviewFragment"
+            app:destination="@id/imagePreviewFragment" />
+        <action
+            android:id="@+id/action_imageScreenShortFragment_to_imageEditFragment"
+            app:destination="@id/imageEditFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/imagePreviewFragment"
+        android:name="com.volio.vn.boom_project.ui.media.images.image_preview.ImagePreviewFragment"
+        android:label="ImagePreviewFragment"
+        tools:layout="@layout/fragment_image_preview">
+        <action
+            android:id="@+id/action_imagePreviewFragment_to_imageEditFragment"
+            app:destination="@id/imageEditFragment" />
+        <action
+            android:id="@+id/action_imagePreviewFragment_to_imageViewFragment"
+            app:destination="@id/imageViewFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
+    <fragment
+        android:id="@+id/imageEditFragment"
+        android:name="com.volio.vn.boom_project.ui.media.images.image_edit.ImageEditFragment"
+        android:label="ImageEditFragment"
+        tools:layout="@layout/fragment_image_edit">
+        <action
+            android:id="@+id/action_imageEditFragment_to_imageViewFragment"
+            app:destination="@id/imageViewFragment" />
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
+    <fragment
+        android:id="@+id/imageViewFragment"
+        android:name="com.volio.vn.boom_project.ui.media.images.image_view.ImageViewFragment"
+        android:label="ImageViewFragment"
+        tools:layout="@layout/fragment_image_view">
+        <argument
+            android:name="mediaModel"
+            app:argType="com.volio.vn.data.models.MediaModel" />
+    </fragment>
 </navigation>

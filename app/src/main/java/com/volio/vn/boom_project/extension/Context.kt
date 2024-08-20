@@ -8,31 +8,35 @@ import android.content.Context
 import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.media.projection.MediaProjectionManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.core.app.ShareCompat
+import androidx.core.content.FileProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
 
-fun Context.toast(int: Int, length: Int = Toast.LENGTH_SHORT){
+fun Context.toast(int: Int, length: Int = Toast.LENGTH_SHORT) {
     toast(getString(int), length)
 }
 
-fun Context.toast(msg: String, length: Int = Toast.LENGTH_SHORT){
+fun Context.toast(msg: String, length: Int = Toast.LENGTH_SHORT) {
     doToast(this@toast, msg, length)
 }
 
-private fun doToast(context: Context, msg: String, length: Int){
+private fun doToast(context: Context, msg: String, length: Int) {
     CoroutineScope(Dispatchers.Main).launch {
-        if (context is Activity){
-            if (!context.isDestroyed && !context.isFinishing){
+        if (context is Activity) {
+            if (!context.isDestroyed && !context.isFinishing) {
                 Toast.makeText(context, msg, length).show()
             }
-        }else{
+        } else {
             Toast.makeText(context, msg, length).show()
         }
     }
@@ -59,9 +63,9 @@ val Context.vibrator: Vibrator
     get() = this.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
 val storagePermission: Array<String>
-    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
-    }else
+    } else
         arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
 inline fun <reified T : Activity> Context.startActivity(
@@ -90,4 +94,33 @@ fun <T> T.applyIf(
         return apply(block)
     }
     return this
+}
+
+fun Context.shareVideoFile(appId: String, path: String) {
+    val uri: Uri = FileProvider.getUriForFile(
+        this,
+        "${appId}.provider",
+        File(path)
+    )
+    val intent: Intent = ShareCompat.IntentBuilder(this)
+        .setType("video/*")
+        .setStream(uri)
+        .createChooserIntent()
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    this.startActivity(intent)
+}
+
+
+fun Context.shareImage(appId: String, path: String) {
+    val uri: Uri = FileProvider.getUriForFile(
+        this,
+        "${appId}.provider",
+        File(path)
+    )
+    val intent: Intent = ShareCompat.IntentBuilder(this)
+        .setType("image/*")
+        .setStream(uri)
+        .createChooserIntent()
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    this.startActivity(intent)
 }
