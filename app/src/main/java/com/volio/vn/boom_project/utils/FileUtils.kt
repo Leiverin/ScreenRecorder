@@ -10,18 +10,20 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import androidx.core.net.toUri
+import com.volio.vn.boom_project.extension.toast
+import android.os.StatFs
 import android.provider.MediaStore
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import androidx.core.net.toUri
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.extension.toast
-import android.os.StatFs
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.data.models.MediaModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
@@ -454,7 +456,42 @@ object FileUtils {
         val cr = context.contentResolver
         return cr.getType(uri)?.substringBefore("/")
     }
-
+//
+//    fun deleteFile(
+//        context: Context?,
+//        filePath: String,
+//        launchIntent: ActivityResultLauncher<IntentSenderRequest>,
+//        onSuccess: () -> Unit,
+//        onFailed: () -> Unit
+//    ) {
+//        context?.let {
+//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//                MediaScannerConnection.scanFile(
+//                    it,
+//                    arrayOf(filePath),
+//                    null
+//                ) { _: String, uri: Uri ->
+//                    val pendingIntent =
+//                        MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
+//                    val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+//                    launchIntent.launch(intentSenderRequest)
+//                }
+//            } else {
+//                val file = File(filePath)
+//                if (file.exists()) {
+//                    if (file.delete()) {
+//                        exportFileToGallery(context, filePath)
+//                        onSuccess()
+//                        it.toast(context.resources.getString(R.string.delete_successfully))
+//                    } else {
+//                        it.toast(context.resources.getString(R.string.failed_to_delete))
+//                    }
+//                } else {
+//                    it.toast(context.resources.getString(R.string.file_not_found))
+//                }
+//            }
+//        }
+//    }
 
     fun getStorateValue(): String {
         return "${getUsedStorage()}/\n${getTotalStorage()}"
