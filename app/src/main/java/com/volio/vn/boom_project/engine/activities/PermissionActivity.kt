@@ -64,7 +64,7 @@ class PermissionActivity : AppCompatActivity() {
 
     private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
         if (Settings.canDrawOverlays(this)){
-
+            serviceController.startService()
         }
         finish()
     }

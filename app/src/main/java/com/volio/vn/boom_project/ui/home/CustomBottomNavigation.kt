@@ -4,12 +4,15 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.FrameLayout
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutHomeNavBinding
+import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.common.utils.setPreventDoubleClick
 
 class CustomBottomNavigation @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : FrameLayout(context, attrs, defStyleAttr) {
+
     var settingClick: () -> Unit = {}
     var tutorialClick: () -> Unit = {}
     var startRecordClick: () -> Unit = {}
@@ -25,6 +28,14 @@ class CustomBottomNavigation @JvmOverloads constructor(
         }
         binding.btnStartRecord.setPreventDoubleClick {
             startRecordClick.invoke()
+        }
+    }
+
+    fun setStatusRecord(stateRecord: StateRecord){
+        if(stateRecord == StateRecord.STOPPED){
+            binding.ivStartRecord.setImageResource(R.drawable.ic_start_record)
+        }else{
+            binding.ivStartRecord.setImageResource(R.drawable.ic_stop_fab)
         }
     }
 }

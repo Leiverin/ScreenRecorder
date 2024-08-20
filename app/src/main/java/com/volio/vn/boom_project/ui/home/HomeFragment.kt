@@ -38,7 +38,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             binding.ercMedia.requestModelBuild()
         }
         recordController.stateRecord().observe(viewLifecycleOwner){
-
+            binding.bottomNav.setStatusRecord(it)
         }
     }
 
@@ -92,7 +92,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
     }
 
-    fun getPermission() {
+    private fun getPermission() {
         if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
             context?.let { mediaViewModel.getListMediaHome(it) }
         } else {

@@ -14,6 +14,7 @@ abstract class MediaEncoder {
     var codec: MediaCodec? = null
     protected var allowCallback = true
     var wasPaused = false
+    protected var pauseStartTime: Long = 0
 
     var trackIndex = -1
 
@@ -29,6 +30,7 @@ abstract class MediaEncoder {
 
     fun onPause(){
         this.wasPaused = true
+        pauseStartTime = System.nanoTime()
     }
 
     fun onResume(){

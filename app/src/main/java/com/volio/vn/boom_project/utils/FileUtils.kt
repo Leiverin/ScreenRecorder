@@ -398,7 +398,7 @@ object FileUtils {
                             val folderId: Long = cursor.getLong(folderIdIndex)
                             var timeModified = file.lastModified()
 
-                            val isImage = isImage(typeMedia)
+                            val isImage = isImageValue(typeMedia)
                             val contentUri =
                                 Uri.withAppendedPath(
                                     MediaStore.Images.Media.EXTERNAL_CONTENT_URI,

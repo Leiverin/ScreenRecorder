@@ -167,23 +167,27 @@ class AudioCaptureEncoder(
             bufferInfo: MediaCodec.BufferInfo
         ) {
             runCatching {
-//                if (!wasPaused) {
-                    val outputBuffer = codec.getOutputBuffer(outputBufferId)
-
-                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
-                        bufferInfo.size = 0
-                    }
-
-                    if (bufferInfo.size != 0) {
-                        outputBuffer?.let {
-                            val encodedData = ByteArray(bufferInfo.size)
-                            outputBuffer.get(encodedData)
-                            onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
-                        }
-                    }
+                if (wasPaused) {
+//                    lastPauseTimeUs += bufferInfo.presentationTimeUs
                     codec.releaseOutputBuffer(outputBufferId, false)
+                    return
                 }
-//            }
+                val outputBuffer = codec.getOutputBuffer(outputBufferId)
+
+                if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                    bufferInfo.size = 0
+                }
+
+                if (bufferInfo.size != 0) {
+                    outputBuffer?.let {
+//                        bufferInfo.presentationTimeUs -= lastPauseTimeUs
+                        val encodedData = ByteArray(bufferInfo.size)
+                        outputBuffer.get(encodedData)
+                        onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                    }
+                }
+                codec.releaseOutputBuffer(outputBufferId, false)
+            }
         }
 
         override fun onError(

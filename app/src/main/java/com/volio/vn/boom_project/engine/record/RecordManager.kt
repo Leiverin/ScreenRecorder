@@ -3,6 +3,7 @@ package com.volio.vn.boom_project.engine.record
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.graphics.SurfaceTexture
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -73,19 +74,18 @@ class RecordManager @Inject constructor(
     }
 
     override fun onPreparing() {
-        audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
+//        audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
         videoEncoder.onCodecCallback = videoEncoderCallback
         codecThread = HandlerThread("RecordManager")
         codecThread?.start()
         codecHandler = Handler(codecThread?.looper!!)
         if (application.hasRecordPermission()){
-            audioCaptureEncoder.prepare(projection, codecHandler!!)
+//            audioCaptureEncoder.prepare(projection, codecHandler!!)
         }
         videoEncoder.prepare(projection, codecHandler!!)
-        audioCaptureEncoder.startRecording()
+//        audioCaptureEncoder.startRecording()
         videoEncoder.startRecording()
     }
-
 
     /**
      * Codec callback to mux capture audio data
@@ -137,7 +137,6 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 runCatching {
                     mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
-                    Log.d("asasas", "Write ${bufferInfo.size} bytes to video track")
                 }
             }
         }

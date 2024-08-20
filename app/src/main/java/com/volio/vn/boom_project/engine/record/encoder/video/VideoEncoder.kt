@@ -77,6 +77,8 @@ class VideoEncoder(
         return bitrate
     }
 
+    private var lastTimestamp = 0L
+
     private val encoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, index: Int) {
         }
@@ -87,22 +89,35 @@ class VideoEncoder(
             info: MediaCodec.BufferInfo
         ) {
             runCatching {
-//                if (!wasPaused) {
-                    val encodedData = codec.getOutputBuffer(index)
-                        ?: throw RuntimeException("couldn't fetch buffer at index $index")
-
-                    if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
-                        info.size = 0
+                if (wasPaused) {
+                    if (lastTimestamp == 0L) {
+                        lastTimestamp = info.presentationTimeUs
+                    } else {
+                        if (pauseStartTime != 0L) {
+                            val pauseDuration = System.nanoTime() - pauseStartTime
+                            info.presentationTimeUs += (pauseDuration / 1000)
+                            pauseStartTime = 0L
+                        }
+                        lastTimestamp = info.presentationTimeUs
                     }
-
-                    if (info.size != 0) {
-                        encodedData.position(info.offset)
-                        encodedData.limit(info.offset + info.size)
-                        onCodecCallback?.onOutputBufferAvailable(encodedData, info)
-                    }
-
                     codec.releaseOutputBuffer(index, false)
-//                }
+                    return
+                }
+
+                val encodedData = codec.getOutputBuffer(index)
+                    ?: throw RuntimeException("couldn't fetch buffer at index $index")
+
+                if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
+                    info.size = 0
+                }
+
+                if (info.size != 0) {
+                    encodedData.position(info.offset)
+                    encodedData.limit(info.offset + info.size)
+                    onCodecCallback?.onOutputBufferAvailable(encodedData, info)
+                }
+
+                codec.releaseOutputBuffer(index, false)
             }
         }
 
