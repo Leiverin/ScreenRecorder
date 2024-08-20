@@ -37,8 +37,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 navigation.navToSetting()
             }
             tutorialClick = {
+                navigation.navToOnboard()
             }
-            startRecordClick = {}
+            startRecordClick = {
+
+            }
         }
         binding.btnVideo.setPreventDoubleClick {
             navigation.navToVideoRecorder()

@@ -21,6 +21,11 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         navigateTo(R.id.homeFragment, directions)
     }
 
+    fun navToOnboard() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToTutorialFragment()
+        navigateTo(R.id.homeFragment, directions)
+    }
+
     override fun fragment(): BaseFragment<*, *> {
         return fragment
     }

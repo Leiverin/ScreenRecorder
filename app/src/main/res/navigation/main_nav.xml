@@ -101,6 +101,9 @@
         <action
             android:id="@+id/action_videoRecorderFragment_to_videoPreviewFragment"
             app:destination="@id/videoPreviewFragment" />
+        <action
+            android:id="@+id/action_videoRecorderFragment_to_videoEditFragment"
+            app:destination="@id/videoEditFragment" />
     </fragment>
     <fragment
         android:id="@+id/videoPreviewFragment"
@@ -149,6 +152,9 @@
         <action
             android:id="@+id/action_imageScreenShortFragment_to_imagePreviewFragment"
             app:destination="@id/imagePreviewFragment" />
+        <action
+            android:id="@+id/action_imageScreenShortFragment_to_imageEditFragment"
+            app:destination="@id/imageEditFragment" />
     </fragment>
     <fragment
         android:id="@+id/imagePreviewFragment"

@@ -102,7 +102,9 @@ class VideoRecorderFragment :
                                         moreOnClickListener { v ->
                                             showPopup(true, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {
+                                            }, {
+                                                navigation.navToEdit(mediaModel)
+                                            }, {
                                                 dialogDelete?.openDialogDelete { }
                                             }, {
                                                 context?.let {
@@ -145,7 +147,9 @@ class VideoRecorderFragment :
                                         moreOnClickListener { v ->
                                             showPopup(true, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {
+                                            }, {
+                                                navigation.navToEdit(mediaModel)
+                                            }, {
                                                 dialogDelete?.openDialogDelete { }
                                             }, {
                                                 context?.let {

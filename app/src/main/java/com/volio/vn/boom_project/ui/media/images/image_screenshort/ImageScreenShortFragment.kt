@@ -101,16 +101,16 @@ class ImageScreenShortFragment :
                                         moreOnClickListener { v ->
                                             showPopup(false, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {
-                                                dialogDelete?.openDialogDelete { }
-                                            }, {
-                                                context?.let {
-                                                    it.shareImage(
-                                                        it.packageName,
-                                                        mediaModel.path
-                                                    )
-                                                }
-                                            })
+                                            }, { navigation.navToEdit(mediaModel) },
+                                            { dialogDelete?.openDialogDelete { } },
+                                                {
+                                                    context?.let {
+                                                        it.shareImage(
+                                                            it.packageName,
+                                                            mediaModel.path
+                                                        )
+                                                    }
+                                                })
                                         }
                                     }
                                 }
@@ -144,14 +144,17 @@ class ImageScreenShortFragment :
                                         moreOnClickListener { v ->
                                             showPopup(false, v, {
                                                 dialogInfor?.openDialogInfo(mediaModel)
-                                            }, {}, {}, {
-                                                context?.let {
-                                                    it.shareImage(
-                                                        it.packageName,
-                                                        mediaModel.path
-                                                    )
-                                                }
-                                            })
+                                            },
+                                                { navigation.navToEdit(mediaModel) },
+                                                { dialogDelete?.openDialogDelete { } },
+                                                {
+                                                    context?.let {
+                                                        it.shareImage(
+                                                            it.packageName,
+                                                            mediaModel.path
+                                                        )
+                                                    }
+                                                })
                                         }
                                     }
                                 }
