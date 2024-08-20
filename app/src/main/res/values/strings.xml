@@ -41,4 +41,6 @@
     <string name="no">No</string>
     <string name="yes">Yes</string>
     <string name="trim_video">Trim video</string>
+    <string name="mute_video">Mute video</string>
+    <string name="un_mute_video">Un-mute video</string>
 </resources>

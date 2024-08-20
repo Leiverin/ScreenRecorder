@@ -32,5 +32,9 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
         binding.playerView.setPath(args.mediaModel.path)
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        binding.playerView.release()
+    }
     override fun screenName(): String = ""
 }

@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.utils.exo_player
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -39,7 +40,7 @@ class VideoCutterView @JvmOverloads constructor(
     private var listBitmap: MutableList<Bitmap> = mutableListOf()
     private var videoDuration: Long = 1L
     private var cutterWidth = context.resources.getDimension(R.dimen._10sdp)
-    private var backgroundBorderWidth = context.resources.getDimension(R.dimen._4sdp)
+    private var backgroundBorderWidth = context.resources.getDimension(R.dimen._2sdp)
     private var currentTimeHeight = context.resources.getDimension(R.dimen._20sdp)
     private var currentTimePadding = context.resources.getDimension(R.dimen._2sdp)
     private var currentTimeRadius = context.resources.getDimension(R.dimen._4sdp)
@@ -53,7 +54,7 @@ class VideoCutterView @JvmOverloads constructor(
         typeface = ResourcesCompat.getFont(context, R.font.inter_medium)
         textSize = context.resources.getDimension(R.dimen._10ssp)
         textAlign = Paint.Align.CENTER
-        strokeWidth = context.resources.getDimension(R.dimen._3sdp)
+        strokeWidth = context.resources.getDimension(R.dimen._2sdp)
     }
     private val colorPrimary = Color.parseColor("#00FFFF")
     private val colorBorder = Color.parseColor("#FF472E")
@@ -83,6 +84,7 @@ class VideoCutterView @JvmOverloads constructor(
         currentTimeBoundWidth = rectText.width() + context.resources.getDimension(R.dimen._16sdp)
     }
 
+    @SuppressLint("DrawAllocation")
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
         ViewCompat.setSystemGestureExclusionRects(this, mutableListOf(Rect(0, 0, width, height)))
@@ -198,22 +200,20 @@ class VideoCutterView @JvmOverloads constructor(
         setWidthText()
     }
 
-    override fun onDraw(canvas: Canvas?) {
-        if (canvas != null) {
-            bitmapGridCell?.let {
-                drawImage(canvas)
-                drawCurrentLineTime(canvas)
-                drawStart(canvas)
-                drawEnd(canvas)
-                canvas.drawBitmap(
-                    it,
-                    paddingStart.toFloat(),
-                    currentTimeHeight - backgroundBorderWidth,
-                    null
-                )
-                drawThumb(canvas)
-                drawCurrentTime(canvas)
-            }
+    override fun onDraw(canvas: Canvas) {
+        bitmapGridCell?.let {
+            drawImage(canvas)
+            drawCurrentLineTime(canvas)
+            drawStart(canvas)
+            drawEnd(canvas)
+            canvas.drawBitmap(
+                it,
+                paddingStart.toFloat(),
+                currentTimeHeight - backgroundBorderWidth,
+                null
+            )
+            drawThumb(canvas)
+            drawCurrentTime(canvas)
         }
     }
 
@@ -358,6 +358,8 @@ class VideoCutterView @JvmOverloads constructor(
     private var downX: Float = 0f
     private var downTimeX: Float = 0f
     private var downTime: Long = 0L
+
+    @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent?): Boolean {
         when (event?.action) {
             MotionEvent.ACTION_DOWN -> {
