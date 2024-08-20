@@ -1,5 +1,9 @@
 package com.volio.vn.boom_project.ui.media.videos.video_recorder
 
+import android.app.Activity
+import android.os.Handler
+import android.os.Looper
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -9,6 +13,7 @@ import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
 import com.volio.vn.boom_project.databinding.ItemSectionMediaBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.shareVideoFile
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.itemSectionMedia
@@ -16,6 +21,7 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -28,6 +34,16 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class VideoRecorderFragment :
     BaseFragment<FragmentVideoRecorderBinding, VideoRecorderNavigation>() {
+
+    private val launchIntent =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                context?.toast(R.string.delete_successfully)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    getPermission()
+                }, 200)
+            }
+        }
 
     val viewModel: VideoRecorderViewModel by viewModels()
     val mediaViewModel: MediaViewModel by viewModels()
@@ -79,7 +95,7 @@ class VideoRecorderFragment :
 
     private fun initRcv() {
         binding.ercRecordBox.withModels {
-            mediaViewModel.videoList.value?.forEachIndexed { index, sectionMediaModel ->
+            mediaViewModel.videoList.value?.forEach { sectionMediaModel ->
                 itemSectionMedia {
                     id(sectionMediaModel.id)
                     onBind { model, view, position ->
@@ -90,7 +106,7 @@ class VideoRecorderFragment :
                             itemBinding.ercMedia.layoutManager =
                                 GridLayoutManager(requireContext(), 3)
                             itemBinding.ercMedia.withModels {
-                                sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
+                                sectionMediaModel.mediaList.forEachIndexed { _, mediaModel ->
                                     itemMedia {
                                         id(mediaModel.id)
                                         isShowMore(true)
@@ -105,7 +121,9 @@ class VideoRecorderFragment :
                                             }, {
                                                 navigation.navToEdit(mediaModel)
                                             }, {
-                                                dialogDelete?.openDialogDelete { }
+                                                dialogDelete?.openDialogDelete {
+                                                    deleteMedia(mediaModel)
+                                                }
                                             }, {
                                                 context?.let {
                                                     it.shareVideoFile(
@@ -124,7 +142,7 @@ class VideoRecorderFragment :
             }
         }
         binding.ercRecord.withModels {
-            mediaViewModel.videoList.value?.forEachIndexed { index, sectionMediaModel ->
+            mediaViewModel.videoList.value?.forEach { sectionMediaModel ->
                 itemSectionMedia {
                     id(sectionMediaModel.id)
                     onBind { model, view, position ->
@@ -135,7 +153,7 @@ class VideoRecorderFragment :
                             itemBinding.ercMedia.layoutManager =
                                 LinearLayoutManager(requireContext())
                             itemBinding.ercMedia.withModels {
-                                sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
+                                sectionMediaModel.mediaList.forEachIndexed { _, mediaModel ->
                                     itemMediaList {
                                         id(mediaModel.id)
                                         setPath(mediaModel.path)
@@ -150,7 +168,9 @@ class VideoRecorderFragment :
                                             }, {
                                                 navigation.navToEdit(mediaModel)
                                             }, {
-                                                dialogDelete?.openDialogDelete { }
+                                                dialogDelete?.openDialogDelete {
+                                                    deleteMedia(mediaModel)
+                                                }
                                             }, {
                                                 context?.let {
                                                     it.shareVideoFile(
@@ -168,6 +188,15 @@ class VideoRecorderFragment :
                 }
             }
         }
+    }
+
+    private fun deleteMedia(mediaModel: MediaModel) {
+        FileUtils.deleteFile(
+            context,
+            mediaModel.path,
+            launchIntent,
+            onSuccess = {},
+            onFailed = {})
     }
 
     override fun screenName(): String = ""

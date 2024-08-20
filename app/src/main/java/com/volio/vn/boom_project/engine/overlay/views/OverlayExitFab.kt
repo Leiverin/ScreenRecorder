@@ -4,14 +4,12 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
-import android.util.Log
 import android.util.Size
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
-import androidx.core.animation.doOnEnd
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutOverlayExitFabBinding
@@ -26,7 +24,12 @@ class OverlayExitFab(
     private val context: Context
 ) {
     private val binding: LayoutOverlayExitFabBinding =
-        DataBindingUtil.inflate(LayoutInflater.from(context), R.layout.layout_overlay_exit_fab, null, true)
+        DataBindingUtil.inflate(
+            LayoutInflater.from(context),
+            R.layout.layout_overlay_exit_fab,
+            null,
+            true
+        )
     private var params: WindowManager.LayoutParams? = null
     private val size = Size(getScreenWidth(), getScreenHeight())
     private val anim = ValueAnimator.ofFloat(0f, 1f)
@@ -44,11 +47,11 @@ class OverlayExitFab(
         params = WindowManager.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-            if (Build.VERSION.SDK_INT >=  Build.VERSION_CODES.O)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
             else
-                WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY
-            , WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         )
 
@@ -58,8 +61,8 @@ class OverlayExitFab(
         params?.y = size.height - binding.btnExit.height
     }
 
-    fun show(withAnim: Boolean){
-        if (withAnim){
+    fun show(withAnim: Boolean) {
+        if (withAnim) {
             runCatching {
                 binding.root.beVisible()
                 val yDst = size.height - size.height / 2.5f
@@ -67,14 +70,14 @@ class OverlayExitFab(
             }.onFailure {
                 it.printStackTrace()
             }
-        }else{
+        } else {
             show()
         }
     }
 
-    private fun show(){
+    private fun show() {
         runCatching {
-            if (binding.root.windowToken == null){
+            if (binding.root.windowToken == null) {
                 binding.root.beGone()
                 context.windowManager.addView(binding.root, params)
             }
@@ -83,21 +86,22 @@ class OverlayExitFab(
         }
     }
 
-    fun hide(withAnim: Boolean){
-        if (withAnim){
+    fun hide(withAnim: Boolean) {
+        if (withAnim) {
             runCatching {
                 val yDst = size.height - binding.btnExit.height
                 handleMove(yDst.toFloat(), true)
             }.onFailure {
                 it.printStackTrace()
             }
-        }else{
+        } else {
             hide()
         }
     }
-    private fun hide(){
+
+    private fun hide() {
         runCatching {
-            if (binding.root.windowToken != null){
+            if (binding.root.windowToken != null) {
                 context.windowManager.removeView(binding.root)
             }
         }.onFailure {
@@ -105,7 +109,7 @@ class OverlayExitFab(
         }
     }
 
-    private fun handleMove(yDst: Float, isRemove: Boolean = false){
+    private fun handleMove(yDst: Float, isRemove: Boolean = false) {
         anim.removeAllUpdateListeners()
         anim.cancel()
         val yCurrent = params?.y?.toFloat()
@@ -114,9 +118,11 @@ class OverlayExitFab(
             yCurrent?.let {
                 val yPos = yCurrent + (yDst - yCurrent) * value
                 params?.y = yPos.toInt()
-                context.windowManager.updateViewLayout(binding.root, params)
-                if (params?.y?.toFloat() == yDst){
-                    if (isRemove){
+                runCatching {
+                    context.windowManager.updateViewLayout(binding.root, params)
+                }
+                if (params?.y?.toFloat() == yDst) {
+                    if (isRemove) {
                         binding.root.beGone()
                     }
                 }
