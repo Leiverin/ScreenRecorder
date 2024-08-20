@@ -5,7 +5,11 @@ import android.widget.PopupWindow
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
+import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.utils.FileUtils
@@ -13,6 +17,7 @@ import com.volio.vn.boom_project.utils.popup.openPopup
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
@@ -21,6 +26,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     val mediaViewModel: MediaViewModel by viewModels()
     override val navigation = HomeNavigation(this)
 
+    @Inject
+    lateinit var recordController: RecordController
+
     override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
     override fun observersData() {
@@ -28,6 +36,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
         mediaViewModel.listMedia.observe(viewLifecycleOwner) {
             binding.ercMedia.requestModelBuild()
+        }
+        recordController.stateRecord().observe(viewLifecycleOwner){
+
         }
     }
 
@@ -40,7 +51,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 navigation.navToOnboard()
             }
             startRecordClick = {
-
+                if (recordController.stateRecord().value != StateRecord.STOPPED){
+                    viewModel.serviceManager.stopRecording(false)
+                }else{
+                    viewModel.serviceManager.startRecording(true)
+                }
             }
         }
         binding.btnVideo.setPreventDoubleClick {
@@ -93,6 +108,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     private fun initData() {
         binding.pgStorage.setProgress(FileUtils.getStoragePercent())
         binding.tvStorage.text = FileUtils.getStorateValue()
+        if (context?.hasNotificationPermission() == true){
+            if (!isUpsideDownCake()){
+                viewModel.serviceManager.startForegroundService()
+            }else{
+                viewModel.serviceManager.startService()
+            }
+        }
     }
 
     override fun screenName(): String = ""

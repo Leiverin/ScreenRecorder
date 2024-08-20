@@ -25,8 +25,6 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
 
-    @Inject
-    lateinit var recordController: RecordController
     private val viewModel: SplashViewModel by viewModels()
 
     override val navigation = SplashNavigation(this)
@@ -34,27 +32,10 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     override fun getLayoutId() = R.layout.fragment_splash
 
     override fun observersData() {
-        recordController.stateRecord().observe(viewLifecycleOwner){
-            binding.btnGoToHome.text = if (it != StateRecord.STOPPED) "Stop recording" else "Start recording"
-        }
+
     }
 
     override fun onViewReady() {
-        if (context?.hasNotificationPermission() == true){
-            if (!isUpsideDownCake()){
-                viewModel.serviceManager.startForegroundService()
-            }else{
-                viewModel.serviceManager.startService()
-            }
-        }
-
-        binding.btnGoToHome.setPreventDoubleClick {
-            if (recordController.stateRecord().value != StateRecord.STOPPED){
-                viewModel.serviceManager.stopRecording(false)
-            }else{
-                viewModel.serviceManager.startRecording(true)
-            }
-        }
     }
 
     override fun screenName(): String = ""
