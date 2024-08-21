@@ -55,4 +55,9 @@
     <string name="start_recording">Start Recording</string>
     <string name="this_action_may_contain_ads">This action may contain ads</string>
     <string name="loading">Loading</string>
+    <string name="select_language">Select Language</string>
+    <string name="onboarding_0">Record video with high quality</string>
+    <string name="onboarding_1">Capture Screen Quickly</string>
+    <string name="onboarding_2"><![CDATA[One-click to Share & Save]]></string>
+    <string name="next">Next</string>
 </resources>

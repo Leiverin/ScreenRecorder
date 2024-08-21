@@ -15,4 +15,8 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
         val directions = SplashFragmentDirections.actionSplashFragmentToEditVideoFragment()
         navigateTo(R.id.splashFragment, directions)
     }
+    fun navToLanguage(){
+        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageFragment()
+        navigateTo(R.id.splashFragment, directions)
+    }
 }

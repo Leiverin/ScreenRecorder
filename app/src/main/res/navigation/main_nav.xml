@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/splashFragment">
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.volio.vn.boom_project.ui.splash.SplashFragment"
@@ -23,7 +23,7 @@
     <fragment
         android:id="@+id/editVideoFragment"
         android:name="com.volio.vn.boom_project.ui.editVideo.EditVideoFragment"
-        android:label="EditVideoFragment"></fragment>
+        android:label="EditVideoFragment" />
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.volio.vn.boom_project.ui.home.HomeFragment"
