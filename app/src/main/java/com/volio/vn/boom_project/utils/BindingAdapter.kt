@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
+import com.volio.newbase.ui.views.ColorView
 import java.io.File
 import java.nio.ByteBuffer
 
@@ -35,6 +36,17 @@ fun View.invisible(isInvisible: Boolean) {
 @BindingAdapter("gone")
 fun View.gone(isGone: Boolean) {
     visibility = if (isGone) View.GONE else View.VISIBLE
+}
+
+
+@BindingAdapter("setColorView")
+fun ColorView.setColorView(color: Int?) {
+    color?.let { setColor(it) }
+}
+
+@BindingAdapter("setSelectView")
+fun ColorView.setSelectView(isSelect: Boolean?) {
+    isSelect?.let { setSelect(isSelect) }
 }
 
 

@@ -13,5 +13,11 @@ object MMKVKey {
     const val CHANNEL_AUDIO = "channel_audio"
     const val AUDIO_VOICE_VOLUME = "audio_voice_volume"
     const val APP_VOICE_VOLUME = "app_voice_volume"
+    const val BRUSH_SIZE = "BRUSH_SIZE"
+    const val BRUSH_COLOR = "BRUSH_COLOR"
+    const val COLOR = "COLOR"
+    const val PEN_OPACITY_SIZE = "PEN_OPACITY_SIZE"
+    const val ERASER_SIZE = "ERASER_SIZE"
+    const val PEN_OPACITY_COLOR = "PEN_OPACITY_COLOR"
 
 }

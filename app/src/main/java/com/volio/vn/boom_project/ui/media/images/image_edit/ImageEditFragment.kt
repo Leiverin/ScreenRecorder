@@ -1,12 +1,16 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit
 
+import android.graphics.Color
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
+import com.volio.model.TypeDraw
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
-import com.volio.vn.boom_project.draw.model.TypeDraw
+import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
+import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -26,29 +30,97 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             navigation.popBackStack()
         }
         binding.btnColor.setPreventDoubleClick {
-            viewModel.currentTypeDraw.postValue(TypeDraw.COLOR)
+            viewModel.changeType(TypeDraw.COLOR)
         }
         binding.btnPencil.setPreventDoubleClick {
-            viewModel.currentTypeDraw.postValue(TypeDraw.PENCIL)
+            viewModel.changeType(TypeDraw.PEN_OPACITY)
         }
         binding.btnBrush.setPreventDoubleClick {
-            viewModel.currentTypeDraw.postValue(TypeDraw.BRUSH)
+            viewModel.changeType(TypeDraw.BRUSH)
         }
         binding.btnEraser.setPreventDoubleClick {
-            viewModel.currentTypeDraw.postValue(TypeDraw.ERASER)
+            viewModel.changeType(TypeDraw.ERASER)
         }
         binding.btnText.setPreventDoubleClick {
-            viewModel.currentTypeDraw.postValue(TypeDraw.TEXT)
+            viewModel.changeType(TypeDraw.TEXT)
+        }
+        binding.brushSize.apply {
+            updateProgress = { progress ->
+                when (viewModel.typeDraw.value) {
+                    TypeDraw.PEN_OPACITY -> {
+                        MMKVUtils.penOpacitySize = progress
+                        viewModel.penSize.postValue(progress)
+                    }
+
+                    TypeDraw.BRUSH -> {
+                        MMKVUtils.brushSize = progress
+                        viewModel.brushSize.postValue(progress)
+                    }
+
+                    TypeDraw.ERASER -> {
+                        MMKVUtils.eraserSize = progress
+                        viewModel.eraserSize.postValue(progress)
+                    }
+
+                    else -> {}
+                }
+            }
         }
     }
 
     override fun observersData() {
+        viewModel.color.observe(viewLifecycleOwner) {
+            MMKVUtils.currentColor = it
+            binding.color.setBackgroundColor(it)
+        }
+        viewModel.typeDraw.observe(viewLifecycleOwner) {
+            binding.bgPen.visible(it == TypeDraw.PEN_OPACITY)
+            binding.bgBrush.visible(it == TypeDraw.BRUSH)
+            binding.bgEraser.visible(it == TypeDraw.ERASER)
+            binding.bgText.visible(it == TypeDraw.TEXT)
+            binding.ervColor.visible(it == TypeDraw.COLOR)
+            binding.brushSize.visible(it == TypeDraw.BRUSH || it == TypeDraw.PEN_OPACITY || it == TypeDraw.ERASER)
+
+            when (it) {
+                TypeDraw.PEN_OPACITY -> binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
+                TypeDraw.BRUSH -> binding.brushSize.setProgress(viewModel.brushSize.value ?: 0f)
+                TypeDraw.ERASER -> binding.brushSize.setProgress(viewModel.eraserSize.value ?: 0f)
+                else -> {}
+            }
+        }
     }
 
     override fun onViewReady() {
-        binding.viewModel = viewModel
         binding.ivPreview.loadImage(url = args.mediaModel.path)
+        binding.ervColor.withModels {
+            colors.forEachIndexed { index, color ->
+                itemDrawColor {
+                    id(index)
+                    color(color)
+                    isSelect(color == viewModel.color.value)
+                    onClickItem { _ ->
+                        viewModel.color.postValue(color)
+                        binding.ervColor.requestModelBuild()
+                    }
+                }
+            }
+        }
     }
 
     override fun screenName(): String = ""
+
+    companion object {
+        val colors: MutableList<Int> = mutableListOf(
+            Color.BLACK,
+            Color.WHITE,
+            Color.parseColor("#F7FB61"),
+            Color.parseColor("#E7A53A"),
+            Color.parseColor("#D83C39"),
+            Color.parseColor("#D456A4"),
+            Color.parseColor("#A65AEF"),
+            Color.parseColor("#636BE8"),
+            Color.parseColor("#6AB2E7"),
+            Color.parseColor("#73E179"),
+        )
+    }
 }

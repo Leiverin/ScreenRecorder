@@ -3,11 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="com.volio.vn.boom_project.ui.media.images.image_edit.ImageEditFragment">
-    <data>
-        <variable
-            name="viewModel"
-            type="com.volio.vn.boom_project.ui.media.images.image_edit.ImageEditViewModel" />
-    </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -60,13 +56,34 @@
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <ImageView
-            android:id="@+id/ivPreview"
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginVertical="@dimen/_16sdp"
             app:layout_constraintBottom_toTopOf="@id/layout_controll"
-            app:layout_constraintTop_toBottomOf="@id/toolbar" />
+            app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+            <ImageView
+                android:id="@+id/ivPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </RelativeLayout>
+
+        <com.airbnb.epoxy.EpoxyRecyclerView
+            android:id="@+id/ervColor"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_56sdp"
+            app:layout_constraintBottom_toTopOf="@id/layout_controll" />
+
+        <com.volio.newbase.ui.views.BrushSizeView
+            android:id="@+id/brushSize"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginHorizontal="@dimen/_40sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            app:layout_constraintBottom_toTopOf="@+id/ervColor"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <LinearLayout
             android:id="@+id/layout_controll"
@@ -83,12 +100,19 @@
                 android:layout_weight="1">
 
                 <androidx.cardview.widget.CardView
+
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
-                    android:backgroundTint="@color/color_FF472E"
                     app:cardCornerRadius="@dimen/_20sdp"
-                    app:cardElevation="0dp" />
+                    app:cardElevation="4dp">
+
+                    <View
+                        android:id="@+id/color"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/color_FF472E" />
+                </androidx.cardview.widget.CardView>
             </RelativeLayout>
 
             <RelativeLayout
@@ -98,7 +122,7 @@
                 android:layout_weight="1">
 
                 <ImageView
-                    visible="@{viewModel.drawPencil}"
+                    android:id="@+id/bg_pen"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
@@ -118,7 +142,7 @@
                 android:layout_weight="1">
 
                 <ImageView
-                    visible="@{viewModel.drawBrush}"
+                    android:id="@+id/bg_brush"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
@@ -138,7 +162,7 @@
                 android:layout_weight="1">
 
                 <ImageView
-                    visible="@{viewModel.drawEraser}"
+                    android:id="@+id/bg_eraser"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
@@ -158,7 +182,7 @@
                 android:layout_weight="1">
 
                 <ImageView
-                    visible="@{viewModel.drawText}"
+                    android:id="@+id/bg_text"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
