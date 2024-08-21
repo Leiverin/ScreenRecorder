@@ -3,12 +3,14 @@ package com.volio.vn.boom_project.ui.media.images.image_edit
 import android.graphics.Color
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
-import com.volio.model.TypeDraw
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
+import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
+import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.brushtool.data.Brush
+import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.brushtool.data.BrushesRepository
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
@@ -34,18 +36,23 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         }
         binding.btnPencil.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.PEN_OPACITY)
+            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.Pen)
         }
         binding.btnBrush.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.BRUSH)
+            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.AirBrush)
         }
         binding.btnEraser.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.ERASER)
+            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.HardEraser)
         }
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
+            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.Marker)
         }
         binding.brushSize.apply {
             updateProgress = { progress ->
+                binding.drawingView.drawContext.brushConfig.size = progress
                 when (viewModel.typeDraw.value) {
                     TypeDraw.PEN_OPACITY -> {
                         MMKVUtils.penOpacitySize = progress
@@ -72,6 +79,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         viewModel.color.observe(viewLifecycleOwner) {
             MMKVUtils.currentColor = it
             binding.color.setBackgroundColor(it)
+            binding.drawingView.drawContext.brushColor = it
         }
         viewModel.typeDraw.observe(viewLifecycleOwner) {
             binding.bgPen.visible(it == TypeDraw.PEN_OPACITY)
@@ -82,16 +90,25 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             binding.brushSize.visible(it == TypeDraw.BRUSH || it == TypeDraw.PEN_OPACITY || it == TypeDraw.ERASER)
 
             when (it) {
-                TypeDraw.PEN_OPACITY -> binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
-                TypeDraw.BRUSH -> binding.brushSize.setProgress(viewModel.brushSize.value ?: 0f)
-                TypeDraw.ERASER -> binding.brushSize.setProgress(viewModel.eraserSize.value ?: 0f)
+                TypeDraw.PEN_OPACITY -> {
+                    binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
+                    binding.drawingView.drawContext.brushConfig.size = viewModel.penSize.value?:0f
+                }
+                TypeDraw.BRUSH -> {
+                    binding.brushSize.setProgress(viewModel.brushSize.value ?: 0f)
+                    binding.drawingView.drawContext.brushConfig.size = viewModel.brushSize.value?:0f
+                }
+                TypeDraw.ERASER -> {
+                    binding.brushSize.setProgress(viewModel.eraserSize.value ?: 0f)
+                    binding.drawingView.drawContext.brushConfig.size = viewModel.eraserSize.value?:0f
+                }
                 else -> {}
             }
         }
     }
 
     override fun onViewReady() {
-        binding.ivPreview.loadImage(url = args.mediaModel.path)
+        binding.imgBackgroundDraw.loadImage(url = args.mediaModel.path)
         binding.ervColor.withModels {
             colors.forEachIndexed { index, color ->
                 itemDrawColor {
@@ -105,6 +122,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
+
     }
 
     override fun screenName(): String = ""

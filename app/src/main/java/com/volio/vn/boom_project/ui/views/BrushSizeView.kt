@@ -1,4 +1,4 @@
-package com.volio.newbase.ui.views
+package com.volio.vn.boom_project.ui.media.images.image_edit.views
 
 import android.annotation.SuppressLint
 import android.content.Context

@@ -1,8 +1,8 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit
 
 import androidx.lifecycle.MutableLiveData
-import com.volio.model.TypeDraw
 import com.volio.vn.boom_project.base.BaseViewModel
+import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

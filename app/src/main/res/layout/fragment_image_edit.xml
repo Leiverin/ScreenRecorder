@@ -64,9 +64,13 @@
             app:layout_constraintTop_toBottomOf="@id/toolbar">
 
             <ImageView
-                android:id="@+id/ivPreview"
+                android:id="@+id/imgBackgroundDraw"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
+            <com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawingView
+                android:id="@+id/drawingView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
         </RelativeLayout>
 
         <com.airbnb.epoxy.EpoxyRecyclerView
@@ -75,7 +79,7 @@
             android:layout_height="@dimen/_56sdp"
             app:layout_constraintBottom_toTopOf="@id/layout_controll" />
 
-        <com.volio.newbase.ui.views.BrushSizeView
+        <com.volio.vn.boom_project.ui.media.images.image_edit.views.BrushSizeView
             android:id="@+id/brushSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"

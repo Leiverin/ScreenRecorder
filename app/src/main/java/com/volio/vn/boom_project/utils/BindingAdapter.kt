@@ -11,7 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
-import com.volio.newbase.ui.views.ColorView
+import com.volio.vn.boom_project.ui.media.images.image_edit.views.ColorView
 import java.io.File
 import java.nio.ByteBuffer
 
