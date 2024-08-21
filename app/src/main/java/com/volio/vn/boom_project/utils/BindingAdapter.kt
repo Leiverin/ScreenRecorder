@@ -121,4 +121,9 @@ fun View.visibleAnimAlpha(isVisible: Boolean) {
     }
 }
 
+@BindingAdapter("setColorRes")
+fun View.setColorRes(int: Int){
+    this.setBackgroundColor(int)
+}
+
 

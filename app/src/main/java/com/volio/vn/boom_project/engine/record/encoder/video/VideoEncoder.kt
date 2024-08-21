@@ -77,8 +77,6 @@ class VideoEncoder(
         return bitrate
     }
 
-    private var lastTimestamp = 0L
-
     private val encoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, index: Int) {
         }
@@ -90,18 +88,14 @@ class VideoEncoder(
         ) {
             runCatching {
                 if (wasPaused) {
-                    if (lastTimestamp == 0L) {
-                        lastTimestamp = info.presentationTimeUs
-                    } else {
-                        if (pauseStartTime != 0L) {
-                            val pauseDuration = System.nanoTime() - pauseStartTime
-                            info.presentationTimeUs += (pauseDuration / 1000)
-                            pauseStartTime = 0L
-                        }
-                        lastTimestamp = info.presentationTimeUs
+                    if (pauseStartTime == 0L) {
+                        pauseStartTime = info.presentationTimeUs
                     }
                     codec.releaseOutputBuffer(index, false)
                     return
+                }
+                if (totalPausedTime < info.presentationTimeUs){
+                    info.presentationTimeUs -= totalPausedTime
                 }
 
                 val encodedData = codec.getOutputBuffer(index)

@@ -74,16 +74,16 @@ class RecordManager @Inject constructor(
     }
 
     override fun onPreparing() {
-//        audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
+        audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
         videoEncoder.onCodecCallback = videoEncoderCallback
         codecThread = HandlerThread("RecordManager")
         codecThread?.start()
         codecHandler = Handler(codecThread?.looper!!)
         if (application.hasRecordPermission()){
-//            audioCaptureEncoder.prepare(projection, codecHandler!!)
+            audioCaptureEncoder.prepare(projection, codecHandler!!)
         }
         videoEncoder.prepare(projection, codecHandler!!)
-//        audioCaptureEncoder.startRecording()
+        audioCaptureEncoder.startRecording()
         videoEncoder.startRecording()
     }
 
@@ -109,7 +109,6 @@ class RecordManager @Inject constructor(
             if (muxerStarted){
                 runCatching {
                     mediaMuxer?.writeSampleData(audioCaptureEncoder.trackIndex, outputBuffer, bufferInfo)
-                    Log.d("asasas", "Write ${bufferInfo.size} bytes to audio track")
                 }
             }
         }
@@ -206,8 +205,8 @@ class RecordManager @Inject constructor(
         if (stateRecordCurrent.value != StateRecord.RECORDING){
             return
         }
-        audioCaptureEncoder.onPause()
-        videoEncoder.onPause()
+        audioCaptureEncoder.onPause(false)
+        videoEncoder.onPause(true)
         stateRecordCurrent.value = StateRecord.PAUSED
     }
 
@@ -215,8 +214,8 @@ class RecordManager @Inject constructor(
         if (stateRecordCurrent.value != StateRecord.PAUSED){
             return
         }
-        audioCaptureEncoder.onResume()
-        videoEncoder.onResume()
+        audioCaptureEncoder.onResume(false)
+        videoEncoder.onResume(true)
         stateRecordCurrent.value = StateRecord.RECORDING
     }
 
@@ -232,7 +231,6 @@ class RecordManager @Inject constructor(
             mediaMuxer = null
         }
         audioCaptureEncoder.stopRecording()
-//        audioMicEncoder.stopRecording()
         videoEncoder.stopRecording()
         if (projection != null) {
             projection?.stop()

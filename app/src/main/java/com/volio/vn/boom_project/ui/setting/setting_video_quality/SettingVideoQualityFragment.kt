@@ -4,6 +4,7 @@ import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentSettingVideoQualityBinding
+import com.volio.vn.common.utils.setBackPressListener
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,6 +24,12 @@ class SettingVideoQualityFragment :
 
     override fun onViewReady() {
 
+    }
+
+    override fun initListener() {
+        setBackPressListener(binding.btnBack) {
+            navigation.popBackStack()
+        }
     }
 
     override fun screenName(): String = ""

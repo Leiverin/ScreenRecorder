@@ -167,11 +167,19 @@ class AudioCaptureEncoder(
             bufferInfo: MediaCodec.BufferInfo
         ) {
             runCatching {
+                Log.d("TAGGGG", "onOutputBufferAvailable: ${bufferInfo.presentationTimeUs}")
                 if (wasPaused) {
-//                    lastPauseTimeUs += bufferInfo.presentationTimeUs
+                    if (pauseStartTime == 0L) {
+                        pauseStartTime = bufferInfo.presentationTimeUs
+                    }
                     codec.releaseOutputBuffer(outputBufferId, false)
                     return
                 }
+                // When resuming recording, subtract the time from pause to the present time
+                if (totalPausedTime < bufferInfo.presentationTimeUs){
+                    bufferInfo.presentationTimeUs -= totalPausedTime
+                }
+
                 val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
                 if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
@@ -180,7 +188,6 @@ class AudioCaptureEncoder(
 
                 if (bufferInfo.size != 0) {
                     outputBuffer?.let {
-//                        bufferInfo.presentationTimeUs -= lastPauseTimeUs
                         val encodedData = ByteArray(bufferInfo.size)
                         outputBuffer.get(encodedData)
                         onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)

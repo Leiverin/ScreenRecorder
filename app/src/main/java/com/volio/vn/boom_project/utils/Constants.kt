@@ -32,4 +32,8 @@ object Constants {
 
     // Extra
     const val EXTRA_PATH_TO_RESULT = "extra_path_to_result"
+
+    // Settings
+    const val NORMAL = 0
+    const val PERFORMANCE = 0
 }
