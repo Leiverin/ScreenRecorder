@@ -7,9 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
 import android.util.AttributeSet
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import com.intuit.sdp.R
@@ -33,7 +31,7 @@ class BrushSizeView @JvmOverloads constructor(
         maskFilter = BlurMaskFilter(12f, BlurMaskFilter.Blur.NORMAL)
     }
     private val paintShadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color =  backgroundColor
+        color = backgroundColor
         maskFilter = BlurMaskFilter(12f, BlurMaskFilter.Blur.INNER)
     }
 
@@ -60,7 +58,7 @@ class BrushSizeView @JvmOverloads constructor(
         val radius = height / 2f
         val cy = (width - radius) - (width - height) * (1 - progress)
         paint.color = thumbBackgroundColor
-        canvas?.drawCircle(cy,height / 2f, radius, paint)
+        canvas?.drawCircle(cy, height / 2f, radius, paint)
         paint.color = thumbColor
         canvas?.drawCircle(cy, height / 2f, radius - spaceThumb, paint)
     }
@@ -77,7 +75,15 @@ class BrushSizeView @JvmOverloads constructor(
         pathInside.rewind()
         pathInside.moveTo(borderBackgroundPath, height.toFloat() / 2f)
         pathInside.lineTo(pointToArc, borderBackgroundPath)
-        pathInside.arcTo(pointToArc + borderBackgroundPath, 0f + borderBackgroundPath, width.toFloat() - borderBackgroundPath, height.toFloat() - borderBackgroundPath, -90f, 180f, false)
+        pathInside.arcTo(
+            pointToArc + borderBackgroundPath,
+            0f + borderBackgroundPath,
+            width.toFloat() - borderBackgroundPath,
+            height.toFloat() - borderBackgroundPath,
+            -90f,
+            180f,
+            false
+        )
 
         paint.color = Color.WHITE
         canvas?.drawPath(path, paint)
@@ -90,7 +96,7 @@ class BrushSizeView @JvmOverloads constructor(
         val cy = (width - height * 0.5f) - (width - height) * (1 - progress)
         pathProgress.rewind()
         pathProgress.moveTo(0f, height.toFloat() * 0.5f)
-        pathProgress.lineTo(cy, (height.toFloat() * 0.5f) - ((height.toFloat() * 0.5f) * progress) )
+        pathProgress.lineTo(cy, (height.toFloat() * 0.5f) - ((height.toFloat() * 0.5f) * progress))
         pathProgress.lineTo(cy, (height.toFloat() * 0.5f) + ((height.toFloat() * 0.5f) * progress))
         pathProgress.close()
         paint.color = Color.WHITE

@@ -67,10 +67,14 @@
                 android:id="@+id/imgBackgroundDraw"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
-            <com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawingView
-                android:id="@+id/drawingView"
+            <!--            <com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawingView-->
+            <!--                android:id="@+id/drawingView"-->
+            <!--                android:layout_width="match_parent"-->
+            <!--                android:layout_height="match_parent"/>-->
+            <com.volio.utils.DrawView
+                android:id="@+id/drawView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent" />
         </RelativeLayout>
 
         <com.airbnb.epoxy.EpoxyRecyclerView

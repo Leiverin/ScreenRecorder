@@ -29,7 +29,9 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
 
     override fun onViewReady() {
         currentLang = MMKV.defaultMMKV().decodeParcelable(
-            Language.LANGUAGE_KEY, Language.LanguageEntity::class.java, Language.languages[0]
+            Language.LANGUAGE_KEY,
+            Language.LanguageEntity::class.java,
+            Language.languages[0]
         )!!
         initEpoxy()
     }
