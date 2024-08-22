@@ -211,12 +211,13 @@ class RecordService : LifecycleService(){
             return
         }
         updateForeground(StateRecord.STOPPED)
-        recordController.onStop()
-        recordController.getPath()?.let {
-            if (File(it).exists()){
-                moveToCapturedScreen(it)
-            }else{
-                application.toast(resources.getString(R.string.file_not_found))
+        recordController.onStop{
+            recordController.getPath()?.let {
+                if (File(it).exists()){
+                    moveToCapturedScreen(it)
+                }else{
+                    application.toast(resources.getString(R.string.file_not_found))
+                }
             }
         }
         overlayManager.setStatusRecord(recordController.stateRecord().value!!)
@@ -263,6 +264,7 @@ class RecordService : LifecycleService(){
             notificationManager.cancel(ID)
         }
         stopSelf()
+
     }
 
     override fun onDestroy() {

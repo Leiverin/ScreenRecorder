@@ -5,6 +5,7 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.projection.MediaProjection
+import android.os.Bundle
 import android.os.Handler
 import android.util.DisplayMetrics
 import android.util.Log
@@ -29,6 +30,8 @@ class VideoEncoder(
     var onCodecCallback: IOnCodecCallback? = null
     private var handler: Handler? = null
     private var projection: MediaProjection? = null
+    private var totalPausedTime: Long = 0
+    private var pauseStartTime: Long = 0
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         this.projection = projection
@@ -40,7 +43,7 @@ class VideoEncoder(
         val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
         val mWidth = size?.width ?: 720
         val mHeight = size?.height ?: 1492
-        val frameRate = size?.frameRate ?: MMKVUtils.fps
+        val frameRate = size?.frameRate ?: MMKVUtils.fpsCurrent
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
@@ -88,7 +91,7 @@ class VideoEncoder(
         ) {
             runCatching {
                 if (wasPaused) {
-                    if (pauseStartTime == 0L) {
+                    if (pauseStartTime == 0L){
                         pauseStartTime = info.presentationTimeUs
                     }
                     codec.releaseOutputBuffer(index, false)
@@ -138,6 +141,30 @@ class VideoEncoder(
             stopRecording()
         }
     }
+
+    // Ensure that a keyframe is generated immediately after resuming the recording
+    // This to helps decoder correctly interpret the subsequent frames, avoiding visual artifacts or glitches.
+
+    // Bị nhiều khi pause, resume ở đây là do P-Frames phải dựa vào th I-Frames để generate ra frame tiếp theo
+    // Mà P-Frames không nhận ra được thằng I-Frames trước đó của nó nên P-Frames không có đủ thông tin để xử lý khung hình nên sẽ bị vỡ
+    private fun forceKeyFrame() {
+        val params = Bundle()
+        params.putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+        codec?.setParameters(params)
+    }
+
+    fun onPause() {
+        pauseStartTime = 0
+        this.wasPaused = true
+        forceKeyFrame()
+    }
+
+    fun onResume(){
+        totalPausedTime += (System.nanoTime() / 1000 - pauseStartTime)
+        this.wasPaused = false
+        forceKeyFrame()
+    }
+
 
     override fun stopRecording() {
         release()

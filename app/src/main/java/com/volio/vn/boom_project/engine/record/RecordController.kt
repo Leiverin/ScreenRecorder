@@ -20,7 +20,7 @@ interface RecordController {
 
     fun onResume()
 
-    fun onStop()
+    fun onStop(action: () -> Unit)
 
     fun onExit()
 

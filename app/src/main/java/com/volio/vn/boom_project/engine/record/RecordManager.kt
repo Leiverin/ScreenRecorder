@@ -99,6 +99,7 @@ class RecordManager @Inject constructor(
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
                 mediaMuxer?.start()
                 muxerStarted = true
+                Log.d("asasas", "onOutputFormatChanged: muxer started")
             }
         }
 
@@ -125,6 +126,7 @@ class RecordManager @Inject constructor(
             if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
                 mediaMuxer?.start()
+                Log.d("asasas", "onOutputFormatChanged: muxer started")
                 muxerStarted = true
             }
         }
@@ -184,8 +186,8 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
-            Log.d("TAGGGGGG", "onStop: Stop projection")
-            releaseEncoders(isUpsideDownCake())
+            Log.d("asasas", "onOutputFormatChanged: stop projection")
+//            releaseEncoders(isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
         }
@@ -205,8 +207,8 @@ class RecordManager @Inject constructor(
         if (stateRecordCurrent.value != StateRecord.RECORDING){
             return
         }
-        audioCaptureEncoder.onPause(false)
-        videoEncoder.onPause(true)
+        audioCaptureEncoder.onPause()
+        videoEncoder.onPause()
         stateRecordCurrent.value = StateRecord.PAUSED
     }
 
@@ -214,34 +216,33 @@ class RecordManager @Inject constructor(
         if (stateRecordCurrent.value != StateRecord.PAUSED){
             return
         }
-        audioCaptureEncoder.onResume(false)
-        videoEncoder.onResume(true)
+        audioCaptureEncoder.onResume()
+        videoEncoder.onResume()
         stateRecordCurrent.value = StateRecord.RECORDING
     }
 
     private fun releaseEncoders(isExit: Boolean = false) {
-        Log.d("TAGGGGGG", "releaseEncoders: Release")
         stateRecordCurrent.value = StateRecord.STOPPED
+        audioCaptureEncoder.stopRecording()
+        videoEncoder.stopRecording()
+        codecThread?.quitSafely()
         if (mediaMuxer != null) {
             if (muxerStarted) {
                 muxerStarted = false
                 mediaMuxer?.stop()
+                mediaMuxer?.release()
+                mediaMuxer = null
             }
-            mediaMuxer?.release()
-            mediaMuxer = null
         }
-        audioCaptureEncoder.stopRecording()
-        videoEncoder.stopRecording()
+        codecThread?.let {
+            codecHandler?.removeCallbacks(it)
+            codecThread = null
+        }
         if (projection != null) {
             projection?.stop()
             if (isExit){
                 projection = null
             }
-        }
-        codecThread?.quitSafely()
-        codecThread?.let {
-            codecHandler?.removeCallbacks(it)
-            codecThread = null
         }
     }
 
@@ -271,13 +272,13 @@ class RecordManager @Inject constructor(
         }, 1000)
     }
 
-    override fun onStop() {
+    override fun onStop(action: () -> Unit) {
         if (stateRecordCurrent.value != StateRecord.STOPPED){
             stateRecordCurrent.value = StateRecord.STOPPED
             try {
                 // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
                 releaseEncoders(isUpsideDownCake())
-                Log.d("TAGGGGGG", "onStop: Stop by user")
+                action.invoke()
                 application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
@@ -290,6 +291,7 @@ class RecordManager @Inject constructor(
     override fun onExit() {
         if (stateRecordCurrent.value != StateRecord.STOPPED) {
             stateRecordCurrent.value = StateRecord.STOPPED
+            Log.d("asasas", "onExit: ")
             releaseEncoders(isUpsideDownCake())
         }
     }

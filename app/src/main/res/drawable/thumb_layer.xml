@@ -2,8 +2,8 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:width="@dimen/_13sdp"
-        android:height="@dimen/_13sdp"
+        android:width="@dimen/_15sdp"
+        android:height="@dimen/_15sdp"
         android:drawable="@drawable/custom_thumb"
         android:gravity="fill"
         android:top="@dimen/_5sdp"

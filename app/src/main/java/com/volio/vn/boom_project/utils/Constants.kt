@@ -35,5 +35,5 @@ object Constants {
 
     // Settings
     const val NORMAL = 0
-    const val PERFORMANCE = 0
+    const val PERFORMANCE = 1
 }

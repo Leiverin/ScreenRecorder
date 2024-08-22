@@ -75,4 +75,14 @@
     <string name="portrait">Portrait</string>
     <string name="landscape">Landscape</string>
     <string name="off">Off</string>
+    <string name="countdown_before_start">Countdown before start</string>
+    <string name="app_sound">App sound</string>
+    <string name="microphone">Microphone</string>
+    <string name="noise_reduction">Noise reduction</string>
+    <string name="record_sound_in_the_device">Record sound in the device</string>
+    <string name="record_your_voice">Record your voice</string>
+    <string name="reduce_noise_but_may_affect_sound_quality">Reduce noise but may affect sound quality</string>
+    <string name="set_up_successfully">Set up successfully</string>
+    <string name="muted">Muted</string>
+    <string name="version">"Version: "</string>
 </resources>

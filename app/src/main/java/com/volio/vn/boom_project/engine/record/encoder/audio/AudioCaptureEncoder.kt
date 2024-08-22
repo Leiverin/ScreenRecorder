@@ -34,6 +34,8 @@ class AudioCaptureEncoder(
     private var voiceRecord: AudioRecord? = null
     var onEventCodecCallback: IOnEventCodecCallback? = null
     private var handler: Handler? = null
+    private var totalPausedTime: Long = 0
+    private var pauseStartTime: Long = 0
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         this.handler = handler
@@ -167,9 +169,8 @@ class AudioCaptureEncoder(
             bufferInfo: MediaCodec.BufferInfo
         ) {
             runCatching {
-                Log.d("TAGGGG", "onOutputBufferAvailable: ${bufferInfo.presentationTimeUs}")
                 if (wasPaused) {
-                    if (pauseStartTime == 0L) {
+                    if(pauseStartTime == 0L){
                         pauseStartTime = bufferInfo.presentationTimeUs
                     }
                     codec.releaseOutputBuffer(outputBufferId, false)
@@ -221,6 +222,22 @@ class AudioCaptureEncoder(
         }
         return mixedData
     }
+
+    fun onPause() {
+        voiceRecord?.stop()
+        internalRecord?.stop()
+        pauseStartTime = 0
+        this.wasPaused = true
+
+    }
+
+    fun onResume(){
+        voiceRecord?.startRecording()
+        internalRecord?.startRecording()
+        totalPausedTime += (System.nanoTime() / 1000 - pauseStartTime)
+        this.wasPaused = false
+    }
+
 
     override fun stopRecording() {
         internalRecord?.stop()

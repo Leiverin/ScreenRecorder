@@ -2,6 +2,8 @@ package com.volio.vn.boom_project.utils.mmkv
 
 import android.media.AudioFormat
 import com.tencent.mmkv.MMKV
+import com.volio.vn.boom_project.data.Orientation
+import com.volio.vn.boom_project.utils.Constants
 
 object MMKVUtils {
 
@@ -29,14 +31,42 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.ENABLED_FAB, value)
         }
 
+    // ------------------------- Settings ------------------------
+
+    var enableRecordScreenOff: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.RECORD_SCREEN_OFF, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.RECORD_SCREEN_OFF, value)
+        }
+
+    var enablePopupAfterCaptured: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_POPUP_AFTER_CAPTURED, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_POPUP_AFTER_CAPTURED, value)
+        }
+
+    // ------------------------- Video Settings ------------------------
+
     var timeCountDown: Int
-        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.TIME_COUNTDOWN, 5)
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.TIME_COUNTDOWN, 0)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.TIME_COUNTDOWN, value)
         }
 
+    var recordingMode: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.RECORDING_MODE, Constants.NORMAL)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.RECORDING_MODE, value)
+        }
+
+    var orientation: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.ORIENTATION, Orientation.AUTO.ordinal)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ORIENTATION, value)
+        }
+
     var resolution: Int
-        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.RESOLUTION, 0)
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.RESOLUTION, 720)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.RESOLUTION, value)
         }
@@ -47,7 +77,7 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.BITRATE, value)
         }
 
-    var fps: Int
+    var fpsCurrent: Int
         get() = MMKV.defaultMMKV().decodeInt(MMKVKey.FPS, 30)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.FPS, value)
@@ -59,6 +89,8 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.CHANNEL_AUDIO, value)
         }
 
+
+    // ------------------------------- Sound --------------------------------
     var voiceVolume: Float
         get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.AUDIO_VOICE_VOLUME, 1.0f)
         set(value) {
@@ -70,5 +102,25 @@ object MMKVUtils {
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.APP_VOICE_VOLUME, value)
         }
+
+    var enableAppSound: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_APP_SOUND, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_APP_SOUND, value)
+        }
+
+    var enableMicSound: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_MIC_SOUND, value)
+        }
+
+    var enableNoiseReduction: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_MIC_SOUND, value)
+        }
+
+
 
 }

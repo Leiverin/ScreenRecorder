@@ -12,8 +12,8 @@ val Int.px: Int
 val Float.px: Float
     get() = (this * Resources.getSystem().displayMetrics.density)
 
-val Float.dp: Int
-    get() = (this / Resources.getSystem().displayMetrics.density).toInt()
+val Float.dp: Float
+    get() = this / Resources.getSystem().displayMetrics.density
 
 fun getScreenWidth(): Int {
     return Resources.getSystem().displayMetrics.widthPixels

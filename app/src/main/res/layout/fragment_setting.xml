@@ -320,7 +320,7 @@
                             android:layout_width="@dimen/_24sdp"
                             android:layout_height="@dimen/_24sdp"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/ic_orientation_settings" />
+                            android:src="@drawable/ic_countdown_settings" />
 
                         <TextView
                             style="@style/text_style_14_bold"
@@ -332,7 +332,7 @@
                             android:layout_toEndOf="@+id/imgCountdown"
                             android:gravity="center|start"
                             android:layout_marginStart="@dimen/_12sdp"
-                            android:text="@string/orientation"
+                            android:text="@string/countdown_before_start"
                             android:textColor="@color/color_2B3A4C" />
 
                         <LinearLayout
@@ -379,7 +379,7 @@
                                 android:gravity="center"
                                 android:text="5s"
                                 tools:background="@drawable/bg_ff472e_42"
-                                android:background="@{viewModel.timeCountdown == 6 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:background="@{viewModel.timeCountdown == 5 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
                                 style="@style/text_style_12_bold"
                                 android:textColor="@color/white"
                                 marquee="@{true}"
@@ -828,6 +828,7 @@
                                     />
 
                                 <TextView
+                                    android:id="@+id/tvVersion"
                                     style="@style/text_style_12_medium"
                                     android:text="Version: 1.0.0"
                                     android:textColor="@color/color_2B3A4C"

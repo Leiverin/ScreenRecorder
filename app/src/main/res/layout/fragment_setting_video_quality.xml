@@ -112,6 +112,7 @@
                             android:textColor="@color/color_2B3A4C" />
 
                         <com.airbnb.epoxy.EpoxyRecyclerView
+                            android:id="@+id/rvResolution"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
@@ -230,6 +231,27 @@
                     </RelativeLayout>
 
                 </androidx.cardview.widget.CardView>
+
+                <FrameLayout
+                    android:id="@+id/layoutAds"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_loading_ads"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:layout_constraintDimensionRatio="328:236"
+                    android:layout_marginHorizontal="@dimen/_16sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/viewFps"
+                    >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/loading_ads"
+                        style="@style/text_style_14_medium"
+                        android:layout_gravity="center"
+                        android:textColor="@color/color_2B3A4C"/>
+
+                </FrameLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

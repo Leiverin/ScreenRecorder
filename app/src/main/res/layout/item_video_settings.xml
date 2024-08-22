@@ -3,6 +3,18 @@
 
     <data>
 
+        <variable
+            name="isSelected"
+            type="Boolean" />
+        
+        <variable
+            name="text"
+            type="String" />
+
+        <variable
+            name="onClick"
+            type="android.view.View.OnClickListener" />
+
     </data>
 
     <LinearLayout
@@ -14,12 +26,13 @@
             android:id="@+id/btnAuto"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_32sdp"
+            android:onClick="@{onClick}"
             android:paddingHorizontal="@dimen/_18sdp"
             android:gravity="center"
-            android:text="@string/auto"
-            android:background="@drawable/bg_ff472e_42"
+            android:text="@{text}"
+            android:background="@{isSelected ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
             style="@style/text_style_12_bold"
-            android:textColor="@color/white"
+            android:textColor="@{isSelected ? @color/white: @color/color_2B3A4C }"
             marquee="@{true}"
             />
     </LinearLayout>

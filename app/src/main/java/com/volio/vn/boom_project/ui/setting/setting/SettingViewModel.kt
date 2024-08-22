@@ -11,8 +11,14 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingViewModel @Inject constructor() : BaseViewModel() {
 
-    val orientation = MutableLiveData(Orientation.AUTO)
+    val orientation = MutableLiveData(
+        when (MMKVUtils.orientation) {
+            0 -> Orientation.AUTO
+            1 -> Orientation.PORTRAIT
+            else -> Orientation.LANDSCAPE
+        }
+    )
     val timeCountdown = MutableLiveData(MMKVUtils.timeCountDown)
-    val recordingMode = MutableLiveData(Constants.NORMAL)
+    val recordingMode = MutableLiveData(MMKVUtils.recordingMode)
 
 }
