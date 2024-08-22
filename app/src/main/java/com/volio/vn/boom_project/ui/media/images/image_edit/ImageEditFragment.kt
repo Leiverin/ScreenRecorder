@@ -3,9 +3,11 @@ package com.volio.vn.boom_project.ui.media.images.image_edit
 import android.graphics.Color
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
+import com.volio.model.Data
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
+import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
@@ -24,6 +26,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
 
     private val args by navArgs<ImageEditFragmentArgs>()
     override val navigation = ImageEditNavigation(this)
+    private var currentData: Data = Data()
 
     override fun getLayoutId() = R.layout.fragment_image_edit
 
@@ -36,19 +39,34 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         }
         binding.btnPencil.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.PEN_OPACITY)
-            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.Pen)
+            binding.drawingView.drawContext.brushConfig =
+                BrushesRepository(resources).get(Brush.Pen)
         }
         binding.btnBrush.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.BRUSH)
-            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.AirBrush)
+            binding.drawingView.drawContext.brushConfig =
+                BrushesRepository(resources).get(Brush.AirBrush)
         }
         binding.btnEraser.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.ERASER)
-            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.HardEraser)
+            binding.drawingView.drawContext.brushConfig =
+                BrushesRepository(resources).get(Brush.HardEraser)
         }
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
-            binding.drawingView.drawContext.brushConfig = BrushesRepository(resources).get(Brush.Marker)
+            binding.drawingView.drawContext.brushConfig =
+                BrushesRepository(resources).get(Brush.Marker)
+        }
+        binding.ivSave.setPreventDoubleClick {
+            if (viewModel.permissionManager.hasReadStoragePermission()) {
+                saveFile()
+            } else {
+                askWriteStoragePermission {
+                    if (it.isAccepted) {
+                        saveFile()
+                    }
+                }
+            }
         }
         binding.brushSize.apply {
             updateProgress = { progress ->
@@ -75,6 +93,61 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         }
     }
 
+    private fun saveFile() {
+//        context?.let { context ->
+//            displayToast(R.string.saving)
+//            DrawUtils(context, stateImageLoad = {}).export(currentData, 1440, 2880) {
+//                CoroutineScope(Dispatchers.Default).launch {
+//                    var background: Bitmap? = null
+//                    runCatching {
+//                        background =
+//                            Glide.with(this@DrawingFragment).asBitmap()
+//                                .load(MMKVUtils.getBackground())
+//                                .submit().get()?.resize(it.width, it.height)
+//                    }.onFailure {
+//                        Tracking.logParams("hit_8_3") {
+//                            param("status", "fail")
+//                            param("fail_reason", "load_fail_background")
+//                        }
+//                        it.printStackTrace()
+//                    }
+//
+//                    runCatching {
+//                        val bitmap = if (background == null) {
+//                            it
+//                        } else {
+//                            Bitmap.createBitmap(it.width, it.height, Bitmap.Config.ARGB_8888)
+//                                .apply {
+//                                    Canvas(this).apply {
+//                                        drawBitmap(background!!, 0f, 0f, null)
+//                                        drawBitmap(it, 0f, 0f, null)
+//                                    }
+//                                }
+//                        }
+//                        val file = File(
+//                            AppConstant.getFolderSaved(),
+//                            "save_${MMKVUtils.getInfoRoom()?.id}_${System.currentTimeMillis()}.png"
+//                        )
+//                        file.createNewFile()
+//                        FileOutputStream(file).apply {
+//                            bitmap.compress(Bitmap.CompressFormat.PNG, 80, this)
+//                        }.close()
+//                        withContext(Dispatchers.Main) {
+//                            exportFileToGallery(context, file.path)
+//                            runCatching {
+//                                Tracking.logParams("hit_8_3") {
+//                                    param("status", "success")
+//                                    param("fail_reason", "null")
+//                                }
+//                                displayToast(R.string.drawing_saved_to_gallery)
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//        }
+    }
+
     override fun observersData() {
         viewModel.color.observe(viewLifecycleOwner) {
             MMKVUtils.currentColor = it
@@ -92,16 +165,21 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             when (it) {
                 TypeDraw.PEN_OPACITY -> {
                     binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
-                    binding.drawingView.drawContext.brushConfig.size = viewModel.penSize.value?:0f
+                    binding.drawingView.drawContext.brushConfig.size = viewModel.penSize.value ?: 0f
                 }
+
                 TypeDraw.BRUSH -> {
                     binding.brushSize.setProgress(viewModel.brushSize.value ?: 0f)
-                    binding.drawingView.drawContext.brushConfig.size = viewModel.brushSize.value?:0f
+                    binding.drawingView.drawContext.brushConfig.size =
+                        viewModel.brushSize.value ?: 0f
                 }
+
                 TypeDraw.ERASER -> {
                     binding.brushSize.setProgress(viewModel.eraserSize.value ?: 0f)
-                    binding.drawingView.drawContext.brushConfig.size = viewModel.eraserSize.value?:0f
+                    binding.drawingView.drawContext.brushConfig.size =
+                        viewModel.eraserSize.value ?: 0f
                 }
+
                 else -> {}
             }
         }

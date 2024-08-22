@@ -4,11 +4,14 @@ import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.base.BaseViewModel
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.data.permission.PermissionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class ImageEditViewModel @Inject constructor() : BaseViewModel() {
+class ImageEditViewModel @Inject constructor(
+    val permissionManager: PermissionManager
+) : BaseViewModel() {
     val typeDraw = MutableLiveData(TypeDraw.NONE)
     var brushSize: MutableLiveData<Float> = MutableLiveData(MMKVUtils.brushSize)
     var penSize: MutableLiveData<Float> = MutableLiveData(MMKVUtils.penOpacitySize)

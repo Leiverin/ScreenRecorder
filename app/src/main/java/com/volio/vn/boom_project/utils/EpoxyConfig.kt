@@ -9,7 +9,8 @@ import com.volio.vn.boom_project.R
         R.layout.item_media_list,
         R.layout.item_day,
         R.layout.item_draw_color,
-        R.layout.item_onboard
+        R.layout.item_onboard,
+        R.layout.item_language
     ]
 )
 interface EpoxyConfig

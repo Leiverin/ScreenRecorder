@@ -61,4 +61,20 @@
     <string name="onboarding_2"><![CDATA[One-click to Share & Save]]></string>
     <string name="next">Next</string>
     <string name="get_started">Get Started</string>
+    <string name="default_lang">Default</string>
+    <string name="english">English</string>
+    <string name="spanish">Spanish</string>
+    <string name="france">France</string>
+    <string name="korea">Korea</string>
+    <string name="hindi">Hindi</string>
+    <string name="portuguese">Portuguese</string>
+    <string name="bengal">Bengal</string>
+    <string name="chinese">Chinese</string>
+    <string name="german">Germani</string>
+    <string name="russia">Russia</string>
+    <string name="japan">Japan</string>
+    <string name="arabic">Arabic</string>
+    <string name="thailand">Thailand</string>
+    <string name="vietnamese">Vietnamese</string>
+    <string name="persian">Persian</string>
 </resources>
