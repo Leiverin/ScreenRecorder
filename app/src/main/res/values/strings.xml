@@ -60,4 +60,5 @@
     <string name="onboarding_1">Capture Screen Quickly</string>
     <string name="onboarding_2"><![CDATA[One-click to Share & Save]]></string>
     <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
 </resources>

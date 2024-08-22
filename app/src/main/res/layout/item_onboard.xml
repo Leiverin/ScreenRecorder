@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="imageRes"
+            type="Integer" />
+
+        <variable
+            name="nameRes"
+            type="Integer" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            drawableRes="@{imageRes}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitStart"
+            tools:src="@drawable/img_onboarding_1" />
+
+        <TextView
+            style="@style/inter_600_18ssp"
+            setTextRes="@{nameRes}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_24sdp"
+            android:gravity="center"
+            android:textColor="@color/color_2B3A4C"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:text="@string/onboarding_0" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
