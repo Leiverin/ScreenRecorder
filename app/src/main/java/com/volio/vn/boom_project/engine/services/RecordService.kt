@@ -4,6 +4,8 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.util.SparseIntArray
@@ -16,6 +18,7 @@ import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.RecordManager
 import com.volio.vn.boom_project.engine.record.StateAction
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.hasNotificationPermission
@@ -46,6 +49,7 @@ class RecordService : LifecycleService(){
     @Inject
     lateinit var overlayManager: OverlayManager
 
+    private var elapsedTimeSecond = -1
 
     override fun onCreate() {
         super.onCreate()
@@ -58,6 +62,13 @@ class RecordService : LifecycleService(){
         overlayManager.onCreate()
         updateStatusFab()
         initEventOverlay()
+        (recordController as RecordManager).onDurationChanged = {
+            val timeCounting = it.toInt() * 1000
+            if (elapsedTimeSecond != timeCounting){
+                elapsedTimeSecond = timeCounting
+//                overlayManager.updateCountingTime(StateRecord.RECORDING,elapsedTimeSecond.toLong())
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -77,7 +88,7 @@ class RecordService : LifecycleService(){
             }
 
             override fun onCaptureScreenShot() {
-
+                startTakeScreenshot()
             }
 
             override fun onStopRecording() {
@@ -113,7 +124,7 @@ class RecordService : LifecycleService(){
                     startRecording()
                 }
                 this.packageName.plusAction(Constants.ACTION_TAKE_SCREENSHOT) -> {
-                    takeScreenshot()
+                    startTakeScreenshot()
                 }
                 this.packageName.plusAction(Constants.ACTION_STOP_RECORDING) -> {
                     stopRecording()
@@ -153,9 +164,34 @@ class RecordService : LifecycleService(){
         }
     }
 
-    private fun takeScreenshot(){
+    private fun startTakeScreenshot(){
+        if (!application.hasStoragePermission()) {
+            startRequestPermission(Constants.REGISTER_STORAGE, Constants.TYPE_TAKE_SCREENSHOT)
+            return
+        }
+        if (!application.hasNotificationPermission()) {
+            startRequestPermission(Constants.REGISTER_NOTIFICATION, Constants.TYPE_TAKE_SCREENSHOT)
+            return
+        }
+        if (recordController.isReadyToTakeScreenshot()){
+            overlayManager.statusFab(false)
+            Handler(Looper.getMainLooper()).postDelayed({
+                recordController.takeScreenShot(
+                    onSuccess = {
+                        moveToCapturedScreen(it)
+                        overlayManager.statusFab(true)
+                    },
+                    onFailure = {
+                        overlayManager.statusFab(true)
+                    },
+                    onReCapture = {
+                    }
+                )
+            }, 300)
 
+        }
     }
+
 
     private fun pauseRecording(){
         recordController.onPause()
@@ -174,24 +210,15 @@ class RecordService : LifecycleService(){
             return
         }
         if (!hasStoragePermission()){
-            startActivity(Intent(this, PermissionActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_STORAGE)
-            })
+            startRequestPermission(Constants.REGISTER_STORAGE)
             return
         }
         if (!hasNotificationPermission()){
-            startActivity(Intent(this, PermissionActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_NOTIFICATION)
-            })
+            startRequestPermission(Constants.REGISTER_NOTIFICATION)
             return
         }
         if (!Settings.canDrawOverlays(this)){
-            startActivity(Intent(this, PermissionActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                putExtra(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_OVERLAY)
-            })
+            startRequestPermission(Constants.REGISTER_OVERLAY)
             return
         }
         if (recordController.onStart(StateAction.RECORD) == true){
@@ -220,6 +247,7 @@ class RecordService : LifecycleService(){
                 }
             }
         }
+//        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
         overlayManager.setStatusRecord(recordController.stateRecord().value!!)
     }
 
@@ -238,6 +266,16 @@ class RecordService : LifecycleService(){
             this::class.java,
             stateRecord
         ))
+    }
+
+    private fun startRequestPermission(permissionToRegister: String, actionType: Int = Constants.TYPE_RECORDING){
+        application.startActivity<PermissionActivity>(
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            extras = Bundle().apply {
+                putString(Constants.EXTRA_TO_REGISTER_PERMISSION, permissionToRegister)
+                putInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, actionType)
+            }
+        )
     }
 
     private fun updateForeground(stateRecord: StateRecord) {

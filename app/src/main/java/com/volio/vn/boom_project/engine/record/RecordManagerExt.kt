@@ -23,6 +23,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.engine.record.RecordManager.Companion.PARENT_DIRECTORY
 import com.volio.vn.boom_project.extension.appendMp4
 import com.volio.vn.boom_project.extension.hasRecordPermission
+import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
@@ -177,11 +178,15 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
                 FileUtils.exportFileToGallery(context, file.absolutePath)
                 Handler(Looper.getMainLooper()).postDelayed({
                     onSuccess(file.absolutePath)
+                    if (isUpsideDownCake()){
+                        projection = null
+                    }
                 },150)
             }
         }.onFailure {
             Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
             onFail(Constants.TYPE_ERROR_PROJECTION)
+            projection = null
             it.printStackTrace()
         }
     }

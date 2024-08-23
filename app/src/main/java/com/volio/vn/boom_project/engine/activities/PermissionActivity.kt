@@ -28,12 +28,14 @@ class PermissionActivity : AppCompatActivity() {
     @Inject
     lateinit var serviceController: RecordServiceController
 
+    private var actionType = Constants.TYPE_RECORDING
+
     private val launchPer = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){
         if (it.values.all { granted -> granted }) {
             // All permissions granted
             serviceController.startRecording(true)
             if (!isUpsideDownCake()){
-                if (hasNotificationPermission()) serviceController.startRecording(true)
+                if (hasNotificationPermission()) actionToService()
             }
         } else {
             // At least one permission denied
@@ -49,11 +51,11 @@ class PermissionActivity : AppCompatActivity() {
                     serviceController.startForegroundService()
                     Handler(Looper.getMainLooper()).postDelayed({
                         recordController.onReceiveProjection(applicationContext, result.resultCode, it)
-                        serviceController.startRecording(true)
+                        actionToService()
                     }, 600)
                 }else{
                     recordController.onReceiveProjection(applicationContext, result.resultCode, it)
-                    serviceController.startRecording(true)
+                    actionToService()
                 }
                 finish()
             }
@@ -72,6 +74,7 @@ class PermissionActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         intent.extras?.let {
+            actionType = it.getInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, Constants.TYPE_RECORDING)
             when(it.getString(Constants.EXTRA_TO_REGISTER_PERMISSION)){
                 Constants.REGISTER_STORAGE -> {
                     launchPer.launch(storagePermission)
@@ -86,6 +89,17 @@ class PermissionActivity : AppCompatActivity() {
                 Constants.REGISTER_CAPTURE_INTENT -> {
                     launchIntent.launch(projectionManager.createScreenCaptureIntent())
                 }
+            }
+        }
+    }
+
+    private fun actionToService(){
+        when(actionType){
+            Constants.TYPE_TAKE_SCREENSHOT -> {
+                serviceController.startScreenShot()
+            }
+            Constants.TYPE_RECORDING -> {
+                serviceController.startRecording(true)
             }
         }
     }

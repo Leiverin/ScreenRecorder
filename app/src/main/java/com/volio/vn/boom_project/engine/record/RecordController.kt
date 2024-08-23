@@ -10,7 +10,9 @@ interface RecordController {
 
     fun onStart(state: StateAction): Boolean?
 
-    fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (String) -> Unit, onReCapture: () -> Unit)
+    fun isReadyToTakeScreenshot(): Boolean
+
+    fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit, onReCapture: () -> Unit)
 
     fun startWithCountdown()
 

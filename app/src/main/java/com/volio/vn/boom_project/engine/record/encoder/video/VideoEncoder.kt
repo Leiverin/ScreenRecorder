@@ -28,14 +28,11 @@ class VideoEncoder(
 
     var surface: Surface? = null
     var onCodecCallback: IOnCodecCallback? = null
-    private var handler: Handler? = null
-    private var projection: MediaProjection? = null
     private var totalPausedTime: Long = 0
     private var pauseStartTime: Long = 0
+    private var startTimeNs = 0L
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
-        this.projection = projection
-        this.handler = handler
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
         val metrics = DisplayMetrics()
         display.getRealMetrics(metrics)
@@ -111,7 +108,8 @@ class VideoEncoder(
                 if (info.size != 0) {
                     encodedData.position(info.offset)
                     encodedData.limit(info.offset + info.size)
-                    onCodecCallback?.onOutputBufferAvailable(encodedData, info)
+                    val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
+                    onCodecCallback?.onOutputBufferAvailable(encodedData, info, elapsedTimeSeconds)
                 }
 
                 codec.releaseOutputBuffer(index, false)
@@ -136,9 +134,10 @@ class VideoEncoder(
     override fun startRecording() {
         runCatching {
             codec?.start()
+            startTimeNs = System.nanoTime()
         }.onFailure {
-            it.printStackTrace()
-            stopRecording()
+            throw RuntimeException("Failed to start recording video")
+//            stopRecording()
         }
     }
 
@@ -168,12 +167,14 @@ class VideoEncoder(
 
     override fun stopRecording() {
         release()
+        totalPausedTime = 0
+        pauseStartTime = 0
         surface?.release()
         surface = null
     }
 
     interface IOnCodecCallback {
-        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
+        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo, elapsedTimeSeconds: Long)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }
 }

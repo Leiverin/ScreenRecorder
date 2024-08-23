@@ -114,7 +114,11 @@ class OverlayExitFab(
             yCurrent?.let {
                 val yPos = yCurrent + (yDst - yCurrent) * value
                 params?.y = yPos.toInt()
-                context.windowManager.updateViewLayout(binding.root, params)
+                runCatching {
+                    if (binding.root.isAttachedToWindow){
+                        context.windowManager.updateViewLayout(binding.root, params)
+                    }
+                }
                 if (params?.y?.toFloat() == yDst){
                     if (isRemove){
                         binding.root.beGone()

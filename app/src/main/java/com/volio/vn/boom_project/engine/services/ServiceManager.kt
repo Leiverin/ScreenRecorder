@@ -34,7 +34,9 @@ class ServiceManager @Inject constructor(
     }
 
     override fun startScreenShot() {
-
+        application.startService(Intent(application, RecordService::class.java).apply {
+            action = application.packageName.plusAction(Constants.ACTION_TAKE_SCREENSHOT)
+        })
     }
 
     override fun startEnableFab(isVisible: Boolean) {

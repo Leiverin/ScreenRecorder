@@ -136,10 +136,6 @@ class OverlayManager @Inject constructor(
     }
 
     override fun countDown(finished: () -> Unit) {
-        isCountingDown = true
-        countDownView.show()
-        fab.hide()
-
         val timeCountdown = MMKVUtils.timeCountDown
         if (timeCountdown <= 0) {
             this.stateRecord = StateRecord.RECORDING
@@ -149,6 +145,10 @@ class OverlayManager @Inject constructor(
             finished.invoke()
             return
         }
+        isCountingDown = true
+        countDownView.show()
+        fab.hide()
+
         countDownView.update(timeCountdown.toString())
         nextCountdown(timeCountdown, finished)
     }
@@ -204,6 +204,10 @@ class OverlayManager @Inject constructor(
         }
     }
 
+    fun updateCountingTime(stateRecord: StateRecord, timeCounting: Long){
+        fab.setTimeCounting(stateRecord, timeCounting)
+    }
+
     override fun statusFab(isVisible: Boolean) {
         if (isVisible && MMKVUtils.enableFab) {
             fab.show()
@@ -211,6 +215,7 @@ class OverlayManager @Inject constructor(
             fab.hide()
         }
         countDownView.hide()
+        fabExitView.hide(false)
     }
 
     override fun onStop() {

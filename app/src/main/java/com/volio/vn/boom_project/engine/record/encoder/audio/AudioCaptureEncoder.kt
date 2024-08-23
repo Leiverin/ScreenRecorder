@@ -34,14 +34,20 @@ class AudioCaptureEncoder(
     private var voiceRecord: AudioRecord? = null
     var onEventCodecCallback: IOnEventCodecCallback? = null
     private var handler: Handler? = null
-    private var totalPausedTime: Long = 0
-    private var pauseStartTime: Long = 0
+
+    private var pauseStartTimeUs: Long = 0
+    private var presentationTimeOffsetUs: Long = 0
+    private var startTimeNs = 0L
+    private var isPaused: Boolean = false
+
+    val internalData = ShortArray(bufferSize / 2)
+    val voiceData = ShortArray(bufferSize / 2)
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         this.handler = handler
-        if (MMKVUtils.appVolume > 0) prepareRecorder(projection)
-        if (MMKVUtils.voiceVolume > 0) prepareVoiceRecorder()
-        if (MMKVUtils.appVolume > 0 || MMKVUtils.voiceVolume > 0) prepareEncoder()
+        if (isAllowedAppSound()) prepareRecorder(projection)
+        if (isAllowedMicSound()) prepareVoiceRecorder()
+        if (isAllowedMicSound() || isAllowedAppSound()) prepareEncoder()
     }
 
     @SuppressLint("MissingPermission")
@@ -112,11 +118,15 @@ class AudioCaptureEncoder(
             MediaCodecInfo.CodecProfileLevel.AACObjectLC
         )
         audioEncoderFormat.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 192000)
-        codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
-        if (allowCallback) {
-            codec?.setCallback(audioEncoderCallback, handler)
+        runCatching {
+            codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
+            if (allowCallback) {
+                codec?.setCallback(audioEncoderCallback, handler)
+            }
+            codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+        }.onFailure {
+            throw RuntimeException("Failed to prepare audio encoder")
         }
-        codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
     }
 
     override fun startRecording() {
@@ -125,21 +135,22 @@ class AudioCaptureEncoder(
                 codec?.start()
                 internalRecord?.startRecording()
                 voiceRecord?.startRecording()
+                startTimeNs = System.nanoTime()
             }
         }.onFailure {
-            it.printStackTrace()
-            stopRecording()
+            throw RuntimeException("Failed to start recording video")
+//            it.printStackTrace()
+//            stopRecording()
         }
     }
 
     private val audioEncoderCallback = object : MediaCodec.Callback() {
         override fun onInputBufferAvailable(codec: MediaCodec, inputBufferId: Int) {
             runCatching {
+                if (isPaused) {
+                    return // Don't feed data while paused
+                }
                 val inputBuffer = codec.getInputBuffer(inputBufferId)
-
-                val internalData = ShortArray(bufferSize / 2)
-                val voiceData = ShortArray(bufferSize / 2)
-
                 internalRecord?.read(internalData, 0, internalData.size)
                 voiceRecord?.read(voiceData, 0, voiceData.size)
 
@@ -153,11 +164,12 @@ class AudioCaptureEncoder(
                 byteBuffer.asShortBuffer().put(mixData)
 
                 inputBuffer?.put(byteBuffer)
+                val presentationTimeUs = computePresentationTimeUs()
                 codec.queueInputBuffer(
                     inputBufferId,
                     0,
                     byteBuffer.position(),
-                    System.nanoTime() / 1000,
+                    presentationTimeUs,
                     0
                 )
             }
@@ -166,32 +178,27 @@ class AudioCaptureEncoder(
         override fun onOutputBufferAvailable(
             codec: MediaCodec,
             outputBufferId: Int,
-            bufferInfo: MediaCodec.BufferInfo
+            info: MediaCodec.BufferInfo
         ) {
             runCatching {
-                if (wasPaused) {
-                    if(pauseStartTime == 0L){
-                        pauseStartTime = bufferInfo.presentationTimeUs
-                    }
+                if (isPaused) {
                     codec.releaseOutputBuffer(outputBufferId, false)
                     return
                 }
-                // When resuming recording, subtract the time from pause to the present time
-                if (totalPausedTime < bufferInfo.presentationTimeUs){
-                    bufferInfo.presentationTimeUs -= totalPausedTime
-                }
-
                 val outputBuffer = codec.getOutputBuffer(outputBufferId)
 
-                if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
-                    bufferInfo.size = 0
+                if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                    info.size = 0
                 }
 
-                if (bufferInfo.size != 0) {
+                if (info.size != 0) {
                     outputBuffer?.let {
-                        val encodedData = ByteArray(bufferInfo.size)
+                        val encodedData = ByteArray(info.size)
                         outputBuffer.get(encodedData)
-                        onEventCodecCallback?.onOutputBufferAvailable(it, bufferInfo)
+                        outputBuffer.position(info.offset)
+                        outputBuffer.limit(info.offset + info.size)
+                        val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
+                        onEventCodecCallback?.onOutputBufferAvailable(it, info, elapsedTimeSeconds)
                     }
                 }
                 codec.releaseOutputBuffer(outputBufferId, false)
@@ -223,23 +230,30 @@ class AudioCaptureEncoder(
         return mixedData
     }
 
+    private fun computePresentationTimeUs(): Long {
+        return System.nanoTime() / 1000 - presentationTimeOffsetUs
+    }
+
     fun onPause() {
         voiceRecord?.stop()
         internalRecord?.stop()
-        pauseStartTime = 0
-        this.wasPaused = true
-
+        pauseStartTimeUs = System.nanoTime() / 1000
+        isPaused = true
     }
 
     fun onResume(){
         voiceRecord?.startRecording()
         internalRecord?.startRecording()
-        totalPausedTime += (System.nanoTime() / 1000 - pauseStartTime)
-        this.wasPaused = false
+        presentationTimeOffsetUs += System.nanoTime() / 1000 - pauseStartTimeUs
+        codec?.flush()
+        codec?.start()
+        isPaused = false
     }
 
-
     override fun stopRecording() {
+        pauseStartTimeUs = 0
+        presentationTimeOffsetUs = 0
+        isPaused = false
         internalRecord?.stop()
         voiceRecord?.stop()
         internalRecord?.release()
@@ -254,7 +268,7 @@ class AudioCaptureEncoder(
     }
 
     interface IOnEventCodecCallback {
-        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
+        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo, elapsedTimeSeconds: Long)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }
 
