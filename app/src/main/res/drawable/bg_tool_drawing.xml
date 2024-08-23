@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/color_ripple"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    >
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <corners android:radius="@dimen/_64sdp"/>
+            <solid android:color="@color/color_44565B_50"/>
+        </shape>
+    </item>
+    <item android:id="@android:id/background">
+        <shape android:shape="oval">
+            <corners android:radius="@dimen/_64sdp"/>
+            <solid android:color="@color/color_44565B_50"/>
+        </shape>
+    </item>
+</ripple>

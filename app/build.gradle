@@ -5,6 +5,7 @@ plugins {
     id 'kotlin-kapt'
     id 'dagger.hilt.android.plugin'
     id 'androidx.navigation.safeargs'
+    id 'kotlin-parcelize'
 }
 
 android {
@@ -54,6 +55,7 @@ dependencies {
     implementation project(path: ':common')
     implementation project(path: ':data')
     implementation project(path: ':resource_di')
+    implementation project(path: ':sticker')
 
     // Permission
     implementation 'com.github.florent37:runtime-permission-kotlin:1.1.2'
@@ -69,6 +71,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.activity:activity:1.8.0'
     implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
+    implementation 'com.github.getActivity:MultiLanguages:8.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test:runner:1.5.2'
@@ -130,6 +133,11 @@ dependencies {
     implementation "androidx.media3:media3-transformer:1.4.0"
     implementation "androidx.media3:media3-effect:1.4.0"
     implementation "androidx.media3:media3-common:1.4.0"
+
+    // Lottie
+    implementation 'com.airbnb.android:lottie:6.4.1'
+
+    implementation 'com.tbuonomo:dotsindicator:4.3'
 }
 
 kapt {

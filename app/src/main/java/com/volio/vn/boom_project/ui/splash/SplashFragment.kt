@@ -20,6 +20,10 @@ import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.boom_project.overlay.SimpleFloatingWindow
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -36,6 +40,10 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     }
 
     override fun onViewReady() {
+        CoroutineScope(Dispatchers.Main).launch {
+            delay(1000)
+            navigation.changeScreen()
+        }
     }
 
     override fun screenName(): String = ""

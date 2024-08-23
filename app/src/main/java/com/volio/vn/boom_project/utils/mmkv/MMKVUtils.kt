@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.utils.mmkv
 
+import android.graphics.Color
 import android.media.AudioFormat
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.data.Orientation
@@ -101,6 +102,36 @@ object MMKVUtils {
         get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.APP_VOICE_VOLUME, 1.0f)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.APP_VOICE_VOLUME, value)
+        }
+    var penOpacitySize: Float
+        get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.PEN_OPACITY_SIZE, 0.2f)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.PEN_OPACITY_SIZE, value)
+        }
+    var eraserSize: Float
+        get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.ERASER_SIZE, 0.2f)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.ERASER_SIZE, value)
+        }
+    var penOpacityColor: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.PEN_OPACITY_COLOR, Color.BLACK)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.PEN_OPACITY_COLOR, value)
+        }
+    var brushColor: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.BRUSH_COLOR, Color.BLACK)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.BRUSH_COLOR, value)
+        }
+    var currentColor: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.COLOR, Color.BLACK)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.COLOR, value)
+        }
+    var brushSize: Float
+        get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.BRUSH_SIZE, 0.2f)
+        set(value){
+            MMKV.defaultMMKV().encode(MMKVKey.BRUSH_SIZE, value)
         }
 
     var enableAppSound: Boolean

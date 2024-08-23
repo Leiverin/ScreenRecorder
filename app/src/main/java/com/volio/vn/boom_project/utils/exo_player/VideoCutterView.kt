@@ -51,7 +51,7 @@ class VideoCutterView @JvmOverloads constructor(
     private var jobGeneratorBitmapGridCell: Job? = null
     private var bitmapGridCell: Bitmap? = null
     private val paint: Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = ResourcesCompat.getFont(context, R.font.inter_medium)
+//        typeface = ResourcesCompat.getFont(context, R.font.inter_medium)
         textSize = context.resources.getDimension(R.dimen._10ssp)
         textAlign = Paint.Align.CENTER
         strokeWidth = context.resources.getDimension(R.dimen._2sdp)

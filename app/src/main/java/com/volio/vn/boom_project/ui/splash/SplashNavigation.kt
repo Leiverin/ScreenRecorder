@@ -4,6 +4,8 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
 import com.volio.vn.boom_project.ui.splash.SplashFragment
+import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 
 class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     override fun fragment(): BaseFragment<*, *> = fragment
@@ -14,5 +16,16 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     fun navToEdit(){
         val directions = SplashFragmentDirections.actionSplashFragmentToEditVideoFragment()
         navigateTo(R.id.splashFragment, directions)
+    }
+    fun navToLanguage(){
+        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageFragment()
+        navigateTo(R.id.splashFragment, directions)
+    }
+    fun changeScreen() {
+        if (MMKVUtils.firstOpen) {
+            navToLanguage()
+        } else {
+            navToHome()
+        }
     }
 }

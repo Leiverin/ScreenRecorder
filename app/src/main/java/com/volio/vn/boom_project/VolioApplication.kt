@@ -1,7 +1,9 @@
 package com.volio.vn.boom_project
 
 import android.app.Application
+import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
+import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
@@ -29,6 +31,7 @@ class VolioApplication : Application() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
+        MultiLanguages.init(this)
 
         notificationController.createChannel()
 
@@ -62,6 +65,11 @@ class VolioApplication : Application() {
             })
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
+    }
+    override fun attachBaseContext(newBase: Context?) {
+        kotlin.runCatching {
+            super.attachBaseContext(MultiLanguages.attach(newBase))
+        }
     }
     private fun foreSetLightMode(){
         kotlin.runCatching {
