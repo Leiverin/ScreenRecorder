@@ -1,19 +1,21 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.os.Bundle
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
-import com.bumptech.glide.Glide
 import com.volio.model.Data
-import com.volio.utils.BitmapUtils.resize
 import com.volio.utils.DrawUtils
 import com.volio.utils.UpdateDataListener
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
@@ -32,16 +34,25 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
+
 @AndroidEntryPoint
 class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNavigation>() {
 
     val viewModel: ImageEditViewModel by viewModels()
-
+    var mainBitMap: Bitmap? = null
     private val args by navArgs<ImageEditFragmentArgs>()
     override val navigation = ImageEditNavigation(this)
     private var currentData: Data = Data()
 
     override fun getLayoutId() = R.layout.fragment_image_edit
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        CoroutineScope(Dispatchers.IO).launch {
+            val bmOptions = BitmapFactory.Options()
+            mainBitMap = BitmapFactory.decodeFile(args.mediaModel.path, bmOptions)
+        }
+
+    }
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
@@ -53,20 +64,14 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.btnPencil.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.PEN_OPACITY)
             binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.PEN_OPACITY)
-//            binding.drawingView.drawContext.brushConfig =
-//                BrushesRepository(resources).get(Brush.Pen)
         }
         binding.btnBrush.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.BRUSH)
             binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.BRUSH)
-//            binding.drawingView.drawContext.brushConfig =
-//                BrushesRepository(resources).get(Brush.AirBrush)
         }
         binding.btnEraser.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.ERASER)
             binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.ERASER)
-//            binding.drawingView.drawContext.brushConfig =
-//                BrushesRepository(resources).get(Brush.HardEraser)
         }
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
@@ -119,27 +124,12 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.drawView.drawUtils.updateDataListener = object : UpdateDataListener {
             override fun updateData(data: Data) {
                 currentData = data
-//                currentData.background = MMKVUtils.getBackground()
-//                connectDraw.sendMessage(data.toByteArray())
-//                context?.let {
-//                    if (!binding.drawView.haveInternet()) {
-//                        dialogAnnounce?.setTypeAnnounce(TypeAnnounce.NO_INTERNET)
-//                        dialogAnnounce?.show()
-//                    }
-//                }
             }
 
             override fun updateTypeDraw(typeDraw: com.volio.model.TypeDraw) {
-//                viewModel.typeDraw.value = typeDraw
             }
 
-            override fun isTouchDown(isTouch: Boolean) {
-//                viewModel.isNotTouch.value = !isTouch
-//                if (!isTouch) {
-//                    binding.drawView.drawUtils.isActiveRedo()
-//                    updateUndoRedo()
-//                }
-            }
+            override fun isTouchDown(isTouch: Boolean) {}
         }
         binding.drawView.onChangeText = { textData ->
             val index = currentData.listText.indexOf(textData) ?: -1
@@ -156,15 +146,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 textDialogFragment.show(childFragmentManager, null)
             }
         }
-        binding.drawView.onStateImage = {
-//            if (it){
-//                isSelectGallery = false
-//                context?.dismissDialogLoading()
-//            }else{
-//                context?.dismissDialogLoading()
-//                context?.showDialogLoading()
-//            }
-        }
+        binding.drawView.onStateImage = {}
     }
 
 
@@ -174,7 +156,6 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             binding.color.setBackgroundColor(it)
             binding.drawView.drawUtils.setBrushColor(it)
             binding.drawView.drawUtils.setNeonColor(it)
-//            binding.drawingView.drawContext.brushColor = it
         }
         binding.drawView.apply {
 
@@ -190,16 +171,12 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             when (it) {
                 TypeDraw.PEN_OPACITY -> {
                     binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
-
                     binding.drawView.drawUtils.setBrushSize((viewModel.penSize.value ?: 0f) * 100)
-//                    binding.drawingView.drawContext.brushConfig.size = viewModel.penSize.value ?: 0f
                 }
 
                 TypeDraw.BRUSH -> {
                     binding.brushSize.setProgress(viewModel.brushSize.value ?: 0f)
                     binding.drawView.drawUtils.setBrushSize((viewModel.brushSize.value ?: 0f) * 100)
-//                    binding.drawingView.drawContext.brushConfig.size =
-//                        viewModel.brushSize.value ?: 0f
                 }
 
                 TypeDraw.ERASER -> {
@@ -207,8 +184,6 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                     binding.drawView.drawUtils.setBrushSize(
                         (viewModel.eraserSize.value ?: 0f) * 100
                     )
-//                    binding.drawingView.drawContext.brushConfig.size =
-//                        viewModel.eraserSize.value ?: 0f
                 }
 
                 else -> {}
@@ -234,42 +209,32 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     private fun saveFile() {
-        context?.let { context ->
-            DrawUtils(context, stateImageLoad = {}).export(currentData, 1440, 2880) {
-                CoroutineScope(Dispatchers.Default).launch {
-                    var background: Bitmap? = null
-                    runCatching {
-                        background =
-                            Glide.with(this@ImageEditFragment).asBitmap()
-                                .load(args.mediaModel.path)
-                                .submit().get()?.resize(it.width, it.height)
-                    }.onFailure {
-                        it.printStackTrace()
-                    }
-
-                    runCatching {
-                        val bitmap = if (background == null) {
-                            it
-                        } else {
-                            Bitmap.createBitmap(it.width, it.height, Bitmap.Config.ARGB_8888)
-                                .apply {
-                                    Canvas(this).apply {
-                                        drawBitmap(background!!, 0f, 0f, null)
-                                        drawBitmap(it, 0f, 0f, null)
+        mainBitMap?.let { bm ->
+            context?.let { context ->
+                DrawUtils(context, stateImageLoad = {}).export(currentData, bm.width, bm.height) {
+                    CoroutineScope(Dispatchers.Default).launch {
+                        runCatching {
+                            val bitmap =
+                                Bitmap.createBitmap(it.width, it.height, Bitmap.Config.ARGB_8888)
+                                    .apply {
+                                        Canvas(this).apply {
+                                            drawBitmap(bm, 0f, 0f, null)
+                                            drawBitmap(it, 0f, 0f, null)
+                                        }
                                     }
+                            val file = File(
+                                FileUtils.getFolderSaved(),
+                                "save_${System.currentTimeMillis()}.png"
+                            )
+                            file.createNewFile()
+                            FileOutputStream(file).apply {
+                                bitmap.compress(Bitmap.CompressFormat.PNG, 80, this)
+                            }.close()
+                            withContext(Dispatchers.Main) {
+                                exportFileToGallery(context, file.path)
+                                runCatching {
+                                    context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
                                 }
-                        }
-                        val file = File(
-                            FileUtils.getFolderSaved(),
-                            "save_${System.currentTimeMillis()}.png"
-                        )
-                        file.createNewFile()
-                        FileOutputStream(file).apply {
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 80, this)
-                        }.close()
-                        withContext(Dispatchers.Main) {
-                            exportFileToGallery(context, file.path)
-                            runCatching {
                             }
                         }
                     }

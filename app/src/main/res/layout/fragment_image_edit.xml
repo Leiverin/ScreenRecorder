@@ -57,6 +57,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <RelativeLayout
+            android:id="@+id/layoutDraw"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginVertical="@dimen/_16sdp"
@@ -67,11 +68,10 @@
                 android:id="@+id/imgBackgroundDraw"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_centerInParent="true" />
-            <!--            <com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawingView-->
-            <!--                android:id="@+id/drawingView"-->
-            <!--                android:layout_width="match_parent"-->
-            <!--                android:layout_height="match_parent"/>-->
+                android:layout_centerInParent="true"
+                android:scaleType="fitCenter"
+                tools:src="@drawable/img_media_test" />
+
             <com.volio.utils.DrawView
                 android:id="@+id/drawView"
                 android:layout_width="match_parent"

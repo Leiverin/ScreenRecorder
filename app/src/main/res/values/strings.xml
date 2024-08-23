@@ -13,6 +13,7 @@
     <string name="file_not_found">File not found</string>
     <string name="screenshot_saved">Screenshot saved</string>
     <string name="delete_successfully">Delete successfully</string>
+    <string name="save_successfully">Save successfully</string>
     <string name="failed_to_delete">Failed to delete</string>
     <string name="share_video_via">Share video via</string>
     <string name="record">Record</string>
