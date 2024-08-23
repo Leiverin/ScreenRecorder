@@ -66,7 +66,7 @@ class RecordService : LifecycleService(){
             val timeCounting = it.toInt() * 1000
             if (elapsedTimeSecond != timeCounting){
                 elapsedTimeSecond = timeCounting
-//                overlayManager.updateCountingTime(StateRecord.RECORDING,elapsedTimeSecond.toLong())
+                overlayManager.updateCountingTime(StateRecord.RECORDING, elapsedTimeSecond.toLong())
             }
         }
     }
@@ -100,11 +100,11 @@ class RecordService : LifecycleService(){
             }
 
             override fun onMoveToSettings() {
-
+                moveToSettings()
             }
 
             override fun onMoveToHome() {
-
+                moveToHome()
             }
 
             override fun onStartImmediately() {
@@ -149,11 +149,33 @@ class RecordService : LifecycleService(){
     }
 
     private fun moveToSettings() {
-
+        if (!MainActivity.wasDestroyMain){
+            sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
+            })
+        }else{
+            startActivity<MainActivity>(
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                extras = Bundle().apply {
+                    putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
+                }
+            )
+        }
     }
 
     private fun moveToHome() {
-
+        if (!MainActivity.wasDestroyMain){
+            sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
+            })
+        }else{
+            startActivity<MainActivity>(
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                extras = Bundle().apply {
+                    putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
+                }
+            )
+        }
     }
 
     private fun updateStatusFab() {
@@ -247,7 +269,7 @@ class RecordService : LifecycleService(){
                 }
             }
         }
-//        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
+        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
         overlayManager.setStatusRecord(recordController.stateRecord().value!!)
     }
 

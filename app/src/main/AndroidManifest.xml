@@ -61,6 +61,11 @@
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 
+        <activity android:name=".engine.activities.CaptureScreenshotActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/AppTheme.Transparent"/>
+
         <service android:name=".engine.services.RecordService"
             android:exported="true"
             android:enabled="true"

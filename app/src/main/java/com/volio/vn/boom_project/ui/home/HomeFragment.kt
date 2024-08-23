@@ -1,6 +1,11 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.widget.PopupWindow
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.base.BaseFragment
@@ -10,8 +15,10 @@ import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.popup.openPopup
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -67,9 +74,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
+        isUseBackPress = false
         initData()
         initRcv()
         getPermission()
+        if (isUpsideDownCake()){
+            context?.registerReceiver(receiver, IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), Context.RECEIVER_EXPORTED)
+        }else{
+            context?.registerReceiver(receiver, IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
+        }
     }
 
     private fun initRcv() {
@@ -119,5 +132,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun screenName(): String = ""
 
+    override fun onDestroyView() {
+        context?.unregisterReceiver(receiver)
+        super.onDestroyView()
+    }
+
+    private val receiver = object : BroadcastReceiver(){
+        override fun onReceive(context: Context, intent: Intent) {
+            when(intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
+                Constants.ACTION_TO_SETTING -> {
+                    navigation.navToSetting()
+                }
+                Constants.ACTION_TO_DETAIL_VIDEO -> {
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
+                    path?.let {
+                        if (FileUtils.isImage(path)){
+                            navigation.navToDetailImage(path)
+                        }else{
+                            navigation.navToDetail(path)
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 }

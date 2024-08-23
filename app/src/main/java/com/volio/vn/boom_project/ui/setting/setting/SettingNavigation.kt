@@ -5,13 +5,22 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
 
 class SettingNavigation(val fragment: SettingFragment) : BaseNavigation() {
+
     override fun fragment(): BaseFragment<*, *> = fragment
-    fun navToSettingAudio(){
+
+    fun navToSettingAudio() {
         val directions = SettingFragmentDirections.actionSettingFragmentToSettingAudioFragment()
         navigateTo(R.id.settingFragment, directions)
     }
-    fun navToSettingVideoQuality(){
+
+    fun navToSettingVideoQuality() {
         val directions = SettingFragmentDirections.actionSettingFragmentToSettingVideoQualityFragment()
         navigateTo(R.id.settingFragment, directions)
     }
+
+    fun navToHome(){
+        val directions = SettingFragmentDirections.actionSettingFragmentToHomeFragment()
+        navigateTo(R.id.settingFragment, directions)
+    }
+
 }

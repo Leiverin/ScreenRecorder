@@ -101,8 +101,10 @@ class PlayerView @JvmOverloads constructor(
         })
     }
 
-    fun setPath(path: String) {
-        exoPlayer.setSingleSongPath(path, isPlayWhenReady = true, isRepeat = true)
+    fun setPath(path: String?) {
+        path?.let {
+            exoPlayer.setSingleSongPath(path, isPlayWhenReady = true, isRepeat = true)
+        }
     }
 
     fun setDuration() {

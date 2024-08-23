@@ -15,6 +15,7 @@ import android.widget.RemoteViews
 import androidx.annotation.IdRes
 import androidx.core.app.NotificationCompat
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.engine.activities.CaptureScreenshotActivity
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.utils.Constants
@@ -39,11 +40,14 @@ class NotificationManager @Inject constructor(
         }
     }
 
-    private fun toAppIntent(mainActivity: Class<*>, bundle: Bundle? = null) = PendingIntent.getActivity(
+    private fun toAppIntent(mainActivity: Class<*>, request: Int, bundle: Bundle? = null) = PendingIntent.getActivity(
         application,
-        MAIN_ACTIVITY_REQUEST,
+        request,
         Intent(application, mainActivity).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            bundle?.let {
+                putExtras(bundle)
+            }
         },
         PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
@@ -68,7 +72,10 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
             // Event
             setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
-            setOnClickPendingIntent(R.id.btnScreenshot,  sendService(SCREENSHOT_REQUEST, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
+//            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
+            setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST, Bundle().apply {
+                putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
+            }))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_NORMAL, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT_NORMAL, backgroundService, Constants.ACTION_EXIT_RECORDING))
             setOnClickPendingIntent(R.id.btnPause, sendService(PAUSE_REQUEST_NORMAL, backgroundService, Constants.ACTION_PAUSE))
@@ -90,7 +97,10 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
 
             setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
-            setOnClickPendingIntent(R.id.btnScreenshot,  sendService(SCREENSHOT_REQUEST_EXPANDED, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
+            setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST_EXPANDED, Bundle().apply {
+                putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
+            }))
+//            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST_EXPANDED, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_EXPAND, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT, backgroundService, Constants.ACTION_EXIT_RECORDING))
             setOnClickPendingIntent(R.id.btnPause, sendService(PAUSE_REQUEST_EXPAND, backgroundService, Constants.ACTION_PAUSE))
@@ -102,7 +112,7 @@ class NotificationManager @Inject constructor(
         return NotificationCompat.Builder(application, CHANNEL_ID)
             .apply {
                 setSmallIcon(R.mipmap.ic_launcher)
-                setContentIntent(toAppIntent(mainActivity))
+                setContentIntent(toAppIntent(mainActivity, MAIN_ACTIVITY_REQUEST))
                 setVibrate(null)
                 setSound(null)
                 setStyle(NotificationCompat.DecoratedCustomViewStyle())

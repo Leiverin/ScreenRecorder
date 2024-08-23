@@ -18,6 +18,7 @@ import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 
 @AndroidEntryPoint
 class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePreviewNavigation>() {
@@ -42,27 +43,40 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
 
     override fun initListener() {
         binding.btnEdit.setPreventDoubleClick {
-            navigation.navToEdit(args.mediaModel)
+            args.mediaModel?.let {
+                navigation.navToEdit(it)
+            }
         }
         setBackPressListener(binding.ivBack) {
             navigation.popBackStack()
         }
         binding.ivInfo.setPreventDoubleClick {
-            dialogInfor?.openDialogInfo(args.mediaModel)
+            args.mediaModel?.let {
+                dialogInfor?.openDialogInfo(it)
+            }
+//            args.path?.let {
+//                dialogInfor?.openDialogInfo(it)
+//            }
         }
         binding.btnDelete.setPreventDoubleClick {
             dialogDelete?.openDialogDelete {
-                FileUtils.deleteFile(
-                    context,
-                    args.mediaModel.path,
-                    launchIntent,
-                    onSuccess = {},
-                    onFailed = {})
+                val path = if (args.mediaModel != null) args.mediaModel?.path else args.path
+                path?.let {
+                    FileUtils.deleteFile(
+                        context,
+                        it,
+                        launchIntent,
+                        onSuccess = {},
+                        onFailed = {})
+                }
             }
         }
         binding.btnShare.setPreventDoubleClick {
-            context?.let {
-                it.shareVideoFile(it.packageName, args.mediaModel.path)
+            context?.let { context ->
+                val path = if (args.mediaModel != null) args.mediaModel?.path else args.path
+                path?.let {
+                    context.shareVideoFile(context.packageName, it)
+                }
             }
         }
     }
@@ -72,8 +86,11 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
     }
 
     override fun onViewReady() {
-        binding.tvTitle.text = args.mediaModel.name
-        binding.ivMedia.loadImage(url = args.mediaModel.path)
+        val path = if (args.mediaModel != null) args.mediaModel?.path else args.path
+        path?.let {
+            binding.tvTitle.text = File(path).name
+            binding.ivMedia.loadImage(url = path)
+        }
     }
 
     override fun screenName(): String = ""

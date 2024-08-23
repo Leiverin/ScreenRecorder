@@ -1,12 +1,15 @@
 package com.volio.vn.boom_project.engine.activities
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.volio.vn.boom_project.extension.mimeType
+import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.dialog.ResultCaptureDialog
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
@@ -47,7 +50,14 @@ class CapturedScreenActivity: AppCompatActivity() {
 
     private val onEventCapturedListener = object : ResultCaptureDialog.IOnResultCapturedListener{
         override fun onMoveToDetail() {
+            if(!MainActivity.wasDestroyMain){
+                sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                    putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_DETAIL_VIDEO)
+                    putExtra(Constants.EXTRA_PATH_TO_DETAIL, path)
+                })
+            }else{
 
+            }
             finish()
         }
 

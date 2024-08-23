@@ -13,6 +13,8 @@ object Constants {
     const val ACTION_EXIT_RECORDING = "action_exit_recording"
     const val ACTION_FROM_BROADCAST = "action_from_broadcast"
     const val ACTION_STATE_RECORD = "action_state_record"
+    const val ACTION_CHANGE_SCREEN_BROADCAST = "action_change_screen_broadcast"
+    const val EXTRA_ACTION_TO_CHANGE_SCREEN = "EXTRA_ACTION_TO_CHANGE_SCREEN"
 
     const val ACTION_STOP = "action_stop"
     const val ACTION_EXIT = "action_exit"
@@ -20,6 +22,7 @@ object Constants {
     const val ACTION_RESUME = "action_resume"
     const val ACTION_TO_HOME = "action_to_home"
     const val ACTION_TO_SETTING = "action_to_setting"
+    const val ACTION_TO_DETAIL_VIDEO = "action_to_detail_video"
 
     // Register actions
     const val EXTRA_TO_REGISTER_PERMISSION = "extra_to_register_permission"
@@ -34,6 +37,8 @@ object Constants {
 
     // Extra
     const val EXTRA_PATH_TO_RESULT = "extra_path_to_result"
+    const val EXTRA_PATH_TO_DETAIL = "extra_path_to_detail"
+    const val EXTRA_ACTION_TO_SCREENSHOT = "extra_action_to_screen"
 
     // Settings
     const val NORMAL = 0
@@ -42,4 +47,9 @@ object Constants {
     // Action type
     const val TYPE_RECORDING = 0
     const val TYPE_TAKE_SCREENSHOT = 1
+
+    // Type screenshot
+    const val TYPE_FROM_NOTIFICATION = 0
+    const val TYPE_RESULT_FROM_SERVICE = 1
+
 }

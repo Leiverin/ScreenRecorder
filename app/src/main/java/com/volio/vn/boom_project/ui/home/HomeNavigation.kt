@@ -25,6 +25,16 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         val directions = HomeFragmentDirections.actionHomeFragmentToTutorialFragment()
         navigateTo(R.id.homeFragment, directions)
     }
+    fun navToDetail(path: String?) {
+        val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment(path).apply {
+            this.mediaModel = null
+        }
+        navigateTo(R.id.homeFragment, directions)
+    }
+    fun navToDetailImage(path: String?) {
+        val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment(null, path)
+        navigateTo(R.id.homeFragment, directions)
+    }
 
     override fun fragment(): BaseFragment<*, *> {
         return fragment

@@ -41,6 +41,15 @@
         <action
             android:id="@+id/action_homeFragment_to_tutorialFragment"
             app:destination="@id/tutorialFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_VideoPlayFragment"
+            app:destination="@id/VideoPlayFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_imageViewFragment"
+            app:destination="@id/imageViewFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_imagePreviewFragment"
+            app:destination="@id/imagePreviewFragment" />
     </fragment>
 
 
@@ -55,6 +64,12 @@
         <action
             android:id="@+id/action_settingFragment_to_settingVideoQualityFragment"
             app:destination="@id/settingVideoQualityFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/settingFragment"
+            app:popUpToInclusive="true"
+            />
     </fragment>
     <fragment
         android:id="@+id/settingAudioFragment"
@@ -140,7 +155,15 @@
 
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null"
+            />
+        <argument
+            android:name="path"
+            app:argType="String"
+            app:nullable="true"
+            />
     </fragment>
 
 
@@ -169,7 +192,13 @@
             app:destination="@id/imageViewFragment" />
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            />
+        <argument
+            android:name="path"
+            app:argType="string"
+            app:nullable="true" />
     </fragment>
     <fragment
         android:id="@+id/imageEditFragment"
