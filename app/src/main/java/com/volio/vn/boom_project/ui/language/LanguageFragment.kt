@@ -2,12 +2,15 @@ package com.volio.vn.boom_project.ui.language
 
 import android.view.View
 import androidx.fragment.app.viewModels
+import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.itemLanguage
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
+import java.util.Locale
 
 class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigation>() {
 
@@ -19,7 +22,9 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     override fun getLayoutId() = R.layout.fragment_language
     override fun initListener() {
         binding.ivSelect.setPreventDoubleClick {
-            navigation.navToOnboard()
+            if (currentLang.locale.isNotEmpty()){
+                setLanguage()
+            }
         }
     }
 
@@ -54,6 +59,18 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         }
     }
 
+    private fun setLanguage() {
+        MMKV.defaultMMKV().encode(Language.LANGUAGE_KEY, currentLang)
+        try {
+            MultiLanguages.setAppLanguage(context, Locale(currentLang.locale))
+        } catch (_: java.lang.Exception) {
+        }
+        if (MMKVUtils.firstOpen) {
+            navigation.navToOnboard()
+        } else {
+            navigation.popBackStack()
+        }
+    }
     override fun screenName(): String = ""
 
 }

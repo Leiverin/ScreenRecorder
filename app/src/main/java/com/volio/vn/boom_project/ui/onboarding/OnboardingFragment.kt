@@ -8,6 +8,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentOnboardingBinding
 import com.volio.vn.boom_project.itemOnboard
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
 
 class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNavigation>() {
@@ -34,6 +35,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
     }
 
     override fun onViewReady() {
+        MMKVUtils.firstOpen = false
         initViewPager()
     }
 

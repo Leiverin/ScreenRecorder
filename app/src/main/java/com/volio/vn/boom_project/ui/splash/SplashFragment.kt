@@ -42,7 +42,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     override fun onViewReady() {
         CoroutineScope(Dispatchers.Main).launch {
             delay(1000)
-            navigation.navToLanguage()
+            navigation.changeScreen()
         }
     }
 

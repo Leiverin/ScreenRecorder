@@ -1,18 +1,25 @@
 package com.volio.vn.boom_project.ui.media.images.image_screenshort
 
+import android.app.Activity
+import android.os.Handler
+import android.os.Looper
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageScreenShortBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.shareImage
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
+import com.volio.vn.boom_project.utils.getDay
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -37,6 +44,16 @@ class ImageScreenShortFragment :
             viewModel.changeMode()
         }
     }
+
+    private val launchIntent =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                context?.toast(R.string.delete_successfully)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    getPermission()
+                }, 200)
+            }
+        }
 
     override fun observersData() {
         viewModel.viewMode.observe(viewLifecycleOwner) {
@@ -71,7 +88,7 @@ class ImageScreenShortFragment :
             mediaViewModel.imageList.value?.forEachIndexed { index, sectionMediaModel ->
                 itemDay {
                     id(sectionMediaModel.id)
-                    name(sectionMediaModel.name)
+                    name(getDay(sectionMediaModel.name, requireContext()))
                     spanSizeOverride { _, _, _ -> 3 }
                 }
                 sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
@@ -88,7 +105,16 @@ class ImageScreenShortFragment :
                                 showPopup(false, v, {
                                     dialogInfor?.openDialogInfo(mediaModel)
                                 }, { navigation.navToEdit(mediaModel) },
-                                    { dialogDelete?.openDialogDelete { } },
+                                    {
+                                        dialogDelete?.openDialogDelete {
+                                            FileUtils.deleteFile(
+                                                context,
+                                                mediaModel.path,
+                                                launchIntent,
+                                                {},
+                                                {})
+                                        }
+                                    },
                                     {
                                         context?.let {
                                             it.shareImage(
@@ -113,7 +139,16 @@ class ImageScreenShortFragment :
                                     dialogInfor?.openDialogInfo(mediaModel)
                                 },
                                     { navigation.navToEdit(mediaModel) },
-                                    { dialogDelete?.openDialogDelete { } },
+                                    {
+                                        dialogDelete?.openDialogDelete {
+                                            FileUtils.deleteFile(
+                                                context,
+                                                mediaModel.path,
+                                                launchIntent,
+                                                {},
+                                                {})
+                                        }
+                                    },
                                     {
                                         context?.let {
                                             it.shareImage(

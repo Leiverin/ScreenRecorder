@@ -20,6 +20,7 @@ import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
+import com.volio.vn.boom_project.utils.getDay
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -90,7 +91,7 @@ class VideoRecorderFragment :
             mediaViewModel.videoList.value?.forEach { sectionMediaModel ->
                 itemDay {
                     id(sectionMediaModel.id)
-                    name(sectionMediaModel.name)
+                    name(getDay(sectionMediaModel.name, requireContext()))
                     spanSizeOverride { _, _, _ -> 3 }
                 }
                 sectionMediaModel.mediaList.forEachIndexed { index, mediaModel ->
