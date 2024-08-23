@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.volio.model.Data
 import com.volio.utils.BitmapUtils.resize
 import com.volio.utils.DrawUtils
+import com.volio.utils.UpdateDataListener
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
@@ -16,11 +17,10 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
-import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.brushtool.data.Brush
-import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.brushtool.data.BrushesRepository
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
+import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -71,8 +71,15 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
             binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.TEXT)
-//            binding.drawingView.drawContext.brushConfig =
-//                BrushesRepository(resources).get(Brush.Marker)
+            val textDialogFragment = TextDialogFragment()
+                .apply {
+                    onClickDone = {
+                        binding.drawView.drawUtils.addText(it)
+                    }
+                }
+            binding.drawView.drawUtils.setStatusDrawStickerController(false)
+            binding.drawView.drawUtils.setStatusDrawTextController(true)
+            textDialogFragment.show(childFragmentManager, null)
         }
         binding.ivSave.setPreventDoubleClick {
             if (viewModel.permissionManager.hasReadStoragePermission()) {
@@ -88,7 +95,6 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.brushSize.apply {
             updateProgress = { progress ->
                 binding.drawView.drawUtils.setBrushSize(progress * 100)
-//                binding.drawingView.drawContext.brushConfig.size = progress
                 when (viewModel.typeDraw.value) {
                     TypeDraw.PEN_OPACITY -> {
                         MMKVUtils.penOpacitySize = progress
@@ -109,6 +115,56 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
+
+        binding.drawView.drawUtils.updateDataListener = object : UpdateDataListener {
+            override fun updateData(data: Data) {
+                currentData = data
+//                currentData.background = MMKVUtils.getBackground()
+//                connectDraw.sendMessage(data.toByteArray())
+//                context?.let {
+//                    if (!binding.drawView.haveInternet()) {
+//                        dialogAnnounce?.setTypeAnnounce(TypeAnnounce.NO_INTERNET)
+//                        dialogAnnounce?.show()
+//                    }
+//                }
+            }
+
+            override fun updateTypeDraw(typeDraw: com.volio.model.TypeDraw) {
+//                viewModel.typeDraw.value = typeDraw
+            }
+
+            override fun isTouchDown(isTouch: Boolean) {
+//                viewModel.isNotTouch.value = !isTouch
+//                if (!isTouch) {
+//                    binding.drawView.drawUtils.isActiveRedo()
+//                    updateUndoRedo()
+//                }
+            }
+        }
+        binding.drawView.onChangeText = { textData ->
+            val index = currentData.listText.indexOf(textData) ?: -1
+            if (index > -1) {
+                val textDialogFragment = TextDialogFragment()
+                    .apply {
+                        setTextToUpdate(currentData.listText[index])
+                        onClickDone = {
+                            currentData.listText.remove(textData)
+                            currentData.listText.add(index, it)
+                            binding.drawView.drawUtils.setData(currentData)
+                        }
+                    }
+                textDialogFragment.show(childFragmentManager, null)
+            }
+        }
+        binding.drawView.onStateImage = {
+//            if (it){
+//                isSelectGallery = false
+//                context?.dismissDialogLoading()
+//            }else{
+//                context?.dismissDialogLoading()
+//                context?.showDialogLoading()
+//            }
+        }
     }
 
 
@@ -121,7 +177,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
 //            binding.drawingView.drawContext.brushColor = it
         }
         binding.drawView.apply {
-            onC
+
         }
         viewModel.typeDraw.observe(viewLifecycleOwner) {
             binding.bgPen.visible(it == TypeDraw.PEN_OPACITY)
@@ -175,8 +231,8 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
-
     }
+
     private fun saveFile() {
         context?.let { context ->
             DrawUtils(context, stateImageLoad = {}).export(currentData, 1440, 2880) {

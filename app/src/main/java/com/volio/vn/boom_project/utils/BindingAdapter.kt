@@ -4,10 +4,12 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.view.View
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
@@ -49,6 +51,15 @@ fun ColorView.setSelectView(isSelect: Boolean?) {
     isSelect?.let { setSelect(isSelect) }
 }
 
+
+@BindingAdapter("rlDrawableRes")
+fun RelativeLayout.loadBackground(rlDrawableRes: Drawable?) {
+    if (rlDrawableRes == null){
+        this.setBackgroundColor(Color.TRANSPARENT)
+        return
+    }
+    this.background = rlDrawableRes
+}
 
 /**
  * Load ảnh với coil

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.volio.model.TypeStyleText" />
+
+        <variable
+            name="viewModel"
+            type="com.volio.vn.boom_project.utils.dialog.text.TextDialogViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#7F000000">
+
+        <View
+            android:id="@+id/curtain"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <RelativeLayout
+            android:id="@+id/relativeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_8sdp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <RelativeLayout
+                android:id="@+id/btnClose"
+                android:layout_width="@dimen/_56sdp"
+                android:layout_height="@dimen/_56sdp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginHorizontal="@dimen/_4sdp"
+                android:background="@drawable/bg_tool_drawing"
+                android:backgroundTint="@android:color/transparent">
+
+                <ImageView
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_close"
+                    app:tint="@color/white" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:background="@drawable/bg_radius_12"
+                android:backgroundTint="#4D000000"
+                android:gravity="center"
+                android:padding="@dimen/_4sdp">
+
+                <RelativeLayout
+                    android:id="@+id/btnTextColor"
+                    rlDrawableRes="@{viewModel.typeStyleText == TypeStyleText.NORMAL ? @drawable/bg_style_text_selected : null}"
+                    android:layout_width="@dimen/_54sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingTop="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_4sdp"
+                    android:paddingBottom="@dimen/_8sdp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:layout_marginHorizontal="@dimen/_4sdp"
+                        android:background="@drawable/bg_tool_drawing"
+                        android:backgroundTint="@android:color/transparent"
+                        android:paddingHorizontal="@dimen/_8sdp">
+
+                        <ImageView
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:adjustViewBounds="true"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_color_text_single"
+                            app:tint="@color/white" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/btnBgTextBlack"
+                    rlDrawableRes="@{viewModel.typeStyleText == TypeStyleText.BLACK_BACKGROUND ? @drawable/bg_style_text_selected : null}"
+                    android:layout_width="@dimen/_54sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingEnd="@dimen/_4sdp">
+
+                    <RelativeLayout
+                        android:layout_width="@dimen/_34sdp"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/bg_radius_6"
+                        android:backgroundTint="@color/black">
+
+                        <ImageView
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:adjustViewBounds="true"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_color_text_single"
+                            app:tint="@color/white" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/btnBgTextWhite"
+                    rlDrawableRes="@{viewModel.typeStyleText == TypeStyleText.WHITE_BACKGROUND ? @drawable/bg_style_text_selected : null}"
+                    android:layout_width="@dimen/_54sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:paddingEnd="@dimen/_4sdp">
+
+                    <RelativeLayout
+                        android:layout_width="@dimen/_34sdp"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/bg_radius_6"
+                        android:backgroundTint="@color/white">
+
+                        <ImageView
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:adjustViewBounds="true"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_color_text_single"
+                            app:tint="@color/black" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/btnDone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginHorizontal="@dimen/_4sdp"
+                android:background="@drawable/bg_tool_drawing"
+                android:backgroundTint="@android:color/transparent">
+
+                <ImageView
+                    android:layout_width="@dimen/_56sdp"
+                    android:layout_height="@dimen/_56sdp"
+                    android:layout_centerInParent="true"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_save_white"
+                    app:tint="@color/white" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <com.volio.vn.boom_project.ui.media.images.image_edit.views.BrushSizeTextView
+            android:id="@+id/brushSize"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_292sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/edFillText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_52sdp"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/inter_medium"
+            android:gravity="center"
+            android:maxWidth="@dimen/_250sdp"
+            android:minWidth="@dimen/_18sdp"
+            android:minHeight="@dimen/_28sdp"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.airbnb.epoxy.EpoxyRecyclerView
+            android:id="@+id/rvColor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:listitem="@layout/item_draw_color" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
