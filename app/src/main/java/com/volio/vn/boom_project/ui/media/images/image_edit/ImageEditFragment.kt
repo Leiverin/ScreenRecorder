@@ -247,8 +247,14 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
 
     companion object {
         val colors: MutableList<Int> = mutableListOf(
-            Color.BLACK,
             Color.WHITE,
+            Color.BLACK,
+            Color.parseColor("#FF0000"),
+            Color.parseColor("#FFC700"),
+            Color.parseColor("#05FF00"),
+            Color.parseColor("#00D1FF"),
+            Color.parseColor("#0057FF"),
+            Color.parseColor("#AD00FF"),
             Color.parseColor("#F7FB61"),
             Color.parseColor("#E7A53A"),
             Color.parseColor("#D83C39"),
