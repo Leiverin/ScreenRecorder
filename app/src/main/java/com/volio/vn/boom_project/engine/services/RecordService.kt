@@ -1,6 +1,8 @@
 package com.volio.vn.boom_project.engine.services
 
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.Bundle
@@ -13,6 +15,7 @@ import android.view.Surface
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.data.receiver.ScreenStateReceiver
 import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
@@ -50,6 +53,7 @@ class RecordService : LifecycleService(){
     lateinit var overlayManager: OverlayManager
 
     private var elapsedTimeSecond = -1
+    private var screenStateReceiver: ScreenStateReceiver? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -68,6 +72,19 @@ class RecordService : LifecycleService(){
                 elapsedTimeSecond = timeCounting
 //                overlayManager.updateCountingTime(StateRecord.RECORDING, elapsedTimeSecond.toLong())
             }
+        }
+        // Receiver state screen
+        registerStateScreen()
+    }
+
+    private fun registerStateScreen() {
+        screenStateReceiver = ScreenStateReceiver()
+        val filter = IntentFilter(Intent.ACTION_SCREEN_ON)
+        filter.addAction(Intent.ACTION_SCREEN_OFF)
+        if (isUpsideDownCake()){
+            registerReceiver(screenStateReceiver, filter, Context.RECEIVER_EXPORTED)
+        }else{
+            registerReceiver(screenStateReceiver, filter)
         }
     }
 
@@ -119,6 +136,9 @@ class RecordService : LifecycleService(){
                 this.packageName.plusAction(Constants.ACTION_START_FOREGROUND) -> {
                     updateStatusFab()
                     updateForeground(recordController.stateRecord().value!!)
+                }
+                this.packageName.plusAction(Constants.ACTION_UPDATE_STATE_FAB) -> {
+                    updateStatusFab()
                 }
                 this.packageName.plusAction(Constants.ACTION_START_RECORDING) -> {
                     startRecording()
@@ -200,7 +220,11 @@ class RecordService : LifecycleService(){
             Handler(Looper.getMainLooper()).postDelayed({
                 recordController.takeScreenShot(
                     onSuccess = {
-                        moveToCapturedScreen(it)
+                        if (MMKVUtils.enablePopupAfterCaptured){
+                            moveToCapturedScreen(it)
+                        }else{
+                            toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                        }
                         overlayManager.statusFab(true)
                     },
                     onFailure = {
@@ -263,9 +287,13 @@ class RecordService : LifecycleService(){
         recordController.onStop{
             recordController.getPath()?.let {
                 if (File(it).exists()){
-                    moveToCapturedScreen(it)
+                    if (MMKVUtils.enablePopupAfterCaptured){
+                        moveToCapturedScreen(it)
+                    }else{
+                        toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                    }
                 }else{
-                    application.toast(resources.getString(R.string.file_not_found))
+                    toast(resources.getString(R.string.file_not_found))
                 }
             }
         }

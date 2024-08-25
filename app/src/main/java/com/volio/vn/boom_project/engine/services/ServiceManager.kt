@@ -40,7 +40,9 @@ class ServiceManager @Inject constructor(
     }
 
     override fun startEnableFab(isVisible: Boolean) {
-
+        application.startService(Intent(application, RecordService::class.java).apply {
+            action = application.packageName.plusAction(Constants.ACTION_UPDATE_STATE_FAB)
+        })
     }
 
     override fun stopRecording(stopService: Boolean) {

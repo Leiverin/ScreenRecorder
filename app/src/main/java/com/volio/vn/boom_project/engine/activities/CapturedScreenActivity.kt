@@ -7,9 +7,11 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.extension.startActivity
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.dialog.ResultCaptureDialog
 import com.volio.vn.boom_project.utils.Constants
@@ -81,6 +83,7 @@ class CapturedScreenActivity: AppCompatActivity() {
             path?.let {
                 FileUtils.deleteFile(this@CapturedScreenActivity, it, launchDelete, onSuccess = {
                     resultCaptureDialog?.dismissDialog()
+                    toast(resources.getString(R.string.delete_successfully))
                     finish()
                 }, onFailed = {})
             }

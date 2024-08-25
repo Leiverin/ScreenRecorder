@@ -26,13 +26,17 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         navigateTo(R.id.homeFragment, directions)
     }
     fun navToDetail(path: String?) {
-        val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment(path).apply {
+        val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment().apply {
+            this.path = path
             this.mediaModel = null
         }
         navigateTo(R.id.homeFragment, directions)
     }
     fun navToDetailImage(path: String?) {
-        val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment(null, path)
+        val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
+            this.mediaModel = null
+            this.path = path
+        }
         navigateTo(R.id.homeFragment, directions)
     }
 

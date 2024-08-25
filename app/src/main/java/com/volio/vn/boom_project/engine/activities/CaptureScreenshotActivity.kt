@@ -27,6 +27,10 @@ class CaptureScreenshotActivity: BaseActivity<ActivityCaptureScreenBinding>(){
                 Constants.TYPE_RESULT_FROM_SERVICE -> {
 
                 }
+                Constants.TYPE_RECORD_FROM_NOTIFICATION -> {
+                    serviceController.startRecording(false)
+                    finish()
+                }
             }
         }
     }

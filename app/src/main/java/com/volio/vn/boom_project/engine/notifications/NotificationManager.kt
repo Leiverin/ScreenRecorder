@@ -71,7 +71,10 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
             // Event
-            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
+//            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
+            setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST, Bundle().apply {
+                putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
+            }))
 //            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
@@ -96,7 +99,10 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
 
-            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
+//            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
+            setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST_EXPANDED, Bundle().apply {
+                putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
+            }))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST_EXPANDED, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
             }))

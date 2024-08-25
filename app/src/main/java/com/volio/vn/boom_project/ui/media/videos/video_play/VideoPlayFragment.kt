@@ -39,7 +39,9 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
             binding.playerView.setPath(it.path)
         }
         args.path?.let{
-            binding.playerView.setPath(it)
+            if (it != Constants.EMPTY){
+                binding.playerView.setPath(it)
+            }
         }
         val path = arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)
         path?.let {
@@ -48,9 +50,12 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        binding.playerView.release()
+    override fun onDestroyView() {
+        runCatching {
+            binding.playerView.release()
+        }
+        super.onDestroyView()
     }
+
     override fun screenName(): String = ""
 }

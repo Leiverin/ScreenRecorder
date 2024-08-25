@@ -4,9 +4,11 @@ object Constants {
     const val FULL_SCREEN = true
     const val DIRECTORY = "ScreenRecorder"
     const val bppForH264 = 0.16
+    const val EMPTY = "Empty"
 
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
+    const val ACTION_UPDATE_STATE_FAB = "action_update_state_fab"
     const val ACTION_START_RECORDING = "action_start_recording"
     const val ACTION_TAKE_SCREENSHOT = "action_take_screenshot"
     const val ACTION_STOP_RECORDING = "action_stop_recording"
@@ -51,5 +53,6 @@ object Constants {
     // Type screenshot
     const val TYPE_FROM_NOTIFICATION = 0
     const val TYPE_RESULT_FROM_SERVICE = 1
+    const val TYPE_RECORD_FROM_NOTIFICATION = 3
 
 }

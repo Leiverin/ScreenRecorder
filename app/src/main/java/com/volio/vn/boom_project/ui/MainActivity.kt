@@ -1,14 +1,21 @@
 package com.volio.vn.boom_project.ui
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Context.RECEIVER_EXPORTED
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
+import android.util.Log
 import androidx.navigation.fragment.NavHostFragment
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseActivity
 import com.volio.vn.boom_project.databinding.ActivityMainBinding
+import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.mimeType
+import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.ui.language.Language
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
@@ -90,9 +97,48 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         var wasDestroyMain = false
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (isUpsideDownCake()){
+            registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), RECEIVER_EXPORTED)
+        }else{
+            registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        unregisterReceiver(receiver)
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         wasDestroyMain = true
     }
 
+    private val receiver = object : BroadcastReceiver(){
+        override fun onReceive(context: Context, intent: Intent) {
+            val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+            navController = navHostFragment.navController
+            val currentDestinationId = navController.currentDestination?.id
+            when(intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
+                Constants.ACTION_TO_SETTING -> {
+                    if (currentDestinationId != R.id.settingFragment){
+                        navController.navigate(R.id.settingFragment)
+                    }
+                }
+                Constants.ACTION_TO_HOME -> {
+                    if (currentDestinationId != R.id.homeFragment) {
+                        navController.navigate(R.id.homeFragment)
+                    }
+                }
+                Constants.ACTION_TO_DETAIL_VIDEO -> {
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
+                    path?.let {
+                        moveToDetail(path)
+                    }
+                }
+            }
+        }
+    }
 }

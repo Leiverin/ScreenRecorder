@@ -100,7 +100,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             path = it
         }
         args.mediaModel?.let { path = it.path }
-        args.path?.let { path = it }
+        args.path?.let { if (it != Constants.EMPTY){ path = it }}
     }
 
     override fun screenName(): String = ""

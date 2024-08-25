@@ -161,7 +161,8 @@
         <argument
             android:name="path"
             app:argType="string"
-            app:nullable="true" />
+            app:nullable="true"
+            android:defaultValue="Empty" />
         <action
             android:id="@+id/action_VideoPlayFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
@@ -193,11 +194,12 @@
             android:name="mediaModel"
             app:argType="com.volio.vn.data.models.MediaModel"
             app:nullable="true"
-            />
+            android:defaultValue="@null" />
         <argument
             android:name="path"
             app:argType="string"
-            app:nullable="true" />
+            app:nullable="true"
+            android:defaultValue="Empty" />
         <action
             android:id="@+id/action_imagePreviewFragment_to_homeFragment"
             app:destination="@id/homeFragment" />

@@ -15,7 +15,8 @@ class VideoPreviewNavigation(val fragment: VideoPreviewFragment) : BaseNavigatio
 
     fun navToPlay(mediaModel: MediaModel) {
         val directions =
-            VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoPlayFragment(null).apply {
+            VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoPlayFragment().apply {
+                this.path = null
                 this.mediaModel = mediaModel
             }
         navigateTo(R.id.videoPreviewFragment, directions)

@@ -8,7 +8,7 @@ import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
-import com.volio.vn.boom_project.data.Orientation
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.databinding.FragmentSettingBinding
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.plusAction

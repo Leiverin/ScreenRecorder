@@ -3,7 +3,7 @@ package com.volio.vn.boom_project.utils.mmkv
 import android.graphics.Color
 import android.media.AudioFormat
 import com.tencent.mmkv.MMKV
-import com.volio.vn.boom_project.data.Orientation
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.utils.Constants
 
 object MMKVUtils {
