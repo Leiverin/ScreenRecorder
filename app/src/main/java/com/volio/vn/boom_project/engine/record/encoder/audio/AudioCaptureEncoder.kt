@@ -35,8 +35,9 @@ class AudioCaptureEncoder(
     var onEventCodecCallback: IOnEventCodecCallback? = null
     private var handler: Handler? = null
 
-    private var pauseStartTimeUs: Long = 0
-    private var presentationTimeOffsetUs: Long = 0
+    private var totalPausedDurationUs = 0L
+    private var prevOutputPTSUs = 0L
+    private var offsetPTSUs = 0L
     private var startTimeNs = 0L
     private var isPaused: Boolean = false
 
@@ -162,14 +163,13 @@ class AudioCaptureEncoder(
                 val byteBuffer = ByteBuffer.allocate(mixData.size * 2)
                 byteBuffer.order(ByteOrder.nativeOrder())
                 byteBuffer.asShortBuffer().put(mixData)
-
                 inputBuffer?.put(byteBuffer)
-                val presentationTimeUs = computePresentationTimeUs()
+                val presentationTime = calculatePresentationTime()
                 codec.queueInputBuffer(
                     inputBufferId,
                     0,
                     byteBuffer.position(),
-                    presentationTimeUs,
+                    presentationTime,
                     0
                 )
             }
@@ -197,8 +197,10 @@ class AudioCaptureEncoder(
                         outputBuffer.get(encodedData)
                         outputBuffer.position(info.offset)
                         outputBuffer.limit(info.offset + info.size)
+
                         val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
                         onEventCodecCallback?.onOutputBufferAvailable(it, info, elapsedTimeSeconds)
+                        prevOutputPTSUs = info.presentationTimeUs
                     }
                 }
                 codec.releaseOutputBuffer(outputBufferId, false)
@@ -230,29 +232,32 @@ class AudioCaptureEncoder(
         return mixedData
     }
 
-    private fun computePresentationTimeUs(): Long {
-        return System.nanoTime() / 1000 - presentationTimeOffsetUs
-    }
-
     fun onPause() {
-        voiceRecord?.stop()
-        internalRecord?.stop()
-        pauseStartTimeUs = System.nanoTime() / 1000
         isPaused = true
     }
 
     fun onResume(){
-        voiceRecord?.startRecording()
-        internalRecord?.startRecording()
-        presentationTimeOffsetUs += System.nanoTime() / 1000 - pauseStartTimeUs
         codec?.flush()
         codec?.start()
         isPaused = false
+        totalPausedDurationUs += (System.nanoTime() / 1000 - prevOutputPTSUs)
+    }
+
+    private fun calculatePresentationTime(): Long {
+        var result = (System.nanoTime() / 1000) - totalPausedDurationUs
+        if (result < prevOutputPTSUs){
+            val offset = prevOutputPTSUs - result
+            offsetPTSUs -= offset
+            result += offset
+        }
+        return result
     }
 
     override fun stopRecording() {
-        pauseStartTimeUs = 0
-        presentationTimeOffsetUs = 0
+        totalPausedDurationUs = 0L
+        prevOutputPTSUs = 0L
+        offsetPTSUs = 0L
+        startTimeNs = 0L
         isPaused = false
         internalRecord?.stop()
         voiceRecord?.stop()

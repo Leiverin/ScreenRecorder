@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.extension.startActivity
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.dialog.ResultCaptureDialog
 import com.volio.vn.boom_project.utils.Constants
@@ -56,7 +57,12 @@ class CapturedScreenActivity: AppCompatActivity() {
                     putExtra(Constants.EXTRA_PATH_TO_DETAIL, path)
                 })
             }else{
-
+                startActivity<MainActivity>(
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
+                    extras = Bundle().apply {
+                        putString(Constants.EXTRA_PATH_TO_DETAIL, path)
+                    }
+                )
             }
             finish()
         }

@@ -107,7 +107,6 @@
         android:label="TutorialFragment"
         tools:layout="@layout/fragment_tutorial" />
 
-
     <fragment
         android:id="@+id/videoRecorderFragment"
         android:name="com.volio.vn.boom_project.ui.media.videos.video_recorder.VideoRecorderFragment"
@@ -161,12 +160,12 @@
             />
         <argument
             android:name="path"
-            app:argType="String"
-            app:nullable="true"
-            />
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_VideoPlayFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
-
-
     <fragment
         android:id="@+id/imageScreenShortFragment"
         android:name="com.volio.vn.boom_project.ui.media.images.image_screenshort.ImageScreenShortFragment"
@@ -199,6 +198,9 @@
             android:name="path"
             app:argType="string"
             app:nullable="true" />
+        <action
+            android:id="@+id/action_imagePreviewFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/imageEditFragment"
@@ -220,5 +222,8 @@
         <argument
             android:name="mediaModel"
             app:argType="com.volio.vn.data.models.MediaModel" />
+        <action
+            android:id="@+id/action_imageViewFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
 </navigation>

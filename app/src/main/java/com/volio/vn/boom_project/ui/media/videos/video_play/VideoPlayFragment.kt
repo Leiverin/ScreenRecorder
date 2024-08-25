@@ -6,6 +6,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoPlayBinding
 import com.volio.vn.boom_project.ui.media.videos.video_edit.VideoEditFragmentArgs
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.common.utils.setBackPressListener
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -16,11 +17,16 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
 
     private val args by navArgs<VideoPlayFragmentArgs>()
     override val navigation = VideoPlayNavigation(this)
+    private var fromMain = false
 
     override fun getLayoutId() = R.layout.fragment_video_play
     override fun initListener() {
         setBackPressListener(binding.ivBack){
-            navigation.popBackStack()
+            if(fromMain){
+                navigation.navToHome()
+            }else{
+                navigation.popBackStack()
+            }
         }
     }
 
@@ -33,6 +39,11 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
             binding.playerView.setPath(it.path)
         }
         args.path?.let{
+            binding.playerView.setPath(it)
+        }
+        val path = arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)
+        path?.let {
+            fromMain = true
             binding.playerView.setPath(it)
         }
     }

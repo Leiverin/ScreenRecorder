@@ -15,6 +15,7 @@ import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
@@ -146,7 +147,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 Constants.ACTION_TO_DETAIL_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     path?.let {
-                        if (FileUtils.isImage(path)){
+                        if (FileUtils.isImage(path.mimeType())){
                             navigation.navToDetailImage(path)
                         }else{
                             navigation.navToDetail(path)

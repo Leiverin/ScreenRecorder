@@ -66,7 +66,7 @@ class RecordService : LifecycleService(){
             val timeCounting = it.toInt() * 1000
             if (elapsedTimeSecond != timeCounting){
                 elapsedTimeSecond = timeCounting
-                overlayManager.updateCountingTime(StateRecord.RECORDING, elapsedTimeSecond.toLong())
+//                overlayManager.updateCountingTime(StateRecord.RECORDING, elapsedTimeSecond.toLong())
             }
         }
     }
@@ -269,7 +269,7 @@ class RecordService : LifecycleService(){
                 }
             }
         }
-        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
+//        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
         overlayManager.setStatusRecord(recordController.stateRecord().value!!)
     }
 
