@@ -60,7 +60,7 @@ class VideoCutterView @JvmOverloads constructor(
     private val colorPrimary = Color.parseColor("#00FFFF")
     private val colorBorder = Color.parseColor("#FF472E")
     private val colorBackground = Color.parseColor("#FF000E20")
-    private val colorWhite09 = Color.parseColor("#CC001837")
+    private val colorWhite09 = Color.parseColor("#80000000")
     private var currentTimeBoundWidth: Float = 0f
     private var drawCutterStart =
         ResourcesCompat.getDrawable(resources, R.drawable.ic_cutter_left, null)

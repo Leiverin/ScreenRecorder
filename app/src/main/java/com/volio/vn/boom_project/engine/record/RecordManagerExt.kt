@@ -165,6 +165,9 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
             null,
             handler
         )
+    }.onFailure {
+        it.printStackTrace()
+        releaseEncoders(false)
     }
     return null
 }
