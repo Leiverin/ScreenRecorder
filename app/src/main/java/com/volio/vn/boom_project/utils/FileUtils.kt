@@ -16,6 +16,7 @@ import android.os.StatFs
 import android.provider.MediaStore
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
+import androidx.core.database.getLongOrNull
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.extension.toast
@@ -275,6 +276,8 @@ object FileUtils {
                     MediaStore.Files.FileColumns._ID,
                     MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
                     MediaStore.Files.FileColumns.BUCKET_ID,
+                    MediaStore.Files.FileColumns.DURATION,
+                    MediaStore.Files.FileColumns.SIZE,
                 )
             else arrayOf(
                 MediaStore.Files.FileColumns.MEDIA_TYPE,
@@ -283,6 +286,8 @@ object FileUtils {
                 MediaStore.Files.FileColumns._ID,
                 MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
                 MediaStore.Files.FileColumns.BUCKET_ID,
+                MediaStore.Files.FileColumns.DURATION,
+                MediaStore.Files.FileColumns.SIZE,
             )
             // Return only video and image metadata.
             val query =
@@ -406,7 +411,12 @@ object FileUtils {
                                 cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.BUCKET_ID)
                             val folderNameIndex: Int =
                                 cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME)
-
+                            val durationIndex: Int =
+                                cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION)
+                            val sizeIndex: Int =
+                                cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)
+                            val duration = cursor.getLongOrNull(durationIndex) ?: 0L
+                            val size = cursor.getLongOrNull(sizeIndex) ?: 0L
                             val folderId: Long = cursor.getLong(folderIdIndex)
                             var timeModified = file.lastModified()
 
@@ -429,9 +439,9 @@ object FileUtils {
                                     uri = contentUri.toString(),
                                     path = path,
                                     timeCreated = timeModified,
-                                    size = 0L,
+                                    size = size,
                                     typeFile = if (isVideo) MediaModel.VIDEO else MediaModel.PHOTO,
-                                    duration = 0L
+                                    duration = if (duration != 0L) duration / 1000L else 0L
                                 )
                             )
                         }

@@ -17,6 +17,7 @@ import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.mimeType
@@ -56,6 +57,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
     override fun observersData() {
+        isUseBackPress = false
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
         }
         mediaViewModel.listMedia.observe(viewLifecycleOwner) {
@@ -119,6 +121,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 itemMedia {
                     id(mediaModel.id)
                     isShowMore(false)
+                    time(mediaModel.duration.getFormattedDuration())
                     setPath(mediaModel.path)
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->

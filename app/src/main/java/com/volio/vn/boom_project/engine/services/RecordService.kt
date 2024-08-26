@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -263,6 +264,10 @@ class RecordService : LifecycleService(){
             startRequestPermission(Constants.REGISTER_NOTIFICATION)
             return
         }
+//        if (!hasRecordPermission()){
+//            startRequestPermission(Constants.REGISTER_RECORD_AUDIO)
+//            return
+//        }
         if (!Settings.canDrawOverlays(this)){
             startRequestPermission(Constants.REGISTER_OVERLAY)
             return
@@ -286,6 +291,7 @@ class RecordService : LifecycleService(){
         updateForeground(StateRecord.STOPPED)
         recordController.onStop{
             recordController.getPath()?.let {
+                MediaScannerConnection.scanFile(application, arrayOf(it), null, null)
                 if (File(it).exists()){
                     if (MMKVUtils.enablePopupAfterCaptured){
                         moveToCapturedScreen(it)

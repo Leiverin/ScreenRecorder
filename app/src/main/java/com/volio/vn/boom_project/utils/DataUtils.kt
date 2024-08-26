@@ -10,14 +10,14 @@ object DataUtils {
     )
 
     fun listResolutions() = arrayListOf(
-        Pair("2K", 2000),
-        Pair("1080P", 1080),
-        Pair("720P", 720),
-        Pair("640P", 640),
-        Pair("540P", 540),
-        Pair("480P", 480),
-        Pair("360P", 360),
-        Pair("240P", 240)
+        Pair("2K", Constants.RESOLUTION_2K),
+        Pair("1080P", Constants.RESOLUTION_1080),
+        Pair("720P", Constants.RESOLUTION_720),
+        Pair("640P", Constants.RESOLUTION_640),
+        Pair("540P", Constants.RESOLUTION_540),
+        Pair("480P", Constants.RESOLUTION_480),
+        Pair("360P", Constants.RESOLUTION_360),
+        Pair("240P", Constants.RESOLUTION_240)
     )
 
     fun listFps() = arrayListOf(

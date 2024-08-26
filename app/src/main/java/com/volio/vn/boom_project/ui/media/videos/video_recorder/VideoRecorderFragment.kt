@@ -10,6 +10,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareVideoFile
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
@@ -100,6 +101,7 @@ class VideoRecorderFragment :
                             id(mediaModel.id)
                             isShowMore(true)
                             setPath(mediaModel.path)
+                            time(mediaModel.duration.getFormattedDuration(true))
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
@@ -127,8 +129,10 @@ class VideoRecorderFragment :
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
+                            time(mediaModel.duration.getFormattedDuration(true))
+                            isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             name(mediaModel.name)
-                            des(mediaModel.getDate())
+                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size).plus(" MB"))
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
                             }

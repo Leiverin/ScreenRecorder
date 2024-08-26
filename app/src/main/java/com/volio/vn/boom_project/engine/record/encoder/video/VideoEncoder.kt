@@ -1,6 +1,7 @@
 package com.volio.vn.boom_project.engine.record.encoder.video
 
 import android.content.Context
+import android.media.CamcorderProfile
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
@@ -12,10 +13,10 @@ import android.util.Log
 import android.util.Size
 import android.view.Display
 import android.view.Surface
-import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.engine.record.RecordManager
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.extension.displayManager
-import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -23,7 +24,7 @@ import java.io.IOException
 import java.nio.ByteBuffer
 
 class VideoEncoder(
-    private val context: Context
+    val context: Context
 ) : MediaEncoder() {
 
     var surface: Surface? = null
@@ -33,25 +34,16 @@ class VideoEncoder(
     private var startTimeNs = 0L
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
-        val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
-        val metrics = DisplayMetrics()
-        display.getRealMetrics(metrics)
-
-        val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
+        val frameRate = MMKVUtils.fpsCurrent
+        val scaleByResolution = scaleByResolution()
+        val size = SizeEncoderUtils.getSizeSupport(Size(scaleByResolution.width, scaleByResolution.height))
         val mWidth = size?.width ?: 720
-        val mHeight = size?.height ?: 1492
-        val frameRate = size?.frameRate ?: MMKVUtils.fpsCurrent
+        val mHeight = size?.height ?: 1280
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
-        format.setInteger(
-            MediaFormat.KEY_COLOR_FORMAT,
-            MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface
-        )
-        format.setInteger(
-            MediaFormat.KEY_BIT_RATE,
-            calBitrate(mWidth, mHeight, frameRate)
-        ) // auto Mbps
+        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+        format.setInteger(MediaFormat.KEY_BIT_RATE, calBitrate(mWidth, mHeight, frameRate)) // auto Mbps
         format.setInteger(MediaFormat.KEY_FRAME_RATE, frameRate) // fps
         format.setInteger(MediaFormat.KEY_CAPTURE_RATE, frameRate) // fps
         // Microsecond time for repeating current frame if no new frame is available
@@ -70,7 +62,7 @@ class VideoEncoder(
         }
     }
 
-    private fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int {
+    fun calBitrate(mWidth: Int, mHeight: Int, frameRate: Int): Int {
         val bitrate =
             if (MMKVUtils.bitRate == 0) (mWidth * mHeight * frameRate * Constants.bppForH264).toInt() else MMKVUtils.bitRate
         Log.i("TAGGGGGG", String.format("bitrate=%5.2f[Mbps]", bitrate / 1024f / 1024f))

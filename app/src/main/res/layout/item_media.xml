@@ -67,7 +67,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="@dimen/_8sdp"
-                    android:text="12:12:12"
+                    android:text="@{time}"
                     android:textColor="@color/white"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
@@ -85,7 +85,7 @@
                     android:layout_width="@dimen/_24sdp"
                     android:layout_height="@dimen/_24sdp"
                     android:src="@drawable/ic_more"
-                    android:tint="@color/white"
+                    app:tint="@color/white"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     android:layout_margin="@dimen/_4sdp"

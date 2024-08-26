@@ -11,8 +11,16 @@
             type="String" />
 
         <variable
+            name="time"
+            type="String" />
+
+        <variable
             name="des"
             type="String" />
+
+        <variable
+            name="isVideo"
+            type="Boolean" />
 
         <variable
             name="onClickListener"
@@ -44,6 +52,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 tools:src="@drawable/img_media_test" />
+
+            <TextView
+                style="@style/inter_500_12ssp"
+                visible="@{isVideo}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:paddingHorizontal="@dimen/_4sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:background="@drawable/bg_black_50_4"
+                android:text="@{time}"
+                android:gravity="center"
+                tools:text="23:56"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
         </androidx.cardview.widget.CardView>
 
         <ImageView

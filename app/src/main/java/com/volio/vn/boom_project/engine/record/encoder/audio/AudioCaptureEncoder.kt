@@ -164,6 +164,7 @@ class AudioCaptureEncoder(
                 byteBuffer.order(ByteOrder.nativeOrder())
                 byteBuffer.asShortBuffer().put(mixData)
                 inputBuffer?.put(byteBuffer)
+
                 val presentationTime = calculatePresentationTime()
                 codec.queueInputBuffer(
                     inputBufferId,
@@ -218,20 +219,35 @@ class AudioCaptureEncoder(
             codec: MediaCodec,
             format: MediaFormat
         ) {
-            Log.d("TAGGGGG", "Output Format changed audio")
             onEventCodecCallback?.onOutputFormatChanged(format)
         }
     }
 
     fun mixAudio(micData: ShortArray, internalData: ShortArray): ShortArray {
+
+        adjustVolume(internalData, (100 + MMKVUtils.appVolume) / 100)
+        val internalAudioBytes = ByteBuffer.allocate(internalData.size * 2)
+        internalAudioBytes.asShortBuffer().put(internalData)
+        internalAudioBytes.rewind()
+
+        adjustVolume(micData, (100 + MMKVUtils.voiceVolume) / 100)
+        val micAudioBytes = ByteBuffer.allocate(micData.size * 2)
+        micAudioBytes.asShortBuffer().put(micData)
+        micAudioBytes.rewind()
+
         val mixedData = ShortArray(bufferSize / 2)
         for (i in internalData.indices) {
-            val micSound = (micData[i] * ((100 + MMKVUtils.voiceVolume) / 100)).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
-            val internalSound = (internalData[i] * ((100 + MMKVUtils.appVolume) / 100)).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
-            val mixedSample = (micSound + internalSound) / 2
-            mixedData[i] = mixedSample.toShort()
+            mixedData[i] = ((micData[i] + internalData[i]) / 2).toShort()
         }
+
         return mixedData
+    }
+
+    private fun adjustVolume(audioData: ShortArray, gain: Float) {
+        for (i in audioData.indices) {
+            val adjustedSample = (audioData[i] * gain).toInt()
+            audioData[i] = adjustedSample.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+        }
     }
 
     fun onPause() {

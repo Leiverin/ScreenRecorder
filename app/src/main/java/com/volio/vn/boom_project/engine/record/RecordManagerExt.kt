@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
+import android.media.CamcorderProfile
 import android.media.Image
 import android.media.ImageReader
 import android.media.MediaCodec
@@ -27,6 +28,7 @@ import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.getScreenHeight
 import kotlinx.coroutines.CoroutineScope
@@ -96,7 +98,7 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
             application.resources.getString(R.string.app_name),
             recordingInfo.windowSize.width ?: compatibleScreenSize.width,
             recordingInfo.windowSize.height ?: compatibleScreenSize.height,
-            recordingInfo.density,
+            application.resources.displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             videoEncoder.surface,
             null,
@@ -106,6 +108,32 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
         return null
     }
     return null
+}
+
+fun RecordManager.tmp(): Size{
+    // Display size
+    val displayMetrics = DisplayMetrics()
+    application.windowManager.defaultDisplay.getMetrics(displayMetrics)
+    val screenWidth = displayMetrics.widthPixels
+    val screenHeight = displayMetrics.heightPixels
+
+    // Target resolution
+    val targetWidth = screenWidth
+    val targetHeight = 1440
+
+    // Calculate aspect ratios
+    val screenAspectRatio = screenWidth.toFloat() / screenHeight.toFloat()
+    val targetAspectRatio = targetWidth.toFloat() / targetHeight.toFloat()
+
+    // Adjust dimensions to maintain aspect ratio
+    var videoWidth = targetWidth
+    var videoHeight = targetHeight
+    if (screenAspectRatio > targetAspectRatio) {
+        videoHeight = (targetWidth / screenAspectRatio).toInt()
+    } else {
+        videoWidth = (targetHeight * screenAspectRatio).toInt()
+    }
+    return Size(videoWidth, videoHeight)
 }
 
 fun RecordManager.initMuxer() {

@@ -13,7 +13,11 @@ object SizeEncoderUtils {
         listSize.add(createVideoSize(ratioModel, 1440, "Max (2k)", 1440))
         listSize.add(createVideoSize(ratioModel, 1080, "1080p", 1080))
         listSize.add(createVideoSize(ratioModel, 720, "720p", 720))
+        listSize.add(createVideoSize(ratioModel, 640, "640p", 640))
+        listSize.add(createVideoSize(ratioModel, 540, "540p", 540))
         listSize.add(createVideoSize(ratioModel, 480, "480p", 480))
+        listSize.add(createVideoSize(ratioModel, 360, "360p", 360))
+        listSize.add(createVideoSize(ratioModel, 240, "240p", 240))
         val listSizeSupport =  checkSupport(listSize)
         return listSizeSupport.minByOrNull { abs(it.width - ratioModel.width) }
     }

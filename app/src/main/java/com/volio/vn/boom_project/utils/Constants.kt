@@ -31,6 +31,7 @@ object Constants {
     const val EXTRA_TYPE_ACTION_TO_PERMISSION = "extra_type_action_to_permission"
     const val REGISTER_STORAGE = "register_storage"
     const val REGISTER_NOTIFICATION = "register_notification"
+    const val REGISTER_RECORD_AUDIO = "register_record_audio"
     const val REGISTER_OVERLAY = "register_overlay"
     const val REGISTER_CAPTURE_INTENT = "register_capture_intent"
 
@@ -49,10 +50,21 @@ object Constants {
     // Action type
     const val TYPE_RECORDING = 0
     const val TYPE_TAKE_SCREENSHOT = 1
+    const val ACTION_CLICK_INTERNAL_SOUND = 0
+    const val ACTION_CLICK_MIC_SOUND = 1
 
     // Type screenshot
     const val TYPE_FROM_NOTIFICATION = 0
     const val TYPE_RESULT_FROM_SERVICE = 1
     const val TYPE_RECORD_FROM_NOTIFICATION = 3
 
+    // Resolution
+    const val RESOLUTION_240 = 240
+    const val RESOLUTION_360 = 360
+    const val RESOLUTION_480 = 480
+    const val RESOLUTION_540 = 540
+    const val RESOLUTION_640 = 640
+    const val RESOLUTION_720 = 720
+    const val RESOLUTION_1080 = 1080
+    const val RESOLUTION_2K = 1440
 }
