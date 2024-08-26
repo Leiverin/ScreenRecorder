@@ -97,6 +97,8 @@ class VideoEncoder(
                 if (totalPausedTime < info.presentationTimeUs){
                     info.presentationTimeUs -= totalPausedTime
                 }
+                val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
+                onCodecCallback?.onElapsedTime(elapsedTimeSeconds)
 
                 val encodedData = codec.getOutputBuffer(index)
                     ?: throw RuntimeException("couldn't fetch buffer at index $index")
@@ -104,12 +106,10 @@ class VideoEncoder(
                 if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
                     info.size = 0
                 }
-
                 if (info.size != 0) {
                     encodedData.position(info.offset)
                     encodedData.limit(info.offset + info.size)
-                    val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
-                    onCodecCallback?.onOutputBufferAvailable(encodedData, info, elapsedTimeSeconds)
+                    onCodecCallback?.onOutputBufferAvailable(encodedData, info)
                 }
 
                 codec.releaseOutputBuffer(index, false)
@@ -174,7 +174,8 @@ class VideoEncoder(
     }
 
     interface IOnCodecCallback {
-        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo, elapsedTimeSeconds: Long)
+        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo)
+        fun onElapsedTime(elapsedTimeSeconds: Long)
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }
 }

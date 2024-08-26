@@ -133,14 +133,16 @@ class RecordManager @Inject constructor(
             }
         }
 
+        override fun onElapsedTime(elapsedTimeSeconds: Long) {
+            onDurationChanged.invoke(elapsedTimeSeconds)
+        }
+
         override fun onOutputBufferAvailable(
             outputBuffer: ByteBuffer,
-            bufferInfo: MediaCodec.BufferInfo,
-            elapsedTimeSeconds: Long
+            bufferInfo: MediaCodec.BufferInfo
         ) {
             if (muxerStarted){
                 runCatching {
-                    onDurationChanged.invoke(elapsedTimeSeconds)
                     mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
                 }
             }
@@ -308,7 +310,7 @@ class RecordManager @Inject constructor(
                 // If call stop immediately after start() returns RuntimeException ( Because there wasn't enough time to record any data )
                 releaseEncoders(isUpsideDownCake())
                 action.invoke()
-                application.toast("Saved to: ${outputFile?.absolutePath}")
+//                application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
                 application.toast("Failed to generate video by too short")

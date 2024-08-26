@@ -1,18 +1,31 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.provider.Settings
 import android.widget.PopupWindow
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.mimeType
+import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.popup.openPopup
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
@@ -28,6 +41,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     @Inject
     lateinit var recordController: RecordController
+
+    @Inject
+    lateinit var recordService: RecordServiceController
+
+    private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+        binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+        MMKVUtils.enableFab = binding.switchFloatingButton.isChecked
+        if (binding.switchFloatingButton.isChecked){
+            recordService.startEnableFab(true)
+        }
+    }
 
     override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
@@ -61,12 +85,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         binding.btnVideo.setPreventDoubleClick {
             navigation.navToVideoRecorder()
         }
+        binding.switchFloatingButton.setOnCheckedChangeListener { btn, isChecked ->
+            if (isChecked){
+                if (Settings.canDrawOverlays(context)){
+                    MMKVUtils.enableFab = true
+                    recordService.startEnableFab(true)
+                }else{
+                    btn.isChecked = false
+                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+                    launchResultOverlay.launch(intent)
+                }
+            }else{
+                MMKVUtils.enableFab = false
+                recordService.startEnableFab(false)
+            }
+        }
+        binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context) && MMKVUtils.enableFab
         binding.btnImages.setPreventDoubleClick {
             navigation.navToScreenShort()
         }
     }
 
     override fun onViewReady() {
+        isUseBackPress = false
         initData()
         initRcv()
         getPermission()
@@ -118,6 +159,5 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun screenName(): String = ""
-
 
 }

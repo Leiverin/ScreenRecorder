@@ -41,6 +41,15 @@
         <action
             android:id="@+id/action_homeFragment_to_tutorialFragment"
             app:destination="@id/tutorialFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_VideoPlayFragment"
+            app:destination="@id/VideoPlayFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_imageViewFragment"
+            app:destination="@id/imageViewFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_imagePreviewFragment"
+            app:destination="@id/imagePreviewFragment" />
     </fragment>
 
 
@@ -55,6 +64,12 @@
         <action
             android:id="@+id/action_settingFragment_to_settingVideoQualityFragment"
             app:destination="@id/settingVideoQualityFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/settingFragment"
+            app:popUpToInclusive="true"
+            />
     </fragment>
     <fragment
         android:id="@+id/settingAudioFragment"
@@ -91,7 +106,6 @@
         android:name="com.volio.vn.boom_project.ui.tutorial.TutorialFragment"
         android:label="TutorialFragment"
         tools:layout="@layout/fragment_tutorial" />
-
 
     <fragment
         android:id="@+id/videoRecorderFragment"
@@ -140,10 +154,19 @@
 
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null"
+            />
+        <argument
+            android:name="path"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="Empty" />
+        <action
+            android:id="@+id/action_VideoPlayFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
-
-
     <fragment
         android:id="@+id/imageScreenShortFragment"
         android:name="com.volio.vn.boom_project.ui.media.images.image_screenshort.ImageScreenShortFragment"
@@ -169,7 +192,17 @@
             app:destination="@id/imageViewFragment" />
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="path"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="Empty" />
+        <action
+            android:id="@+id/action_imagePreviewFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/imageEditFragment"
@@ -191,5 +224,8 @@
         <argument
             android:name="mediaModel"
             app:argType="com.volio.vn.data.models.MediaModel" />
+        <action
+            android:id="@+id/action_imageViewFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
 </navigation>

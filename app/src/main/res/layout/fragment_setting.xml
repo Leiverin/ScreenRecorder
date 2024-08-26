@@ -5,7 +5,7 @@
 
     <data>
 
-        <import type="com.volio.vn.boom_project.data.Orientation"/>
+        <import type="com.volio.vn.boom_project.data.model.Orientation"/>
 
         <variable
             name="viewModel"
