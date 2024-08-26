@@ -23,4 +23,10 @@ class SettingNavigation(val fragment: SettingFragment) : BaseNavigation() {
         navigateTo(R.id.settingFragment, directions)
     }
 
+
+    fun navToLanguage(){
+        val directions = SettingFragmentDirections.actionSettingFragmentToLanguageFragment()
+        navigateTo(R.id.settingFragment, directions)
+    }
+
 }

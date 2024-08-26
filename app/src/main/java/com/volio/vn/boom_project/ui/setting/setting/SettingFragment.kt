@@ -67,7 +67,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             MMKVUtils.enablePopupAfterCaptured = isChecked
         }
         binding.btnLanguage.setPreventDoubleClick {
-
+            navigation.navToLanguage()
         }
         binding.btnRate.setPreventDoubleClick {
 

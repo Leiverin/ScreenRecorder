@@ -47,7 +47,6 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
             fromMain = true
             binding.playerView.setPath(it)
         }
-
     }
 
     override fun onPause() {

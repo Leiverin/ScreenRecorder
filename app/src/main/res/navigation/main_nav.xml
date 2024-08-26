@@ -70,6 +70,9 @@
             app:popUpTo="@id/settingFragment"
             app:popUpToInclusive="true"
             />
+        <action
+            android:id="@+id/action_settingFragment_to_languageFragment"
+            app:destination="@id/languageFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingAudioFragment"
