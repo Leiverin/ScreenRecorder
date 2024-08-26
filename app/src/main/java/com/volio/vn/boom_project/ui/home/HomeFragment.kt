@@ -3,11 +3,14 @@ package com.volio.vn.boom_project.ui.home
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
+import com.volio.vn.boom_project.engine.overlay.OverlayController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
@@ -37,12 +40,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     lateinit var recordController: RecordController
 
     @Inject
+    lateinit var overlayManager: OverlayController
+
+    @Inject
     lateinit var recordService: RecordServiceController
 
     private val launchResultOverlay =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
-            MMKVUtils.enableFab = binding.switchFloatingButton.isChecked
             if (binding.switchFloatingButton.isChecked) {
                 recordService.startEnableFab(true)
             }
@@ -64,6 +69,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
         binding.btnPermission.setPreventDoubleClick {
             getPermission()
+        }
+        overlayManager.isCountingDown().observe(viewLifecycleOwner){
+            binding.bottomNav.setEnableRecord(!it)
         }
     }
 
@@ -164,6 +172,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 viewModel.serviceManager.startService()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
     }
 
     override fun screenName(): String = ""

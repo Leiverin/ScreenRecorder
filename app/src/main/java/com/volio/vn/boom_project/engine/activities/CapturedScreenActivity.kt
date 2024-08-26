@@ -62,6 +62,7 @@ class CapturedScreenActivity: AppCompatActivity() {
                 startActivity<MainActivity>(
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
                     extras = Bundle().apply {
+                        putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_DETAIL_VIDEO)
                         putString(Constants.EXTRA_PATH_TO_DETAIL, path)
                     }
                 )

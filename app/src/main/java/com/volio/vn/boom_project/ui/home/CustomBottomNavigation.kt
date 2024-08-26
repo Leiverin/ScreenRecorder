@@ -38,4 +38,9 @@ class CustomBottomNavigation @JvmOverloads constructor(
             binding.ivStartRecord.setImageResource(R.drawable.ic_stop_fab)
         }
     }
+
+    fun setEnableRecord(isEnable: Boolean){
+        binding.btnStartRecord.isEnabled = isEnable
+    }
+
 }

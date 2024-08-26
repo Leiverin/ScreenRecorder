@@ -52,15 +52,18 @@
         <activity android:name=".engine.activities.PermissionActivity"
             android:excludeFromRecents="true"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".engine.activities.CapturedScreenActivity"
             android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".engine.activities.CaptureScreenshotActivity"
             android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 

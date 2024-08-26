@@ -64,6 +64,21 @@ fun View.visibleTranslateAlpha(isVisible: Boolean, x: Int, y: Int) {
     }
 }
 
+fun View.visibleScaleFade(duration: Long){
+    animate().cancel()
+    this.beVisible()
+    animate()
+        .alpha(1f)
+        .scaleX(1f)
+        .scaleY(1f)
+        .setDuration(duration)
+        .setListener(object : AnimatorListenerAdapter(){
+            override fun onAnimationEnd(animation: Animator) {
+            }
+        })
+        .start()
+}
+
 fun View.onGlobalLayoutListener(action: () -> Unit){
     this.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
         override fun onGlobalLayout() {

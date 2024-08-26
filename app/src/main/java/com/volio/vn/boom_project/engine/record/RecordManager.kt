@@ -21,6 +21,7 @@ import android.util.SparseIntArray
 import android.view.Display
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder
 import com.volio.vn.boom_project.engine.record.encoder.video.VideoEncoder
@@ -128,6 +129,9 @@ class RecordManager @Inject constructor(
             }
             if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
+                if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                    mediaMuxer?.setOrientationHint(90)
+                }
                 mediaMuxer?.start()
                 muxerStarted = true
             }

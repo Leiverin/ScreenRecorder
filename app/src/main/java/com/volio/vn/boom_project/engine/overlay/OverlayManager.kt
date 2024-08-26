@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.VibrationEffect
 import android.view.View
+import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.engine.overlay.views.OverlayButtonFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayCountdownView
 import com.volio.vn.boom_project.engine.overlay.views.OverlayExitFab
@@ -23,7 +24,7 @@ class OverlayManager @Inject constructor(
     private val application: Application
 ) : OverlayController {
 
-    private var isCountingDown = false
+    private var isCountingDown = MutableLiveData(false)
     private var stateRecord = StateRecord.STOPPED
     private var timeCounting = 0L
     var onEventOverlayListener: IOnEventOverlayListener? = null
@@ -47,10 +48,12 @@ class OverlayManager @Inject constructor(
         OverlayCountdownView(application).apply {
             onStartImmediately = {
                 hide()
-                isCountingDown = false
+                isCountingDown.value = false
                 stateRecord = StateRecord.RECORDING
                 setStatusRecord(stateRecord)
-                onEventOverlayListener?.onStartImmediately()
+                Handler(Looper.getMainLooper()).postDelayed({
+                    onEventOverlayListener?.onStartImmediately()
+                }, 300)
             }
         }
     }
@@ -79,7 +82,9 @@ class OverlayManager @Inject constructor(
 
         override fun onFocusChanged(isFocus: Boolean) {
             if (isFocus) {
-                fabExitView.show(true)
+                if (stateRecord == StateRecord.STOPPED){
+                    fabExitView.show(true)
+                }
             } else {
                 fabExitView.hide(true)
             }
@@ -140,12 +145,12 @@ class OverlayManager @Inject constructor(
         if (timeCountdown <= 0) {
             this.stateRecord = StateRecord.RECORDING
             setStatusRecord(this.stateRecord)
-            isCountingDown = false
+            isCountingDown.value = false
             countDownView.hide()
             finished.invoke()
             return
         }
-        isCountingDown = true
+        isCountingDown.value = true
         countDownView.show()
         fab.hide()
 
@@ -162,9 +167,11 @@ class OverlayManager @Inject constructor(
             if (timeCountdown <= 0) {
                 this.stateRecord = StateRecord.RECORDING
                 setStatusRecord(this.stateRecord)
-                isCountingDown = false
+                isCountingDown.value = false
                 countDownView.hide()
-                finished.invoke()
+                Handler(Looper.getMainLooper()).postDelayed({
+                    finished.invoke()
+                }, 300)
                 return
             }
             Handler(Looper.getMainLooper()).postDelayed({
@@ -175,14 +182,15 @@ class OverlayManager @Inject constructor(
 
     override fun willCountDown(): Boolean = MMKVUtils.timeCountDown > 0
 
-    override fun isCountingDown(): Boolean = isCountingDown
+    override fun isCountingDown(): MutableLiveData<Boolean> = isCountingDown
 
     override fun enableFab(): Boolean = MMKVUtils.enableFab
 
     override fun setStatusRecord(stateRecord: StateRecord) {
         this.stateRecord = stateRecord
         setCountingTime(stateRecord)
-        if (MMKVUtils.enableFab) fab.show() else fab.hide()
+        fabExitView.show(false)
+        if (MMKVUtils.enableFab) fab.show(stateRecord) else fab.hide()
     }
 
     private fun setCountingTime(stateRecord: StateRecord) {
@@ -209,12 +217,14 @@ class OverlayManager @Inject constructor(
     }
 
     override fun statusFab(isVisible: Boolean) {
-        if (isVisible && MMKVUtils.enableFab) {
-            fab.show()
-        } else {
-            fab.hide()
+        if (isCountingDown.value == false){
+            if (isVisible && MMKVUtils.enableFab) {
+                fab.show(stateRecord)
+            } else {
+                fab.hide()
+            }
+            countDownView.hide()
         }
-        countDownView.hide()
     }
 
     override fun onStop() {
