@@ -109,4 +109,5 @@
     <string name="thailand">ประเทศไทย</string>
     <string name="vietnamese">เวียดนาม</string>
     <string name="persian">เปอร์เซีย</string>
+    <string name="string_file_saved">ไฟล์ถูกบันทึกไว้ใน:</string>
 </resources>

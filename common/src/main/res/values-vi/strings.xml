@@ -109,4 +109,5 @@
     <string name="thailand">Thái Lan</string>
     <string name="vietnamese">Tiếng Việt</string>
     <string name="persian">Tiếng Ba Tư</string>
+    <string name="string_file_saved">Tệp đã được lưu ở:</string>
 </resources>

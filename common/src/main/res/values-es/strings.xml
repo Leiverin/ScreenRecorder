@@ -109,4 +109,5 @@
     <string name="thailand">Tailandia</string>
     <string name="vietnamese">vietnamita</string>
     <string name="persian">persa</string>
+    <string name="string_file_saved">El archivo se ha guardado en:</string>
 </resources>

@@ -109,4 +109,5 @@
     <string name="thailand">태국</string>
     <string name="vietnamese">베트남어</string>
     <string name="persian">페르시아어</string>
+    <string name="string_file_saved">파일이 저장된 위치:</string>
 </resources>

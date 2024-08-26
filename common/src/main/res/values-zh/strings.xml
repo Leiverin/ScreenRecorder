@@ -109,4 +109,5 @@
     <string name="thailand">泰国</string>
     <string name="vietnamese">越南语</string>
     <string name="persian">波斯语</string>
+    <string name="string_file_saved">文件已保存在：</string>
 </resources>
