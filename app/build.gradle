@@ -56,6 +56,7 @@ dependencies {
     implementation project(path: ':data')
     implementation project(path: ':resource_di')
     implementation project(path: ':sticker')
+    implementation project(path: ':DialogNew')
 
     // Permission
     implementation 'com.github.florent37:runtime-permission-kotlin:1.1.2'

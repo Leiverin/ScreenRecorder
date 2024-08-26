@@ -111,4 +111,35 @@
     <string name="vietnamese">Vietnamese</string>
     <string name="persian">Persian</string>
     <string name="string_file_saved">The file has been saved in:</string>
+
+
+    <string name="type_your_text_here">Type your text here</string>
+    <string name="i_cannot_connect_with_friends">I cannot connect with friends</string>
+    <string name="do_not_have_the_functions_i_need_give_us_more_details">Do not have the functions I need (give us more details)</string>
+    <string name="my_flash_does_not_work_when_using_function_of_the_app">The app is not working</string>
+    <string name="i_do_not_like_the_default_flash_modes">The app is hard to use</string>
+    <string name="i_would_like_to_have_specific_instructions_for_use">Too many ads</string>
+    <string name="too_many_ads">Too many ads</string>
+    <string name="i_would_like_a_paid_version_to_remove_ads">I can not use the app</string>
+    <string name="other">Other</string>
+    <string name="how_do_you_feel_about_the_app_your_feedback_is_important_to_us">How do you feel about the app?\nYour feedback is important to us</string>
+    <string name="the_best_rating_star">The best rating star</string>
+    <string name="rate_app">Rate us</string>
+    <string name="your_feedback_is_useful">Your feedback is useful</string>
+    <string name="you_must_choose_star">You must choose star</string>
+    <string name="thank_you_for_rating_our_app">Thank you for rating our app</string>
+    <string name="you_need_install_gmail">you need install gmail</string>
+    <string name="we_like_too">We like you too! Thanks for your feedback</string>
+    <string name="oh_no_please_leave_us_some_feedback">Oh, no!\nplease leave us some feedback!</string>
+    <string name="please_enter_feedback">Please enter feedback</string>
+    <string name="rate">Rate</string>
+    <string name="ok">OK</string>
+    <string name="i_don_t_want_to_see_ads">I don\'t want to see ads</string>
+    <string name="i_don_t_know_how_to_use">I don\'t know how to use</string>
+    <string name="please_support_us">Please Support Us</string>
+    <string name="support_us_desc">Our team is working hard to develop this app and ads make it possible. We offer an ad-free version for a better experience with the cheapest price of a cup of coffee. Thank you for being sympathetic with us ♥️</string>
+    <string name="no_ads_experience">No Ads Experience</string>
+<!--    <string name="loading">Loading…</string>-->
+    <string name="ad_text_loading">Ads loading…</string>
+    <string name="on">On</string>
 </resources>
