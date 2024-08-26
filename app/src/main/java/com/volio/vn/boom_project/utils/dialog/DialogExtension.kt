@@ -8,6 +8,7 @@ import android.view.WindowManager
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.DialogConfirmBinding
 import com.volio.vn.boom_project.databinding.DialogInformationBinding
+import com.volio.vn.boom_project.extension.toSizeString
 import com.volio.vn.data.models.MediaModel
 
 
@@ -30,7 +31,7 @@ fun Dialog.openDialogInfo(mediaModel: MediaModel) {
     }
     binding.apply {
         information = mediaModel.name
-        size = mediaModel.size.toString()
+        size = mediaModel.size.toSizeString()
         type = if (mediaModel.typeFile == MediaModel.IS_VIDEO) "Mp4" else mediaModel.path.substring(
             mediaModel.path.length - 4
         )

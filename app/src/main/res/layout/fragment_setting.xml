@@ -257,8 +257,8 @@
                                 android:text="@string/auto"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.orientation == Orientation.AUTO ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.orientation == Orientation.AUTO ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 
@@ -273,7 +273,7 @@
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.orientation == Orientation.PORTRAIT ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
+                                android:textColor="@{viewModel.orientation == Orientation.PORTRAIT ? @color/white : @color/color_2B3A4C }"
                                 marquee="@{true}"
                                 />
 
@@ -286,8 +286,8 @@
                                 android:text="@string/landscape"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.orientation == Orientation.LANDSCAPE ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.orientation == Orientation.LANDSCAPE ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 
@@ -351,8 +351,8 @@
                                 android:text="@string/off"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.timeCountdown == 0 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 0 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 
@@ -366,8 +366,8 @@
                                 android:text="3s"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.timeCountdown == 3 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 3 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 
@@ -380,8 +380,8 @@
                                 android:text="5s"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.timeCountdown == 5 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 5 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
                             <TextView
@@ -394,8 +394,8 @@
                                 android:text="10s"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.timeCountdown == 10 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 10 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 
@@ -462,8 +462,8 @@
                                 android:text="@string/normal"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.recordingMode == 0 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.recordingMode == 0 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 android:layout_marginEnd="@dimen/_4sdp"
                                 marquee="@{true}"
                                 />
@@ -478,8 +478,8 @@
                                 android:text="@string/performance"
                                 tools:background="@drawable/bg_ff472e_42"
                                 android:background="@{viewModel.recordingMode == 1 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.recordingMode == 1 ? @color/white : @color/color_2B3A4C }"
                                 style="@style/text_style_12_bold"
-                                android:textColor="@color/white"
                                 marquee="@{true}"
                                 />
 

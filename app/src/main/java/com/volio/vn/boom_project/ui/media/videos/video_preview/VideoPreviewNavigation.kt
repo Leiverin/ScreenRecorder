@@ -9,7 +9,9 @@ class VideoPreviewNavigation(val fragment: VideoPreviewFragment) : BaseNavigatio
 
     fun navToEdit(mediaModel: MediaModel) {
         val directions =
-            VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment(mediaModel)
+            VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment().apply {
+                this.mediaModel = mediaModel
+            }
         navigateTo(R.id.videoPreviewFragment, directions)
     }
 

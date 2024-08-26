@@ -14,7 +14,9 @@ class VideoRecorderNavigation(val fragment: VideoRecorderFragment) : BaseNavigat
     }
     fun navToEdit(mediaModel: MediaModel) {
         val directions =
-            VideoRecorderFragmentDirections.actionVideoRecorderFragmentToVideoEditFragment(mediaModel)
+            VideoRecorderFragmentDirections.actionVideoRecorderFragmentToVideoEditFragment().apply {
+                this.mediaModel = mediaModel
+            }
         navigateTo(R.id.videoRecorderFragment, directions)
     }
 

@@ -19,9 +19,7 @@ fun View.beInvisible(){
 }
 
 fun View.beVisible(){
-    if (!this.isVisible){
-        this.visibility = View.VISIBLE
-    }
+    this.visibility = View.VISIBLE
 }
 
 fun TextView.setColorRes(resId: Int){

@@ -26,6 +26,7 @@ import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.common.utils.getScreenHeight
 import com.volio.vn.common.utils.getScreenWidth
 import com.volio.vn.common.utils.setPreventDoubleClick
+import java.lang.Thread.State
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
@@ -43,6 +44,7 @@ class OverlayOptionView(
     private var alreadyHidden = false
     private var stateCurrent = StateRecord.STOPPED
     private var numViewDisplay = 4
+    private var wasEnabled = true
 
     var onEventOptionsListener: IOnEventOptionsListener? = null
     var onOptionsHidden: (Int, Int) -> Unit = {_, _ -> }
@@ -79,18 +81,24 @@ class OverlayOptionView(
             hide(true)
         }
         binding.btnPause.setPreventDoubleClick {
-            if (stateCurrent == StateRecord.PAUSED){
-                onEventOptionsListener?.onResume()
-                binding.imgPause.setImageResource(R.drawable.ic_resume_fab)
-            }else{
-                onEventOptionsListener?.onPause()
-                binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
+            if (wasEnabled){
+                wasEnabled = false
+                if (stateCurrent == StateRecord.PAUSED){
+                    onEventOptionsListener?.onResume()
+                    binding.imgPause.setImageResource(R.drawable.ic_resume_fab)
+                }else{
+                    onEventOptionsListener?.onPause()
+                    binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
+                }
+                hide(true)
             }
-            hide(true)
         }
         binding.btnStop.setPreventDoubleClick {
-            onEventOptionsListener?.onStop()
-            hide(true)
+            if (wasEnabled){
+                wasEnabled = false
+                onEventOptionsListener?.onStop()
+                hide(true)
+            }
         }
     }
 
@@ -139,6 +147,9 @@ class OverlayOptionView(
     }
 
     fun hide(fromUser: Boolean){
+        Handler(Looper.getMainLooper()).postDelayed({
+            wasEnabled = true
+        }, 200)
         runCatching {
             if (!alreadyHidden){
                 alreadyHidden = true

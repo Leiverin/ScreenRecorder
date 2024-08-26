@@ -11,13 +11,19 @@
         tools:layout="@layout/fragment_splash">
         <action
             android:id="@+id/action_splashFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"
+            />
         <action
             android:id="@+id/action_splashFragment_to_editVideoFragment"
             app:destination="@id/editVideoFragment" />
         <action
             android:id="@+id/action_splashFragment_to_languageFragment"
-            app:destination="@id/languageFragment" />
+            app:destination="@id/languageFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true"
+            />
     </fragment>
 
     <fragment
@@ -147,7 +153,14 @@
             app:destination="@id/VideoPlayFragment" />
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="path"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="Empty" />
     </fragment>
     <fragment
         android:id="@+id/VideoPlayFragment"

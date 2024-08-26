@@ -36,7 +36,13 @@ class VideoEncoder(
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         val frameRate = MMKVUtils.fpsCurrent
         val scaleByResolution = scaleByResolution()
-        val size = SizeEncoderUtils.getSizeSupport(Size(scaleByResolution.width, scaleByResolution.height))
+
+        val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
+        val metrics = DisplayMetrics()
+        display.getRealMetrics(metrics)
+
+
+        val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
         val mWidth = size?.width ?: 720
         val mHeight = size?.height ?: 1280
 

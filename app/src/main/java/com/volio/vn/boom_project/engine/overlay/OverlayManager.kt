@@ -215,7 +215,6 @@ class OverlayManager @Inject constructor(
             fab.hide()
         }
         countDownView.hide()
-        fabExitView.hide(false)
     }
 
     override fun onStop() {

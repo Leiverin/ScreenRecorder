@@ -20,6 +20,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils.getFolderSaved
 import com.volio.vn.boom_project.utils.exo_player.VideoCutterView
 import com.volio.vn.common.utils.setBackPressListener
@@ -34,6 +35,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     Transformer.Listener {
     val viewModel: VideoEditViewModel by viewModels()
 
+    private var path: String? = null
     private var transformer: Transformer? = null
     private val onPositionExoChangedListener by lazy {
         object : CurrentPositionCallback {
@@ -135,7 +137,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             build()
         }
         val inputMediaItem = MediaItem.Builder().apply {
-            setUri(args.mediaModel.path)
+            setUri(path)
             setClippingConfiguration(
                 MediaItem.ClippingConfiguration.Builder()
                     .setStartPositionMs(viewModel.startTime.value!!)
@@ -156,7 +158,13 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     }
 
     override fun onViewReady() {
-        viewModel.isMute.value?.let { setPath(args.mediaModel.path, it) }
+        args.mediaModel?.let {
+            this.path = it.path
+        }
+        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            if (it != Constants.EMPTY) this.path = it
+        }
+        viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
     }
 
     override fun onDestroy() {

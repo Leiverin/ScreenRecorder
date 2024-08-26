@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
+import android.util.Log
 import android.util.Size
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -63,6 +64,7 @@ class OverlayExitFab(
                 val yDst = size.height - size.height / 2.5f
                 handleMove(yDst)
             }.onFailure {
+//                binding.root.beVisible()
                 it.printStackTrace()
             }
         } else {
@@ -73,8 +75,8 @@ class OverlayExitFab(
     private fun show() {
         runCatching {
             if (binding.root.windowToken == null) {
-                binding.root.beGone()
                 context.windowManager.addView(binding.root, params)
+                binding.root.beGone()
             }
         }.onFailure {
             it.printStackTrace()

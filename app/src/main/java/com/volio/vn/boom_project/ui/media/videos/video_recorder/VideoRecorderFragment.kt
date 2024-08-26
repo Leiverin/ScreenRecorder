@@ -12,6 +12,8 @@ import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareVideoFile
+import com.volio.vn.boom_project.extension.toOrientationString
+import com.volio.vn.boom_project.extension.toSizeString
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
 import com.volio.vn.boom_project.itemMedia
@@ -126,13 +128,15 @@ class VideoRecorderFragment :
                             }
                         }
                     } else {
+                        val des = mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size.toSizeString()).plus(" - ").plus(mediaModel.orientation.toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
                             time(mediaModel.duration.getFormattedDuration(true))
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             name(mediaModel.name)
-                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size).plus(" MB"))
+                            marquee(true)
+                            des(des)
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
                             }

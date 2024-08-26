@@ -17,6 +17,7 @@ data class MediaModel(
     val size: Long,
     var typeFile: Int,
     val duration: Long,
+    val orientation: Int
 ) : Parcelable {
     companion object {
         const val PHOTO = 0
@@ -43,6 +44,8 @@ data class MediaModel(
     override fun hashCode(): Int {
         return name.hashCode() + path.hashCode() + duration.hashCode()
     }
+
+
 
     var idDrive: String? = null
 }

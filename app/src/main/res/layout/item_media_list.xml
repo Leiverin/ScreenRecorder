@@ -19,6 +19,10 @@
             type="String" />
 
         <variable
+            name="marquee"
+            type="Boolean" />
+
+        <variable
             name="isVideo"
             type="Boolean" />
 
@@ -61,12 +65,15 @@
                 android:layout_gravity="bottom"
                 android:paddingHorizontal="@dimen/_4sdp"
                 android:paddingVertical="@dimen/_1sdp"
-                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginHorizontal="@dimen/_4sdp"
                 android:layout_marginBottom="@dimen/_4sdp"
                 android:background="@drawable/bg_black_50_4"
                 android:text="@{time}"
+                marquee="@{true}"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
                 android:gravity="center"
-                tools:text="23:56"
                 android:textColor="@color/white"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
@@ -108,6 +115,7 @@
             android:gravity="top"
             android:singleLine="true"
             tools:text="23:36:58 - 99.88 MB - Portrait"
+            marquee="@{marquee}"
             android:textColor="@color/color_2b3a4c"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/ivMore"

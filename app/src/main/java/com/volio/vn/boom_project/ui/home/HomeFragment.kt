@@ -109,7 +109,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
-        isUseBackPress = false
         initData()
         initRcv()
         getPermission()

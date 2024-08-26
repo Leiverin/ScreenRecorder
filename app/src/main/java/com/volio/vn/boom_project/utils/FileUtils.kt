@@ -17,6 +17,7 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
+import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.extension.toast
@@ -242,6 +243,7 @@ object FileUtils {
                                 size = size,
                                 typeFile = typeFile,
                                 duration = duration,
+                                orientation = 0
                             )
                             listFile.add(mediaModel)
                         }
@@ -279,6 +281,7 @@ object FileUtils {
                     MediaStore.Files.FileColumns.BUCKET_ID,
                     MediaStore.Files.FileColumns.DURATION,
                     MediaStore.Files.FileColumns.SIZE,
+                    MediaStore.Files.FileColumns.ORIENTATION,
                 )
             else arrayOf(
                 MediaStore.Files.FileColumns.MEDIA_TYPE,
@@ -289,6 +292,7 @@ object FileUtils {
                 MediaStore.Files.FileColumns.BUCKET_ID,
                 MediaStore.Files.FileColumns.DURATION,
                 MediaStore.Files.FileColumns.SIZE,
+                MediaStore.Files.FileColumns.ORIENTATION,
             )
             // Return only video and image metadata.
             val query =
@@ -417,8 +421,11 @@ object FileUtils {
                                 cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION)
                             val sizeIndex: Int =
                                 cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)
+                            val orientationIndex: Int =
+                                cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION)
                             val duration = cursor.getLongOrNull(durationIndex) ?: 0L
                             val size = cursor.getLongOrNull(sizeIndex) ?: 0L
+                            val orientation = cursor.getIntOrNull(orientationIndex) ?: 0
                             val folderId: Long = cursor.getLong(folderIdIndex)
                             var timeModified = file.lastModified()
 
@@ -443,7 +450,8 @@ object FileUtils {
                                     timeCreated = timeModified,
                                     size = size,
                                     typeFile = if (isVideo) MediaModel.VIDEO else MediaModel.PHOTO,
-                                    duration = if (duration != 0L) duration / 1000L else 0L
+                                    duration = if (duration != 0L) duration / 1000L else 0L,
+                                    orientation = orientation
                                 )
                             )
                         }

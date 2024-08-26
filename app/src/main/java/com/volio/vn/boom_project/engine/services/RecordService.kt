@@ -343,12 +343,10 @@ class RecordService : LifecycleService(){
                 this::class.java,
                 stateRecord
             ),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                if (hasRecordPermission())
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                else
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-            else 0
+            if (hasRecordPermission())
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            else
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         )
     }
 

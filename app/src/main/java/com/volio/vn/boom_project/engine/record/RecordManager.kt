@@ -218,7 +218,7 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
-//            releaseEncoders(isUpsideDownCake())
+            releaseEncoders(isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
         }
@@ -254,7 +254,8 @@ class RecordManager @Inject constructor(
 
     private fun releaseEncoders(isExit: Boolean = false) {
         stateRecordCurrent.value = StateRecord.STOPPED
-        codecThread?.quitSafely()
+        audioCaptureEncoder.stopRecording()
+        videoEncoder.stopRecording()
         if (projection != null) {
             projection?.stop()
             if (isExit){
@@ -269,10 +270,9 @@ class RecordManager @Inject constructor(
                 mediaMuxer = null
             }
         }
-        audioCaptureEncoder.stopRecording()
-        videoEncoder.stopRecording()
         codecThread?.let {
             codecHandler?.removeCallbacks(it)
+            codecThread?.quitSafely()
             codecThread = null
         }
     }
