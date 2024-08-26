@@ -24,21 +24,25 @@ import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
+import com.volio.vn.boom_project.utils.flipRotateBitmap
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.abs
 
 
 @AndroidEntryPoint
 class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNavigation>() {
-    var isFlip = false
+    var isFlipX = false
+    var isFlipY = false
     var rotation = 0f
     val viewModel: ImageEditViewModel by viewModels()
     var mainBitMap: Bitmap? = null
@@ -60,19 +64,31 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             navigation.popBackStack()
         }
         binding.ivFlip.setPreventDoubleClick {
-            isFlip = !isFlip
+            if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                isFlipX = !isFlipX
+            } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                isFlipY = !isFlipY
+            }
+            binding.layoutDraw.scaleX = if (isFlipX) -1F else 1F
+            binding.layoutDraw.scaleY = if (isFlipY) -1F else 1F
         }
         binding.ivRotateLeft.setPreventDoubleClick {
-            val layoutParams = binding.layoutControll.layoutParams
-            Log.d("ngoc", "w:${binding.drawView.width}, h:${binding.drawView.height}")
             rotation -= 90
+            if (rotation == -360f) {
+                rotation = 0f
+            }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
+            caculatorView()
         }
         binding.ivRotateRight.setPreventDoubleClick {
             rotation += 90
+            if (rotation == 360f) {
+                rotation = 0f
+            }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
+            caculatorView()
         }
         binding.btnColor.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.COLOR)
@@ -222,6 +238,78 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
+        caculatorView(true)
+    }
+
+    fun caculatorView(isDelay: Boolean = false) {
+        Log.d("ngoc", "-------------------------------------------------")
+        CoroutineScope(Dispatchers.Main).launch {
+            if (isDelay) {
+                delay(500)
+            }
+            val ratioView: Float =
+                binding.layoutDraw.width.toFloat() / binding.layoutDraw.height.toFloat()
+            var ratioImage: Float =
+                mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
+            if (ratioView <= ratioImage) {
+                var h: Float = binding.layoutDraw.width / ratioImage
+                var w: Float = binding.layoutDraw.width.toFloat()
+                if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                    h = binding.layoutDraw.width / ratioImage
+                    w = binding.layoutDraw.width.toFloat()
+                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                    var ratioImage1: Float =
+                        mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
+                    Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
+                    if (ratioImage1 <= ratioView) {
+                        Log.d(
+                            "ngoc",
+                            "ratioImage1 <= ratioView: ${binding.layoutDraw.height.toFloat()}"
+                        )
+                        h = binding.layoutDraw.height * ratioImage1
+                        w = binding.layoutDraw.height.toFloat()
+                    } else {
+                        Log.d(
+                            "ngoc",
+                            "ratioImage1 > ratioView: ${binding.layoutDraw.width.toFloat()}"
+                        )
+                        h = binding.layoutDraw.width.toFloat()
+                        w = binding.layoutDraw.width / ratioImage1
+                    }
+                }
+                Log.d("ngoc", "w: $w, h: $h")
+                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+            } else {
+                var h: Float = binding.layoutDraw.width / ratioImage
+                var w: Float = binding.layoutDraw.width.toFloat()
+                if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                    h = binding.layoutDraw.width / ratioImage
+                    w = binding.layoutDraw.width.toFloat()
+                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                    h = binding.layoutDraw.width.toFloat()
+                    w = binding.layoutDraw.width * ratioImage
+                }
+                Log.d("ngoc", "w: $w, h: $h")
+                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+            }
+            withContext(Dispatchers.Main) {
+                binding.drawView.layoutParams.height = binding.imgBackgroundDraw.layoutParams.height
+                binding.drawView.layoutParams.width = binding.imgBackgroundDraw.layoutParams.width
+                binding.drawView.requestLayout()
+                binding.imgBackgroundDraw.requestLayout()
+                Log.d(
+                    "ngoc",
+                    "layoutDraw w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}"
+                )
+                Log.d("ngoc", "drawView w:${binding.drawView.width}, h:${binding.drawView.height}")
+                Log.d(
+                    "ngoc",
+                    "imgBackgroundDraw w: $${binding.imgBackgroundDraw.width}, h: $${binding.imgBackgroundDraw.height}"
+                )
+            }
+        }
     }
 
     private fun saveFile() {
@@ -238,13 +326,14 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                             drawBitmap(it, 0f, 0f, null)
                                         }
                                     }
+                            val lastBmp = flipRotateBitmap(bitmap, isFlipX, isFlipY, rotation)
                             val file = File(
                                 FileUtils.getFolderSaved(),
                                 "save_${System.currentTimeMillis()}.png"
                             )
                             file.createNewFile()
                             FileOutputStream(file).apply {
-                                bitmap.compress(Bitmap.CompressFormat.PNG, 80, this)
+                                lastBmp.compress(Bitmap.CompressFormat.PNG, 80, this)
                             }.close()
                             withContext(Dispatchers.Main) {
                                 exportFileToGallery(context, file.path)
