@@ -3,6 +3,8 @@ package com.volio.vn.boom_project.engine.di
 import android.app.Application
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.engine.notifications.NotificationManager
+import com.volio.vn.boom_project.engine.overlay.OverlayController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.RecordManager
 import com.volio.vn.boom_project.engine.services.RecordServiceController
@@ -24,6 +26,10 @@ object RecordModule {
     @Provides
     @Singleton
     fun provideRecordManager(application: Application): RecordController = RecordManager(application)
+
+    @Provides
+    @Singleton
+    fun provideOverlayManager(application: Application): OverlayController = OverlayManager(application)
 
     @Singleton
     @Provides

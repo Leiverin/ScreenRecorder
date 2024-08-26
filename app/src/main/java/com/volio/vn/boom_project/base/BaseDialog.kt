@@ -17,32 +17,12 @@ import androidx.fragment.app.FragmentManager
 
 abstract class BaseDialog<M: ViewDataBinding>: DialogFragment(){
 
-    protected var percentWidth = 0.85f
-
     protected abstract fun onViewReady()
 
     @LayoutRes
     protected abstract fun layoutRes(): Int
 
     protected lateinit var binding: M
-
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        binding = DataBindingUtil.inflate(LayoutInflater.from(context), layoutRes(), null, false)
-//        setContentView(binding.root)
-//        onViewReady()
-//    }
-//
-//    override fun show() {
-//        super.show()
-//        setWidth()
-//    }
-//
-//    private fun setWidth(){
-//        val width = getScreenWidth() * percentWidth
-//        window?.setLayout(width.toInt(), -2)
-//        window?.setBackgroundDrawableResource(android.R.color.transparent)
-//    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -56,17 +36,9 @@ abstract class BaseDialog<M: ViewDataBinding>: DialogFragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setLayout(0.85f)
+        setLayout(0.92f)
         setBackgroundDialog()
         onViewReady()
-    }
-
-    fun show(manager: FragmentManager){
-        runCatching {
-            show(manager, null)
-        }.onFailure {
-            Log.d("TAGGGGGG", "show:${it.printStackTrace()} ")
-        }
     }
 
     fun setLayout(mValue: Float){
@@ -83,9 +55,5 @@ abstract class BaseDialog<M: ViewDataBinding>: DialogFragment(){
             dialog!!.setCancelable(false)
         }
     }
-}
-
-fun getScreenWidth(): Int {
-    return Resources.getSystem().displayMetrics.widthPixels
 }
 

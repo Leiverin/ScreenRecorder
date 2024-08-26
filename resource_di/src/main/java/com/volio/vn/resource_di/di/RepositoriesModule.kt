@@ -1,5 +1,7 @@
 package com.volio.vn.resource_di.di
 
+import android.app.Application
+import com.volio.vn.data.permission.PermissionManager
 import com.volio.vn.data.repositories.dummy.DummyRepository
 import com.volio.vn.data.repositories.dummy.DummyRepositoryImpl
 import dagger.Module
@@ -19,6 +21,9 @@ object RepositoriesModule {
         return repository
     }
 
+
+    @Provides
+    fun providePermissionManager(context: Application): PermissionManager = PermissionManager(context)
 
 
 }

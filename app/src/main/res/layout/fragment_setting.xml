@@ -1,8 +1,858 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.volio.vn.boom_project.data.model.Orientation"/>
+
+        <variable
+            name="viewModel"
+            type="com.volio.vn.boom_project.ui.setting.setting.SettingViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/color_F5F5F5"
+        >
+
+        <RelativeLayout
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_56sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            >
+
+            <RelativeLayout
+                android:id="@+id/btnBack"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                >
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_back_setting" />
+            </RelativeLayout>
+
+            <TextView
+                style="@style/text_style_18_bold"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@+id/btnBack"
+                android:text="@string/settings"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:textColor="@color/color_2B3A4C" />
+
+        </RelativeLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingBottom="@dimen/_32sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:clipToPadding="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnVideoSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    >
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_12sdp"
+                        >
+
+                        <ImageView
+                            android:id="@+id/imgCam"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/ic_cam_settings" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:layout_toStartOf="@+id/imgRight1"
+                            android:layout_toEndOf="@+id/imgCam"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/video_settings"
+                                marquee="@{true}"
+                                android:textColor="@color/color_2B3A4C" />
+
+                            <TextView
+                                android:id="@+id/tvVideoSettings"
+                                style="@style/text_style_12_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:alpha="0.5"
+                                tools:text="640P, Auto Mbps, Auto FPS"
+                                android:textColor="@color/color_2B3A4C" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgRight1"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:layout_centerVertical="true"
+                            android:layout_alignParentEnd="true"
+                            android:src="@drawable/ic_arrow_right" />
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnAudioSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toBottomOf="@+id/btnVideoSettings"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    >
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_12sdp"
+                        >
+
+                        <ImageView
+                            android:id="@+id/imgAudio"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/ic_audio_settings" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:layout_toStartOf="@+id/imgRight"
+                            android:layout_toEndOf="@+id/imgAudio"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/audio_settings"
+                                marquee="@{true}"
+                                android:textColor="@color/color_2B3A4C" />
+
+                            <TextView
+                                android:id="@+id/tvAudioVideos"
+                                style="@style/text_style_12_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:alpha="0.5"
+                                tools:text="Microphone"
+                                android:textColor="@color/color_2B3A4C" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgRight"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:layout_centerVertical="true"
+                            android:layout_alignParentEnd="true"
+                            android:src="@drawable/ic_arrow_right" />
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/viewOrientation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toBottomOf="@+id/btnAudioSettings"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    >
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_12sdp"
+                        >
+
+                        <ImageView
+                            android:id="@+id/imgOrientation"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_orientation_settings" />
+
+                        <TextView
+                            style="@style/text_style_14_bold"
+                            marquee="@{true}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignTop="@+id/imgOrientation"
+                            android:layout_alignBottom="@+id/imgOrientation"
+                            android:layout_toEndOf="@+id/imgOrientation"
+                            android:gravity="center|start"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:text="@string/orientation"
+                            android:textColor="@color/color_2B3A4C" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:layout_below="@+id/imgOrientation"
+                            >
+
+                            <TextView
+                                android:id="@+id/btnAuto"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="@string/auto"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.orientation == Orientation.AUTO ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.orientation == Orientation.AUTO ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                            <TextView
+                                android:id="@+id/btnPortrait"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:layout_marginHorizontal="@dimen/_8sdp"
+                                android:text="@string/portrait"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.orientation == Orientation.PORTRAIT ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                style="@style/text_style_12_bold"
+                                android:textColor="@{viewModel.orientation == Orientation.PORTRAIT ? @color/white : @color/color_2B3A4C }"
+                                marquee="@{true}"
+                                />
+
+                            <TextView
+                                android:id="@+id/btnLandscape"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="@string/landscape"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.orientation == Orientation.LANDSCAPE ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.orientation == Orientation.LANDSCAPE ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/viewCountdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toBottomOf="@+id/viewOrientation"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    >
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_12sdp"
+                        >
+
+                        <ImageView
+                            android:id="@+id/imgCountdown"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_countdown_settings" />
+
+                        <TextView
+                            style="@style/text_style_14_bold"
+                            marquee="@{true}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignTop="@+id/imgCountdown"
+                            android:layout_alignBottom="@+id/imgCountdown"
+                            android:layout_toEndOf="@+id/imgCountdown"
+                            android:gravity="center|start"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:text="@string/countdown_before_start"
+                            android:textColor="@color/color_2B3A4C" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:layout_below="@+id/imgCountdown"
+                            >
+
+                            <TextView
+                                android:id="@+id/btnOff"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="@string/off"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.timeCountdown == 0 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 0 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                            <TextView
+                                android:id="@+id/btn3s"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:layout_marginHorizontal="@dimen/_8sdp"
+                                android:text="3s"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.timeCountdown == 3 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 3 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                            <TextView
+                                android:id="@+id/btn5s"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="5s"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.timeCountdown == 5 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 5 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+                            <TextView
+                                android:id="@+id/btn10s"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:text="10s"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.timeCountdown == 10 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.timeCountdown == 10 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/viewRecordingMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toBottomOf="@+id/viewCountdown"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    >
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_12sdp"
+
+                        >
+
+                        <ImageView
+                            android:id="@+id/imgRecordingMode"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_record_mode_settings" />
+
+                        <TextView
+                            style="@style/text_style_14_bold"
+                            marquee="@{true}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignTop="@+id/imgRecordingMode"
+                            android:layout_alignBottom="@+id/imgRecordingMode"
+                            android:layout_toEndOf="@+id/imgRecordingMode"
+                            android:gravity="center|start"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:text="@string/recording_mode"
+                            android:textColor="@color/color_2B3A4C" />
+
+                        <LinearLayout
+                            android:id="@+id/viewOptions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:layout_below="@+id/imgRecordingMode"
+                            >
+
+                            <TextView
+                                android:id="@+id/btnNormal"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="@string/normal"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.recordingMode == 0 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.recordingMode == 0 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                android:layout_marginEnd="@dimen/_4sdp"
+                                marquee="@{true}"
+                                />
+
+                            <TextView
+                                android:id="@+id/btnPerformance"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:layout_marginStart="@dimen/_4sdp"
+                                android:text="@string/performance"
+                                tools:background="@drawable/bg_ff472e_42"
+                                android:background="@{viewModel.recordingMode == 1 ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+                                android:textColor="@{viewModel.recordingMode == 1 ? @color/white : @color/color_2B3A4C }"
+                                style="@style/text_style_12_bold"
+                                marquee="@{true}"
+                                />
+
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/viewRecordingFirst"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_8sdp"
+                            android:layout_marginHorizontal="@dimen/_12sdp"
+                            android:background="@color/color_E1E1E1"
+                            android:layout_below="@+id/viewOptions"/>
+
+                        <LinearLayout
+                            android:id="@+id/viewRecordInOff"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/viewRecordingFirst"
+                            android:gravity="center"
+                            android:paddingVertical="@dimen/_8sdp"
+                            >
+
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                marquee="@{true}"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/_8sdp"
+                                android:gravity="center|start"
+                                android:text="@string/keep_recording_when_screen_s_off"
+                                android:textColor="@color/color_2B3A4C" />
+
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/swRecordScreenOff"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:thumb="@drawable/thumb_layer"
+                                app:track="@drawable/track_layer"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                />
+
+                        </LinearLayout>
+                        <View
+                            android:id="@+id/viewRecordingSecond"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_8sdp"
+                            android:layout_marginHorizontal="@dimen/_12sdp"
+                            android:background="@color/color_E1E1E1"
+                            android:layout_below="@+id/viewRecordInOff"/>
+
+                        <LinearLayout
+                            android:id="@+id/viewPopupResult"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/viewRecordingSecond"
+                            android:gravity="center"
+                            android:paddingVertical="@dimen/_8sdp"
+                            >
+
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                marquee="@{true}"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center|start"
+                                android:layout_marginEnd="@dimen/_8sdp"
+                                android:text="@string/string_popup_window_result"
+                                android:textColor="@color/color_2B3A4C"
+                                />
+
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/swPopupResult"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:thumb="@drawable/thumb_layer"
+                                app:track="@drawable/track_layer"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                />
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/viewSystemSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:layout_constraintTop_toBottomOf="@+id/viewRecordingMode"
+                    >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        >
+
+                        <TextView
+                            style="@style/text_style_14_bold"
+                            android:text="@string/system_settings"
+                            android:textColor="@color/color_2B3A4C"
+                            android:layout_marginStart="@dimen/_16sdp"
+                            android:layout_marginTop="@dimen/_18sdp"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnLanguage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_language"
+                                android:scaleType="centerCrop"
+                                />
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:text="@string/language"
+                                android:textColor="@color/color_2B3A4C"
+                                android:layout_marginStart="@dimen/_16sdp"
+                                android:layout_weight="1"
+                                />
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:layout_marginStart="@dimen/_52sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:layout_gravity="end"
+                            android:background="@color/color_E1E1E1"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnRate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_rate"
+                                android:scaleType="centerCrop"
+                                />
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:text="@string/rate_us"
+                                android:textColor="@color/color_2B3A4C"
+                                android:layout_marginStart="@dimen/_16sdp"
+                                android:layout_weight="1"
+                                />
+
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:layout_marginStart="@dimen/_52sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@color/color_E1E1E1"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnFeedback"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_feedback"
+                                android:scaleType="centerCrop"
+                                />
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:text="@string/feedback"
+                                android:textColor="@color/color_2B3A4C"
+                                android:layout_marginStart="@dimen/_16sdp"
+                                android:layout_weight="1"
+                                />
+
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:layout_marginStart="@dimen/_52sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@color/color_E1E1E1"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnPrivacyPolicy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_privacy_policy"
+                                android:scaleType="centerCrop"
+                                />
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:text="@string/privacy_policy"
+                                android:textColor="@color/color_2B3A4C"
+                                android:layout_marginStart="@dimen/_16sdp"
+                                android:layout_weight="1"
+                                />
+
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:layout_marginStart="@dimen/_52sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@color/color_E1E1E1"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnShareApp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_share_app"
+                                android:scaleType="centerCrop"
+                                />
+                            <TextView
+                                style="@style/text_style_14_bold"
+                                android:text="@string/share_app"
+                                android:textColor="@color/color_2B3A4C"
+                                android:layout_marginStart="@dimen/_16sdp"
+                                android:layout_weight="1"
+                                />
+
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_1sdp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:layout_marginStart="@dimen/_52sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@color/color_E1E1E1"
+                            />
+
+                        <LinearLayout
+                            android:id="@+id/btnCheckUpdate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:layout_marginBottom="@dimen/_12sdp"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            >
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:src="@drawable/ic_check_update"
+                                android:scaleType="centerCrop"
+                                />
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_weight="1">
+
+                                <TextView
+                                    style="@style/text_style_14_bold"
+                                    android:text="@string/check_for_update"
+                                    android:textColor="@color/color_2B3A4C"
+                                    android:layout_marginStart="@dimen/_16sdp"
+                                    />
+
+                                <TextView
+                                    android:id="@+id/tvVersion"
+                                    style="@style/text_style_12_medium"
+                                    android:text="Version: 1.0.0"
+                                    android:textColor="@color/color_2B3A4C"
+                                    android:alpha="0.8"
+                                    android:layout_marginStart="@dimen/_16sdp"
+                                    />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_arrow_right" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

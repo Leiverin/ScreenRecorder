@@ -2,6 +2,7 @@ package com.volio.vn.boom_project.engine.record
 
 import android.content.Context
 import android.content.Intent
+import androidx.lifecycle.MutableLiveData
 
 interface RecordController {
 
@@ -9,7 +10,9 @@ interface RecordController {
 
     fun onStart(state: StateAction): Boolean?
 
-    fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (String) -> Unit, onReCapture: () -> Unit)
+    fun isReadyToTakeScreenshot(): Boolean
+
+    fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit, onReCapture: () -> Unit)
 
     fun startWithCountdown()
 
@@ -19,11 +22,11 @@ interface RecordController {
 
     fun onResume()
 
-    fun onStop()
+    fun onStop(action: () -> Unit)
 
     fun onExit()
 
-    fun stateRecord(): StateRecord
+    fun stateRecord(): MutableLiveData<StateRecord>
 
     fun getPath(): String?
 

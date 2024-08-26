@@ -1,14 +1,21 @@
 package com.volio.vn.boom_project.ui
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
+import com.volio.vn.boom_project.ui.media.images.image_edit.views.ColorView
+import com.volio.vn.boom_project.ui.views.ProgressSoundView
 import java.io.File
 import java.nio.ByteBuffer
 
@@ -16,6 +23,11 @@ import java.nio.ByteBuffer
 @BindingAdapter("visible")
 fun View.visible(isVisible: Boolean) {
     visibility = if (isVisible) View.VISIBLE else View.GONE
+}
+
+@BindingAdapter("visibleOrInvisible")
+fun View.visibleOrInvisible(isVisible: Boolean) {
+    visibility = if (isVisible) View.VISIBLE else View.INVISIBLE
 }
 
 
@@ -30,6 +42,26 @@ fun View.gone(isGone: Boolean) {
     visibility = if (isGone) View.GONE else View.VISIBLE
 }
 
+
+@BindingAdapter("setColorView")
+fun ColorView.setColorView(color: Int?) {
+    color?.let { setColor(it) }
+}
+
+@BindingAdapter("setSelectView")
+fun ColorView.setSelectView(isSelect: Boolean?) {
+    isSelect?.let { setSelect(isSelect) }
+}
+
+
+@BindingAdapter("rlDrawableRes")
+fun RelativeLayout.loadBackground(rlDrawableRes: Drawable?) {
+    if (rlDrawableRes == null){
+        this.setBackgroundColor(Color.TRANSPARENT)
+        return
+    }
+    this.background = rlDrawableRes
+}
 
 /**
  * Load ảnh với coil
@@ -91,4 +123,37 @@ fun TextView.setMarquee(isMarquee: Boolean?) {
         isSelected = true
     }
 }
+
+@BindingAdapter("visibleAnimAlpha")
+fun View.visibleAnimAlpha(isVisible: Boolean) {
+    animate().cancel()
+    if (isVisible) {
+        visibility = View.VISIBLE
+        animate()
+            .alpha(1f)
+            .setDuration(300)
+            .setListener(null)
+    } else {
+        animate()
+            .alpha(0.0f)
+            .setDuration(300)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    super.onAnimationEnd(animation)
+                    visibility = View.GONE
+                }
+            })
+    }
+}
+
+@BindingAdapter("setColorRes")
+fun View.setColorRes(int: Int){
+    this.setBackgroundColor(int)
+}
+
+@BindingAdapter("setEnableView")
+fun ProgressSoundView.setEnableView(boolean: Boolean){
+    this.enableTouch(boolean)
+}
+
 

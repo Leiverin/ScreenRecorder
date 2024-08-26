@@ -1,40 +1,184 @@
 package com.volio.vn.boom_project.ui.home
 
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.provider.Settings
 import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
-import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
-import com.volio.vn.boom_project.ui.home.HomeNavigation
-import com.volio.vn.boom_project.ui.home.HomeViewModel
+import com.volio.vn.boom_project.engine.overlay.OverlayController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
+import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.engine.services.RecordServiceController
+import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFormattedDuration
+import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.ui.gone
+import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
-
     val viewModel: HomeViewModel by viewModels()
-    override val navigation=  HomeNavigation(this)
+    val mediaViewModel: MediaViewModel by viewModels()
+    override val navigation = HomeNavigation(this)
 
-    override fun getLayoutId() = R.layout.fragment_home
+    @Inject
+    lateinit var recordController: RecordController
+
+    @Inject
+    lateinit var overlayManager: OverlayController
+
+    @Inject
+    lateinit var recordService: RecordServiceController
+
+    private val launchResultOverlay =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+            if (binding.switchFloatingButton.isChecked) {
+                recordService.startEnableFab(true)
+            }
+        }
+
+    override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
     override fun observersData() {
-        viewModel.stateCurrent.observe(viewLifecycleOwner){
-            Log.d("TAGGGGG", "observersData: ${it}")
+        isUseBackPress = false
+        viewModel.stateCurrent.observe(viewLifecycleOwner) {
+        }
+        mediaViewModel.listMedia.observe(viewLifecycleOwner) {
+            binding.ercMedia.visible(it.isNotEmpty())
+            binding.layoutNoMedia.visible(it.isEmpty())
+            binding.ercMedia.requestModelBuild()
+        }
+        recordController.stateRecord().observe(viewLifecycleOwner) {
+            binding.bottomNav.setStatusRecord(it)
+        }
+        binding.btnPermission.setPreventDoubleClick {
+            getPermission()
+        }
+        overlayManager.isCountingDown().observe(viewLifecycleOwner){
+            binding.bottomNav.setEnableRecord(!it)
+        }
+    }
+
+    override fun initListener() {
+        binding.bottomNav.apply {
+            settingClick = {
+                navigation.navToSetting()
+            }
+            tutorialClick = {
+                navigation.navToOnboard()
+            }
+            startRecordClick = {
+                if (recordController.stateRecord().value != StateRecord.STOPPED) {
+                    viewModel.serviceManager.stopRecording(false)
+                } else {
+                    viewModel.serviceManager.startRecording(true)
+                }
+            }
+        }
+        binding.btnVideo.setPreventDoubleClick {
+            navigation.navToVideoRecorder()
+        }
+        binding.switchFloatingButton.setOnCheckedChangeListener { btn, isChecked ->
+            if (isChecked) {
+                if (Settings.canDrawOverlays(context)) {
+                    MMKVUtils.enableFab = true
+                    recordService.startEnableFab(true)
+                } else {
+                    btn.isChecked = false
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        "package:${context?.packageName}".toUri()
+                    )
+                    launchResultOverlay.launch(intent)
+                }
+            } else {
+                MMKVUtils.enableFab = false
+                recordService.startEnableFab(false)
+            }
+        }
+        binding.switchFloatingButton.isChecked =
+            Settings.canDrawOverlays(context) && MMKVUtils.enableFab
+        binding.btnImages.setPreventDoubleClick {
+            navigation.navToScreenShort()
         }
     }
 
     override fun onViewReady() {
-        initEvents()
+        initData()
+        initRcv()
+        getPermission()
     }
 
-    private fun initEvents() {
-        binding.btnSetting.setPreventDoubleClick {
-            viewModel.serviceManager.startForegroundService()
+    private fun initRcv() {
+        binding.ercMedia.withModels {
+            mediaViewModel.listMedia.value?.forEach { mediaModel ->
+                itemMedia {
+                    id(mediaModel.id)
+                    isShowMore(false)
+                    time(mediaModel.duration.getFormattedDuration())
+                    setPath(mediaModel.path)
+                    isVideo(mediaModel.typeFile == MediaModel.VIDEO)
+                    onClickListener { _ ->
+                        if (mediaModel.typeFile == MediaModel.IS_VIDEO) {
+                            navigation.navToVideoRecorder()
+                        } else {
+                            navigation.navToScreenShort()
+                        }
+                    }
+                }
+            }
         }
     }
 
-    override fun screenName(): String = ""
+    private fun getPermission() {
+        if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
+            context?.let { mediaViewModel.getListMediaHome(it) }
+            binding.layoutPermission.gone(true)
+        } else {
+            binding.layoutPermission.visible(true)
+            askWriteStoragePermission {
+                if (it.isAccepted) {
+                    binding.layoutPermission.gone(true)
+                    context?.let { mediaViewModel.getListMediaHome(it) }
+                }
+            }
+        }
+    }
 
+    @SuppressLint("SetTextI18n")
+    private fun initData() {
+        binding.pgStorage.setProgress(FileUtils.getStoragePercent())
+        binding.tvStorage.text = FileUtils.getStorateValue()
+        if (context?.hasNotificationPermission() == true) {
+            if (!isUpsideDownCake()) {
+                viewModel.serviceManager.startForegroundService()
+            } else {
+                viewModel.serviceManager.startService()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
+    }
+
+    override fun screenName(): String = ""
 
 }

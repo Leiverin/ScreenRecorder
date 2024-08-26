@@ -1,0 +1,14 @@
+ar
+bn
+de
+es
+fa
+fr
+hi
+ja
+ko
+pt
+ru
+th
+vi
+zh

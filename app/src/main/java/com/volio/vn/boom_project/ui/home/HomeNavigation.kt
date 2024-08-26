@@ -3,18 +3,40 @@ package com.volio.vn.boom_project.ui.home
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
-import com.volio.vn.boom_project.ui.home.HomeFragmentDirections
-import com.volio.vn.boom_project.ui.home.HomeFragment
 
 class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
 
-    fun gotoSetting() {
+    fun navToSetting() {
         val directions = HomeFragmentDirections.actionHomeFragmentToSettingFragment()
         navigateTo(R.id.homeFragment, directions)
     }
 
-    fun gotoPolicy() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToPolicyFragment()
+    fun navToVideoRecorder() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToVideoRecorderFragment()
+        navigateTo(R.id.homeFragment, directions)
+    }
+
+    fun navToScreenShort() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToImageScreenShortFragment()
+        navigateTo(R.id.homeFragment, directions)
+    }
+
+    fun navToOnboard() {
+        val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
+        navigateTo(R.id.homeFragment, directions)
+    }
+    fun navToDetail(path: String?) {
+        val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment().apply {
+            this.path = path
+            this.mediaModel = null
+        }
+        navigateTo(R.id.homeFragment, directions)
+    }
+    fun navToDetailImage(path: String?) {
+        val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
+            this.mediaModel = null
+            this.path = path
+        }
         navigateTo(R.id.homeFragment, directions)
     }
 

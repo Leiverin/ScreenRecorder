@@ -1,20 +1,45 @@
 package com.volio.vn.boom_project.engine.services
 
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.media.MediaScannerConnection
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.util.SparseIntArray
 import android.view.Surface
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
+import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.data.receiver.ScreenStateReceiver
+import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
+import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
+import com.volio.vn.boom_project.engine.overlay.OverlayController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.RecordManager
+import com.volio.vn.boom_project.engine.record.StateAction
 import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.hasRecordPermission
+import com.volio.vn.boom_project.extension.hasStoragePermission
+import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.notificationManager
 import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.extension.startActivity
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
+import java.lang.Thread.State
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -26,26 +51,292 @@ class RecordService : LifecycleService(){
     @Inject
     lateinit var notificationController: NotificationController
 
+    @Inject
+    lateinit var overlayManager: OverlayController
+
+    private var elapsedTimeSecond = -1
+    private var screenStateReceiver: ScreenStateReceiver? = null
+
     override fun onCreate() {
         super.onCreate()
         isRunning = true
-        updateForeground(recordController.stateRecord())
+        if (!isUpsideDownCake()){
+            updateForeground(recordController.stateRecord().value!!)
+        }else{
+            pushControllerNotification(recordController.stateRecord().value!!)
+        }
+        overlayManager.onCreate()
+        updateStatusFab()
+        initEventOverlay()
+        (recordController as RecordManager).onDurationChanged = {
+            val timeCounting = it.toInt() * 1000
+            if (elapsedTimeSecond != timeCounting){
+                elapsedTimeSecond = timeCounting
+//                overlayManager.updateCountingTime(StateRecord.RECORDING, elapsedTimeSecond.toLong())
+            }
+        }
+        // Receiver state screen
+        registerStateScreen()
+    }
+
+    private fun registerStateScreen() {
+        screenStateReceiver = ScreenStateReceiver()
+        val filter = IntentFilter(Intent.ACTION_SCREEN_ON)
+        filter.addAction(Intent.ACTION_SCREEN_OFF)
+        if (isUpsideDownCake()){
+            registerReceiver(screenStateReceiver, filter, Context.RECEIVER_EXPORTED)
+        }else{
+            registerReceiver(screenStateReceiver, filter)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        super.onStartCommand(intent, flags, startId)
         handleStartCommand(intent)
-        recordController.onPreparing()
         return START_STICKY
+    }
+
+    private fun initEventOverlay() {
+        (overlayManager as OverlayManager).onEventOverlayListener = object: OverlayManager.IOnEventOverlayListener{
+            override fun onResume() {
+                resumeRecording()
+            }
+
+            override fun onPause() {
+                pauseRecording()
+            }
+
+            override fun onCaptureScreenShot() {
+                startTakeScreenshot()
+            }
+
+            override fun onStopRecording() {
+                stopRecording()
+            }
+
+            override fun onStartRecording() {
+                startRecording()
+            }
+
+            override fun onMoveToSettings() {
+                moveToSettings()
+            }
+
+            override fun onMoveToHome() {
+                moveToHome()
+            }
+
+            override fun onStartImmediately() {
+                startImmediately()
+            }
+        }
     }
 
     private fun handleStartCommand(intent: Intent?) {
         intent?.let {
             when(it.action){
                 this.packageName.plusAction(Constants.ACTION_START_FOREGROUND) -> {
-                    updateForeground(recordController.stateRecord())
+                    updateStatusFab()
+                    updateForeground(recordController.stateRecord().value!!)
+                }
+                this.packageName.plusAction(Constants.ACTION_UPDATE_STATE_FAB) -> {
+                    updateStatusFab()
+                }
+                this.packageName.plusAction(Constants.ACTION_START_RECORDING) -> {
+                    startRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_TAKE_SCREENSHOT) -> {
+                    startTakeScreenshot()
+                }
+                this.packageName.plusAction(Constants.ACTION_STOP_RECORDING) -> {
+                    stopRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_EXIT_RECORDING) -> {
+                    exitRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_PAUSE) -> {
+                    pauseRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_RESUME) -> {
+                    resumeRecording()
+                }
+                this.packageName.plusAction(Constants.ACTION_TO_HOME) -> {
+                    moveToHome()
+                }
+                this.packageName.plusAction(Constants.ACTION_TO_SETTING) -> {
+                    moveToSettings()
                 }
             }
         }
+    }
+
+    private fun moveToSettings() {
+        if (!MainActivity.wasDestroyMain){
+            sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
+            })
+        }else{
+            startActivity<MainActivity>(
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                extras = Bundle().apply {
+                    putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
+                }
+            )
+        }
+    }
+
+    private fun moveToHome() {
+        if (!MainActivity.wasDestroyMain){
+            sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
+            })
+        }else{
+            startActivity<MainActivity>(
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                extras = Bundle().apply {
+                    putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
+                }
+            )
+        }
+    }
+
+    private fun updateStatusFab() {
+        if (Settings.canDrawOverlays(this)){
+            overlayManager.statusFab(MMKVUtils.enableFab)
+        }else{
+            overlayManager.statusFab(false)
+        }
+    }
+
+    private fun startTakeScreenshot(){
+        if (!application.hasStoragePermission()) {
+            startRequestPermission(Constants.REGISTER_STORAGE, Constants.TYPE_TAKE_SCREENSHOT)
+            return
+        }
+        if (!application.hasNotificationPermission()) {
+            startRequestPermission(Constants.REGISTER_NOTIFICATION, Constants.TYPE_TAKE_SCREENSHOT)
+            return
+        }
+        if (recordController.isReadyToTakeScreenshot()){
+            overlayManager.statusFab(false)
+            Handler(Looper.getMainLooper()).postDelayed({
+                recordController.takeScreenShot(
+                    onSuccess = {
+                        if (MMKVUtils.enablePopupAfterCaptured){
+                            moveToCapturedScreen(it)
+                        }else{
+                            toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                        }
+                        overlayManager.statusFab(true)
+                    },
+                    onFailure = {
+                        overlayManager.statusFab(true)
+                    },
+                    onReCapture = {
+                    }
+                )
+            }, 300)
+
+        }
+    }
+
+
+    private fun pauseRecording(){
+        recordController.onPause()
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+        updateForeground(recordController.stateRecord().value!!)
+    }
+
+    private fun resumeRecording(){
+        recordController.onResume()
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+        updateForeground(recordController.stateRecord().value!!)
+    }
+
+    private fun startRecording() {
+        if (recordController.stateRecord().value != StateRecord.STOPPED){
+            return
+        }
+        if (!hasStoragePermission()){
+            startRequestPermission(Constants.REGISTER_STORAGE)
+            return
+        }
+        if (!hasNotificationPermission()){
+            startRequestPermission(Constants.REGISTER_NOTIFICATION)
+            return
+        }
+//        if (!hasRecordPermission()){
+//            startRequestPermission(Constants.REGISTER_RECORD_AUDIO)
+//            return
+//        }
+        if (!Settings.canDrawOverlays(this)){
+            startRequestPermission(Constants.REGISTER_OVERLAY)
+            return
+        }
+        if (recordController.onStart(StateAction.RECORD) == true){
+            overlayManager.countDown {
+                startImmediately()
+            }
+        }
+    }
+
+    private fun startImmediately(){
+        recordController.startWithCountdown()
+        updateForeground(StateRecord.RECORDING)
+    }
+
+    private fun stopRecording() {
+        if (recordController.stateRecord().value == StateRecord.STOPPED){
+            return
+        }
+        updateForeground(StateRecord.STOPPED)
+        recordController.onStop{
+            recordController.getPath()?.let {
+                MediaScannerConnection.scanFile(application, arrayOf(it), null, null)
+                if (File(it).exists()){
+                    if (MMKVUtils.enablePopupAfterCaptured){
+                        moveToCapturedScreen(it)
+                    }else{
+                        toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                    }
+                }else{
+                    toast(resources.getString(R.string.file_not_found))
+                }
+            }
+        }
+//        overlayManager.updateCountingTime(recordController.stateRecord().value!!, 0)
+        overlayManager.setStatusRecord(recordController.stateRecord().value!!)
+    }
+
+    private fun moveToCapturedScreen(path: String) {
+        application.startActivity<CapturedScreenActivity>(
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            extras = Bundle().apply {
+                putString(Constants.EXTRA_PATH_TO_RESULT, path)
+            }
+        )
+    }
+
+    private fun pushControllerNotification(stateRecord: StateRecord){
+        notificationManager.notify(ID, notificationController.createNotification(
+            MainActivity::class.java,
+            this::class.java,
+            stateRecord
+        ))
+    }
+
+    private fun startRequestPermission(permissionToRegister: String, actionType: Int = Constants.TYPE_RECORDING){
+        application.startActivity<PermissionActivity>(
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            extras = Bundle().apply {
+                putString(Constants.EXTRA_TO_REGISTER_PERMISSION, permissionToRegister)
+                putInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, actionType)
+            }
+        )
+    }
+
+    private fun updateUI(){
+
     }
 
     private fun updateForeground(stateRecord: StateRecord) {
@@ -57,12 +348,26 @@ class RecordService : LifecycleService(){
                 this::class.java,
                 stateRecord
             ),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
+            if (hasRecordPermission())
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            else
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         )
+    }
+
+    private fun exitRecording(){
+        stopRecording()
+        if (isUpsideDownCake()){
+            notificationManager.cancel(ID)
+        }
+        stopSelf()
+
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        recordController.onExit()
+        overlayManager.onStop()
         isRunning = false
     }
 

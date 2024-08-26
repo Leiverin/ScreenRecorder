@@ -1,9 +1,24 @@
 package com.volio.vn.boom_project
 
 import android.app.Application
+import android.content.Context
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
+import com.admob.AdType
+import com.admob.TAdCallback
+import com.admob.ads.AdsSDK
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
+import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
+import com.volio.vn.boom_project.ui.splash.SplashFragment
 import com.zxy.recovery.callback.RecoveryCallback
 import com.zxy.recovery.core.Recovery
 import dagger.hilt.android.HiltAndroidApp
@@ -23,13 +38,16 @@ class VolioApplication : Application() {
         // Init MMKV - Key_value storage like SharePreferences
         // https://github.com/Tencent/MMKV/wiki/android_tutorial
         MMKV.initialize(this)
+        foreSetLightMode()
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
+        MultiLanguages.init(this)
 
         notificationController.createChannel()
 
+        ProcessLifecycleOwner.get().lifecycle.addObserver(AppLifecycleListener())
         Recovery.getInstance()
             .debug(BuildConfig.DEBUG)
             .recoverInBackground(false)
@@ -60,5 +78,104 @@ class VolioApplication : Application() {
             })
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
+        configAds()
+    }
+    override fun attachBaseContext(newBase: Context?) {
+        kotlin.runCatching {
+            super.attachBaseContext(MultiLanguages.attach(newBase))
+        }
+    }
+    private fun foreSetLightMode(){
+        kotlin.runCatching {
+            if(AppCompatDelegate.getDefaultNightMode() != AppCompatDelegate.MODE_NIGHT_NO){
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
+    }
+    private fun configAds() {
+        AdsSDK.init(this,"admod_id.json", "ads_config", false)
+            .setAdCallback(adCallback)
+            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
+            .setIgnoreAdResume(SplashFragment::class.java)
+            .setAutoTrackingPaidValueInSdk(false)
+
+        val testDeviceIds = listOf("8F804E0906B3F375A5B4CA05F4B60884")
+        val configuration = RequestConfiguration.Builder().setTestDeviceIds(testDeviceIds).build()
+        MobileAds.setRequestConfiguration(configuration)
+    }
+
+    private val adCallback = object : TAdCallback {
+        override fun onAdClicked(adUnit: String, adType: AdType) {
+            if (BuildConfig.DEBUG){
+                Toast.makeText(
+                    this@VolioApplication,
+                    adUnit,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            // Log AdClick inside AdSdk
+        }
+
+
+        override fun onAdClosed(adUnit: String, adType: AdType) {
+        }
+
+
+        override fun onAdDismissedFullScreenContent(adUnit: String, adType: AdType) {
+        }
+
+
+        override fun onAdShowedFullScreenContent(adUnit: String, adType: AdType) {
+        }
+
+
+        override fun onAdFailedToShowFullScreenContent(error : String, adUnit: String, adType: AdType) {
+            toastDebug("  onAdFailedToShowFullScreenContent($adUnit, $adType)")
+        }
+
+
+        override fun onAdFailedToLoad(adUnit: String, adType: AdType, error: LoadAdError) {
+            toastDebug("  onAdFailedToLoad($adUnit, $adType)")
+        }
+
+
+        override fun onAdImpression(adUnit: String, adType: AdType) {
+        }
+
+
+        override fun onAdLoaded(adUnit: String, adType: AdType) {
+            toastDebug("  onAdLoaded($adUnit, $adType)")
+        }
+
+
+        override fun onAdOpened(adUnit: String, adType: AdType) {
+        }
+
+        override fun onPaidValueListener(bundle: Bundle) {
+            super.onPaidValueListener(bundle)
+            val type = bundle.getString("ad_type")
+            val id = bundle.getString("ad_unit_id")
+
+//            if (type == "OpenApp" && id == "ca-app-pub-8187491187762346/8130718298"){
+//                Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
+//            }
+        }
+    }
+
+    private fun toastDebug(text: CharSequence) {
+        if (BuildConfig.DEBUG) {
+            Toast.makeText(this@VolioApplication, text, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+}
+
+class AppLifecycleListener : DefaultLifecycleObserver {
+
+    override fun onStart(owner: LifecycleOwner) {
+    }
+
+    override fun onStop(owner: LifecycleOwner) {
+//        Tracking.logEvent("in_background")
     }
 }

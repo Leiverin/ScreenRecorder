@@ -1,6 +1,8 @@
 package com.volio.vn.boom_project.base
 
+import android.app.Dialog
 import android.content.Context
+import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,12 +10,19 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowManager
+import android.widget.PopupWindow
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
+import com.admob.TAdCallback
+import com.admob.ads.banner.AdmobBanner
+import com.admob.ads.nativead.AdmobNative
+import com.volio.vn.boom_project.ui.gone
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants.FULL_SCREEN
+import com.volio.vn.boom_project.utils.popup.openPopup
 
 /**
  * BaseFragment define một số function cơ bản
@@ -31,6 +40,10 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
     lateinit var binding: V
         private set
 
+    val popupWindow by lazy { context?.let { PopupWindow() } }
+    val dialogInfor by lazy { context?.let { Dialog(it) } }
+    val dialogDelete by lazy { context?.let { Dialog(it) } }
+    val dialogCancelEdit by lazy { context?.let { Dialog(it) } }
 
     abstract val navigation: N
 
@@ -44,17 +57,15 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        if (isUseBackPress) {
-            requireActivity()
-                .onBackPressedDispatcher
-                .addCallback(this, object : OnBackPressedCallback(true) {
-                    override fun handleOnBackPressed() {
-                        if (!onBackPressed()) {
-                            navigation.popBackStack()
-                        }
+        requireActivity()
+            .onBackPressedDispatcher
+            .addCallback(this, object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (!onBackPressed() && isUseBackPress) {
+                        navigation.popBackStack()
                     }
-                })
-        }
+                }
+            })
     }
 
 
@@ -99,11 +110,11 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
 
     override fun onResume() {
         super.onResume()
-        setFullScreen()
+//        setFullScreen()
     }
 
     private fun setFullScreen() {
-        if (!FULL_SCREEN){
+        if (!FULL_SCREEN) {
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -124,12 +135,91 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         }
     }
 
+    fun showPopup(
+        isVideo: Boolean, view: View,
+        info: () -> Unit,
+        edit: () -> Unit,
+        delete: () -> Unit,
+        share: () -> Unit
+    ) {
+        context?.let {
+            popupWindow?.openPopup(it, view, isVideo,
+                { info.invoke() },
+                { edit.invoke() },
+                { delete.invoke() },
+                { share.invoke() })
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        if (popupWindow?.isShowing == true) {
+            popupWindow?.dismiss()
+        }
+        if (dialogInfor?.isShowing == true) {
+            dialogInfor?.dismiss()
+        }
+        if (dialogDelete?.isShowing == true) {
+            dialogDelete?.dismiss()
+        }
+        if (dialogCancelEdit?.isShowing == true) {
+            dialogCancelEdit?.dismiss()
+        }
+    }
+
     /**
      * Xử lý backPress cho fragment, nếu return false sẽ tự popBackStack, return true thì tự xử lý
      */
     open fun onBackPressed(): Boolean {
         return false
     }
+
     abstract fun screenName(): String
+
+    fun isNetworkConnected(): Boolean {
+        val cm = context?.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+        return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
+    }
+
+    fun loadNative(viewGroup: ViewGroup, space: String, layoutId: Int) {
+        if (isNetworkConnected()) {
+            viewGroup.gone(false)
+            AdmobNative.show(
+                viewGroup,
+                space,
+                layoutId,
+                false,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+//                        Tracking.logPairValueNative(screenName(), bundle)
+                    }
+                }
+            )
+        } else {
+            viewGroup.gone(true)
+        }
+    }
+
+    fun loadBanner(viewGroup: ViewGroup, space: String, currentScreen: String = "") {
+        if (isNetworkConnected()) {
+            viewGroup.visible(true)
+            AdmobBanner.showCollapsible(
+                viewLifecycleOwner.lifecycle,
+                viewGroup,
+                space,
+                true,
+                forceRefresh = true,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+//                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
+                    }
+                }
+            )
+        } else {
+            viewGroup.visible(false)
+        }
+    }
 
 }

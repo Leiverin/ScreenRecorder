@@ -33,3 +33,7 @@ fun Context.hasRecordPermission(): Boolean{
 fun Context.hasOverlayPermission(): Boolean{
     return Settings.canDrawOverlays(this)
 }
+
+fun isUpsideDownCake() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
+fun isQVersion() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q

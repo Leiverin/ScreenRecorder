@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context="com.volio.vn.boom_project.ui.setting.setting_audio.SettingAudioFragment">
+
+    <data>
+        <import type="com.volio.vn.boom_project.engine.record.StateRecord"/>
+        <variable
+            name="viewModel"
+            type="com.volio.vn.boom_project.ui.setting.setting_audio.SettingAudioViewModel" />
+        <variable
+            name="stateCurrent"
+            type="StateRecord" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_F5F5F5"
+        >
+
+        <RelativeLayout
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_56sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            >
+
+            <RelativeLayout
+                android:id="@+id/btnBack"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                >
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_back_setting" />
+            </RelativeLayout>
+
+            <TextView
+                style="@style/text_style_18_bold"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_toStartOf="@+id/btnDone"
+                android:layout_toEndOf="@+id/btnBack"
+                android:text="@string/audio_settings"
+                android:textColor="@color/color_2B3A4C" />
+
+            <RelativeLayout
+                android:id="@+id/btnDone"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                >
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_done_settings" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/viewContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/viewAppSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardBackgroundColor="@color/white"
+                app:layout_constraintTop_toTopOf="parent"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                >
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_12sdp"
+                    >
+
+                    <ImageView
+                        android:id="@+id/imgAppSound"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_app_sound" />
+
+                    <TextView
+                        android:id="@+id/textView3"
+                        style="@style/text_style_14_bold"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgAppSound"
+                        android:layout_alignBottom="@+id/imgAppSound"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/swAppSound"
+                        android:layout_toEndOf="@+id/imgAppSound"
+                        android:gravity="center|start"
+                        android:text="@string/app_sound"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swAppSound"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgAppSound"
+                        android:layout_alignBottom="@+id/imgAppSound"
+                        android:layout_alignParentEnd="true"
+                        android:thumb="@drawable/thumb_sound_layer"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:track="@drawable/track_sound_layer" />
+
+                    <TextView
+                        android:id="@+id/tvContentAppSound"
+                        style="@style/text_style_12_medium"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/textView3"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/tvVolumeAppSound"
+                        android:layout_toEndOf="@+id/imgAppSound"
+                        android:gravity="center|start"
+                        android:text="@string/record_sound_in_the_device"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <TextView
+                        android:id="@+id/tvVolumeAppSound"
+                        style="@style/text_style_12_medium"
+                        marquee="@{true}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/textView3"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:gravity="center|start"
+                        android:text="150%"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <com.volio.vn.boom_project.ui.views.ProgressSoundView
+                        android:id="@+id/progressAppSound"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_below="@+id/tvContentAppSound"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        setEnableView="@{viewModel.enableAppSound &amp;&amp; stateCurrent == StateRecord.STOPPED}"
+                        android:alpha="@{viewModel.enableAppSound ? 1f : 0.5f}"
+                        android:layout_toEndOf="@+id/imgAppSound" />
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/viewMic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardBackgroundColor="@color/white"
+                app:layout_constraintTop_toTopOf="parent"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                >
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_12sdp"
+                    >
+
+                    <ImageView
+                        android:id="@+id/imgMic"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_mic_sound"
+                        />
+
+                    <TextView
+                        android:id="@+id/tvMicSound"
+                        style="@style/text_style_14_bold"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgMic"
+                        android:layout_alignBottom="@+id/imgMic"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/swMicSound"
+                        android:layout_toEndOf="@+id/imgMic"
+                        android:gravity="center|start"
+                        android:text="@string/microphone"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swMicSound"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgMic"
+                        android:layout_alignBottom="@+id/imgMic"
+                        android:layout_alignParentEnd="true"
+                        android:thumb="@drawable/thumb_sound_layer"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:track="@drawable/track_sound_layer" />
+
+                    <TextView
+                        android:id="@+id/tvContentMicSound"
+                        style="@style/text_style_12_medium"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tvMicSound"
+                        android:layout_alignStart="@+id/tvMicSound"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/tvVolumeMicSound"
+                        android:gravity="center|start"
+                        android:text="@string/record_your_voice"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <TextView
+                        android:id="@+id/tvVolumeMicSound"
+                        style="@style/text_style_12_medium"
+                        marquee="@{true}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tvMicSound"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:gravity="center|start"
+                        android:text="150%"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <com.volio.vn.boom_project.ui.views.ProgressSoundView
+                        android:id="@+id/progressMicSound"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_below="@+id/tvContentMicSound"
+                        setEnableView="@{viewModel.enableMicSound &amp;&amp; stateCurrent == StateRecord.STOPPED}"
+                        android:alpha="@{viewModel.enableMicSound ? 1f : 0.5f}"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_toEndOf="@+id/imgMic" />
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/viewNoiseReduction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardBackgroundColor="@color/white"
+                app:layout_constraintTop_toTopOf="parent"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                >
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_12sdp"
+                    >
+
+                    <ImageView
+                        android:id="@+id/imgNoiseReduction"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_noise_reduction"
+                        />
+
+                    <TextView
+                        android:id="@+id/tvNoiseReduction"
+                        style="@style/text_style_14_bold"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgNoiseReduction"
+                        android:layout_alignBottom="@+id/imgNoiseReduction"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_toStartOf="@+id/swNoiseReduction"
+                        android:layout_toEndOf="@+id/imgNoiseReduction"
+                        android:gravity="center|start"
+                        android:text="@string/noise_reduction"
+                        android:textColor="@color/color_2B3A4C" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swNoiseReduction"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@+id/imgNoiseReduction"
+                        android:layout_alignBottom="@+id/imgNoiseReduction"
+                        android:layout_alignParentEnd="true"
+                        android:thumb="@drawable/thumb_layer"
+                        app:track="@drawable/track_layer"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        />
+
+                    <TextView
+                        android:id="@+id/tvContentNoise"
+                        style="@style/text_style_12_medium"
+                        marquee="@{true}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tvNoiseReduction"
+                        android:layout_alignStart="@+id/tvNoiseReduction"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:gravity="center|start"
+                        android:text="@string/reduce_noise_but_may_affect_sound_quality"
+                        android:textColor="@color/color_2B3A4C" />
+
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/layoutAds"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_loading_ads"
+            android:layout_marginTop="@dimen/_16sdp"
+            app:layout_constraintDimensionRatio="328:236"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            app:layout_constraintTop_toBottomOf="@+id/viewContent"
+            >
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/loading_ads"
+                style="@style/text_style_14_medium"
+                android:layout_gravity="center"
+                android:textColor="@color/color_2B3A4C"/>
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

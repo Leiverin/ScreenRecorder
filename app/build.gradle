@@ -5,6 +5,9 @@ plugins {
     id 'kotlin-kapt'
     id 'dagger.hilt.android.plugin'
     id 'androidx.navigation.safeargs'
+    id 'kotlin-parcelize'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
 }
 
 android {
@@ -17,6 +20,7 @@ android {
         targetSdk 34
         versionCode 1
         versionName "dev_1.1.0"
+        setProperty("archivesBaseName", "ScreenRecorder_$versionName")
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -54,6 +58,7 @@ dependencies {
     implementation project(path: ':common')
     implementation project(path: ':data')
     implementation project(path: ':resource_di')
+    implementation project(path: ':sticker')
 
     // Permission
     implementation 'com.github.florent37:runtime-permission-kotlin:1.1.2'
@@ -66,6 +71,10 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.core:core-ktx:1.13.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.activity:activity:1.8.0'
+    implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
+    implementation 'com.github.getActivity:MultiLanguages:8.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test:runner:1.5.2'
@@ -122,6 +131,19 @@ dependencies {
     // required to avoid crash on Android 12 API 31
     implementation 'androidx.work:work-runtime-ktx:2.9.0'
 
+    implementation "androidx.media3:media3-exoplayer:1.4.0"
+    implementation "androidx.media3:media3-ui:1.4.0"
+    implementation "androidx.media3:media3-transformer:1.4.0"
+    implementation "androidx.media3:media3-effect:1.4.0"
+    implementation "androidx.media3:media3-common:1.4.0"
+
+    // Lottie
+    implementation 'com.airbnb.android:lottie:6.4.1'
+
+    implementation 'com.tbuonomo:dotsindicator:4.3'
+
+    // Ads
+    implementation ('com.github.voliothonh:Ads-SDK:2.0.7')
 }
 
 kapt {
