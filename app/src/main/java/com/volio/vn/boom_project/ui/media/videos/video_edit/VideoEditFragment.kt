@@ -167,9 +167,13 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
     }
 
+    override fun onDestroyView() {
+        releaseExo()
+        super.onDestroyView()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
-        releaseExo()
     }
 
     fun setPath(path: String, isMute: Boolean) {
