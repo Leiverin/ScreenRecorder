@@ -58,7 +58,7 @@
                 tools:src="@drawable/img_media_test" />
 
             <TextView
-                style="@style/inter_500_12ssp"
+                style="@style/inter_500_10ssp"
                 visible="@{isVideo}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

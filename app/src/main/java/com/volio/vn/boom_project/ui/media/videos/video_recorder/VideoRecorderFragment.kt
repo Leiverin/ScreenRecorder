@@ -20,7 +20,9 @@ import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.FileUtils.formatSize
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -67,7 +69,8 @@ class VideoRecorderFragment :
             binding.ercRecord.requestModelBuild()
         }
         mediaViewModel.videoList.observe(viewLifecycleOwner) {
-            Log.d("ngoc", "videoList:${it}")
+            binding.ercRecord.visible(it.isNotEmpty())
+            binding.layoutNoMedia.visible(it.isEmpty())
             binding.ercRecord.requestModelBuild()
         }
     }

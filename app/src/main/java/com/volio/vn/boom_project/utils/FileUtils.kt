@@ -574,7 +574,7 @@ object FileUtils {
         return iUsedSpace
     }
 
-    private fun formatSize(size: Long): String {
+    fun formatSize(size: Long): String {
         var size = size
         var suffix: String? = null
         if (size >= 1024) {
