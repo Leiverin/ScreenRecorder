@@ -221,8 +221,6 @@ class VideoCutterView @JvmOverloads constructor(
         val px = timeToPixel(currentTime)
         val py = height - currentTimeDotRadius
         paint.color = colorBorder
-        canvas.drawCircle(px, py, currentTimeDotRadius, paint)
-        paint.color = colorPrimary
         canvas.drawCircle(px, py, currentTimeDotRadius - currentTimeDotPadding, paint)
     }
 
@@ -279,7 +277,7 @@ class VideoCutterView @JvmOverloads constructor(
     private fun drawCurrentLineTime(canvas: Canvas) {
         bitmapGridCell?.let {
             val px = timeToPixel(currentTime)
-            paint.color = colorPrimary
+            paint.color = colorBorder
             canvas.drawLine(
                 px,
                 currentTimeHeight - backgroundBorderWidth,
@@ -302,16 +300,7 @@ class VideoCutterView @JvmOverloads constructor(
             left = width - paddingEnd - currentTimeBoundWidth
         }
         paint.color = colorBorder
-        canvas.drawRoundRect(
-            left,
-            0f,
-            left + currentTimeBoundWidth,
-            currentTimeHeight,
-            currentTimeBorderRadius,
-            currentTimeBorderRadius,
-            paint
-        )
-        paint.color = colorPrimary
+        paint.color = colorBorder
         canvas.drawRoundRect(
             left + currentTimePadding,
             currentTimePadding,
@@ -321,7 +310,7 @@ class VideoCutterView @JvmOverloads constructor(
             currentTimeRadius,
             paint
         )
-        paint.color = colorBorder
+        paint.color = Color.WHITE
         canvas.drawText(
             TimeUtils.formatMillisToTimeProgress(currentTime),
             left + currentTimeBoundWidth / 2,
