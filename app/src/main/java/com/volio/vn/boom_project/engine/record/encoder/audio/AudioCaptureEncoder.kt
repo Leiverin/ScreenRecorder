@@ -226,7 +226,9 @@ class AudioCaptureEncoder(
     fun mixAudio(micData: ShortArray, internalData: ShortArray): ShortArray {
         val mixedData = ShortArray(bufferSize / 2)
         for (i in internalData.indices) {
-            val mixedSample = (micData[i].toInt() + internalData[i].toInt()) / 2
+            val micSound = (micData[i] * ((100 + MMKVUtils.voiceVolume) / 100)).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+            val internalSound = (internalData[i] * ((100 + MMKVUtils.appVolume) / 100)).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+            val mixedSample = (micSound + internalSound) / 2
             mixedData[i] = mixedSample.toShort()
         }
         return mixedData
