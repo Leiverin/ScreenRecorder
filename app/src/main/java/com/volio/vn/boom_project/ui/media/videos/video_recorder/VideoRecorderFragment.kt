@@ -18,7 +18,9 @@ import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.FileUtils.formatSize
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -65,7 +67,8 @@ class VideoRecorderFragment :
             binding.ercRecord.requestModelBuild()
         }
         mediaViewModel.videoList.observe(viewLifecycleOwner) {
-            Log.d("ngoc", "videoList:${it}")
+            binding.ercRecord.visible(it.isNotEmpty())
+            binding.layoutNoMedia.visible(it.isEmpty())
             binding.ercRecord.requestModelBuild()
         }
     }
@@ -132,7 +135,7 @@ class VideoRecorderFragment :
                             time(mediaModel.duration.getFormattedDuration(true))
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             name(mediaModel.name)
-                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size).plus(" MB"))
+                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(formatSize(mediaModel.size)))
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
                             }

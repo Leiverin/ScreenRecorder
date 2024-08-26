@@ -1,13 +1,8 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
-import android.os.Build
 import android.provider.Settings
-import android.widget.PopupWindow
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
@@ -20,14 +15,12 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
-import com.volio.vn.boom_project.extension.mimeType
-import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
-import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
-import com.volio.vn.boom_project.utils.popup.openPopup
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,13 +39,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     @Inject
     lateinit var recordService: RecordServiceController
 
-    private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
-        binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
-        MMKVUtils.enableFab = binding.switchFloatingButton.isChecked
-        if (binding.switchFloatingButton.isChecked){
-            recordService.startEnableFab(true)
+    private val launchResultOverlay =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+            MMKVUtils.enableFab = binding.switchFloatingButton.isChecked
+            if (binding.switchFloatingButton.isChecked) {
+                recordService.startEnableFab(true)
+            }
         }
-    }
 
     override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
 
@@ -61,10 +55,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
         }
         mediaViewModel.listMedia.observe(viewLifecycleOwner) {
+            binding.ercMedia.visible(it.isNotEmpty())
+            binding.layoutNoMedia.visible(it.isEmpty())
             binding.ercMedia.requestModelBuild()
         }
-        recordController.stateRecord().observe(viewLifecycleOwner){
+        recordController.stateRecord().observe(viewLifecycleOwner) {
             binding.bottomNav.setStatusRecord(it)
+        }
+        binding.btnPermission.setPreventDoubleClick {
+            getPermission()
         }
     }
 
@@ -77,9 +76,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 navigation.navToOnboard()
             }
             startRecordClick = {
-                if (recordController.stateRecord().value != StateRecord.STOPPED){
+                if (recordController.stateRecord().value != StateRecord.STOPPED) {
                     viewModel.serviceManager.stopRecording(false)
-                }else{
+                } else {
                     viewModel.serviceManager.startRecording(true)
                 }
             }
@@ -88,21 +87,25 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             navigation.navToVideoRecorder()
         }
         binding.switchFloatingButton.setOnCheckedChangeListener { btn, isChecked ->
-            if (isChecked){
-                if (Settings.canDrawOverlays(context)){
+            if (isChecked) {
+                if (Settings.canDrawOverlays(context)) {
                     MMKVUtils.enableFab = true
                     recordService.startEnableFab(true)
-                }else{
+                } else {
                     btn.isChecked = false
-                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        "package:${context?.packageName}".toUri()
+                    )
                     launchResultOverlay.launch(intent)
                 }
-            }else{
+            } else {
                 MMKVUtils.enableFab = false
                 recordService.startEnableFab(false)
             }
         }
-        binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context) && MMKVUtils.enableFab
+        binding.switchFloatingButton.isChecked =
+            Settings.canDrawOverlays(context) && MMKVUtils.enableFab
         binding.btnImages.setPreventDoubleClick {
             navigation.navToScreenShort()
         }
@@ -139,9 +142,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     private fun getPermission() {
         if (mediaViewModel.permissionManager.hasReadStoragePermission()) {
             context?.let { mediaViewModel.getListMediaHome(it) }
+            binding.layoutPermission.gone(true)
         } else {
+            binding.layoutPermission.visible(true)
             askWriteStoragePermission {
                 if (it.isAccepted) {
+                    binding.layoutPermission.gone(true)
                     context?.let { mediaViewModel.getListMediaHome(it) }
                 }
             }
@@ -152,10 +158,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     private fun initData() {
         binding.pgStorage.setProgress(FileUtils.getStoragePercent())
         binding.tvStorage.text = FileUtils.getStorateValue()
-        if (context?.hasNotificationPermission() == true){
-            if (!isUpsideDownCake()){
+        if (context?.hasNotificationPermission() == true) {
+            if (!isUpsideDownCake()) {
                 viewModel.serviceManager.startForegroundService()
-            }else{
+            } else {
                 viewModel.serviceManager.startService()
             }
         }

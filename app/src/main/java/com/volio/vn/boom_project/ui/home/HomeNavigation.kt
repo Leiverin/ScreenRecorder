@@ -22,7 +22,7 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
     }
 
     fun navToOnboard() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToTutorialFragment()
+        val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
         navigateTo(R.id.homeFragment, directions)
     }
     fun navToDetail(path: String?) {

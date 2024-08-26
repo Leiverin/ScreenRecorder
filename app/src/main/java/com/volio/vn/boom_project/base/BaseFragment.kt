@@ -51,17 +51,15 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        if (isUseBackPress) {
-            requireActivity()
-                .onBackPressedDispatcher
-                .addCallback(this, object : OnBackPressedCallback(true) {
-                    override fun handleOnBackPressed() {
-                        if (!onBackPressed()) {
-                            navigation.popBackStack()
-                        }
+        requireActivity()
+            .onBackPressedDispatcher
+            .addCallback(this, object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (!onBackPressed() && isUseBackPress) {
+                        navigation.popBackStack()
                     }
-                })
-        }
+                }
+            })
     }
 
 

@@ -9,6 +9,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageScreenShortBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareImage
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
@@ -16,7 +17,9 @@ import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.itemMediaList
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.FileUtils.formatSize
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -62,6 +65,8 @@ class ImageScreenShortFragment :
             binding.ercRecord.requestModelBuild()
         }
         mediaViewModel.imageList.observe(viewLifecycleOwner) {
+            binding.ercRecord.visible(it.isNotEmpty())
+            binding.layoutNoMedia.visible(it.isEmpty())
             binding.ercRecord.requestModelBuild()
         }
     }
@@ -129,8 +134,9 @@ class ImageScreenShortFragment :
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
+                            isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             name(mediaModel.name)
-                            des(mediaModel.getDate())
+                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(formatSize(mediaModel.size)))
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
                             }
