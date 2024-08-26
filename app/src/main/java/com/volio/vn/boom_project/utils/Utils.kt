@@ -1,19 +1,21 @@
 package com.volio.vn.boom_project.utils
 
 import android.content.Context
-import android.util.Log
+import android.graphics.Bitmap
+import android.graphics.Matrix
 import com.volio.vn.boom_project.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-fun getDay(day:String, context: Context):String{
+fun getDay(day: String, context: Context): String {
     return when (day) {
         getToday() -> context.getString(R.string.today)
         getYesterday() -> context.getString(R.string.yesterday)
         else -> day
     }
 }
+
 fun getToday(): String {
     val calendar = Calendar.getInstance()
     val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
@@ -26,6 +28,7 @@ fun getYesterday(): String {
     val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     return dateFormat.format(calendar.time)
 }
+
 fun getClock(miliSeconds: Long): String {
     if (miliSeconds <= 0) {
         return "00:00"
@@ -41,4 +44,16 @@ fun getClock(miliSeconds: Long): String {
         secondString = "0$seconds"
     }
     return "$minuteString:$secondString"
+}
+
+fun flipRotateBitmap(source: Bitmap, xFlip: Boolean, yFlip: Boolean, rotate: Float): Bitmap {
+    val matrix = Matrix()
+    matrix.postScale(
+        (if (xFlip) -1 else 1).toFloat(),
+        (if (yFlip) -1 else 1).toFloat(),
+        source.width / 2f,
+        source.height / 2f
+    )
+    matrix.postRotate(rotate)
+    return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
 }

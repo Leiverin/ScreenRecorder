@@ -14,6 +14,7 @@ import androidx.core.net.toUri
 import com.volio.vn.boom_project.extension.toast
 import android.os.StatFs
 import android.provider.MediaStore
+import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.core.database.getLongOrNull
@@ -374,7 +375,8 @@ object FileUtils {
                             cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
                         val nameMedia: String =
                             cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
-
+//                        val duration = cursor.getFloat(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
+//                        Log.d("ngoc", "duration:$duration")
                         var pathOrigin: String
                         var path: String
 
