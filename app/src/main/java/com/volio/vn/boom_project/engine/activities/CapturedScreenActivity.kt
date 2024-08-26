@@ -108,7 +108,20 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onMoveToEdit() {
-
+            if(!MainActivity.wasDestroyMain){
+                sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
+                    putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_EDIT_PHOTO)
+                    putExtra(Constants.EXTRA_PATH_TO_EDIT, path)
+                })
+            }else{
+                startActivity<MainActivity>(
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
+                    extras = Bundle().apply {
+                        putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_EDIT_PHOTO)
+                        putString(Constants.EXTRA_PATH_TO_EDIT, path)
+                    }
+                )
+            }
             finish()
         }
 

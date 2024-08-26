@@ -233,7 +233,9 @@
             app:destination="@id/imageViewFragment" />
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null" />
     </fragment>
     <fragment
         android:id="@+id/imageViewFragment"

@@ -69,6 +69,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
+                Constants.ACTION_TO_EDIT_PHOTO -> {
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    navController.navigate(R.id.imageEditFragment, Bundle().apply {
+                        putString(Constants.EXTRA_PATH_TO_EDIT, path)
+                    }, null, null)
+                }
                 else -> {
                     navController.navigate(R.id.splashFragment)
                 }
@@ -147,6 +153,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                 Constants.ACTION_TO_EDIT_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
                     navController.navigate(R.id.videoEditFragment, Bundle().apply {
+                        putString(Constants.EXTRA_PATH_TO_EDIT, path)
+                    }, null, null)
+                }
+                Constants.ACTION_TO_EDIT_PHOTO -> {
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    navController.navigate(R.id.imageEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }

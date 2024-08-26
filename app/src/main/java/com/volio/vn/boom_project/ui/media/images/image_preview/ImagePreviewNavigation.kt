@@ -9,7 +9,9 @@ class ImagePreviewNavigation(val fragment: ImagePreviewFragment) : BaseNavigatio
 
     fun navToEdit(mediaModel: MediaModel) {
         val directions =
-            ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment(mediaModel)
+            ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment().apply {
+                this.mediaModel = mediaModel
+            }
         navigateTo(R.id.imagePreviewFragment, directions)
     }
 

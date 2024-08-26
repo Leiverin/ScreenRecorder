@@ -21,6 +21,7 @@ import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
@@ -49,13 +50,20 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     private val args by navArgs<ImageEditFragmentArgs>()
     override val navigation = ImageEditNavigation(this)
     private var currentData: Data = Data()
+    private var path: String? = null
 
     override fun getLayoutId() = R.layout.fragment_image_edit
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         CoroutineScope(Dispatchers.IO).launch {
             val bmOptions = BitmapFactory.Options()
-            mainBitMap = BitmapFactory.decodeFile(args.mediaModel.path, bmOptions)
+            arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+                path = it
+            }
+            args.mediaModel?.let {
+                path = it.path
+            }
+            mainBitMap = BitmapFactory.decodeFile(path, bmOptions)
         }
     }
 
@@ -224,7 +232,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     override fun onViewReady() {
-        binding.imgBackgroundDraw.loadImage(url = args.mediaModel.path)
+        binding.imgBackgroundDraw.loadImage(url = path)
         binding.ervColor.withModels {
             colors.forEachIndexed { index, color ->
                 itemDrawColor {

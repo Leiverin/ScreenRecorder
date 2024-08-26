@@ -26,6 +26,7 @@ object Constants {
     const val ACTION_TO_SETTING = "action_to_setting"
     const val ACTION_TO_DETAIL_VIDEO = "action_to_detail_video"
     const val ACTION_TO_EDIT_VIDEO = "action_to_edit_video"
+    const val ACTION_TO_EDIT_PHOTO = "action_to_edit_photo"
 
     // Register actions
     const val EXTRA_TO_REGISTER_PERMISSION = "extra_to_register_permission"

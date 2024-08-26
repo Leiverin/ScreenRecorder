@@ -22,6 +22,7 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.request.RequestOptions
 import com.volio.vn.boom_project.R
 import com.volio.vn.common.utils.TimeUtils
+import com.volio.vn.common.utils.dp
 import com.volio.vn.common.utils.px
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -71,7 +72,14 @@ class VideoCutterView @JvmOverloads constructor(
     private var spaceTimeCutter: Long = 2000
     private var srcThumbImage = Rect()
     private var listener: Listener? = null
-
+    private val rectBg = RectF()
+    private val radius = 12f.dp
+    private var borderSize = resources.getDimension(R.dimen._2sdp)
+    private val paintRectBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = borderSize
+        color = colorBorder
+    }
 
     fun setListener(videoCutterListener: Listener) {
         listener = videoCutterListener
@@ -99,8 +107,7 @@ class VideoCutterView @JvmOverloads constructor(
                     val borderRadius = context.resources.getDimension(R.dimen._8sdp)
                     val borderRadiusParent = context.resources.getDimension(R.dimen._10sdp)
                     val widthBitmap = width - paddingEnd - paddingStart
-                    val heightBitmap =
-                        (height - currentTimeDotRadius * 2 - currentTimeHeight + backgroundBorderWidth * 2).toInt()
+                    val heightBitmap = getHeightBitmap().toInt()
                     bitmapGridCell = Bitmap.createBitmap(
                         widthBitmap, heightBitmap, Bitmap.Config.ARGB_8888
                     ).apply {
@@ -138,6 +145,10 @@ class VideoCutterView @JvmOverloads constructor(
         }
     }
 
+    private fun getHeightBitmap(): Float {
+        return height - currentTimeDotRadius * 2 - currentTimeHeight + backgroundBorderWidth * 2
+    }
+
     fun setData(pathVideo: String, startTime: Long = 0, endTime: Long = 0) {
         CoroutineScope(Dispatchers.IO).launch {
             setDuration(pathVideo)
@@ -154,7 +165,7 @@ class VideoCutterView @JvmOverloads constructor(
                 withContext(Dispatchers.IO) {
                     kotlin.runCatching {
                         val options = RequestOptions()
-                            .frame(((index + 0.5f) * videoDuration * 1000 / 10).toLong())
+                            .frame((videoDuration * 0.2 + videoDuration * 0.8 * index / sizeFrame).toLong() * 1000L)
                         bitmap = Glide.with(context)
                             .asBitmap()
                             .load(pathVideo) //Actual path for a .mp4 file that works without the .apply(options) but loads the thumbnail which is not what I want
@@ -206,15 +217,21 @@ class VideoCutterView @JvmOverloads constructor(
             drawCurrentLineTime(canvas)
             drawStart(canvas)
             drawEnd(canvas)
-            canvas.drawBitmap(
-                it,
-                paddingStart.toFloat(),
-                currentTimeHeight - backgroundBorderWidth,
-                null
-            )
+            drawBg(canvas)
+//            canvas.drawBitmap(
+//                it,
+//                paddingStart.toFloat(),
+//                currentTimeHeight - backgroundBorderWidth,
+//                null
+//            )
             drawThumb(canvas)
             drawCurrentTime(canvas)
         }
+    }
+
+    private fun drawBg(canvas: Canvas) {
+        rectBg.set(timeToPixel(timeStart), currentTimeHeight, timeToPixel(timeEnd), currentTimeHeight + getHeightBitmap() - borderSize * 2 )
+        canvas.drawRoundRect(rectBg, radius, radius, paintRectBg)
     }
 
     private fun drawThumb(canvas: Canvas) {

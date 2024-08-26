@@ -111,7 +111,6 @@
                 android:layout_height="@dimen/_96sdp"
                 android:background="@color/white"
                 app:layout_constraintBottom_toBottomOf="parent">
-
                 <com.volio.vn.boom_project.utils.exo_player.VideoCutterView
                     android:id="@+id/cutterView"
                     android:layout_width="match_parent"
@@ -119,6 +118,7 @@
                     android:layout_marginHorizontal="@dimen/_16sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
