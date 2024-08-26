@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
@@ -37,7 +38,8 @@ import java.io.FileOutputStream
 
 @AndroidEntryPoint
 class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNavigation>() {
-
+    var isFlip = false
+    var rotation = 0f
     val viewModel: ImageEditViewModel by viewModels()
     var mainBitMap: Bitmap? = null
     private val args by navArgs<ImageEditFragmentArgs>()
@@ -51,12 +53,26 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             val bmOptions = BitmapFactory.Options()
             mainBitMap = BitmapFactory.decodeFile(args.mediaModel.path, bmOptions)
         }
-
     }
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
             navigation.popBackStack()
+        }
+        binding.ivFlip.setPreventDoubleClick {
+            isFlip = !isFlip
+        }
+        binding.ivRotateLeft.setPreventDoubleClick {
+            val layoutParams = binding.layoutControll.layoutParams
+            Log.d("ngoc", "w:${binding.drawView.width}, h:${binding.drawView.height}")
+            rotation -= 90
+            binding.layoutDraw.rotation = rotation
+            binding.layoutDraw.requestLayout()
+        }
+        binding.ivRotateRight.setPreventDoubleClick {
+            rotation += 90
+            binding.layoutDraw.rotation = rotation
+            binding.layoutDraw.requestLayout()
         }
         binding.btnColor.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.COLOR)
