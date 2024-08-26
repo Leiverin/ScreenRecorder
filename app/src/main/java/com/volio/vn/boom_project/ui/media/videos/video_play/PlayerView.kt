@@ -120,12 +120,12 @@ class PlayerView @JvmOverloads constructor(
         exoPlayer.release()
     }
 
-    private fun playVideo() {
+    fun playVideo() {
         exoPlayer.onPlay()
         binding.ivPlayControll.loadImage(drawableRes = R.drawable.ic_pause)
     }
 
-    private fun pauseVideo() {
+    fun pauseVideo() {
         exoPlayer.onPause()
         binding.ivPlayControll.loadImage(drawableRes = R.drawable.ic_play)
     }
