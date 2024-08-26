@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import androidx.fragment.app.viewModels
+import com.test.dialognew.DialogLib
+import com.test.dialognew.DialogNewInterface
 import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
@@ -14,6 +16,8 @@ import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.common.utils.openBrowser
+import com.volio.vn.common.utils.sendShareApp
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -70,16 +74,25 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             navigation.navToLanguage()
         }
         binding.btnRate.setPreventDoubleClick {
-
+            DialogLib.showDialogRate(requireContext(), screenName(), null, null, {})
         }
         binding.btnFeedback.setPreventDoubleClick {
-
+            DialogLib.showDialogFeedBack(
+                requireContext(),
+                screenName(),
+                object : DialogNewInterface {
+                    override fun onRate(count: Int) {}
+                    override fun onFB(count: Int, text: String) {}
+                    override fun onCancelRate() {}
+                    override fun onCancelFB() {}
+                }
+            ) {}
         }
         binding.btnPrivacyPolicy.setPreventDoubleClick {
-
+            context?.openBrowser("https://techstar.mobi/policy.html")
         }
         binding.btnShareApp.setPreventDoubleClick {
-
+            context?.sendShareApp(BuildConfig.APPLICATION_ID)
         }
         binding.btnCheckUpdate.setPreventDoubleClick {
 

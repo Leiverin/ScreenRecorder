@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_background_dialog_rate"
+            android:backgroundTint="@color/white"
+            android:isScrollContainer="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.86">
+
+            <TextView
+                android:id="@+id/tvRate"
+                style="@style/inter_600_16ssp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:includeFontPadding="false"
+                android:paddingStart="@dimen/_24sdp"
+                android:paddingLeft="@dimen/_24sdp"
+                android:text="@string/your_feedback_is_useful"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_16ssp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/ivCancel2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="RtlSymmetry" />
+
+            <LinearLayout
+                android:id="@+id/layoutText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginRight="@dimen/_16sdp"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/_26sdp"
+                app:layout_constraintBottom_toTopOf="@id/btnSubmit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRate">
+
+                <RadioGroup
+                    android:id="@+id/radioGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/rbFeedback1"
+                        style="@style/inter_400_14ssp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:button="@drawable/raido_state"
+                        android:includeFontPadding="false"
+                        android:paddingLeft="@dimen/_8sdp"
+                        android:text="@string/i_don_t_want_to_see_ads"
+                        android:textColor="@color/black" />
+
+                    <RadioButton
+                        android:id="@+id/rbFeedback2"
+                        style="@style/inter_400_14ssp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_16sdp"
+                        android:background="@android:color/transparent"
+                        android:button="@drawable/raido_state"
+                        android:includeFontPadding="false"
+                        android:paddingLeft="@dimen/_8sdp"
+                        android:text="@string/i_don_t_know_how_to_use"
+                        android:textColor="@color/black" />
+
+                    <RadioButton
+                        android:id="@+id/rbFeedback3"
+                        style="@style/inter_400_14ssp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_16sdp"
+                        android:background="@android:color/transparent"
+                        android:button="@drawable/raido_state"
+                        android:includeFontPadding="false"
+                        android:paddingLeft="@dimen/_8sdp"
+                        android:text="@string/i_cannot_connect_with_friends"
+                        android:textColor="@color/black" />
+
+                    <RadioButton
+                        android:id="@+id/rbOther"
+                        style="@style/inter_400_14ssp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_16sdp"
+                        android:background="@android:color/transparent"
+                        android:button="@drawable/raido_state"
+                        android:includeFontPadding="false"
+                        android:paddingLeft="@dimen/_8sdp"
+                        android:text="@string/other"
+                        android:textColor="@color/black" />
+
+
+                </RadioGroup>
+
+                <EditText
+                    android:id="@+id/edFeedback"
+                    style="@style/inter_400_14ssp"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_80sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:background="@drawable/custom_edittext_feedback"
+                    android:gravity="top"
+                    android:hint="@string/type_your_text_here"
+                    android:padding="10dp"
+                    android:textColor="@color/black"
+                    android:textColorHint="#777777"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+            <!--        </ScrollView>-->
+
+
+            <TextView
+                android:id="@+id/btnSubmit"
+                style="@style/inter_700_14ssp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginBottom="@dimen/_24sdp"
+                android:background="@drawable/bg_button_rate_gray"
+                android:clickable="false"
+                android:enabled="false"
+                android:gravity="center"
+                android:text="@string/ok"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_15ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="247:42"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent="0.88" />
+
+            <ImageView
+                android:id="@+id/ivCancel2"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_close_rate"
+                app:layout_constraintBottom_toBottomOf="@id/tvRate"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvRate" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
