@@ -8,7 +8,7 @@ interface RecordController {
 
     fun onPreparing()
 
-    fun onStart(state: StateAction): Boolean?
+    fun onStart(context: Context, state: StateAction): Boolean?
 
     fun isReadyToTakeScreenshot(): Boolean
 

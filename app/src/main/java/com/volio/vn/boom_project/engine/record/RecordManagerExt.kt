@@ -20,6 +20,7 @@ import android.util.Log
 import android.util.Size
 import android.util.TypedValue
 import android.view.Display
+import android.view.Surface
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.record.RecordManager.Companion.PARENT_DIRECTORY

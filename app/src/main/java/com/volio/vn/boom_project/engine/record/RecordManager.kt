@@ -156,7 +156,7 @@ class RecordManager @Inject constructor(
     override fun isReadyToTakeScreenshot(): Boolean{
         if (projection == null){
             application.startActivity<PermissionActivity>(
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK,
                 extras = Bundle().apply {
                     putString(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_CAPTURE_INTENT)
                     putInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, Constants.TYPE_TAKE_SCREENSHOT)
@@ -167,11 +167,11 @@ class RecordManager @Inject constructor(
         return true
     }
 
-    override fun onStart(state: StateAction): Boolean?{
+    override fun onStart(context: Context, state: StateAction): Boolean?{
         if (stateRecordCurrent.value != StateRecord.STOPPED) return null
         if (projection == null){
-            application.startActivity<PermissionActivity>(
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            context.startActivity<PermissionActivity>(
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK,
                 extras = Bundle().apply {
                     putString(Constants.EXTRA_TO_REGISTER_PERMISSION, Constants.REGISTER_CAPTURE_INTENT)
                 }

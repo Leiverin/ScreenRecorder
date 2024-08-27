@@ -8,11 +8,13 @@ import com.volio.vn.data.models.MediaModel
 class VideoPreviewNavigation(val fragment: VideoPreviewFragment) : BaseNavigation() {
 
     fun navToEdit(mediaModel: MediaModel?) {
-        val directions =
-            VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment().apply {
-                this.mediaModel = mediaModel
-            }
-        navigateTo(R.id.videoPreviewFragment, directions)
+        showInter {
+            val directions =
+                VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment().apply {
+                    this.mediaModel = mediaModel
+                }
+            navigateTo(R.id.videoPreviewFragment, directions)
+        }
     }
 
     fun navToPlay(mediaModel: MediaModel?) {

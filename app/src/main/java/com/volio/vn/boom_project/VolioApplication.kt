@@ -3,6 +3,7 @@ package com.volio.vn.boom_project
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -29,6 +30,10 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class VolioApplication : Application() {
+
+    companion object{
+        var inBackground: Boolean = false
+    }
 
     @Inject
     lateinit var notificationController: NotificationController
@@ -174,9 +179,11 @@ class VolioApplication : Application() {
 class AppLifecycleListener : DefaultLifecycleObserver {
 
     override fun onStart(owner: LifecycleOwner) {
+        VolioApplication.inBackground = false
     }
 
     override fun onStop(owner: LifecycleOwner) {
 //        Tracking.logEvent("in_background")
+        VolioApplication.inBackground = true
     }
 }

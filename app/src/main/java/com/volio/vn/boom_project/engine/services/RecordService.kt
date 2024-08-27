@@ -171,7 +171,7 @@ class RecordService : LifecycleService(){
     }
 
     private fun moveToSettings() {
-        if (!MainActivity.wasDestroyMain){
+        if (!MainActivity.wasStopMain){
             sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
                 putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
             })
@@ -186,7 +186,7 @@ class RecordService : LifecycleService(){
     }
 
     private fun moveToHome() {
-        if (!MainActivity.wasDestroyMain){
+        if (!MainActivity.wasStopMain){
             sendBroadcast(Intent(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)).apply {
                 putExtra(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
             })
@@ -273,7 +273,7 @@ class RecordService : LifecycleService(){
             startRequestPermission(Constants.REGISTER_OVERLAY)
             return
         }
-        if (recordController.onStart(StateAction.RECORD) == true){
+        if (recordController.onStart(this, StateAction.RECORD) == true){
             overlayManager.countDown {
                 startImmediately()
             }
@@ -310,7 +310,7 @@ class RecordService : LifecycleService(){
 
     private fun moveToCapturedScreen(path: String) {
         application.startActivity<CapturedScreenActivity>(
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK,
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK,
             extras = Bundle().apply {
                 putString(Constants.EXTRA_PATH_TO_RESULT, path)
             }
@@ -326,7 +326,7 @@ class RecordService : LifecycleService(){
     }
 
     private fun startRequestPermission(permissionToRegister: String, actionType: Int = Constants.TYPE_RECORDING){
-        application.startActivity<PermissionActivity>(
+        this.startActivity<PermissionActivity>(
             flags = Intent.FLAG_ACTIVITY_NEW_TASK,
             extras = Bundle().apply {
                 putString(Constants.EXTRA_TO_REGISTER_PERMISSION, permissionToRegister)
@@ -340,19 +340,21 @@ class RecordService : LifecycleService(){
     }
 
     private fun updateForeground(stateRecord: StateRecord) {
-        ServiceCompat.startForeground(
-            this,
-            ID,
-            notificationController.createNotification(
-                MainActivity::class.java,
-                this::class.java,
-                stateRecord
-            ),
-            if (hasRecordPermission())
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-            else
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-        )
+        runCatching {
+            ServiceCompat.startForeground(
+                this,
+                ID,
+                notificationController.createNotification(
+                    MainActivity::class.java,
+                    this::class.java,
+                    stateRecord
+                ),
+                if (hasRecordPermission())
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                else
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+            )
+        }
     }
 
     private fun exitRecording(){

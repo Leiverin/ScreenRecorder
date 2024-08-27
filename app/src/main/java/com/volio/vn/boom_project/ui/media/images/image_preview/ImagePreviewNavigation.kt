@@ -8,11 +8,13 @@ import com.volio.vn.data.models.MediaModel
 class ImagePreviewNavigation(val fragment: ImagePreviewFragment) : BaseNavigation() {
 
     fun navToEdit(mediaModel: MediaModel) {
-        val directions =
-            ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment().apply {
-                this.mediaModel = mediaModel
-            }
-        navigateTo(R.id.imagePreviewFragment, directions)
+        showInter {
+            val directions =
+                ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment().apply {
+                    this.mediaModel = mediaModel
+                }
+            navigateTo(R.id.imagePreviewFragment, directions)
+        }
     }
 
     fun navToHome(){

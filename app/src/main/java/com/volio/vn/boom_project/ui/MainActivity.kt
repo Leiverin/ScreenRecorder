@@ -30,7 +30,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun layoutRes(): Int = R.layout.activity_main
 
     override fun initView() {
-        wasDestroyMain = false
+        wasStopMain = false
         try {
             val currentLang = MMKV.defaultMMKV().decodeParcelable(
                 Language.LANGUAGE_KEY,
@@ -115,12 +115,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
-    companion object {
-        var wasDestroyMain = false
-    }
-
     override fun onStart() {
         super.onStart()
+        wasStopMain = false
         if (isUpsideDownCake()){
             registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), RECEIVER_EXPORTED)
         }else{
@@ -130,12 +127,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     override fun onStop() {
         super.onStop()
+        wasStopMain = true
         unregisterReceiver(receiver)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        wasDestroyMain = true
     }
 
     private val receiver = object : BroadcastReceiver(){
@@ -174,5 +171,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                 }
             }
         }
+    }
+
+    companion object {
+        var wasStopMain = false
     }
 }

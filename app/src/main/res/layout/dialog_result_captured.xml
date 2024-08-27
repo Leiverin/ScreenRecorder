@@ -214,6 +214,8 @@
                 android:layout_height="0dp"
                 android:background="@drawable/bg_white_8"
                 app:layout_constraintDimensionRatio="300:250"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/_12sdp"
                 app:layout_constraintTop_toBottomOf="@+id/viewContent"
                 >

@@ -40,11 +40,15 @@ class NotificationManager @Inject constructor(
         }
     }
 
-    private fun toAppIntent(mainActivity: Class<*>, request: Int, bundle: Bundle? = null) = PendingIntent.getActivity(
+    private fun toAppIntent(mainActivity: Class<*>, request: Int, bundle: Bundle? = null, multiTask: Boolean = false) = PendingIntent.getActivity(
         application,
         request,
         Intent(application, mainActivity).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            flags = if (multiTask){
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+            }else{
+                Intent.FLAG_ACTIVITY_NEW_TASK
+            }
             bundle?.let {
                 putExtras(bundle)
             }
@@ -74,11 +78,11 @@ class NotificationManager @Inject constructor(
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
             setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
-            }))
+            }, true))
 //            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
-            }))
+            }, true))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_NORMAL, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT_NORMAL, backgroundService, Constants.ACTION_EXIT_RECORDING))
             setOnClickPendingIntent(R.id.btnPause, sendService(PAUSE_REQUEST_NORMAL, backgroundService, Constants.ACTION_PAUSE))
@@ -102,10 +106,10 @@ class NotificationManager @Inject constructor(
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
             setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST_EXPANDED, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
-            }))
+            }, true))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST_EXPANDED, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
-            }))
+            }, true))
 //            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST_EXPANDED, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_EXPAND, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT, backgroundService, Constants.ACTION_EXIT_RECORDING))
