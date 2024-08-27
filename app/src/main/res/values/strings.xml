@@ -2,11 +2,4 @@
     <string name="app_name" translatable="false">ScreenRecorder</string>
     <string name="admob_app_id" translatable="false">ca-app-pub-8541569573502186~5395907963</string>
 
-    <string name="permission_require">Permission Require</string>
-    <string name="to_be_able_to_fully_and_effectively_use_the_app_s_features_you_need_to_allow_the_app_to_access_permissions">To be able to fully and effectively use the app\'s features, you need to allow the app to access permissions.</string>
-    <string name="grant_permission">Grant Permission</string>
-    <string name="no_images_videos_yet">No images/videos yet</string>
-    <string name="cannot_adjust_settings_while_recording">Cannot adjust settings while recording</string>
-    <string name="explore">Explore</string>
-    <string name="export_successfully">Export successfully</string>
 </resources>
