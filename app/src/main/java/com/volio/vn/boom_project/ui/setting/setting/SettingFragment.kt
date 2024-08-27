@@ -106,30 +106,38 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
     override fun observersData() {
         binding.viewModel = viewModel
-        viewModel.timeCountdown.observe(viewLifecycleOwner){
+        viewModel.timeCountdown.observe(viewLifecycleOwner) {
             MMKVUtils.timeCountDown = it
         }
-        viewModel.recordingMode.observe(viewLifecycleOwner){
+        viewModel.recordingMode.observe(viewLifecycleOwner) {
             MMKVUtils.recordingMode = it
         }
-        viewModel.orientation.observe(viewLifecycleOwner){
+        viewModel.orientation.observe(viewLifecycleOwner) {
             MMKVUtils.orientation = it.ordinal
         }
     }
 
     override fun onViewReady() {
         initData()
-        if (isUpsideDownCake()){
-            context?.registerReceiver(receiver, IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), Context.RECEIVER_EXPORTED)
-        }else{
-            context?.registerReceiver(receiver, IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
+        if (isUpsideDownCake()) {
+            context?.registerReceiver(
+                receiver,
+                IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)),
+                Context.RECEIVER_EXPORTED
+            )
+        } else {
+            context?.registerReceiver(
+                receiver,
+                IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST))
+            )
         }
     }
 
     private fun initData() {
         binding.tvVideoSettings.text = getStringVideo()
         binding.tvAudioVideos.text = getStringAudio()
-        binding.tvVersion.text = resources.getString(R.string.version).plus(BuildConfig.VERSION_NAME)
+        binding.tvVersion.text =
+            resources.getString(R.string.version).plus(BuildConfig.VERSION_NAME)
     }
 
     override fun screenName(): String = ""
@@ -139,9 +147,9 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
         super.onDestroyView()
     }
 
-    private val receiver = object : BroadcastReceiver(){
+    private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            when(intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
+            when (intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)) {
                 Constants.ACTION_TO_HOME -> {
                     navigation.navToHome()
                 }
