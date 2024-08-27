@@ -2,10 +2,17 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
 
-        google()
+        google{
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
         jcenter()
         maven { url "https://jitpack.io" }
+        maven { url "https://s01.oss.sonatype.org/content/groups/public" }
     }
 }
 dependencyResolutionManagement {
@@ -13,11 +20,20 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-
-        google()
-        mavenCentral()
         jcenter()
         maven { url "https://jitpack.io" }
+        maven {
+            url 'https://artifact.bytedance.com/repository/pangle/'
+        }
+        maven {
+            url 'https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea'
+        }
+        maven {
+            url = uri("https://android-sdk.is.com/")
+        }
+        maven {
+            url "https://sdk.tapjoy.com/"
+        }
     }
 }
 rootProject.name = "ScreenRecorder"

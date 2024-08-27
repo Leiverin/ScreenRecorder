@@ -26,7 +26,7 @@ class OverlayManager @Inject constructor(
 
     private var isCountingDown = MutableLiveData(false)
     private var stateRecord = StateRecord.STOPPED
-    private var timeCounting = 0L
+    private var timeCounting = MutableLiveData(0L)
     var onEventOverlayListener: IOnEventOverlayListener? = null
 
     private val optionsView by lazy {
@@ -184,12 +184,14 @@ class OverlayManager @Inject constructor(
 
     override fun isCountingDown(): MutableLiveData<Boolean> = isCountingDown
 
+    override fun timeCounting(): MutableLiveData<Long> = timeCounting
+
     override fun enableFab(): Boolean = MMKVUtils.enableFab
 
     override fun setStatusRecord(stateRecord: StateRecord) {
         this.stateRecord = stateRecord
-        setCountingTime(stateRecord)
         fabExitView.show(false)
+        setCountingTime(stateRecord)
         if (MMKVUtils.enableFab) fab.show(stateRecord) else fab.hide()
     }
 
@@ -197,18 +199,18 @@ class OverlayManager @Inject constructor(
         if (stateRecord == StateRecord.RECORDING) {
             Handler(Looper.getMainLooper()).postDelayed({
                 if (this.stateRecord == StateRecord.RECORDING) {
-                    timeCounting += 1000L
+                    timeCounting.value = timeCounting.value?.plus(1000L)
                     setCountingTime(stateRecord)
-                    fab.setTimeCounting(stateRecord, timeCounting)
+                    fab.setTimeCounting(stateRecord, timeCounting.value!!)
                 }
                 if (this.stateRecord == StateRecord.STOPPED) {
-                    timeCounting = 0L
+                    timeCounting.value = 0L
                 }
             }, 1000)
         }
         if (stateRecord == StateRecord.STOPPED) {
-            timeCounting = 0L
-            fab.setTimeCounting(stateRecord, timeCounting)
+            timeCounting.value = 0L
+            fab.setTimeCounting(stateRecord, timeCounting.value!!)
         }
     }
 
@@ -219,6 +221,7 @@ class OverlayManager @Inject constructor(
     override fun statusFab(isVisible: Boolean) {
         if (isCountingDown.value == false){
             if (isVisible && MMKVUtils.enableFab) {
+                fabExitView.show(false)
                 fab.show(stateRecord)
             } else {
                 fab.hide()

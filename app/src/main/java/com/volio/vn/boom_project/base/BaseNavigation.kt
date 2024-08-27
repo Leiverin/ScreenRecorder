@@ -9,6 +9,8 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDirections
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
+import com.admob.TAdCallback
+import com.admob.ads.interstitial.AdmobInterSplash
 
 abstract class BaseNavigation {
 
@@ -108,5 +110,24 @@ abstract class BaseNavigation {
         navController?.popBackStack(currentNavId, inclusive = inclusive)
     }
 
+    fun showInter(space: String = "ADMOB_Interstitial_IDchung", nextScreen: String = "", action: () -> Unit){
+        AdmobInterSplash.show(
+            space,
+            timeout = 15000,
+            showAdCallback = object : TAdCallback {
+                override fun onPaidValueListener(bundle: Bundle) {
+                    super.onPaidValueListener(bundle)
+//                    Tracking.logShowInterScreenParams(
+//                        fragment.screenName(),
+//                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+//                        bundle
+//                    )
+                }
+            },
+            nextAction = {
+                action.invoke()
+            }
+        )
+    }
 
 }

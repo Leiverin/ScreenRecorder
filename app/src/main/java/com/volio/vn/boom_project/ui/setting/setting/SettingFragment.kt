@@ -159,6 +159,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
         }else{
             context?.registerReceiver(receiver, IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
         }
+        loadAdaptiveBanner(binding.layoutAds, "ADMOB_Banner_setting")
     }
 
     private fun initData() {

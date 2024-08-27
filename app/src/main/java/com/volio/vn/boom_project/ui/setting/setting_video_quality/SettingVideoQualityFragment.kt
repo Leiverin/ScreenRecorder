@@ -39,6 +39,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
         initRvResolutions()
         initRvQuality()
         initRvFps()
+        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large)
     }
 
     private fun initRvFps() {

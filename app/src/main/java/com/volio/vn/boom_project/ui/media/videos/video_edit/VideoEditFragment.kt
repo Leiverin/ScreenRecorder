@@ -21,6 +21,7 @@ import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.getFolderSaved
 import com.volio.vn.boom_project.utils.exo_player.VideoCutterView
 import com.volio.vn.common.utils.setBackPressListener
@@ -49,6 +50,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
         }
     }
+    private var pathResult: String? = ""
 
     private val exoPlayer by lazy {
         this.let {
@@ -147,8 +149,10 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         }.build()
         val editedMediaItem =
             EditedMediaItem.Builder(inputMediaItem).setRemoveAudio(viewModel.isMute.value ?: false)
-        val filePath = createExternalFile()
-        transformer!!.start(editedMediaItem.build(), filePath.absolutePath)
+        pathResult = createExternalFile().absolutePath
+        pathResult?.let {
+            transformer!!.start(editedMediaItem.build(), it)
+        }
     }
 
     override fun observersData() {
@@ -165,15 +169,12 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             if (it != Constants.EMPTY) this.path = it
         }
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
+        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
     }
 
     override fun onDestroyView() {
         releaseExo()
         super.onDestroyView()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
     }
 
     fun setPath(path: String, isMute: Boolean) {
@@ -220,8 +221,17 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
 
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
-        navigation.popBackStack()
-        Toast.makeText(requireContext(), "Transformation Completed", Toast.LENGTH_SHORT).show()
+        showInter {
+            pathResult?.let { path ->
+                FileUtils.getInfoPath(context, path){ mediaModel ->
+                    mediaModel?.let {
+                        Toast.makeText(context, resources.getString(R.string.export_successfully), Toast.LENGTH_SHORT).show()
+                        navigation.navToPreview(it)
+                    }
+                }
+            }
+
+        }
     }
 
 
@@ -236,6 +246,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             "Transformation Failed${exportException.errorCodeName}",
             Toast.LENGTH_SHORT
         ).show()
+        FileUtils.exportFileToGallery(context, pathResult)
         navigation.popBackStack()
     }
 

@@ -73,7 +73,6 @@
             android:enabled="true"
             android:foregroundServiceType="mediaProjection|microphone"
             >
-
         </service>
 
         <provider
@@ -97,6 +96,12 @@
                 <action android:name="android.intent.action.SCREEN_OFF" />
             </intent-filter>
         </receiver>
+
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
+
     </application>
 
 </manifest>

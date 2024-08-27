@@ -73,6 +73,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
     override fun onViewReady() {
         initData()
         initEvents()
+        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large)
     }
 
     private fun initData() {

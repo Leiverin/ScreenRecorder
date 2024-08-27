@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
 import androidx.navigation.fragment.NavHostFragment
+import com.admob.ads.open.AdmobOpenResume
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.R
@@ -19,6 +20,8 @@ import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.ui.language.Language
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 
@@ -39,6 +42,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
         intent.extras?.let {
             setUpNav()
+        }
+        if (!MMKVUtils.isPremium){
+            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume")
         }
     }
 
@@ -87,14 +93,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     private fun moveToDetail(path: String?) {
         path?.let {
-            if (!FileUtils.isImage(it.mimeType())) {
-                navController.navigate(R.id.VideoPlayFragment, Bundle().apply {
-                    putString(Constants.EXTRA_PATH_TO_DETAIL, path)
-                }, null, null)
-            }else{
-                navController.navigate(R.id.imagePreviewFragment, Bundle().apply {
-                    putString(Constants.EXTRA_PATH_TO_DETAIL, path)
-                }, null, null)
+            FileUtils.getInfoPath(this, it){ mediaModel ->
+                if (mediaModel != null){
+                    if (mediaModel.typeFile == MediaModel.VIDEO) {
+                        navController.navigate(R.id.videoPreviewFragment, Bundle().apply {
+                            putParcelable(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW, mediaModel)
+                        }, null, null)
+                    }else{
+                        navController.navigate(R.id.imagePreviewFragment, Bundle().apply {
+                            putParcelable(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW, mediaModel)
+                        }, null, null)
+                    }
+                }
             }
         }
     }

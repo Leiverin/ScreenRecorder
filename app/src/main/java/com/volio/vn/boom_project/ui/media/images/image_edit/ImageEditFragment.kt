@@ -247,6 +247,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             }
         }
         caculatorView(true)
+        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
     }
 
     fun caculatorView(isDelay: Boolean = false) {
@@ -344,9 +345,16 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 lastBmp.compress(Bitmap.CompressFormat.PNG, 80, this)
                             }.close()
                             withContext(Dispatchers.Main) {
-                                exportFileToGallery(context, file.path)
-                                runCatching {
-                                    context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
+                                showInter {
+//                                    exportFileToGallery(context, file.path)
+                                    runCatching {
+                                        FileUtils.getInfoPath(context, file.path){
+                                            it?.let { mediaModel ->
+                                                context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
+                                                navigation.navToPreview(mediaModel)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

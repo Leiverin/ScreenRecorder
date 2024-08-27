@@ -18,6 +18,7 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.toTimeString
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
@@ -73,6 +74,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         overlayManager.isCountingDown().observe(viewLifecycleOwner){
             binding.bottomNav.setEnableRecord(!it)
         }
+        overlayManager.timeCounting().observe(viewLifecycleOwner){
+            Log.d("TAGGGGG", "observersData: ${it}")
+            if (it != 0L){
+                binding.bottomNav.setTimeRecord(it.toTimeString())
+            }else{
+                binding.bottomNav.setStatusRecord(StateRecord.STOPPED)
+            }
+        }
     }
 
     override fun initListener() {
@@ -123,6 +132,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         initData()
         initRcv()
         getPermission()
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home")
     }
 
     private fun initRcv() {

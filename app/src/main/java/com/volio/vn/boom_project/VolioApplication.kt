@@ -14,6 +14,7 @@ import com.admob.ads.AdsSDK
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
+import com.google.firebase.FirebaseApp
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.engine.notifications.NotificationController
@@ -39,7 +40,7 @@ class VolioApplication : Application() {
         // https://github.com/Tencent/MMKV/wiki/android_tutorial
         MMKV.initialize(this)
         foreSetLightMode()
-
+        FirebaseApp.initializeApp(this)
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
@@ -93,9 +94,9 @@ class VolioApplication : Application() {
         }
     }
     private fun configAds() {
-        AdsSDK.init(this,"admod_id.json", "ads_config", false)
+        AdsSDK.init(this,"admod_id.json", "ads_config", BuildConfig.DEBUG)
             .setAdCallback(adCallback)
-            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
+//            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
             .setIgnoreAdResume(SplashFragment::class.java)
             .setAutoTrackingPaidValueInSdk(false)
 

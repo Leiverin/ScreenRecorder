@@ -11,6 +11,7 @@ import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Parcelable
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.WindowManager
@@ -123,4 +124,12 @@ fun Context.shareImage(appId: String, path: String) {
         .createChooserIntent()
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     this.startActivity(intent)
+}
+
+inline fun <reified T : Parcelable> Bundle.getObjectParcelable(key: String): T? {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+        this.getParcelable(key, T::class.java)
+    }else{
+        this.getParcelable(key)
+    }
 }

@@ -5,6 +5,7 @@ object MMKVKey {
     const val IS_FIRST_OPEN = "IS_FIRST_OPEN"
     const val VIEW_MODE = "VIEW_MODE"
     const val FIRST_OPEN = "first_open"
+    const val IS_PREMIUM = "is_premium"
     const val HAS_RECORD = "has_record"
     const val TIME_COUNTDOWN = "time_countdown"
     const val RECORDING_MODE = "record_mode"

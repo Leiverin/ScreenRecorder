@@ -13,6 +13,8 @@ interface OverlayController {
 
     fun isCountingDown(): MutableLiveData<Boolean>
 
+    fun timeCounting(): MutableLiveData<Long>
+
     fun enableFab(): Boolean
 
     fun setStatusRecord(stateRecord: StateRecord)

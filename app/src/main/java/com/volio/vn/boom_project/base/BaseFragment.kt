@@ -18,6 +18,7 @@ import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
 import com.admob.TAdCallback
 import com.admob.ads.banner.AdmobBanner
+import com.admob.ads.interstitial.AdmobInterSplash
 import com.admob.ads.nativead.AdmobNative
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
@@ -201,7 +202,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         }
     }
 
-    fun loadBanner(viewGroup: ViewGroup, space: String, currentScreen: String = "") {
+    fun loadCollapsibleBanner(viewGroup: ViewGroup, space: String, currentScreen: String = screenName()) {
         if (isNetworkConnected()) {
             viewGroup.visible(true)
             AdmobBanner.showCollapsible(
@@ -221,5 +222,42 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
             viewGroup.visible(false)
         }
     }
+    fun loadAdaptiveBanner(viewGroup: ViewGroup, space: String, currentScreen: String = screenName()) {
+        if (isNetworkConnected()) {
+            viewGroup.visible(true)
+            AdmobBanner.showAdaptive(
+                viewGroup,
+                space,
+                true,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+//                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
+                    }
+                }
+            )
+        } else {
+            viewGroup.visible(false)
+        }
+    }
 
+    fun showInter(space: String = "ADMOB_Interstitial_IDchung", nextScreen: String = "", action: () -> Unit){
+        AdmobInterSplash.show(
+            space,
+            timeout = 15000,
+            showAdCallback = object : TAdCallback {
+                override fun onPaidValueListener(bundle: Bundle) {
+                    super.onPaidValueListener(bundle)
+//                    Tracking.logShowInterScreenParams(
+//                        fragment.screenName(),
+//                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+//                        bundle
+//                    )
+                }
+            },
+            nextAction = {
+                action.invoke()
+            }
+        )
+    }
 }

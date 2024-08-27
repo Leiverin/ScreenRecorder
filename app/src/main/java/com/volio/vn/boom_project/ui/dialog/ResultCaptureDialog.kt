@@ -29,6 +29,7 @@ class ResultCaptureDialog (
     override fun onViewReady() {
         initData()
         initEvents()
+        loadBannerLarge(binding.layoutAds, "ADMOB_Banner_Finish")
     }
 
     fun setPath(path: String) {

@@ -78,6 +78,7 @@ class VideoRecorderFragment :
     override fun onViewReady() {
         initRcv()
         getPermission()
+        loadNative(binding.layoutAds, "ADMOB_Native_Cate", R.layout.layout_native_small)
     }
 
     private fun getPermission() {

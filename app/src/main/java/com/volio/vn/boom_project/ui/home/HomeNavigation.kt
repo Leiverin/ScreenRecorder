@@ -12,18 +12,24 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
     }
 
     fun navToVideoRecorder() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToVideoRecorderFragment()
-        navigateTo(R.id.homeFragment, directions)
+        showInter {
+            val directions = HomeFragmentDirections.actionHomeFragmentToVideoRecorderFragment()
+            navigateTo(R.id.homeFragment, directions)
+        }
     }
 
     fun navToScreenShort() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToImageScreenShortFragment()
-        navigateTo(R.id.homeFragment, directions)
+        showInter {
+            val directions = HomeFragmentDirections.actionHomeFragmentToImageScreenShortFragment()
+            navigateTo(R.id.homeFragment, directions)
+        }
     }
 
     fun navToOnboard() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
-        navigateTo(R.id.homeFragment, directions)
+        showInter {
+            val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
+            navigateTo(R.id.homeFragment, directions)
+        }
     }
     fun navToDetail(path: String?) {
         val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment().apply {

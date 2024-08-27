@@ -45,6 +45,7 @@ object Constants {
     const val EXTRA_PATH_TO_DETAIL = "extra_path_to_detail"
     const val EXTRA_PATH_TO_EDIT = "extra_path_to_edit"
     const val EXTRA_ACTION_TO_SCREENSHOT = "extra_action_to_screen"
+    const val EXTRA_MEDIA_MODEL_TO_PREVIEW = "extra_media_model_to_preview"
 
     // Settings
     const val NORMAL = 0

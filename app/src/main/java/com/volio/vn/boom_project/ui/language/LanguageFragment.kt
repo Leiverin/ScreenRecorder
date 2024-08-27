@@ -39,6 +39,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             Language.languages[0]
         )!!
         initEpoxy()
+        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_small)
     }
 
     private fun initEpoxy() {

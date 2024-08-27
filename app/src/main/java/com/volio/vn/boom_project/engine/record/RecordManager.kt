@@ -317,6 +317,8 @@ class RecordManager @Inject constructor(
 //                application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
+                projection?.stop()
+                projection = null
                 application.toast("Failed to generate video by too short")
                 if (outputFile?.exists() == true) outputFile?.delete()
             }
