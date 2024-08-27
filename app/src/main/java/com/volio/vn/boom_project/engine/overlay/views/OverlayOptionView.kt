@@ -137,7 +137,8 @@ class OverlayOptionView(
                     }else{
                         binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
                     }
-                    numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 3
+                    // numViewDisplay when recording is 3
+                    numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 2
                     showOptions(stateRecord, x, y, onPosChanged)
                 }
             }
@@ -207,7 +208,9 @@ class OverlayOptionView(
                 }
                 val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
                 val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
-                moveOptions(i,4, xDst, yDst, true)
+
+                // posPlus is 4
+                moveOptions(i,5, xDst, yDst, true)
             }
         }
 

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.media.ExifInterface
 import com.volio.vn.boom_project.R
+import java.text.SimpleDateFormat
 import java.util.Locale
 
 @SuppressLint("DefaultLocale")
@@ -39,6 +40,11 @@ fun Long?.toSizeString(): String{
     val mb = kb / 1024f
     val gb = mb / 1024f
     return String.format("%.2f MB", mb)
+}
+
+fun Long?.toTimeFormat(pattern: String): String{
+    val format = SimpleDateFormat(pattern, Locale.getDefault())
+    return format.format(this)
 }
 
 fun Int.toOrientationString(context: Context?): String{

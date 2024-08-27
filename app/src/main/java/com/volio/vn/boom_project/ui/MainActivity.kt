@@ -118,7 +118,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun onStart() {
         super.onStart()
         wasStopMain = false
-        if (isUpsideDownCake()){
+         if (isUpsideDownCake()){
             registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), RECEIVER_EXPORTED)
         }else{
             registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
