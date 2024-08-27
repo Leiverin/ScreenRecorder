@@ -12,8 +12,11 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.databinding.FragmentSettingBinding
+import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.plusAction
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.openBrowser
@@ -21,9 +24,13 @@ import com.volio.vn.common.utils.sendShareApp
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>() {
+
+    @Inject
+    lateinit var recordController: RecordController
 
     val viewModel: SettingViewModel by viewModels()
     override val navigation = SettingNavigation(this)
@@ -32,44 +39,72 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
     override fun initListener() {
         binding.btnAudioSettings.setPreventDoubleClick {
-            navigation.navToSettingAudio()
+            actionWithCondition{
+                navigation.navToSettingAudio()
+            }
         }
         binding.btnVideoSettings.setPreventDoubleClick {
-            navigation.navToSettingVideoQuality()
+            actionWithCondition {
+                navigation.navToSettingVideoQuality()
+            }
         }
         binding.btnAuto.setOnClickListener {
-            viewModel.orientation.value = Orientation.AUTO
+            actionWithCondition {
+                viewModel.orientation.value = Orientation.AUTO
+            }
         }
         binding.btnPortrait.setOnClickListener {
-            viewModel.orientation.value = Orientation.PORTRAIT
+            actionWithCondition {
+                viewModel.orientation.value = Orientation.PORTRAIT
+            }
         }
         binding.btnLandscape.setOnClickListener {
-            viewModel.orientation.value = Orientation.LANDSCAPE
+            actionWithCondition {
+                viewModel.orientation.value = Orientation.LANDSCAPE
+            }
         }
         binding.btnOff.setOnClickListener {
-            viewModel.timeCountdown.value = 0
+            actionWithCondition {
+                viewModel.timeCountdown.value = 0
+            }
         }
         binding.btn3s.setOnClickListener {
-            viewModel.timeCountdown.value = 3
+            actionWithCondition {
+                viewModel.timeCountdown.value = 3
+            }
         }
         binding.btn5s.setOnClickListener {
-            viewModel.timeCountdown.value = 5
+            actionWithCondition {
+                viewModel.timeCountdown.value = 5
+            }
         }
         binding.btn10s.setOnClickListener {
-            viewModel.timeCountdown.value = 10
+            actionWithCondition {
+                viewModel.timeCountdown.value = 10
+            }
         }
         binding.btnNormal.setOnClickListener {
-            viewModel.recordingMode.value = Constants.NORMAL
+            actionWithCondition {
+                viewModel.recordingMode.value = Constants.NORMAL
+            }
         }
         binding.btnPerformance.setOnClickListener {
-            viewModel.recordingMode.value = Constants.PERFORMANCE
+            actionWithCondition {
+                viewModel.recordingMode.value = Constants.PERFORMANCE
+            }
         }
         binding.swRecordScreenOff.setOnCheckedChangeListener { _, isChecked ->
-            MMKVUtils.enableRecordScreenOff = isChecked
+            actionWithCondition {
+                MMKVUtils.enableRecordScreenOff = isChecked
+            }
         }
         binding.swPopupResult.setOnCheckedChangeListener { _, isChecked ->
-            MMKVUtils.enablePopupAfterCaptured = isChecked
+            actionWithCondition {
+                MMKVUtils.enablePopupAfterCaptured = isChecked
+            }
         }
+
+        // Settings
         binding.btnLanguage.setPreventDoubleClick {
             navigation.navToLanguage()
         }
@@ -146,6 +181,14 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
                     navigation.navToHome()
                 }
             }
+        }
+    }
+
+   private fun actionWithCondition(action: () -> Unit){
+        if(recordController.stateRecord().value != StateRecord.STOPPED){
+            context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
+        }else{
+            action.invoke()
         }
     }
 }

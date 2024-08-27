@@ -20,6 +20,7 @@ import com.volio.vn.boom_project.data.receiver.ScreenStateReceiver
 import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
+import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.RecordManager
@@ -51,7 +52,7 @@ class RecordService : LifecycleService(){
     lateinit var notificationController: NotificationController
 
     @Inject
-    lateinit var overlayManager: OverlayManager
+    lateinit var overlayManager: OverlayController
 
     private var elapsedTimeSecond = -1
     private var screenStateReceiver: ScreenStateReceiver? = null
@@ -96,7 +97,7 @@ class RecordService : LifecycleService(){
     }
 
     private fun initEventOverlay() {
-        overlayManager.onEventOverlayListener = object: OverlayManager.IOnEventOverlayListener{
+        (overlayManager as OverlayManager).onEventOverlayListener = object: OverlayManager.IOnEventOverlayListener{
             override fun onResume() {
                 resumeRecording()
             }
@@ -332,6 +333,10 @@ class RecordService : LifecycleService(){
                 putInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, actionType)
             }
         )
+    }
+
+    private fun updateUI(){
+
     }
 
     private fun updateForeground(stateRecord: StateRecord) {

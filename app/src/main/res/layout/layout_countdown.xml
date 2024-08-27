@@ -31,6 +31,9 @@
                 android:textSize="@dimen/_160sdp"
                 android:layout_marginBottom="@dimen/_18sdp"
                 tools:text="0"
+                android:alpha="0"
+                android:scaleX="0"
+                android:scaleY="0"
                 android:layout_gravity="center"
                 android:textColor="@color/color_FF472E"
                 />

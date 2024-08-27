@@ -11,6 +11,7 @@ import android.view.WindowManager
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutCountdownBinding
+import com.volio.vn.boom_project.extension.visibleScaleFade
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.common.utils.setPreventDoubleClick
 
@@ -62,7 +63,15 @@ class OverlayCountdownView(
     }
 
     fun update(text: String) {
+        setUpBeginAnimText()
         binding.tvCountdown.text = text
+        binding.tvCountdown.visibleScaleFade(300)
+    }
+
+    private fun setUpBeginAnimText(){
+        binding.tvCountdown.alpha = 0f
+        binding.tvCountdown.scaleX = 0f
+        binding.tvCountdown.scaleY = 0f
     }
 
     fun hide() {

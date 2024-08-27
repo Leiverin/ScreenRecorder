@@ -30,6 +30,7 @@
         android:requestLegacyExternalStorage="true"
         android:allowAudioPlaybackCapture="true"
         android:theme="@style/Theme.ScreenRecorder"
+        android:largeHeap="true"
         tools:targetApi="31">
         <activity
             android:name=".ui.TestActivity"
@@ -52,15 +53,18 @@
         <activity android:name=".engine.activities.PermissionActivity"
             android:excludeFromRecents="true"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".engine.activities.CapturedScreenActivity"
             android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".engine.activities.CaptureScreenshotActivity"
             android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 

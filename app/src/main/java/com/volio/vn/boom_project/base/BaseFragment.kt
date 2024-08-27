@@ -2,6 +2,7 @@ package com.volio.vn.boom_project.base
 
 import android.app.Dialog
 import android.content.Context
+import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,6 +16,11 @@ import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
+import com.admob.TAdCallback
+import com.admob.ads.banner.AdmobBanner
+import com.admob.ads.nativead.AdmobNative
+import com.volio.vn.boom_project.ui.gone
+import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants.FULL_SCREEN
 import com.volio.vn.boom_project.utils.popup.openPopup
 
@@ -169,5 +175,51 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
     }
 
     abstract fun screenName(): String
+
+    fun isNetworkConnected(): Boolean {
+        val cm = context?.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+        return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
+    }
+
+    fun loadNative(viewGroup: ViewGroup, space: String, layoutId: Int) {
+        if (isNetworkConnected()) {
+            viewGroup.gone(false)
+            AdmobNative.show(
+                viewGroup,
+                space,
+                layoutId,
+                false,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+//                        Tracking.logPairValueNative(screenName(), bundle)
+                    }
+                }
+            )
+        } else {
+            viewGroup.gone(true)
+        }
+    }
+
+    fun loadBanner(viewGroup: ViewGroup, space: String, currentScreen: String = "") {
+        if (isNetworkConnected()) {
+            viewGroup.visible(true)
+            AdmobBanner.showCollapsible(
+                viewLifecycleOwner.lifecycle,
+                viewGroup,
+                space,
+                true,
+                forceRefresh = true,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+//                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
+                    }
+                }
+            )
+        } else {
+            viewGroup.visible(false)
+        }
+    }
 
 }

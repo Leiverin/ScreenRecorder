@@ -4,15 +4,22 @@ import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentSettingVideoQualityBinding
+import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateRecord
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemVideoSettings
 import com.volio.vn.boom_project.utils.DataUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBinding, SettingVideoQualityNavigation>() {
+
+    @Inject
+    lateinit var recordController: RecordController
 
     private var fpsCurrent = MMKVUtils.fpsCurrent
     private var resolution = MMKVUtils.resolution
@@ -42,8 +49,10 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     text(if (i == 0) context?.resources?.getString(R.string.auto) else i.toString())
                     isSelected(fpsCurrent == i)
                     onClick{ _ ->
-                        fpsCurrent = i
-                        binding.rvFps.requestModelBuild()
+                        actionWithCondition {
+                            fpsCurrent = i
+                            binding.rvFps.requestModelBuild()
+                        }
                     }
                 }
             }
@@ -58,8 +67,10 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     text(pair.first)
                     isSelected(bitRateCurrent == pair.second)
                     onClick{ _ ->
-                        bitRateCurrent = pair.second
-                        binding.rvQuality.requestModelBuild()
+                        actionWithCondition {
+                            bitRateCurrent = pair.second
+                            binding.rvQuality.requestModelBuild()
+                        }
                     }
                 }
             }
@@ -74,8 +85,10 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     text(pair.first)
                     isSelected(resolution == pair.second)
                     onClick{ _ ->
-                        resolution = pair.second
-                        binding.rvResolution.requestModelBuild()
+                        actionWithCondition {
+                            resolution = pair.second
+                            binding.rvResolution.requestModelBuild()
+                        }
                     }
                 }
             }
@@ -87,12 +100,24 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
             navigation.popBackStack()
         }
         binding.btnDone.setPreventDoubleClick {
-            MMKVUtils.fpsCurrent = fpsCurrent
-            MMKVUtils.resolution = resolution
-            MMKVUtils.bitRate = bitRateCurrent
-            navigation.popBackStack()
+            actionWithCondition {
+                MMKVUtils.fpsCurrent = fpsCurrent
+                MMKVUtils.resolution = resolution
+                MMKVUtils.bitRate = bitRateCurrent
+                context?.toast(R.string.set_up_successfully)
+//                navigation.popBackStack()
+            }
         }
     }
 
     override fun screenName(): String = ""
+
+    private fun actionWithCondition(action: () -> Unit){
+        if(recordController.stateRecord().value != StateRecord.STOPPED){
+            context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
+        }else{
+            action.invoke()
+        }
+    }
+
 }

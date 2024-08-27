@@ -5,9 +5,13 @@
     tools:context="com.volio.vn.boom_project.ui.setting.setting_audio.SettingAudioFragment">
 
     <data>
+        <import type="com.volio.vn.boom_project.engine.record.StateRecord"/>
         <variable
             name="viewModel"
             type="com.volio.vn.boom_project.ui.setting.setting_audio.SettingAudioViewModel" />
+        <variable
+            name="stateCurrent"
+            type="StateRecord" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -166,7 +170,7 @@
                         android:layout_height="@dimen/_24sdp"
                         android:layout_below="@+id/tvContentAppSound"
                         android:layout_marginTop="@dimen/_8sdp"
-                        setEnableView="@{viewModel.enableAppSound}"
+                        setEnableView="@{viewModel.enableAppSound &amp;&amp; stateCurrent == StateRecord.STOPPED}"
                         android:alpha="@{viewModel.enableAppSound ? 1f : 0.5f}"
                         android:layout_toEndOf="@+id/imgAppSound" />
 
@@ -263,7 +267,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_24sdp"
                         android:layout_below="@+id/tvContentMicSound"
-                        setEnableView="@{viewModel.enableMicSound}"
+                        setEnableView="@{viewModel.enableMicSound &amp;&amp; stateCurrent == StateRecord.STOPPED}"
                         android:alpha="@{viewModel.enableMicSound ? 1f : 0.5f}"
                         android:layout_marginTop="@dimen/_8sdp"
                         android:layout_toEndOf="@+id/imgMic" />

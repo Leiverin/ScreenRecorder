@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.engine.overlay
 
+import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.engine.record.StateRecord
 
 interface OverlayController {
@@ -10,7 +11,7 @@ interface OverlayController {
 
     fun willCountDown(): Boolean
 
-    fun isCountingDown(): Boolean
+    fun isCountingDown(): MutableLiveData<Boolean>
 
     fun enableFab(): Boolean
 

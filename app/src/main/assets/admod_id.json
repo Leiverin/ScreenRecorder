@@ -1,0 +1,82 @@
+{
+  "listAds": [
+    {
+      "spaceName": "ADMOB_Interstitial_IDchung",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-8541569573502186/2205565042",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_AppOpenAds_Resume",
+      "adsType": "open_app",
+      "id": "   ca-app-pub-8541569573502186/7776324020",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_AppOpenAds_Splash",
+      "adsType": "open_app",
+      "id": "   ca-app-pub-8541569573502186/7776324020",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Interstitial_Splash",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-8541569573502186/4912577294",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Language",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/6821836596",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_OnBoading",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/9892483371",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Banner_Finish",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/2280790508",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Cate",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/1685894130",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_CollapsibleBanner_Preview",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/3327075027",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_settingVideo",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/4008110614",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Banner_setting",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/4911828865",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_CollapsibleBanner_Home",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/2280790508",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Edit",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/4008110614",
+      "isEnable": "enable"
+    }
+  ]
+}

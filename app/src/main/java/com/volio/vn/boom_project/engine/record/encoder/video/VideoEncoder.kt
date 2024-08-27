@@ -13,6 +13,7 @@ import android.util.Log
 import android.util.Size
 import android.view.Display
 import android.view.Surface
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.record.RecordManager
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.extension.displayManager
@@ -43,8 +44,8 @@ class VideoEncoder(
 
 
         val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
-        val mWidth = size?.width ?: 720
-        val mHeight = size?.height ?: 1280
+        val mWidth = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.height ?: 1280 else size?.width ?: 720
+        val mHeight = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.width ?: 720 else size?.height ?: 1280
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
@@ -56,6 +57,9 @@ class VideoEncoder(
         format.setInteger(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 1000000 / frameRate)
         format.setInteger(MediaFormat.KEY_CHANNEL_COUNT, 1)
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+        if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+            format.setInteger(MediaFormat.KEY_ROTATION, 90)
+        }
 
         // Create instance MediaCodec and config it, take Surface to record
         try {

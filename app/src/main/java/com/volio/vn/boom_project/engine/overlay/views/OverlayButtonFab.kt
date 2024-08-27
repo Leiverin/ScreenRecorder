@@ -69,6 +69,8 @@ class OverlayButtonFab(
     private var rangeYToClose = Pair(yPosBtnDelete, yPosBtnDelete + 9 * binding.btnFab.height / 4)
     private var makeVibrate = false
 
+    private var stateCurrent = StateRecord.STOPPED
+
     private val runnableMove = Runnable {
         // Call back để ẩn view control
         onEventStatusFabListener?.onFabCollapse()
@@ -138,7 +140,8 @@ class OverlayButtonFab(
         realWidth = size.width - binding.btnFab.width / 2
     }
 
-    fun show(){
+    fun show(stateRecord: StateRecord){
+        this.stateCurrent = stateRecord
         runCatching {
             if (binding.root.windowToken == null) {
                 binding.btnFab.beVisible()
@@ -164,6 +167,7 @@ class OverlayButtonFab(
     }
 
     fun setTimeCounting(stateRecord: StateRecord, time: Long){
+        stateCurrent = stateRecord
         binding.viewTime.visible(stateRecord != StateRecord.STOPPED)
         binding.viewNormal.visible(stateRecord == StateRecord.STOPPED)
         binding.tvTimeCounting.text = (time / 1000).getFormattedDuration(true)
@@ -194,7 +198,6 @@ class OverlayButtonFab(
     // Handle action of floating button
     @SuppressLint("ClickableViewAccessibility")
     private fun initAction() {
-
         binding.btnFab.setOnTouchListener { _, event ->
             val dx = event.rawX
             val dy = event.rawY
@@ -216,7 +219,10 @@ class OverlayButtonFab(
     private fun actionUp(event: MotionEvent) {
         realWidth = size.width - binding.btnFab.width
         params?.let {
-            if (event.rawX.toInt() in rangeXToClose.first..rangeXToClose.second && event.rawY in rangeYToClose.first..rangeYToClose.second){
+            if (event.rawX.toInt() in rangeXToClose.first..rangeXToClose.second &&
+                event.rawY in rangeYToClose.first..rangeYToClose.second &&
+                this.stateCurrent == StateRecord.STOPPED
+            ){
                 resetToFirstPos()
                 hide()
             }else{
@@ -257,7 +263,10 @@ class OverlayButtonFab(
         runCatching {
             val pointX = initialX + (dx - initialTouchX)
             params?.let {
-                if (dx.toInt() in rangeXToClose.first..rangeXToClose.second && dy in rangeYToClose.first..rangeYToClose.second){
+                if (dx.toInt() in rangeXToClose.first..rangeXToClose.second &&
+                    dy in rangeYToClose.first..rangeYToClose.second &&
+                    stateCurrent == StateRecord.STOPPED
+                    ){
                     it.x = rangeXToClose.first + binding.btnFab.width / 2
                     it.y = rangeYToClose.first.toInt() - binding.btnFab.height / 4
                     if (!makeVibrate){
