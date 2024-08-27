@@ -9,6 +9,7 @@ import androidx.navigation.fragment.navArgs
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImagePreviewBinding
+import com.volio.vn.boom_project.extension.getObjectParcelable
 import com.volio.vn.boom_project.extension.shareVideoFile
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.loadImage
@@ -18,6 +19,7 @@ import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
+import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 
@@ -26,7 +28,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
 
     val viewModel: ImagePreviewViewModel by viewModels()
     private val args by navArgs<ImagePreviewFragmentArgs>()
-    private var path: String? = null
+    private var mediaModel: MediaModel? = null
     private var fromMain = false
 
     private val launchIntent =
@@ -45,25 +47,25 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
 
     override fun initListener() {
         binding.btnEdit.setPreventDoubleClick {
-            args.mediaModel?.let {
+            mediaModel?.let {
                 navigation.navToEdit(it)
             }
         }
         setBackPressListener(binding.ivBack) {
-            if (fromMain){
+            if (fromMain || args.fromEdit){
                 navigation.navToHome()
             }else{
                 navigation.popBackStack()
             }
         }
         binding.ivInfo.setPreventDoubleClick {
-            args.mediaModel?.let {
+            mediaModel?.let {
                 dialogInfor?.openDialogInfo(it)
             }
         }
         binding.btnDelete.setPreventDoubleClick {
             dialogDelete?.openDialogDelete {
-                path?.let {
+                mediaModel?.path?.let {
                     FileUtils.deleteFile(
                         context,
                         it,
@@ -75,7 +77,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
         }
         binding.btnShare.setPreventDoubleClick {
             context?.let { context ->
-                path?.let {
+                mediaModel?.path?.let {
                     context.shareVideoFile(context.packageName, it)
                 }
             }
@@ -88,19 +90,24 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
 
     override fun onViewReady() {
         getPathData()
-        path?.let {
+        mediaModel?.path?.let {
             binding.tvTitle.text = File(it).name
             binding.ivMedia.loadImage(url = it)
         }
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview")
     }
 
     private fun getPathData() {
-        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+        arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)?.let {
             fromMain = true
-            path = it
+            mediaModel = it
         }
-        args.mediaModel?.let { path = it.path }
-        args.path?.let { if (it != Constants.EMPTY){ path = it }}
+        args.mediaModel?.let {
+            mediaModel = it
+        }
+        args.path?.let { if (it != Constants.EMPTY){
+            mediaModel?.path = it
+        }}
     }
 
     override fun screenName(): String = ""

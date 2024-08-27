@@ -15,6 +15,7 @@ import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutOverlayExitFabBinding
 import com.volio.vn.boom_project.extension.beGone
+import com.volio.vn.boom_project.extension.beInvisible
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.windowManager
@@ -76,7 +77,7 @@ class OverlayExitFab(
         runCatching {
             if (binding.root.windowToken == null) {
                 context.windowManager.addView(binding.root, params)
-                binding.root.beGone()
+                binding.root.beInvisible()
             }
         }.onFailure {
             it.printStackTrace()

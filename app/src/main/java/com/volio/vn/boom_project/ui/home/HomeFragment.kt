@@ -3,11 +3,14 @@ package com.volio.vn.boom_project.ui.home
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
+import com.volio.vn.boom_project.engine.overlay.OverlayController
+import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
@@ -15,6 +18,7 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.toTimeString
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
@@ -37,12 +41,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     lateinit var recordController: RecordController
 
     @Inject
+    lateinit var overlayManager: OverlayController
+
+    @Inject
     lateinit var recordService: RecordServiceController
 
     private val launchResultOverlay =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
-            MMKVUtils.enableFab = binding.switchFloatingButton.isChecked
             if (binding.switchFloatingButton.isChecked) {
                 recordService.startEnableFab(true)
             }
@@ -64,6 +70,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
         binding.btnPermission.setPreventDoubleClick {
             getPermission()
+        }
+        overlayManager.isCountingDown().observe(viewLifecycleOwner){
+            binding.bottomNav.setEnableRecord(!it)
+        }
+        overlayManager.timeCounting().observe(viewLifecycleOwner){
+            Log.d("TAGGGGG", "observersData: ${it}")
+            if (it != 0L){
+                binding.bottomNav.setTimeRecord(it.toTimeString())
+            }else{
+                binding.bottomNav.setStatusRecord(StateRecord.STOPPED)
+            }
         }
     }
 
@@ -115,6 +132,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         initData()
         initRcv()
         getPermission()
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home")
     }
 
     private fun initRcv() {
@@ -164,6 +182,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 viewModel.serviceManager.startService()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
     }
 
     override fun screenName(): String = ""

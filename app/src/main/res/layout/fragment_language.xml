@@ -6,7 +6,9 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/color_F5F5F5"
+        >
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/toolbar"
@@ -57,8 +59,7 @@
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#CECECE"
-            android:paddingTop="@dimen/_4sdp"
+            android:background="@color/white"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView

@@ -37,6 +37,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
     override fun onViewReady() {
         MMKVUtils.firstOpen = false
         initViewPager()
+//        loadNative(binding.layoutAds, "ADMOB_Native_OnBoading", R.layout.layout_native_small)
     }
 
     private fun initViewPager() {

@@ -26,6 +26,7 @@ object Constants {
     const val ACTION_TO_SETTING = "action_to_setting"
     const val ACTION_TO_DETAIL_VIDEO = "action_to_detail_video"
     const val ACTION_TO_EDIT_VIDEO = "action_to_edit_video"
+    const val ACTION_TO_EDIT_PHOTO = "action_to_edit_photo"
 
     // Register actions
     const val EXTRA_TO_REGISTER_PERMISSION = "extra_to_register_permission"
@@ -44,6 +45,7 @@ object Constants {
     const val EXTRA_PATH_TO_DETAIL = "extra_path_to_detail"
     const val EXTRA_PATH_TO_EDIT = "extra_path_to_edit"
     const val EXTRA_ACTION_TO_SCREENSHOT = "extra_action_to_screen"
+    const val EXTRA_MEDIA_MODEL_TO_PREVIEW = "extra_media_model_to_preview"
 
     // Settings
     const val NORMAL = 0

@@ -21,6 +21,7 @@ import android.util.Size
 import android.util.TypedValue
 import android.view.Display
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.record.RecordManager.Companion.PARENT_DIRECTORY
 import com.volio.vn.boom_project.extension.appendMp4
 import com.volio.vn.boom_project.extension.hasRecordPermission
@@ -94,10 +95,16 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
     runCatching {
         val recordingInfo = getRecordingInfo()
         val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
+        val mWidth = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) recordingInfo.windowSize.height else recordingInfo.windowSize.width
+        val mHeight = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) {
+            recordingInfo.windowSize.width
+        }else {
+            recordingInfo.windowSize.height
+        }
         return projection?.createVirtualDisplay(
             application.resources.getString(R.string.app_name),
-            recordingInfo.windowSize.width ?: compatibleScreenSize.width,
-            recordingInfo.windowSize.height ?: compatibleScreenSize.height,
+            mWidth,
+            mHeight,
             application.resources.displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             videoEncoder.surface,
@@ -165,6 +172,9 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
             null,
             handler
         )
+    }.onFailure {
+        it.printStackTrace()
+        releaseEncoders(false)
     }
     return null
 }

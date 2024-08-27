@@ -11,6 +11,8 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
+import android.media.audiofx.NoiseSuppressor
 import android.media.projection.MediaProjection
 import android.os.Build
 import android.os.Handler
@@ -70,6 +72,22 @@ class AudioCaptureEncoder(
                 )
             )
             .build()
+        if (MMKVUtils.enableNoiseReduction) {
+            voiceRecord?.let {
+                // Remove echoes that occur during recordings
+                if (AcousticEchoCanceler.isAvailable()) {
+                    val echoCanceler = AcousticEchoCanceler.create(it.audioSessionId)
+                    echoCanceler?.setEnabled(true)
+                }
+
+                // Reduce bg noise
+                if (NoiseSuppressor.isAvailable()) {
+                    val noiseSuppressor = NoiseSuppressor.create(it.audioSessionId)
+                    noiseSuppressor?.setEnabled(true)
+                }
+            }
+
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -199,7 +217,8 @@ class AudioCaptureEncoder(
                         outputBuffer.position(info.offset)
                         outputBuffer.limit(info.offset + info.size)
 
-                        val elapsedTimeSeconds = (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
+                        val elapsedTimeSeconds =
+                            (info.presentationTimeUs * 1000 - startTimeNs) / 1000000000L
                         onEventCodecCallback?.onOutputBufferAvailable(it, info, elapsedTimeSeconds)
                         prevOutputPTSUs = info.presentationTimeUs
                     }
@@ -246,7 +265,8 @@ class AudioCaptureEncoder(
     private fun adjustVolume(audioData: ShortArray, gain: Float) {
         for (i in audioData.indices) {
             val adjustedSample = (audioData[i] * gain).toInt()
-            audioData[i] = adjustedSample.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+            audioData[i] =
+                adjustedSample.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
         }
     }
 
@@ -254,7 +274,7 @@ class AudioCaptureEncoder(
         isPaused = true
     }
 
-    fun onResume(){
+    fun onResume() {
         codec?.flush()
         codec?.start()
         isPaused = false
@@ -263,7 +283,7 @@ class AudioCaptureEncoder(
 
     private fun calculatePresentationTime(): Long {
         var result = (System.nanoTime() / 1000) - totalPausedDurationUs
-        if (result < prevOutputPTSUs){
+        if (result < prevOutputPTSUs) {
             val offset = prevOutputPTSUs - result
             offsetPTSUs -= offset
             result += offset
@@ -291,7 +311,12 @@ class AudioCaptureEncoder(
     }
 
     interface IOnEventCodecCallback {
-        fun onOutputBufferAvailable(outputBuffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo, elapsedTimeSeconds: Long)
+        fun onOutputBufferAvailable(
+            outputBuffer: ByteBuffer,
+            bufferInfo: MediaCodec.BufferInfo,
+            elapsedTimeSeconds: Long
+        )
+
         fun onOutputFormatChanged(mediaFormat: MediaFormat)
     }
 

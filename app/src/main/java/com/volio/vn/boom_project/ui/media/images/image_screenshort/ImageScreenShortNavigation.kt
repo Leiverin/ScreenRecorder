@@ -16,7 +16,9 @@ class ImageScreenShortNavigation(val fragment: ImageScreenShortFragment) : BaseN
     }
     fun navToEdit(mediaModel: MediaModel) {
         val directions =
-            ImageScreenShortFragmentDirections.actionImageScreenShortFragmentToImageEditFragment(mediaModel)
+            ImageScreenShortFragmentDirections.actionImageScreenShortFragmentToImageEditFragment().apply {
+                this.mediaModel = mediaModel
+            }
         navigateTo(R.id.imageScreenShortFragment, directions)
     }
 

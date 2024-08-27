@@ -50,5 +50,6 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
 
     companion object {
         private const val REQUEST_CODE_DRAW_OVERLAY_PERMISSION = 5
+        const val DURATION = 2000L
     }
 }

@@ -10,6 +10,8 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import androidx.core.net.toUri
 import com.volio.vn.boom_project.extension.toast
 import android.os.StatFs
@@ -20,6 +22,7 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.data.models.MediaModel
@@ -598,4 +601,74 @@ object FileUtils {
         if (suffix != null) resultBuffer.append(suffix)
         return resultBuffer.toString()
     }
+
+    fun getInfoPath(context: Context?, path: String, onSuccess: (MediaModel?) -> Unit){
+        val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+            arrayOf(
+                MediaStore.Files.FileColumns.RELATIVE_PATH,
+                MediaStore.Files.FileColumns.DISPLAY_NAME,
+                MediaStore.Files.FileColumns._ID,
+                MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
+                MediaStore.Files.FileColumns.BUCKET_ID,
+                MediaStore.Files.FileColumns.DURATION,
+                MediaStore.Files.FileColumns.SIZE,
+                MediaStore.Files.FileColumns.ORIENTATION,
+            )
+        else arrayOf(
+            MediaStore.Files.FileColumns.DATA,
+            MediaStore.Files.FileColumns.DISPLAY_NAME,
+            MediaStore.Files.FileColumns._ID,
+            MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
+            MediaStore.Files.FileColumns.BUCKET_ID,
+            MediaStore.Files.FileColumns.DURATION,
+            MediaStore.Files.FileColumns.SIZE,
+            MediaStore.Files.FileColumns.ORIENTATION,
+        )
+
+        MediaScannerConnection.scanFile(context, arrayOf(path), null){ path, uri ->
+            loadCursor(context, uri, path, projection){
+                Handler(Looper.getMainLooper()).post {
+                    onSuccess.invoke(it)
+                }
+            }
+        }
+    }
+
+    private fun loadCursor(context: Context?, uri: Uri, path: String, projection: Array<String>, onSuccess: (MediaModel?) -> Unit ){
+        val cursor = context?.contentResolver?.query(
+            uri,
+            projection,
+            null,
+            null,
+            null
+        )
+        cursor?.use {
+            if (cursor.moveToFirst()){
+                val idMedia: Long =
+                    cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
+                val nameMedia: String =
+                    cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
+                val size = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)) ?: 0L
+                val duration = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION)) ?: 0L
+                val orientation = cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION)) ?: 0
+
+                val mediaModel = MediaModel(
+                    idMedia,
+                    nameMedia,
+                    uri.toString(),
+                    path,
+                    File(path).lastModified(),
+                    size,
+                    if (isImage(path.mimeType())) MediaModel.PHOTO else MediaModel.VIDEO,
+                    if (duration != 0L) duration / 1000L else 0L,
+                    orientation
+                )
+                onSuccess.invoke(mediaModel)
+            }
+        }
+        if (cursor == null){
+            onSuccess.invoke(null)
+        }
+    }
+
 }

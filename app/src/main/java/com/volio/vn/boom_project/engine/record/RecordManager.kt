@@ -21,6 +21,7 @@ import android.util.SparseIntArray
 import android.view.Display
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder
 import com.volio.vn.boom_project.engine.record.encoder.video.VideoEncoder
@@ -128,6 +129,9 @@ class RecordManager @Inject constructor(
             }
             if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
                 stateRecordCurrent.postValue(StateRecord.RECORDING)
+                if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                    mediaMuxer?.setOrientationHint(90)
+                }
                 mediaMuxer?.start()
                 muxerStarted = true
             }
@@ -218,7 +222,7 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
-            releaseEncoders(isUpsideDownCake())
+//            releaseEncoders(isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
         }
@@ -252,7 +256,7 @@ class RecordManager @Inject constructor(
         stateRecordCurrent.value = StateRecord.RECORDING
     }
 
-    private fun releaseEncoders(isExit: Boolean = false) {
+    fun releaseEncoders(isExit: Boolean = false) {
         stateRecordCurrent.value = StateRecord.STOPPED
         audioCaptureEncoder.stopRecording()
         videoEncoder.stopRecording()
@@ -313,6 +317,8 @@ class RecordManager @Inject constructor(
 //                application.toast("Saved to: ${outputFile?.absolutePath}")
             }catch (ex: Exception){
                 ex.printStackTrace()
+                projection?.stop()
+                projection = null
                 application.toast("Failed to generate video by too short")
                 if (outputFile?.exists() == true) outputFile?.delete()
             }

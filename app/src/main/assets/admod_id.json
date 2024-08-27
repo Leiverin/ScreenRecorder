@@ -1,0 +1,76 @@
+{
+  "listAds": [
+    {
+      "spaceName": "ADMOB_Interstitial_IDchung",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-8541569573502186/9163762583",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_AppOpenAds_Resume",
+      "adsType": "open_app",
+      "id": "ca-app-pub-8541569573502186/6290983396",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_AppOpenAds_Splash",
+      "adsType": "open_app",
+      "id": "ca-app-pub-8541569573502186/6315034128",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Interstitial_Splash",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-8541569573502186/8189592261",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Language",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/9871135752",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Banner_Finish",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/6123462433",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Cate",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/4810380767",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_CollapsibleBanner_Preview",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/5931890745",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_settingVideo",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/5092655635",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Banner_setting",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/7983339016",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_CollapsibleBanner_Home",
+      "adsType": "banner",
+      "id": "ca-app-pub-8541569573502186/5967549764",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Edit",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/9104848995",
+      "isEnable": "enable"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ plugins {
     id 'dagger.hilt.android.plugin'
     id 'androidx.navigation.safeargs'
     id 'kotlin-parcelize'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
 }
 
 android {
@@ -13,11 +15,12 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.volio.vn.boom_project"
+        applicationId "com.voicerecorder.screenrecorder.videorecorder"
         minSdk 26
         targetSdk 34
         versionCode 1
         versionName "dev_1.1.0"
+        setProperty("archivesBaseName", "ScreenRecorder_$versionName")
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -139,6 +142,10 @@ dependencies {
     implementation 'com.airbnb.android:lottie:6.4.1'
 
     implementation 'com.tbuonomo:dotsindicator:4.3'
+
+    // Ads
+    implementation 'com.github.voliovietnam:Ads-SDK:2.2.2'
+
 }
 
 kapt {

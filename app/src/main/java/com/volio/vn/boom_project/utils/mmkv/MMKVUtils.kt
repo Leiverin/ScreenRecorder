@@ -14,6 +14,12 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.VIEW_MODE, value)
         }
 
+    var isPremium: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.IS_PREMIUM, false)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.IS_PREMIUM, value)
+        }
+
     var firstOpen: Boolean
         get() = MMKV.defaultMMKV().decodeBool(MMKVKey.FIRST_OPEN, true)
         set(value) {

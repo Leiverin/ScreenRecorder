@@ -9,7 +9,9 @@ import com.volio.vn.data.models.MediaModel
 class VideoRecorderNavigation(val fragment: VideoRecorderFragment) : BaseNavigation() {
     fun navToPreview(mediaModel: MediaModel) {
         val directions =
-            VideoRecorderFragmentDirections.actionVideoRecorderFragmentToVideoPreviewFragment(mediaModel)
+            VideoRecorderFragmentDirections.actionVideoRecorderFragmentToVideoPreviewFragment().apply {
+                this.mediaModel = mediaModel
+            }
         navigateTo(R.id.videoRecorderFragment, directions)
     }
     fun navToEdit(mediaModel: MediaModel) {

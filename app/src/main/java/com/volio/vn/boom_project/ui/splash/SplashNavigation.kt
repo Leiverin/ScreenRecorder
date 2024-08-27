@@ -1,8 +1,20 @@
 package com.volio.vn.boom_project.ui.splash
 
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.appcompat.app.AppCompatActivity
+import com.admob.TAdCallback
+import com.admob.ads.interstitial.AdmobInter
+import com.admob.ads.interstitial.AdmobInterSplash
+import com.admob.ads.nativead.AdmobNative
+import com.admob.ads.open.AdmobOpenSplash
+import com.admob.cmp.GDPRUtils
+import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
+import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.splash.SplashFragment
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -22,10 +34,55 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
         navigateTo(R.id.splashFragment, directions)
     }
     fun changeScreen() {
-        if (MMKVUtils.firstOpen) {
-            navToLanguage()
-        } else {
-            navToHome()
+        showAdsSplash{
+            if (MMKVUtils.firstOpen) {
+                navToLanguage()
+            } else {
+                navToHome()
+            }
         }
     }
+    private fun showAdsSplash(action: () -> Unit) {
+        if (!MMKVUtils.isPremium) {
+            fragment.activity?.let {
+                GDPRUtils.showCMP(it as MainActivity, BuildConfig.DEBUG) {
+                    AdmobInter.load("ADMOB_Interstitial_IDchung")
+                    if (MMKVUtils.firstOpen) {
+                        AdmobNative.loadOnly("ADMOB_Native_Language")
+                        showInterSplash { action.invoke() }
+                    }else{
+                        showOpenAdsSplash{ action.invoke() }
+                    }
+                }
+            }
+        } else {
+            Handler(Looper.getMainLooper()).postDelayed({
+                action()
+            }, SplashFragment.DURATION)
+        }
+    }
+
+    private fun showInterSplash(onDone: () -> Unit) {
+        showInter(space = "ADMOB_Interstitial_Splash") {
+            onDone.invoke()
+        }
+    }
+
+    private fun showOpenAdsSplash(action: () -> Unit) {
+        AdmobOpenSplash.show(
+            "ADMOB_AppOpenAds_Splash",
+            15000L,
+            onPaidValueListener = {
+//                Tracking.logPairValueOpen(
+//                    fragment.screenName(),
+//                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+//                    it
+//                )
+            },
+            nextAction = {
+                action()
+            }
+        )
+    }
+
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "787559908063",
+    "project_id": "govo-screenrecorder",
+    "storage_bucket": "govo-screenrecorder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:787559908063:android:b020811cf9445719529f6a",
+        "android_client_info": {
+          "package_name": "com.voicerecorder.screenrecorder.videorecorder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpGlQLJcZAnKqqdg3VDkWBK5JUTkp3OUY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
