@@ -3,6 +3,7 @@ package com.volio.vn.boom_project.engine.record
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -19,6 +20,7 @@ import android.util.Log
 import android.util.Size
 import android.util.SparseIntArray
 import android.view.Display
+import android.view.PixelCopy
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.data.model.Orientation
@@ -32,6 +34,7 @@ import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.startActivity
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.io.File
 import java.nio.ByteBuffer
@@ -87,6 +90,7 @@ class RecordManager @Inject constructor(
             videoEncoder.prepare(projection, codecHandler!!)
             videoEncoder.startRecording()
         }.onFailure {
+            it.printStackTrace()
             releaseEncoders(isUpsideDownCake())
         }
     }
@@ -167,6 +171,38 @@ class RecordManager @Inject constructor(
         return true
     }
 
+    override fun takeScreenshotWhenRecording(
+        onSuccess: (String) -> Unit,
+        onFailure: (Int) -> Unit
+    ) {
+        videoEncoder.surface?.let {
+            videoEncoder.onPause()
+            audioCaptureEncoder.onPause()
+            captureScreenshot(it){ bitmap ->
+                if (bitmap != null){
+                    Log.d("TAGGGG", "takeScreenshotWhenRecording: $bitmap")
+                }else{
+                    Log.d("TAGGGG", "Failed to take screenshot")
+                }
+                videoEncoder.onResume()
+                audioCaptureEncoder.onResume()
+            }
+        }
+    }
+
+    private fun captureScreenshot(surface: Surface, callback: (Bitmap?) -> Unit) {
+        val info = getRecordingInfo()
+        val size = SizeEncoderUtils.getSizeSupport(Size(info.windowSize.width, info.windowSize.height))
+        val bitmap = Bitmap.createBitmap(size!!.width, size!!.height, Bitmap.Config.ARGB_8888)
+        PixelCopy.request(surface, bitmap, { result ->
+            if (result == PixelCopy.SUCCESS) {
+                callback.invoke(bitmap)
+            } else {
+                callback.invoke(null)
+            }
+        }, Handler(Looper.getMainLooper()))
+    }
+
     override fun onStart(context: Context, state: StateAction): Boolean?{
         if (stateRecordCurrent.value != StateRecord.STOPPED) return null
         if (projection == null){
@@ -222,6 +258,7 @@ class RecordManager @Inject constructor(
 
     private val projectionCallback = object : MediaProjection.Callback(){
         override fun onStop() {
+            Log.d("TAGGGGG", "onStop: Top stop projection")
 //            releaseEncoders(isUpsideDownCake())
             projection?.unregisterCallback(this)
             initProjection()
@@ -257,6 +294,7 @@ class RecordManager @Inject constructor(
     }
 
     fun releaseEncoders(isExit: Boolean = false) {
+        Log.d("TAGGGGG", "releaseEncoders: Release encoder")
         stateRecordCurrent.value = StateRecord.STOPPED
         audioCaptureEncoder.stopRecording()
         videoEncoder.stopRecording()
@@ -283,7 +321,7 @@ class RecordManager @Inject constructor(
 
     private fun captureScreenshot(context: Context, onSuccess: (String) -> Unit, onFail: (Int) -> Unit, onReCapture: (() -> Unit)? = null) {
         imageReader?.setOnImageAvailableListener({ reader ->
-            projection?.stop()
+//            projection?.stop()
             handler.postDelayed({
                 val image = reader.acquireLatestImage()
                 if (image == null) {
@@ -294,10 +332,11 @@ class RecordManager @Inject constructor(
                     wasCaptured = true
                     val bm = imageToBitmap(it)
                     saveToFiles(context, bm, onSuccess, onFail)
-                    it.close()
+                    image.close()
+                    imageReader?.close()
                 }
             },150)
-        }, handler)
+        }, Handler(Looper.getMainLooper()))
         Handler(Looper.getMainLooper()).postDelayed({
             if (!wasCaptured){
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE){

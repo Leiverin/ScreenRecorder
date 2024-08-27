@@ -217,26 +217,36 @@ class RecordService : LifecycleService(){
             startRequestPermission(Constants.REGISTER_NOTIFICATION, Constants.TYPE_TAKE_SCREENSHOT)
             return
         }
-        if (recordController.isReadyToTakeScreenshot()){
-            overlayManager.statusFab(false)
-            Handler(Looper.getMainLooper()).postDelayed({
-                recordController.takeScreenShot(
-                    onSuccess = {
-                        if (MMKVUtils.enablePopupAfterCaptured){
-                            moveToCapturedScreen(it)
-                        }else{
-                            toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+        if (recordController.stateRecord().value == StateRecord.STOPPED){
+            if (recordController.isReadyToTakeScreenshot()){
+                overlayManager.statusFab(false)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    recordController.takeScreenShot(
+                        onSuccess = {
+                            if (MMKVUtils.enablePopupAfterCaptured){
+                                moveToCapturedScreen(it)
+                            }else{
+                                toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                            }
+                            overlayManager.statusFab(true)
+                        },
+                        onFailure = {
+                            overlayManager.statusFab(true)
+                        },
+                        onReCapture = {
                         }
-                        overlayManager.statusFab(true)
-                    },
-                    onFailure = {
-                        overlayManager.statusFab(true)
-                    },
-                    onReCapture = {
-                    }
-                )
-            }, 300)
+                    )
+                }, 300)
+            }
+        }else{
+            recordController.takeScreenshotWhenRecording(
+                onSuccess = {
 
+                },
+                onFailure = {
+
+                }
+            )
         }
     }
 

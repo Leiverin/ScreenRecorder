@@ -162,7 +162,7 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
     runCatching {
         val recordingInfo = getRecordingInfo()
         val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
-        imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 1)
+        imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 2)
         return projection?.createVirtualDisplay(
             context.resources.getString(R.string.app_name),
             recordingInfo.windowSize.width ?: compatibleScreenSize.width,

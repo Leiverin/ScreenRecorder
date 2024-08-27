@@ -12,6 +12,8 @@ interface RecordController {
 
     fun isReadyToTakeScreenshot(): Boolean
 
+    fun takeScreenshotWhenRecording(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit)
+
     fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit, onReCapture: () -> Unit)
 
     fun startWithCountdown()

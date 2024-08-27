@@ -75,7 +75,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             binding.bottomNav.setEnableRecord(!it)
         }
         overlayManager.timeCounting().observe(viewLifecycleOwner){
-            Log.d("TAGGGGG", "observersData: ${it}")
             if (it != 0L){
                 binding.bottomNav.setTimeRecord(it.toTimeString())
             }else{
