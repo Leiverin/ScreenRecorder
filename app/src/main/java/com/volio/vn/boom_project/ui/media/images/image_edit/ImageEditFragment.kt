@@ -1,16 +1,15 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.volio.model.Data
+import com.volio.model.TypeDraw
 import com.volio.utils.DrawUtils
 import com.volio.utils.UpdateDataListener
 import com.volio.vn.boom_project.R
@@ -21,11 +20,9 @@ import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
-import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
-import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.ui.visibleAnimAlpha
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
-import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.flipRotateBitmap
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -34,7 +31,6 @@ import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -55,15 +51,6 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     private var path: String? = null
 
     override fun getLayoutId() = R.layout.fragment_image_edit
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
-            path = it
-        }
-        args.mediaModel?.let {
-            path = it.path
-        }
-    }
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
@@ -100,20 +87,20 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             viewModel.changeType(TypeDraw.COLOR)
         }
         binding.btnPencil.setPreventDoubleClick {
-            viewModel.changeType(TypeDraw.PEN_OPACITY)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.PEN_OPACITY)
+            viewModel.changeType(TypeDraw.NEON)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.NEON)
         }
         binding.btnBrush.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.BRUSH)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.BRUSH)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.BRUSH)
         }
         binding.btnEraser.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.ERASER)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.ERASER)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.ERASER)
         }
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.TEXT)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.TEXT)
             val textDialogFragment = TextDialogFragment()
                 .apply {
                     onClickDone = {
@@ -139,7 +126,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             updateProgress = { progress ->
                 binding.drawView.drawUtils.setBrushSize(progress * 100)
                 when (viewModel.typeDraw.value) {
-                    TypeDraw.PEN_OPACITY -> {
+                    TypeDraw.NEON -> {
                         MMKVUtils.penOpacitySize = progress
                         viewModel.penSize.postValue(progress)
                     }
@@ -164,7 +151,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 currentData = data
             }
 
-            override fun updateTypeDraw(typeDraw: com.volio.model.TypeDraw) {
+            override fun updateTypeDraw(typeDraw: TypeDraw) {
             }
 
             override fun isTouchDown(isTouch: Boolean) {}
@@ -194,20 +181,21 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             binding.color.setBackgroundColor(it)
             binding.drawView.drawUtils.setBrushColor(it)
             binding.drawView.drawUtils.setNeonColor(it)
+            binding.drawView.drawUtils.setPenOpacityColor(it)
         }
         binding.drawView.apply {
 
         }
         viewModel.typeDraw.observe(viewLifecycleOwner) {
-            binding.bgPen.visible(it == TypeDraw.PEN_OPACITY)
-            binding.bgBrush.visible(it == TypeDraw.BRUSH)
-            binding.bgEraser.visible(it == TypeDraw.ERASER)
-            binding.bgText.visible(it == TypeDraw.TEXT)
-            binding.ervColor.visible(it == TypeDraw.COLOR)
-            binding.brushSize.visible(it == TypeDraw.BRUSH || it == TypeDraw.PEN_OPACITY || it == TypeDraw.ERASER)
+            binding.bgPen.visibleAnimAlpha(it == TypeDraw.NEON)
+            binding.bgBrush.visibleAnimAlpha(it == TypeDraw.BRUSH)
+            binding.bgEraser.visibleAnimAlpha(it == TypeDraw.ERASER)
+            binding.bgText.visibleAnimAlpha(it == TypeDraw.TEXT)
+            binding.ervColor.visibleAnimAlpha(it == TypeDraw.COLOR)
+            binding.brushSize.visibleAnimAlpha(it == TypeDraw.BRUSH || it == TypeDraw.NEON || it == TypeDraw.ERASER)
 
             when (it) {
-                TypeDraw.PEN_OPACITY -> {
+                TypeDraw.NEON -> {
                     binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
                     binding.drawView.drawUtils.setBrushSize((viewModel.penSize.value ?: 0f) * 100)
                 }
@@ -230,6 +218,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     override fun onViewReady() {
+        initData()
         binding.imgBackgroundDraw.loadImage(url = path)
         binding.ervColor.withModels {
             colors.forEachIndexed { index, color ->
@@ -250,52 +239,63 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
     }
 
+    private fun initData() {
+        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            path = it
+        }
+        args.mediaModel?.let {
+            path = it.path
+        }
+    }
+
     private fun caculatorView(width: Float, height: Float) {
         Log.d("ngoc", "-------------------------------------------------")
         CoroutineScope(Dispatchers.IO).launch {
-            context?.let {
-                mainBitMap = Glide.with(it).asBitmap().load(path).submit().get()
-                mainBitMap?.let {
-                    val ratioView: Float =
-                        width / height
-                    var ratioImage: Float =
-                        mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
-                    if (ratioView <= ratioImage) {
-                        var h: Float = width / ratioImage
-                        var w: Float = width
-                        if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                            h = width / ratioImage
-                            w = width
-                        } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                            var ratioImage1: Float =
-                                mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
-                            Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
-                            if (ratioImage1 <= ratioView) {
-                                h = height * ratioImage1
-                                w = height
-                            } else {
-                                h = width
-                                w = width / ratioImage1
+            context?.let { context ->
+                path?.let {
+                    mainBitMap = Glide.with(context).asBitmap().load(path).submit().get()
+                    mainBitMap?.let {
+                        val ratioView: Float =
+                            width / height
+                        var ratioImage: Float =
+                            mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
+                        if (ratioView <= ratioImage) {
+                            var h: Float = width / ratioImage
+                            var w: Float = width
+                            if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                                h = width / ratioImage
+                                w = width
+                            } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                                var ratioImage1: Float =
+                                    mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
+                                Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
+                                if (ratioImage1 <= ratioView) {
+                                    h = height * ratioImage1
+                                    w = height
+                                } else {
+                                    h = width
+                                    w = width / ratioImage1
+                                }
                             }
-                        }
-                        Log.d("ngoc", "w: $w, h: $h")
-                        withContext(Dispatchers.Main){
-                            binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                            binding.imgBackgroundDraw.layoutParams.width = w.toInt()
-                        }
-                    } else {
-                        var h: Float = width / ratioImage
-                        var w: Float = width
-                        if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                            h = width / ratioImage
-                            w =width
-                        } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                            h = width
-                            w = width * ratioImage
-                        }
-                        withContext(Dispatchers.Main){
-                            binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                            binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                            Log.d("ngoc", "w: $w, h: $h")
+                            withContext(Dispatchers.Main){
+                                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                            }
+                        } else {
+                            var h: Float = width / ratioImage
+                            var w: Float = width
+                            if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                                h = width / ratioImage
+                                w =width
+                            } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                                h = width
+                                w = width * ratioImage
+                            }
+                            withContext(Dispatchers.Main){
+                                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                            }
                         }
                     }
                 }

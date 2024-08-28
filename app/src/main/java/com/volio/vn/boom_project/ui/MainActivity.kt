@@ -8,6 +8,8 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
 import androidx.navigation.fragment.NavHostFragment
+import com.admob.AdType
+import com.admob.TAdCallback
 import com.admob.ads.open.AdmobOpenResume
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
@@ -43,8 +45,14 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         intent.extras?.let {
             setUpNav()
         }
-        if (!MMKVUtils.isPremium){
-            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume")
+        if (!MMKVUtils.isPremium && !Constants.adResumeLoaded){
+            Log.d("TAGGGG", "initView: run main")
+            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume", object : TAdCallback{
+                override fun onAdLoaded(adUnit: String, adType: AdType) {
+                    super.onAdLoaded(adUnit, adType)
+                    Constants.adResumeLoaded = true
+                }
+            })
         }
     }
 
@@ -70,13 +78,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                     moveToDetail(path)
                 }
                 Constants.ACTION_TO_EDIT_VIDEO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.videoEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
                 Constants.ACTION_TO_EDIT_PHOTO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.imageEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
@@ -158,13 +166,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                     }
                 }
                 Constants.ACTION_TO_EDIT_VIDEO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.videoEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
                 Constants.ACTION_TO_EDIT_PHOTO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.imageEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)

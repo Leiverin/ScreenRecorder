@@ -83,19 +83,6 @@
                         android:textColor="@color/black" />
 
                     <RadioButton
-                        android:id="@+id/rbFeedback3"
-                        style="@style/inter_400_14ssp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16sdp"
-                        android:background="@android:color/transparent"
-                        android:button="@drawable/raido_state"
-                        android:includeFontPadding="false"
-                        android:paddingLeft="@dimen/_8sdp"
-                        android:text="@string/i_cannot_connect_with_friends"
-                        android:textColor="@color/black" />
-
-                    <RadioButton
                         android:id="@+id/rbOther"
                         style="@style/inter_400_14ssp"
                         android:layout_width="wrap_content"

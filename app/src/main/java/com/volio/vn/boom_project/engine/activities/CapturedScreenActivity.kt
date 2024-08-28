@@ -84,15 +84,23 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onMoveToCut() {
-            showInter{
+            if (MainActivity.wasStopMain){
                 handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_VIDEO, true)
+            }else{
+                showInter{
+                    handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_VIDEO, true)
+                }
             }
             finish()
         }
 
         override fun onMoveToEdit() {
-            showInter{
+            if (MainActivity.wasStopMain){
                 handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_PHOTO, true)
+            }else{
+                showInter{
+                    handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_PHOTO, true)
+                }
             }
             finish()
         }

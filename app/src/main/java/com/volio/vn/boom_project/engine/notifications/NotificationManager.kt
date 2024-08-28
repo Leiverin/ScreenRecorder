@@ -87,7 +87,7 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
-            setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnExitNormal, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
             // Event
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
@@ -115,7 +115,7 @@ class NotificationManager @Inject constructor(
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
-            setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnExitNormal, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
 
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
