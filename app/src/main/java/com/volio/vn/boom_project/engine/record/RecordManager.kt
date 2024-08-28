@@ -4,6 +4,10 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageFormat
+import android.graphics.Rect
+import android.graphics.YuvImage
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -36,7 +40,9 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.SizeEncoderUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import javax.inject.Inject
 
@@ -54,7 +60,7 @@ class RecordManager @Inject constructor(
 //    var audioMicEncoder = AudioMicEncoder(application)
     var mediaMuxer: MediaMuxer? = null
 
-    private var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
+    internal var stateRecordCurrent = MutableLiveData(StateRecord.STOPPED)
     internal var projection: MediaProjection? = null
     internal var imageReader: ImageReader? = null
     private var wasCaptured = false
@@ -151,9 +157,53 @@ class RecordManager @Inject constructor(
         ) {
             if (muxerStarted){
                 runCatching {
+                    if (isScreenShot){
+                        saveFrameAsBitmap(outputBuffer, bufferInfo)
+                    }
                     mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
+                }.onFailure {
+                    it.printStackTrace()
                 }
             }
+        }
+    }
+
+    private var isScreenShot = false
+
+    private fun saveFrameAsBitmap(buffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo) {
+        val display = application.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
+        val metrics = DisplayMetrics()
+        display.getRealMetrics(metrics)
+        val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
+//        val bitmap = Bitmap.createBitmap(size?.width ?: 720, size?.height ?: 1280, Bitmap.Config.ARGB_8888)
+//        val expectedSize = (size?.width ?: 720) * (size?.height ?: 1280) * 4
+//        if (buffer.remaining() > expectedSize) {
+//            buffer.position(bufferInfo.offset)
+//            buffer.limit(bufferInfo.offset + bufferInfo.size)
+//            bitmap.copyPixelsFromBuffer(buffer)
+//            saveBitmapToFile(bitmap)
+//            isScreenShot = false
+//        }
+
+        val yuvBuffer = ByteArray(bufferInfo.size)
+        buffer.get(yuvBuffer)
+
+        // Assuming colorFormat is COLOR_FormatYUV420SemiPlanar (NV12)
+        val yuvImage = YuvImage(yuvBuffer, ImageFormat.NV21, size?.width ?: 720, size?.height ?: 1280, null)
+
+        val out = ByteArrayOutputStream()
+        yuvImage.compressToJpeg(Rect(0, 0, size?.width ?: 720, size?.height ?: 1280), 100, out)
+        val imageBytes = out.toByteArray()
+
+        val bitmapp = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+        Log.d("TAGGGG","saveFrameAsBitmap: $bitmapp")
+        isScreenShot = false
+    }
+
+    private fun saveBitmapToFile(bitmap: Bitmap) {
+        val file = File(application.getExternalFilesDir(null), "screenshot_${System.currentTimeMillis()}.png")
+        FileOutputStream(file).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
     }
 
@@ -175,6 +225,7 @@ class RecordManager @Inject constructor(
         onSuccess: (String) -> Unit,
         onFailure: (Int) -> Unit
     ) {
+//        isScreenShot = true
 //        videoEncoder.surface?.let {
 //            videoEncoder.onPause()
 //            audioCaptureEncoder.onPause()

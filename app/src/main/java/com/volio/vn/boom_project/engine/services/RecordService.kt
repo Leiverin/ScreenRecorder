@@ -187,7 +187,7 @@ class RecordService : LifecycleService() {
             })
         } else {
             startActivity<MainActivity>(
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
                 extras = Bundle().apply {
                     putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_SETTING)
                 }
@@ -202,7 +202,7 @@ class RecordService : LifecycleService() {
             })
         } else {
             startActivity<MainActivity>(
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
                 extras = Bundle().apply {
                     putString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN, Constants.ACTION_TO_HOME)
                 }

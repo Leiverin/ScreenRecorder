@@ -5,7 +5,9 @@ object Constants {
     const val DIRECTORY = "ScreenRecorder"
     const val bppForH264 = 0.16
     const val EMPTY = "Empty"
+    const val PERCENT_SCREEN = 0.5f
     var adResumeLoaded = false
+
 
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"

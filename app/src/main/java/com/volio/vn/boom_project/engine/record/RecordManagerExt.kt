@@ -164,7 +164,7 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
         val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
         imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 2)
         return projection?.createVirtualDisplay(
-            context.resources.getString(R.string.app_name),
+            "Screenshot",
             recordingInfo.windowSize.width ?: compatibleScreenSize.width,
             recordingInfo.windowSize.height ?: compatibleScreenSize.height,
             recordingInfo.density,
@@ -226,8 +226,12 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
         }.onFailure {
             Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
             onFail(Constants.TYPE_ERROR_PROJECTION)
-            projection?.stop()
-            projection = null
+            if (stateRecordCurrent.value == StateRecord.STOPPED){
+                projection?.stop()
+                projection = null
+            }else{
+
+            }
             it.printStackTrace()
         }
     }

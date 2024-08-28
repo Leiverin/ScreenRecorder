@@ -46,9 +46,9 @@ class ProgressSoundView @JvmOverloads constructor(
 
     private val padding = context?.resources?.getDimension(R.dimen._8sdp) ?: 8f.dp
     private val paddingDot = context?.resources?.getDimension(R.dimen._2sdp) ?: 2f.dp
-    private var max = 100f
-    private var progress = 20f
-    private var dotCount = 3
+    private var max = 200f
+    private var progress = 0f
+    private var dotCount = 4
     private var radiusCircle = 0f
 
     var onProgressChanged: (Int) -> Unit = {}

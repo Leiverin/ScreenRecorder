@@ -49,12 +49,17 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     override val navigation = ImageEditNavigation(this)
     private var currentData: Data = Data()
     private var path: String? = null
+    private var isStartDestination: Boolean = false
 
     override fun getLayoutId() = R.layout.fragment_image_edit
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
-            navigation.popBackStack()
+            if (isStartDestination){
+                navigation.navToHome()
+            }else{
+                navigation.popBackStack()
+            }
         }
         binding.ivFlip.setPreventDoubleClick {
             if (abs(rotation) == 0f || abs(rotation) == 180f) {
@@ -240,8 +245,15 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     private fun initData() {
-        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+        // Data when MainActivity is deactivated
+        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+            isStartDestination = true
             path = it
+        }
+        // Data when MainActivity is activated
+        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            isStartDestination = true
+            if (it != Constants.EMPTY) this.path = it
         }
         args.mediaModel?.let {
             path = it.path
@@ -342,6 +354,8 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                                 navigation.navToPreview(mediaModel)
                                             }
                                         }
+                                    }.onFailure {
+                                        it.printStackTrace()
                                     }
                                 }
                             }

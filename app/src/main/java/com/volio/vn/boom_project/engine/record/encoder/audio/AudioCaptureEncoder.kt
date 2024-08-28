@@ -244,12 +244,12 @@ class AudioCaptureEncoder(
 
     fun mixAudio(micData: ShortArray, internalData: ShortArray): ShortArray {
 
-        adjustVolume(internalData, (100 + MMKVUtils.appVolume) / 100)
+        adjustVolume(internalData, MMKVUtils.appVolume / 100)
         val internalAudioBytes = ByteBuffer.allocate(internalData.size * 2)
         internalAudioBytes.asShortBuffer().put(internalData)
         internalAudioBytes.rewind()
 
-        adjustVolume(micData, (100 + MMKVUtils.voiceVolume) / 100)
+        adjustVolume(micData, MMKVUtils.voiceVolume / 100)
         val micAudioBytes = ByteBuffer.allocate(micData.size * 2)
         micAudioBytes.asShortBuffer().put(micData)
         micAudioBytes.rewind()

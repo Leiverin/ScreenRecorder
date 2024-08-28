@@ -170,7 +170,7 @@ class OverlayOptionView(
     }
 
     private fun showOptions(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit) {
-        yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding))
+        yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding) * 2)
 
         // Update position of fab btn when it in the corner of the screen
         val yValidDisplay = if (y < windowHeight / 2)

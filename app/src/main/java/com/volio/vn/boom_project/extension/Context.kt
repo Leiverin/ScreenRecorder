@@ -14,6 +14,8 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.DisplayMetrics
+import android.util.Size
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.app.ShareCompat
@@ -133,3 +135,15 @@ inline fun <reified T : Parcelable> Bundle.getObjectParcelable(key: String): T? 
         this.getParcelable(key)
     }
 }
+
+fun WindowManager.getScreenSize(): Size {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        return Size(this.currentWindowMetrics.bounds.width(), this.currentWindowMetrics.bounds.height())
+    }
+    else{
+        val metrics = DisplayMetrics()
+        this.defaultDisplay.getRealMetrics(metrics)
+        return Size(metrics.widthPixels, metrics.heightPixels)
+    }
+}
+

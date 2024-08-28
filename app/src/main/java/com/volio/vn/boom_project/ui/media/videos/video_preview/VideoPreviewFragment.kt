@@ -36,7 +36,18 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
         super.onCreate(savedInstanceState)
         if (args.mediaModel == null){
             fromMain = true
-            mediaModel =  arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)
+            // Data when MainActivity is deactivated
+            arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+                fromMain = true
+                FileUtils.getInfoPath(context, it){ mediaModel ->
+                    this.mediaModel = mediaModel
+                    viewModel.mediaModel.postValue(mediaModel)
+                }
+            }
+            // Data when MainActivity is activated
+            arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)?.let {
+                mediaModel = it
+            }
         }else{
             mediaModel = args.mediaModel
         }
@@ -98,8 +109,10 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
     override fun observersData() {
         viewModel.mediaModel.observe(viewLifecycleOwner) {
             binding.apply {
-                tvTitle.text = it.name
-                ivPreview.loadImage(url = it.path)
+                it?.let {
+                    tvTitle.text = it.name
+                    ivPreview.loadImage(url = it.path)
+                }
             }
         }
     }

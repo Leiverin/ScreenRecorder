@@ -20,7 +20,7 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
 
     override fun getLayoutId() = R.layout.fragment_video_play
     override fun initListener() {
-        setBackPressListener(binding.ivBack) {
+        setBackPressListener(binding.btnBack) {
             if (fromMain) {
                 navigation.navToHome()
             } else {

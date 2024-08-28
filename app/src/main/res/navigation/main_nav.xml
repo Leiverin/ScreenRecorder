@@ -186,6 +186,9 @@
         <action
             android:id="@+id/action_videoEditFragment_to_videoPreviewFragment"
             app:destination="@id/videoPreviewFragment" />
+        <action
+            android:id="@+id/action_videoEditFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/VideoPlayFragment"
@@ -268,6 +271,9 @@
         <action
             android:id="@+id/action_imageEditFragment_to_imagePreviewFragment"
             app:destination="@id/imagePreviewFragment" />
+        <action
+            android:id="@+id/action_imageEditFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/imageViewFragment"

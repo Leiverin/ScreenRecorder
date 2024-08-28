@@ -40,6 +40,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     private var path: String? = null
     private var transformer: Transformer? = null
     private var isExporting = false
+    private var isStartDestination = false
 
     private val onPositionExoChangedListener by lazy {
         object : CurrentPositionCallback {
@@ -57,7 +58,11 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     private val dialogConfirmVideo by lazy {
         ConfirmVideoDialog().apply {
             onEventPositive = {
-                navigation.popBackStack()
+                if (isStartDestination){
+                    navigation.navToHome()
+                }else{
+                    navigation.popBackStack()
+                }
             }
         }
     }
@@ -100,7 +105,11 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             if(isTouching && !dialogConfirmVideo.isAdded && isAdded){
                 dialogConfirmVideo.show(childFragmentManager, this::class.java.name)
             }else{
-                navigation.popBackStack()
+                if (isStartDestination){
+                    navigation.navToHome()
+                }else{
+                    navigation.popBackStack()
+                }
             }
         }
         binding.ivSave.setPreventDoubleClick {
@@ -186,7 +195,14 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         args.mediaModel?.let {
             this.path = it.path
         }
+        // Data when MainActivity is deactivated
+        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+            isStartDestination = true
+            if (it != Constants.EMPTY) this.path = it
+        }
+        // Data when MainActivity is activated
         arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            isStartDestination = true
             if (it != Constants.EMPTY) this.path = it
         }
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
@@ -272,7 +288,6 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             Toast.LENGTH_SHORT
         ).show()
         FileUtils.exportFileToGallery(context, pathResult)
-        navigation.popBackStack()
     }
 
     override fun screenName(): String = ""

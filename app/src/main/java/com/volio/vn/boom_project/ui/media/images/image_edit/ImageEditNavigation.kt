@@ -19,6 +19,10 @@ class ImageEditNavigation(val fragment: ImageEditFragment) : BaseNavigation() {
         }
         navigateTo(R.id.imageEditFragment, directions)
     }
+    fun navToHome() {
+        val directions = ImageEditFragmentDirections.actionImageEditFragmentToHomeFragment()
+        navigateTo(R.id.imageEditFragment, directions)
+    }
 
     override fun fragment(): BaseFragment<*, *> {
         return fragment
