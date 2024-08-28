@@ -18,6 +18,7 @@ import com.google.android.exoplayer2.Player.STATE_ENDED
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
+import com.volio.vn.boom_project.ui.dialog.ConfirmVideoDialog
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants
@@ -35,9 +36,11 @@ import java.io.IOException
 class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNavigation>(),
     Transformer.Listener {
     val viewModel: VideoEditViewModel by viewModels()
-
+    private var isTouching = false
     private var path: String? = null
     private var transformer: Transformer? = null
+    private var isExporting = false
+
     private val onPositionExoChangedListener by lazy {
         object : CurrentPositionCallback {
             override fun onCurrentPositionChanged(duration: Long) {
@@ -50,6 +53,15 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
         }
     }
+
+    private val dialogConfirmVideo by lazy {
+        ConfirmVideoDialog().apply {
+            onEventPositive = {
+                navigation.popBackStack()
+            }
+        }
+    }
+
     private var pathResult: String? = ""
 
     private val exoPlayer by lazy {
@@ -85,10 +97,17 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     override fun getLayoutId() = R.layout.fragment_video_edit
     override fun initListener() {
         setBackPressListener(binding.ivBack) {
-            navigation.popBackStack()
+            if(isTouching && !dialogConfirmVideo.isAdded && isAdded){
+                dialogConfirmVideo.show(childFragmentManager, this::class.java.name)
+            }else{
+                navigation.popBackStack()
+            }
         }
         binding.ivSave.setPreventDoubleClick {
-            transformVideo()
+            if (!isExporting){
+                isExporting = true
+                transformVideo()
+            }
         }
         binding.playerView.setPreventDoubleClick {
             if (exoPlayer?.isPlaying() == true) {
@@ -105,6 +124,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         }
         binding.cutterView.setListener(object : VideoCutterView.Listener {
             override fun onChangeStartTime(time: Long, isStopTouch: Boolean) {
+                isTouching = true
                 viewModel.startTime.postValue(time)
                 if (isStopTouch) {
                     playVideo()
@@ -114,6 +134,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
 
             override fun onChangeEndTime(time: Long, isStopTouch: Boolean) {
+                isTouching = true
                 viewModel.endTime.postValue(time)
                 if (isStopTouch) {
                     playVideo()
@@ -173,7 +194,9 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     }
 
     override fun onDestroyView() {
-        releaseExo()
+        runCatching {
+            releaseExo()
+        }
         super.onDestroyView()
     }
 
@@ -221,6 +244,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
 
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
+        isExporting = false
         showInter {
             pathResult?.let { path ->
                 FileUtils.getInfoPath(context, path){ mediaModel ->
@@ -241,6 +265,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         exportException: ExportException
     ) {
         super.onError(composition, exportResult, exportException)
+        isExporting = false
         Toast.makeText(
             requireContext(),
             "Transformation Failed${exportException.errorCodeName}",

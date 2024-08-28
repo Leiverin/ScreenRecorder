@@ -125,8 +125,9 @@
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#CECECE"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_f0f0f0_12"
+            app:layout_constraintDimensionRatio="360:104"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView

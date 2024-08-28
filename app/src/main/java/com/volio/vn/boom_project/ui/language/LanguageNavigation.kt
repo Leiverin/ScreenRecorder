@@ -15,4 +15,8 @@ class LanguageNavigation(val fragment: LanguageFragment) : BaseNavigation() {
         val directions = LanguageFragmentDirections.actionLanguageFragmentToOnboardingFragment()
         navigateTo(R.id.languageFragment, directions)
     }
+    fun navToHome() {
+        val directions = LanguageFragmentDirections.actionLanguageFragmentToHomeFragment()
+        navigateTo(R.id.languageFragment, directions)
+    }
 }

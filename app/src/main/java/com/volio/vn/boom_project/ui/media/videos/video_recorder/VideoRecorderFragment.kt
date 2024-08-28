@@ -118,7 +118,7 @@ class VideoRecorderFragment :
                                 }, {
                                     navigation.navToEdit(mediaModel)
                                 }, {
-                                    dialogDelete?.openDialogDelete {
+                                    dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
                                         deleteMedia(mediaModel)
                                     }
                                 }, {
@@ -150,7 +150,7 @@ class VideoRecorderFragment :
                                 }, {
                                     navigation.navToEdit(mediaModel)
                                 }, {
-                                    dialogDelete?.openDialogDelete {
+                                    dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
                                         deleteMedia(mediaModel)
                                     }
                                 }, {

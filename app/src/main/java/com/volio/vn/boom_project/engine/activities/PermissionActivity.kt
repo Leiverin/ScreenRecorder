@@ -9,12 +9,14 @@ import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
+import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.storagePermission
+import com.volio.vn.boom_project.ui.dialog.PermissionDialog
 import com.volio.vn.boom_project.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -26,7 +28,20 @@ class PermissionActivity : AppCompatActivity() {
     lateinit var recordController: RecordController
 
     @Inject
+    lateinit var overlayManager: OverlayController
+
+    @Inject
     lateinit var serviceController: RecordServiceController
+
+    private val dialogPermission by lazy { PermissionDialog().apply {
+        onActionAllowPer = {
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
+            launchResultOverlay.launch(intent)
+        }
+        onCanceled = {
+            finish()
+        }
+    } }
 
     private var actionType = Constants.TYPE_RECORDING
 
@@ -66,7 +81,7 @@ class PermissionActivity : AppCompatActivity() {
 
     private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
         if (Settings.canDrawOverlays(this)){
-            serviceController.startService()
+            serviceController.startRecording(false)
         }
         finish()
     }
@@ -83,8 +98,7 @@ class PermissionActivity : AppCompatActivity() {
                     launchPer.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
                 }
                 Constants.REGISTER_OVERLAY -> {
-                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
-                    launchResultOverlay.launch(intent)
+                    if(!dialogPermission.isAdded) dialogPermission.show(supportFragmentManager, this::class.java.name)
                 }
                 Constants.REGISTER_CAPTURE_INTENT -> {
                     launchIntent.launch(projectionManager.createScreenCaptureIntent())

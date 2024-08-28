@@ -16,6 +16,14 @@ class ImagePreviewNavigation(val fragment: ImagePreviewFragment) : BaseNavigatio
             navigateTo(R.id.imagePreviewFragment, directions)
         }
     }
+    fun navToPreview(mediaModel: MediaModel?, path: String?) {
+        val directions =
+            ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageViewFragment().apply {
+                this.mediaModel = mediaModel
+                this.path = path
+            }
+        navigateTo(R.id.imagePreviewFragment, directions)
+    }
 
     fun navToHome(){
         val directions = ImagePreviewFragmentDirections.actionImagePreviewFragmentToHomeFragment()

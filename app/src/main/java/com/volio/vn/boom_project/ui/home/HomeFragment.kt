@@ -76,7 +76,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
         overlayManager.timeCounting().observe(viewLifecycleOwner){
             if (it != 0L){
-                binding.bottomNav.setTimeRecord(it.toTimeString())
+                binding.bottomNav.setTimeRecord((it / 1000).getFormattedDuration(true))
             }else{
                 binding.bottomNav.setStatusRecord(StateRecord.STOPPED)
             }
@@ -128,6 +128,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
+        MMKVUtils.firstOpen = false
         initData()
         initRcv()
         getPermission()
@@ -145,9 +146,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->
                         if (mediaModel.typeFile == MediaModel.IS_VIDEO) {
-                            navigation.navToVideoRecorder()
+                            navigation.navToVideoPreview(mediaModel)
                         } else {
-                            navigation.navToScreenShort()
+                            navigation.navToImagePreview(mediaModel)
                         }
                     }
                 }

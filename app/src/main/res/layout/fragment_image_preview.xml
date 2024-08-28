@@ -60,7 +60,7 @@
                 android:id="@+id/ivMedia"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="fitCenter"
+                android:scaleType="centerCrop"
                 app:layout_constraintBottom_toTopOf="@id/layout_button"
                 app:layout_constraintTop_toBottomOf="@id/toolbar"
                 tools:src="@drawable/img_media_test" />
@@ -76,9 +76,11 @@
             android:weightSum="3"
             app:layout_constraintBottom_toTopOf="@id/layoutAds">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnEdit"
                 android:layout_width="0dp"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
 
@@ -92,18 +94,21 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/edit"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnDelete"
                 android:layout_width="0dp"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
 
@@ -117,18 +122,21 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:text="@string/delete"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnShare"
                 android:layout_width="0dp"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
 
@@ -142,22 +150,23 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:text="@string/share"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#CECECE"
-            android:paddingTop="@dimen/_4sdp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_f0f0f0_12"
+            app:layout_constraintDimensionRatio="360:104"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView

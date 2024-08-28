@@ -174,9 +174,11 @@ class OverlayManager @Inject constructor(
                 }, 300)
                 return
             }
-            Handler(Looper.getMainLooper()).postDelayed({
-                nextCountdown(timeCountdown - 1, finished)
-            }, 1000)
+            if (isCountingDown.value == true){
+                Handler(Looper.getMainLooper()).postDelayed({
+                    nextCountdown(timeCountdown - 1, finished)
+                }, 1000)
+            }
         }
     }
 
@@ -193,6 +195,9 @@ class OverlayManager @Inject constructor(
         fabExitView.show(false)
         setCountingTime(stateRecord)
         if (MMKVUtils.enableFab) fab.show(stateRecord) else fab.hide()
+        if (this.stateRecord == StateRecord.STOPPED){
+            isCountingDown.value = false
+        }
     }
 
     private fun setCountingTime(stateRecord: StateRecord) {

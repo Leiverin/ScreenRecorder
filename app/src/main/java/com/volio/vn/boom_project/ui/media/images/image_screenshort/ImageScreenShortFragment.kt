@@ -115,7 +115,7 @@ class ImageScreenShortFragment :
                                     dialogInfor?.openDialogInfo(mediaModel)
                                 }, { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete {
+                                        dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,
@@ -151,7 +151,7 @@ class ImageScreenShortFragment :
                                 },
                                     { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete {
+                                        dialogDelete?.openDialogDelete(context?.getString(R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,

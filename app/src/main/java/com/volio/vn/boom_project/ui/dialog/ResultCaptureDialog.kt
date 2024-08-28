@@ -85,7 +85,7 @@ class ResultCaptureDialog (
             retriever.setDataSource(path)
             val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
             withContext(Dispatchers.Main){
-                binding.tvDuration.text = duration?.toLongOrNull()?.toTimeString()
+                binding.tvDuration.text = ((duration?.toLongOrNull() ?: 1L) / 1000L).getFormattedDuration(true)
             }
             retriever.release()
         }

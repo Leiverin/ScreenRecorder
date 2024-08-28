@@ -10,6 +10,7 @@ import androidx.navigation.NavDirections
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.admob.TAdCallback
+import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 
 abstract class BaseNavigation {
@@ -111,10 +112,12 @@ abstract class BaseNavigation {
     }
 
     fun showInter(space: String = "ADMOB_Interstitial_IDchung", nextScreen: String = "", action: () -> Unit){
-        AdmobInterSplash.show(
+        AdmobInter.show(
             space,
-            timeout = 15000,
-            showAdCallback = object : TAdCallback {
+            showLoadingInter = false,
+            nextActionBeforeDismiss = true,
+            nextActionBeforeDismissDelayTime = 200,
+            callback = object : TAdCallback {
                 override fun onPaidValueListener(bundle: Bundle) {
                     super.onPaidValueListener(bundle)
 //                    Tracking.logShowInterScreenParams(

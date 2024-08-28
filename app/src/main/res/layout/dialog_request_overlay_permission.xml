@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/_12sdp"
+            >
+            
+            <TextView
+                style="@style/text_style_14_bold"
+                android:text="@string/allow_permission"
+                android:textColor="#FF0000"
+                />
+
+            <TextView
+                style="@style/text_style_14_bold"
+                android:text="@string/string_permission"
+                android:gravity="center"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:textColor="@color/color_202020"
+                android:layout_marginTop="@dimen/_18sdp"
+                />
+
+            <TextView
+                android:id="@+id/btnAllow"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_37sdp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_btn_0075ff"
+                android:text="@string/allow"
+                style="@style/text_style_14_bold"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:gravity="center"
+                android:layout_marginHorizontal="@dimen/_16sdp"/>
+
+            <TextView
+                android:id="@+id/btnCancel"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_37sdp"
+                android:textColor="@color/color_202020"
+                android:background="@drawable/bg_btn_rect_transparent"
+                style="@style/text_style_14_bold"
+                android:text="@string/cancel"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:gravity="center"
+                android:layout_marginHorizontal="@dimen/_16sdp"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

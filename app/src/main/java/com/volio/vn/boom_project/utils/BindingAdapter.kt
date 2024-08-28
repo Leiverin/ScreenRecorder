@@ -7,14 +7,13 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.net.Uri
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
-import com.volio.vn.boom_project.ui.media.images.image_edit.views.ColorView
+import com.volio.vn.boom_project.ui.views.ColorView
 import com.volio.vn.boom_project.ui.views.ProgressSoundView
 import java.io.File
 import java.nio.ByteBuffer

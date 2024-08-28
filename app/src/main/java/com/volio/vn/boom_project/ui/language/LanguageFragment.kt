@@ -39,7 +39,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             Language.languages[0]
         )!!
         initEpoxy()
-        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_small)
+        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_large)
     }
 
     private fun initEpoxy() {
@@ -67,7 +67,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToOnboard()
+            navigation.navToHome()
         } else {
             navigation.popBackStack()
         }

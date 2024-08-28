@@ -10,6 +10,7 @@ import android.os.Looper
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.admob.TAdCallback
+import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.VolioApplication
@@ -128,11 +129,13 @@ class CapturedScreenActivity: AppCompatActivity() {
         return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }
 
-    fun showInter(space: String = "ADMOB_Interstitial_IDchung", nextScreen: String = "", action: () -> Unit){
-        AdmobInterSplash.show(
+    fun showInter(space: String = "ADMOB_Interstitial_IDchung",  nextScreen: String = "", action: () -> Unit){
+        AdmobInter.show(
             space,
-            timeout = 15000,
-            showAdCallback = object : TAdCallback {
+            showLoadingInter = false,
+            nextActionBeforeDismiss = false,
+            nextActionBeforeDismissDelayTime = 200,
+            callback = object : TAdCallback {
                 override fun onPaidValueListener(bundle: Bundle) {
                     super.onPaidValueListener(bundle)
 //                    Tracking.logShowInterScreenParams(

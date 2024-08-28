@@ -49,8 +49,9 @@
             android:id="@+id/card_image"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_margin="@dimen/_16sdp"
+            android:layout_marginVertical="@dimen/_16sdp"
             android:backgroundTint="@color/white"
+            android:layout_marginHorizontal="@dimen/_24sdp"
             app:cardCornerRadius="@dimen/_12sdp"
             app:cardElevation="0dp"
             app:layout_constraintBottom_toTopOf="@id/layout_button"
@@ -76,47 +77,55 @@
         <LinearLayout
             android:id="@+id/layout_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_64sdp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="312:64"
             android:layout_marginHorizontal="@dimen/_24sdp"
             android:layout_marginBottom="@dimen/_16sdp"
             android:background="@drawable/bg_white_radius_24"
-            android:weightSum="3"
             app:layout_constraintBottom_toTopOf="@id/layoutAds">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnTrim"
                 android:layout_width="0dp"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="@dimen/_24sdp"
-                    android:layout_height="@dimen/_24sdp"
+                    android:id="@+id/imageView2"
+                    android:layout_width="@dimen/_26sdp"
+                    android:layout_height="@dimen/_26sdp"
                     android:layout_marginTop="@dimen/_8sdp"
+                    android:scaleType="centerCrop"
                     android:src="@drawable/ic_trim"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/inter_600_12ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/trim"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/color_2b3a4c"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imageView2" />
+            </LinearLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnDelete"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="@dimen/_24sdp"
-                    android:layout_height="@dimen/_24sdp"
+                    android:layout_width="@dimen/_26sdp"
+                    android:layout_height="@dimen/_26sdp"
                     android:layout_marginTop="@dimen/_8sdp"
                     android:src="@drawable/ic_delete"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -124,24 +133,27 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/inter_600_12ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/delete"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:id="@+id/btnShare"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="@dimen/_24sdp"
-                    android:layout_height="@dimen/_24sdp"
+                    android:layout_width="@dimen/_26sdp"
+                    android:layout_height="@dimen/_26sdp"
                     android:layout_marginTop="@dimen/_8sdp"
                     android:src="@drawable/ic_share"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -149,22 +161,23 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    style="@style/inter_600_16ssp"
+                    style="@style/inter_600_12ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/share"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#CECECE"
-            android:paddingTop="@dimen/_4sdp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_f0f0f0_12"
+            app:layout_constraintDimensionRatio="360:104"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView

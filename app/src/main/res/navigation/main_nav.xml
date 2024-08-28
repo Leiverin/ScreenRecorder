@@ -60,6 +60,9 @@
         <action
             android:id="@+id/action_homeFragment_to_onboardingFragment"
             app:destination="@id/onboardingFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_videoPreviewFragment"
+            app:destination="@id/videoPreviewFragment" />
     </fragment>
 
 
@@ -104,6 +107,9 @@
         <action
             android:id="@+id/action_languageFragment_to_onboardingFragment"
             app:destination="@id/onboardingFragment" />
+        <action
+            android:id="@+id/action_languageFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/onboardingFragment"
@@ -270,9 +276,16 @@
         tools:layout="@layout/fragment_image_view">
         <argument
             android:name="mediaModel"
-            app:argType="com.volio.vn.data.models.MediaModel" />
+            app:argType="com.volio.vn.data.models.MediaModel"
+            app:nullable="true"
+            android:defaultValue="@null" />
         <action
             android:id="@+id/action_imageViewFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <argument
+            android:name="path"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="Empty" />
     </fragment>
 </navigation>

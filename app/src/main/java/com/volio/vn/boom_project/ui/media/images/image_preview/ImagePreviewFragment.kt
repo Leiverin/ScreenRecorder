@@ -29,6 +29,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
     val viewModel: ImagePreviewViewModel by viewModels()
     private val args by navArgs<ImagePreviewFragmentArgs>()
     private var mediaModel: MediaModel? = null
+    private var path: String? = null
     private var fromMain = false
 
     private val launchIntent =
@@ -64,7 +65,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             }
         }
         binding.btnDelete.setPreventDoubleClick {
-            dialogDelete?.openDialogDelete {
+            dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
                 mediaModel?.path?.let {
                     FileUtils.deleteFile(
                         context,
@@ -81,6 +82,9 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
                     context.shareVideoFile(context.packageName, it)
                 }
             }
+        }
+        binding.ivMedia.setPreventDoubleClick {
+            navigation.navToPreview(mediaModel, path)
         }
     }
 
@@ -107,6 +111,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
         }
         args.path?.let { if (it != Constants.EMPTY){
             mediaModel?.path = it
+            path = it
         }}
     }
 

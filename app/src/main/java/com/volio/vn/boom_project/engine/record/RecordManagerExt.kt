@@ -175,7 +175,7 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
         )
     }.onFailure {
         it.printStackTrace()
-        releaseEncoders(false)
+        releaseEncoders(true)
     }
     return null
 }
@@ -218,6 +218,7 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
                 Handler(Looper.getMainLooper()).postDelayed({
                     onSuccess(file.absolutePath)
                     if (isUpsideDownCake()){
+                        projection?.stop()
                         projection = null
                     }
                 },150)
@@ -225,6 +226,7 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
         }.onFailure {
             Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
             onFail(Constants.TYPE_ERROR_PROJECTION)
+            projection?.stop()
             projection = null
             it.printStackTrace()
         }

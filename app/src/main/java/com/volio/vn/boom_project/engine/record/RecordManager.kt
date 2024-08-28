@@ -175,19 +175,19 @@ class RecordManager @Inject constructor(
         onSuccess: (String) -> Unit,
         onFailure: (Int) -> Unit
     ) {
-        videoEncoder.surface?.let {
-            videoEncoder.onPause()
-            audioCaptureEncoder.onPause()
-            captureScreenshot(it){ bitmap ->
-                if (bitmap != null){
-                    Log.d("TAGGGG", "takeScreenshotWhenRecording: $bitmap")
-                }else{
-                    Log.d("TAGGGG", "Failed to take screenshot")
-                }
-                videoEncoder.onResume()
-                audioCaptureEncoder.onResume()
-            }
-        }
+//        videoEncoder.surface?.let {
+//            videoEncoder.onPause()
+//            audioCaptureEncoder.onPause()
+//            captureScreenshot(it){ bitmap ->
+//                if (bitmap != null){
+//                    Log.d("TAGGGG", "takeScreenshotWhenRecording: $bitmap")
+//                }else{
+//                    Log.d("TAGGGG", "Failed to take screenshot")
+//                }
+//                videoEncoder.onResume()
+//                audioCaptureEncoder.onResume()
+//            }
+//        }
     }
 
     private fun captureScreenshot(surface: Surface, callback: (Bitmap?) -> Unit) {
@@ -228,9 +228,14 @@ class RecordManager @Inject constructor(
         }
         try {
             createScreenShotVisualDisplay(application)
-            captureScreenshot(application, onSuccess, onFailure, onReCapture)
+            captureScreenshot(application, onSuccess, onFailure, onReCapture = {
+                application.toast("Unknown error occurred")
+                projection?.stop()
+                projection = null
+            })
         }catch (ex: SecurityException){
             ex.printStackTrace()
+            projection?.stop()
             projection = null
             onFailure.invoke(Constants.TYPE_ERROR_SECURITY)
             return
@@ -324,9 +329,6 @@ class RecordManager @Inject constructor(
 //            projection?.stop()
             handler.postDelayed({
                 val image = reader.acquireLatestImage()
-                if (image == null) {
-                    onFail.invoke(Constants.TYPE_ERROR_PROJECTION)
-                }
                 image?.let {
                     // Process the screenshot
                     wasCaptured = true
@@ -334,6 +336,9 @@ class RecordManager @Inject constructor(
                     saveToFiles(context, bm, onSuccess, onFail)
                     image.close()
                     imageReader?.close()
+                }
+                if (image == null) {
+                    onFail.invoke(Constants.TYPE_ERROR_PROJECTION)
                 }
             },150)
         }, Handler(Looper.getMainLooper()))

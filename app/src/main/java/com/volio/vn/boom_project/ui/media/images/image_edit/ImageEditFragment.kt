@@ -9,6 +9,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
+import com.bumptech.glide.Glide
 import com.volio.model.Data
 import com.volio.utils.DrawUtils
 import com.volio.utils.UpdateDataListener
@@ -16,6 +17,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
@@ -55,15 +57,11 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     override fun getLayoutId() = R.layout.fragment_image_edit
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CoroutineScope(Dispatchers.IO).launch {
-            val bmOptions = BitmapFactory.Options()
-            arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
-                path = it
-            }
-            args.mediaModel?.let {
-                path = it.path
-            }
-            mainBitMap = BitmapFactory.decodeFile(path, bmOptions)
+        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            path = it
+        }
+        args.mediaModel?.let {
+            path = it.path
         }
     }
 
@@ -87,7 +85,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
-            caculatorView()
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
         binding.ivRotateRight.setPreventDoubleClick {
             rotation += 90
@@ -96,7 +94,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
-            caculatorView()
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
         binding.btnColor.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.COLOR)
@@ -246,77 +244,67 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
-        caculatorView(true)
+        binding.layoutDraw.onGlobalLayoutListener {
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
+        }
         loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
     }
 
-    fun caculatorView(isDelay: Boolean = false) {
+    private fun caculatorView(width: Float, height: Float) {
         Log.d("ngoc", "-------------------------------------------------")
-        CoroutineScope(Dispatchers.Main).launch {
-            if (isDelay) {
-                delay(500)
-            }
-            val ratioView: Float =
-                binding.layoutDraw.width.toFloat() / binding.layoutDraw.height.toFloat()
-            var ratioImage: Float =
-                mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
-            if (ratioView <= ratioImage) {
-                var h: Float = binding.layoutDraw.width / ratioImage
-                var w: Float = binding.layoutDraw.width.toFloat()
-                if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                    h = binding.layoutDraw.width / ratioImage
-                    w = binding.layoutDraw.width.toFloat()
-                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                    var ratioImage1: Float =
-                        mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
-                    Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
-                    if (ratioImage1 <= ratioView) {
-                        Log.d(
-                            "ngoc",
-                            "ratioImage1 <= ratioView: ${binding.layoutDraw.height.toFloat()}"
-                        )
-                        h = binding.layoutDraw.height * ratioImage1
-                        w = binding.layoutDraw.height.toFloat()
+        CoroutineScope(Dispatchers.IO).launch {
+            context?.let {
+                mainBitMap = Glide.with(it).asBitmap().load(path).submit().get()
+                mainBitMap?.let {
+                    val ratioView: Float =
+                        width / height
+                    var ratioImage: Float =
+                        mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
+                    if (ratioView <= ratioImage) {
+                        var h: Float = width / ratioImage
+                        var w: Float = width
+                        if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                            h = width / ratioImage
+                            w = width
+                        } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                            var ratioImage1: Float =
+                                mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
+                            Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
+                            if (ratioImage1 <= ratioView) {
+                                h = height * ratioImage1
+                                w = height
+                            } else {
+                                h = width
+                                w = width / ratioImage1
+                            }
+                        }
+                        Log.d("ngoc", "w: $w, h: $h")
+                        withContext(Dispatchers.Main){
+                            binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                            binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                        }
                     } else {
-                        Log.d(
-                            "ngoc",
-                            "ratioImage1 > ratioView: ${binding.layoutDraw.width.toFloat()}"
-                        )
-                        h = binding.layoutDraw.width.toFloat()
-                        w = binding.layoutDraw.width / ratioImage1
+                        var h: Float = width / ratioImage
+                        var w: Float = width
+                        if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                            h = width / ratioImage
+                            w =width
+                        } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                            h = width
+                            w = width * ratioImage
+                        }
+                        withContext(Dispatchers.Main){
+                            binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                            binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                        }
                     }
                 }
-                Log.d("ngoc", "w: $w, h: $h")
-                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
-            } else {
-                var h: Float = binding.layoutDraw.width / ratioImage
-                var w: Float = binding.layoutDraw.width.toFloat()
-                if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                    h = binding.layoutDraw.width / ratioImage
-                    w = binding.layoutDraw.width.toFloat()
-                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                    h = binding.layoutDraw.width.toFloat()
-                    w = binding.layoutDraw.width * ratioImage
-                }
-                Log.d("ngoc", "w: $w, h: $h")
-                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
             }
             withContext(Dispatchers.Main) {
                 binding.drawView.layoutParams.height = binding.imgBackgroundDraw.layoutParams.height
                 binding.drawView.layoutParams.width = binding.imgBackgroundDraw.layoutParams.width
                 binding.drawView.requestLayout()
                 binding.imgBackgroundDraw.requestLayout()
-                Log.d(
-                    "ngoc",
-                    "layoutDraw w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}"
-                )
-                Log.d("ngoc", "drawView w:${binding.drawView.width}, h:${binding.drawView.height}")
-                Log.d(
-                    "ngoc",
-                    "imgBackgroundDraw w: $${binding.imgBackgroundDraw.width}, h: $${binding.imgBackgroundDraw.height}"
-                )
             }
         }
     }

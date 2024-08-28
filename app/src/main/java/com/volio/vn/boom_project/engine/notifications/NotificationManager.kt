@@ -8,6 +8,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -19,7 +20,9 @@ import com.volio.vn.boom_project.engine.activities.CaptureScreenshotActivity
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.utils.Constants
+import java.security.AccessController.getContext
 import javax.inject.Inject
+
 
 class NotificationManager @Inject constructor(
     private val application: Application
@@ -62,11 +65,23 @@ class NotificationManager @Inject constructor(
         backgroundService: Class<*>,
         stateRecord: StateRecord?
     ): Notification {
+        var isDarkMode = false
+        val nightModeFlags: Int =
+            application.resources.configuration.uiMode and
+                    Configuration.UI_MODE_NIGHT_MASK
+        when (nightModeFlags) {
+            Configuration.UI_MODE_NIGHT_YES -> {
+                isDarkMode = true
+            }
+            Configuration.UI_MODE_NIGHT_NO -> {
+                isDarkMode = false
+            }
+        }
 
         // Normal notification
         val remoteViews = RemoteViews(
             application.packageName,
-            R.layout.layout_notification
+            if(isDarkMode) R.layout.layout_notification_dark else R.layout.layout_notification
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
@@ -94,7 +109,7 @@ class NotificationManager @Inject constructor(
         // Expand notification
         val remoteViewsExpanded = RemoteViews(
             application.packageName,
-            R.layout.layout_notification_expand
+            if(isDarkMode) R.layout.layout_notification_expand_dark else R.layout.layout_notification_expand
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)

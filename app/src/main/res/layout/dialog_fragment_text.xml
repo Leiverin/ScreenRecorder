@@ -164,7 +164,7 @@
             </RelativeLayout>
         </RelativeLayout>
 
-        <com.volio.vn.boom_project.ui.media.images.image_edit.views.BrushSizeTextView
+        <com.volio.vn.boom_project.ui.views.BrushSizeViewVertical
             android:id="@+id/brushSize"
             android:layout_width="@dimen/_28sdp"
             android:layout_height="@dimen/_292sdp"
