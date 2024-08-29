@@ -235,6 +235,8 @@ class OverlayButtonFab(
                     params?.x = padding.toInt()
                 }
             }
+            Log.d("TAGGGGG", "updatePosByOrientation: ${params?.x}")
+            onEventStatusFabListener?.onPosFabChanged(params?.x ?: 0, params?.y ?: 0)
             context.windowManager.updateViewLayout(binding.root, params)
             handlerMove.removeCallbacks(runnableMove)
             handlerMove.postDelayed(runnableMove, 2000)
@@ -281,6 +283,7 @@ class OverlayButtonFab(
             }
             onEventStatusFabListener?.onFocusChanged(false)
             if (event.eventTime - event.downTime < 120) {
+                Log.d("TAGGGGG", "actionUp: ${params?.x} + ${size.width}")
                 onEventStatusFabListener?.onClickFab(
                     binding.btnFab,
                     params?.x ?: 0,

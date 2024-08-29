@@ -44,11 +44,9 @@ class CapturedScreenActivity: AppCompatActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        runCatching {
-            if (!isOreo()){
-                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-            }
-        }
+//        if (!isOreo()){
+//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+//        }
         resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
         getDataResult()
     }

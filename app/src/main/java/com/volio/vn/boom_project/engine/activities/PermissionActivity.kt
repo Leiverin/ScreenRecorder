@@ -94,9 +94,9 @@ class PermissionActivity : AppCompatActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!isOreo()){
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
+//        if (!isOreo()){
+//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+//        }
         intent.extras?.let {
             actionType = it.getInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, Constants.TYPE_RECORDING)
             when(it.getString(Constants.EXTRA_TO_REGISTER_PERMISSION)){
