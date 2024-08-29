@@ -6,7 +6,9 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/color_F5F5F5"
+        >
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/toolbar"
@@ -75,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:text="@string/no_images_videos_yet"
-                android:textColor="@color/color_44565B"
+                android:textColor="@color/color_44565B_50"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -85,9 +87,9 @@
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#CECECE"
-            android:paddingTop="@dimen/_4sdp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_f0f0f0_12"
+            app:layout_constraintDimensionRatio="360:104"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView

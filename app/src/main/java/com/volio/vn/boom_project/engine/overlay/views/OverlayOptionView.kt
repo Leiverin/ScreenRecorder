@@ -137,6 +137,7 @@ class OverlayOptionView(
                     }else{
                         binding.imgPause.setImageResource(R.drawable.ic_pause_fab)
                     }
+                    // Số view hiện thị khi expanded fab
                     numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 3
                     showOptions(stateRecord, x, y, onPosChanged)
                 }
@@ -169,7 +170,7 @@ class OverlayOptionView(
     }
 
     private fun showOptions(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit) {
-        yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding))
+        yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding) * 2)
 
         // Update position of fab btn when it in the corner of the screen
         val yValidDisplay = if (y < windowHeight / 2)
@@ -207,6 +208,8 @@ class OverlayOptionView(
                 }
                 val xDst: Int = ((binding.btnClose.x + binding.btnClose.width / 8f) + cos(angleCurrent) * (radius)).toInt()
                 val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
+
+                // posPlus is 4 coz this is in order of view
                 moveOptions(i,4, xDst, yDst, true)
             }
         }

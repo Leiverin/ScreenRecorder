@@ -2,6 +2,7 @@
 
 package com.volio.vn.boom_project.ui.media.videos.video_edit
 
+import android.media.MediaScannerConnection
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.media3.common.MediaItem
@@ -18,6 +19,8 @@ import com.google.android.exoplayer2.Player.STATE_ENDED
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
+import com.volio.vn.boom_project.extension.toast
+import com.volio.vn.boom_project.ui.dialog.ConfirmVideoDialog
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants
@@ -35,9 +38,11 @@ import java.io.IOException
 class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNavigation>(),
     Transformer.Listener {
     val viewModel: VideoEditViewModel by viewModels()
-
+    private var isTouching = false
     private var path: String? = null
     private var transformer: Transformer? = null
+    private var isStartDestination = false
+
     private val onPositionExoChangedListener by lazy {
         object : CurrentPositionCallback {
             override fun onCurrentPositionChanged(duration: Long) {
@@ -50,6 +55,19 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
         }
     }
+
+    private val dialogConfirmVideo by lazy {
+        ConfirmVideoDialog().apply {
+            onEventPositive = {
+                if (isStartDestination){
+                    navigation.navToHome()
+                }else{
+                    navigation.popBackStack()
+                }
+            }
+        }
+    }
+
     private var pathResult: String? = ""
 
     private val exoPlayer by lazy {
@@ -85,9 +103,18 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     override fun getLayoutId() = R.layout.fragment_video_edit
     override fun initListener() {
         setBackPressListener(binding.ivBack) {
-            navigation.popBackStack()
+            if(isTouching && !dialogConfirmVideo.isAdded && isAdded){
+                dialogConfirmVideo.show(childFragmentManager, this::class.java.name)
+            }else{
+                if (isStartDestination){
+                    navigation.navToHome()
+                }else{
+                    navigation.popBackStack()
+                }
+            }
         }
         binding.ivSave.setPreventDoubleClick {
+            binding.ivSave.isEnabled = false
             transformVideo()
         }
         binding.playerView.setPreventDoubleClick {
@@ -105,6 +132,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         }
         binding.cutterView.setListener(object : VideoCutterView.Listener {
             override fun onChangeStartTime(time: Long, isStopTouch: Boolean) {
+                isTouching = true
                 viewModel.startTime.postValue(time)
                 if (isStopTouch) {
                     playVideo()
@@ -114,6 +142,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
 
             override fun onChangeEndTime(time: Long, isStopTouch: Boolean) {
+                isTouching = true
                 viewModel.endTime.postValue(time)
                 if (isStopTouch) {
                     playVideo()
@@ -165,7 +194,14 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         args.mediaModel?.let {
             this.path = it.path
         }
+        // Data when MainActivity is deactivated
+        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+            isStartDestination = true
+            if (it != Constants.EMPTY) this.path = it
+        }
+        // Data when MainActivity is activated
         arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            isStartDestination = true
             if (it != Constants.EMPTY) this.path = it
         }
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
@@ -173,7 +209,9 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     }
 
     override fun onDestroyView() {
-        releaseExo()
+        runCatching {
+            releaseExo()
+        }
         super.onDestroyView()
     }
 
@@ -221,16 +259,28 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
 
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
+        binding.ivSave.isEnabled = true
         showInter {
             pathResult?.let { path ->
                 FileUtils.getInfoPath(context, path){ mediaModel ->
                     mediaModel?.let {
+                        removeOldFile(this.path)
                         Toast.makeText(context, resources.getString(R.string.export_successfully), Toast.LENGTH_SHORT).show()
                         navigation.navToPreview(it)
                     }
                 }
             }
+        }
+    }
 
+    private fun removeOldFile(path: String?) {
+        if (isStartDestination){
+            path?.let {
+                if (File(it).exists()){
+                    File(it).delete()
+                    MediaScannerConnection.scanFile(context, arrayOf(it), null, null)
+                }
+            }
         }
     }
 
@@ -241,13 +291,17 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         exportException: ExportException
     ) {
         super.onError(composition, exportResult, exportException)
-        Toast.makeText(
-            requireContext(),
-            "Transformation Failed${exportException.errorCodeName}",
-            Toast.LENGTH_SHORT
-        ).show()
-        FileUtils.exportFileToGallery(context, pathResult)
-        navigation.popBackStack()
+        binding.ivSave.isEnabled = true
+        pathResult?.let {
+            removeOldFile(it)
+        }
+        if (isStartDestination){
+            context?.toast("Unknown error occurred")
+            navigation.navToHome()
+        }else{
+            context?.toast("Unknown error occurred")
+            navigation.popBackStack()
+        }
     }
 
     override fun screenName(): String = ""

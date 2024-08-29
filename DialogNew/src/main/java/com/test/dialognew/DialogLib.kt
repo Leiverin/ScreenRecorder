@@ -253,14 +253,14 @@ object DialogLib {
                         rateCallback?.onFBChoose(text)
                     }
 
-                    R.id.rbFeedback3 -> {
-                        opt = 3
-                        view.edFeedback.visibility = View.GONE
-                        text = view.rbFeedback3.text.toString()
-                        view.btnSubmit.setBackgroundResource(R.drawable.radius_20)
-                        view.btnSubmit.isEnabled = true
-                        rateCallback?.onFBChoose(text)
-                    }
+//                    R.id.rbFeedback3 -> {
+//                        opt = 3
+//                        view.edFeedback.visibility = View.GONE
+//                        text = view.rbFeedback3.text.toString()
+//                        view.btnSubmit.setBackgroundResource(R.drawable.radius_20)
+//                        view.btnSubmit.isEnabled = true
+//                        rateCallback?.onFBChoose(text)
+//                    }
 
                     else -> {
                         opt = 4

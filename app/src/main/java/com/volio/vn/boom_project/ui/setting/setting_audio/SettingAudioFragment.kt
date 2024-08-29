@@ -46,14 +46,14 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                 binding.swMicSound.isChecked = granted
                 viewModel.enableMicSound.value = granted
                 if (binding.swMicSound.isChecked){
-                    binding.tvVolumeMicSound.text = "${100 + volumeAppSound.toInt()}%"
+                    binding.tvVolumeMicSound.text = "${volumeAppSound.toInt()}%"
                 }
             }
             Constants.ACTION_CLICK_INTERNAL_SOUND -> {
                 binding.swAppSound.isChecked = granted
                 viewModel.enableAppSound.value = granted
                 if (binding.swAppSound.isChecked){
-                    binding.tvVolumeAppSound.text = "${100 + volumeAppSound.toInt()}%"
+                    binding.tvVolumeAppSound.text = "${volumeAppSound.toInt()}%"
                 }
             }
         }
@@ -93,6 +93,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                 MMKVUtils.appVolume = volumeAppSound
                 MMKVUtils.voiceVolume = volumeMicSound
                 context?.toast(resources.getString(R.string.set_up_successfully))
+                navigation.popBackStack()
             }
         }
         binding.swAppSound.setOnCheckedChangeListener { btn, isChecked ->
@@ -103,7 +104,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                     askPermissions(listOf(Manifest.permission.RECORD_AUDIO)) {
                         if (it) {
                             viewModel.enableAppSound.value = true
-                            binding.tvVolumeAppSound.text = "${100 + volumeAppSound.toInt()}%"
+                            binding.tvVolumeAppSound.text = "${volumeAppSound.toInt()}%"
                         } else {
                             btn.isChecked = false
                             typeAction = Constants.ACTION_CLICK_INTERNAL_SOUND
@@ -122,7 +123,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                 if (isChecked){
                     if (context?.hasRecordPermission() == true){
                         viewModel.enableMicSound.value = true
-                        binding.tvVolumeMicSound.text = "${100 + volumeMicSound.toInt()}%"
+                        binding.tvVolumeMicSound.text = "${volumeMicSound.toInt()}%"
                     }else{
                         typeAction = Constants.ACTION_CLICK_MIC_SOUND
                         btn.isChecked = false
@@ -143,19 +144,19 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
         }
         binding.progressMicSound.onProgressChanged = {
             volumeMicSound = it.toFloat()
-            binding.tvVolumeMicSound.text = "${100 + it}%"
+            binding.tvVolumeMicSound.text = "${   it}%"
         }
         binding.progressAppSound.onProgressChanged = {
             volumeAppSound = it.toFloat()
-            binding.tvVolumeAppSound.text = "${100 + it}%"
+            binding.tvVolumeAppSound.text = "${   it}%"
         }
         viewModel.enableMicSound.value = context?.hasRecordPermission() == true && MMKVUtils.enableMicSound
         viewModel.enableAppSound.value = context?.hasRecordPermission() == true && MMKVUtils.enableAppSound
         binding.swAppSound.isChecked = viewModel.enableAppSound.value!! && context?.hasRecordPermission() == true
         binding.swMicSound.isChecked = viewModel.enableMicSound.value!! && context?.hasRecordPermission() == true
         binding.swNoiseReduction.isChecked = enableNoiseReduction
-        binding.tvVolumeAppSound.text = if (binding.swAppSound.isChecked) "${100 + volumeAppSound.toInt()}%" else resources.getString(R.string.muted)
-        binding.tvVolumeMicSound.text = if (binding.swMicSound.isChecked) "${100 + volumeMicSound.toInt()}%" else resources.getString(R.string.muted)
+        binding.tvVolumeAppSound.text = if (binding.swAppSound.isChecked) "${volumeAppSound.toInt()}%" else resources.getString(R.string.muted)
+        binding.tvVolumeMicSound.text = if (binding.swMicSound.isChecked) "${volumeMicSound.toInt()}%" else resources.getString(R.string.muted)
         binding.progressAppSound.setProgress(volumeAppSound)
         binding.progressMicSound.setProgress(volumeMicSound)
     }

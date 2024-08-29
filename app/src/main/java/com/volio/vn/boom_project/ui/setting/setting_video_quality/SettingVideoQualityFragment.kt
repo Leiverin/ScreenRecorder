@@ -106,7 +106,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                 MMKVUtils.resolution = resolution
                 MMKVUtils.bitRate = bitRateCurrent
                 context?.toast(R.string.set_up_successfully)
-//                navigation.popBackStack()
+                navigation.popBackStack()
             }
         }
     }

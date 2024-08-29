@@ -29,6 +29,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
     val viewModel: ImagePreviewViewModel by viewModels()
     private val args by navArgs<ImagePreviewFragmentArgs>()
     private var mediaModel: MediaModel? = null
+    private var path: String? = null
     private var fromMain = false
 
     private val launchIntent =
@@ -64,7 +65,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             }
         }
         binding.btnDelete.setPreventDoubleClick {
-            dialogDelete?.openDialogDelete {
+            dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
                 mediaModel?.path?.let {
                     FileUtils.deleteFile(
                         context,
@@ -82,6 +83,9 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
                 }
             }
         }
+        binding.ivMedia.setPreventDoubleClick {
+            navigation.navToPreview(mediaModel, path)
+        }
     }
 
     override fun observersData() {
@@ -90,24 +94,36 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
 
     override fun onViewReady() {
         getPathData()
-        mediaModel?.path?.let {
-            binding.tvTitle.text = File(it).name
-            binding.ivMedia.loadImage(url = it)
-        }
+        mediaModel?.path?.let { path -> updateData(path) }
         loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview")
     }
 
     private fun getPathData() {
+        // Data when MainActivity is activated
         arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)?.let {
             fromMain = true
             mediaModel = it
+        }
+        // Data when MainActivity is deactivated
+        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+            fromMain = true
+            FileUtils.getInfoPath(context, it){ mediaModel ->
+                this.mediaModel = mediaModel
+                mediaModel?.path?.let { path -> updateData(path) }
+            }
         }
         args.mediaModel?.let {
             mediaModel = it
         }
         args.path?.let { if (it != Constants.EMPTY){
             mediaModel?.path = it
+            path = it
         }}
+    }
+
+    private fun updateData(path: String){
+        binding.tvTitle.text = File(path).name
+        binding.ivMedia.loadImage(url = path)
     }
 
     override fun screenName(): String = ""

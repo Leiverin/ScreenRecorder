@@ -56,6 +56,7 @@
                     style="@style/inter_600_18ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
                     android:gravity="center"
                     android:text="@{title}"
                     android:textColor="@color/color_ff472e"

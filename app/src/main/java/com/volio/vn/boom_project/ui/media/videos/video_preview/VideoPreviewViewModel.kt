@@ -8,5 +8,5 @@ import javax.inject.Inject
 
 @HiltViewModel
 class VideoPreviewViewModel @Inject constructor() : BaseViewModel() {
-    var mediaModel = MutableLiveData<MediaModel>()
+    var mediaModel = MutableLiveData<MediaModel?>()
 }

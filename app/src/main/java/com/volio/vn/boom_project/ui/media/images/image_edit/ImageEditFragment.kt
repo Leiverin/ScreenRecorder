@@ -1,29 +1,28 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
+import com.bumptech.glide.Glide
 import com.volio.model.Data
+import com.volio.model.TypeDraw
 import com.volio.utils.DrawUtils
 import com.volio.utils.UpdateDataListener
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageEditBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDrawColor
 import com.volio.vn.boom_project.ui.loadImage
-import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.TypeDraw
-import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.ui.visibleAnimAlpha
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
-import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.flipRotateBitmap
 import com.volio.vn.boom_project.utils.hideKeyboard
@@ -31,9 +30,9 @@ import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -52,25 +51,17 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     override val navigation = ImageEditNavigation(this)
     private var currentData: Data = Data()
     private var path: String? = null
+    private var isStartDestination: Boolean = false
 
     override fun getLayoutId() = R.layout.fragment_image_edit
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        CoroutineScope(Dispatchers.IO).launch {
-            val bmOptions = BitmapFactory.Options()
-            arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
-                path = it
-            }
-            args.mediaModel?.let {
-                path = it.path
-            }
-            mainBitMap = BitmapFactory.decodeFile(path, bmOptions)
-        }
-    }
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
-            navigation.popBackStack()
+            if (isStartDestination){
+                navigation.navToHome()
+            }else{
+                navigation.popBackStack()
+            }
         }
         binding.ivFlip.setPreventDoubleClick {
             if (abs(rotation) == 0f || abs(rotation) == 180f) {
@@ -88,7 +79,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
-            caculatorView()
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
         binding.ivRotateRight.setPreventDoubleClick {
             rotation += 90
@@ -97,26 +88,26 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             }
             binding.layoutDraw.rotation = rotation
             binding.layoutDraw.requestLayout()
-            caculatorView()
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
         binding.btnColor.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.COLOR)
         }
         binding.btnPencil.setPreventDoubleClick {
-            viewModel.changeType(TypeDraw.PEN_OPACITY)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.PEN_OPACITY)
+            viewModel.changeType(TypeDraw.NEON)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.NEON)
         }
         binding.btnBrush.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.BRUSH)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.BRUSH)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.BRUSH)
         }
         binding.btnEraser.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.ERASER)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.ERASER)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.ERASER)
         }
         binding.btnText.setPreventDoubleClick {
             viewModel.changeType(TypeDraw.TEXT)
-            binding.drawView.drawUtils.setTypeDraw(com.volio.model.TypeDraw.TEXT)
+            binding.drawView.drawUtils.setTypeDraw(TypeDraw.TEXT)
             val textDialogFragment = TextDialogFragment()
                 .apply {
                     onClickDone = {
@@ -143,7 +134,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             updateProgress = { progress ->
                 binding.drawView.drawUtils.setBrushSize(progress * 100)
                 when (viewModel.typeDraw.value) {
-                    TypeDraw.PEN_OPACITY -> {
+                    TypeDraw.NEON -> {
                         MMKVUtils.penOpacitySize = progress
                         viewModel.penSize.postValue(progress)
                     }
@@ -168,7 +159,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 currentData = data
             }
 
-            override fun updateTypeDraw(typeDraw: com.volio.model.TypeDraw) {
+            override fun updateTypeDraw(typeDraw: TypeDraw) {
             }
 
             override fun isTouchDown(isTouch: Boolean) {}
@@ -198,20 +189,21 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             binding.color.setBackgroundColor(it)
             binding.drawView.drawUtils.setBrushColor(it)
             binding.drawView.drawUtils.setNeonColor(it)
+            binding.drawView.drawUtils.setPenOpacityColor(it)
         }
         binding.drawView.apply {
 
         }
         viewModel.typeDraw.observe(viewLifecycleOwner) {
-            binding.bgPen.visible(it == TypeDraw.PEN_OPACITY)
-            binding.bgBrush.visible(it == TypeDraw.BRUSH)
-            binding.bgEraser.visible(it == TypeDraw.ERASER)
-            binding.bgText.visible(it == TypeDraw.TEXT)
-            binding.ervColor.visible(it == TypeDraw.COLOR)
-            binding.brushSize.visible(it == TypeDraw.BRUSH || it == TypeDraw.PEN_OPACITY || it == TypeDraw.ERASER)
+            binding.bgPen.visibleAnimAlpha(it == TypeDraw.NEON)
+            binding.bgBrush.visibleAnimAlpha(it == TypeDraw.BRUSH)
+            binding.bgEraser.visibleAnimAlpha(it == TypeDraw.ERASER)
+            binding.bgText.visibleAnimAlpha(it == TypeDraw.TEXT)
+            binding.ervColor.visibleAnimAlpha(it == TypeDraw.COLOR)
+            binding.brushSize.visibleAnimAlpha(it == TypeDraw.BRUSH || it == TypeDraw.NEON || it == TypeDraw.ERASER)
 
             when (it) {
-                TypeDraw.PEN_OPACITY -> {
+                TypeDraw.NEON -> {
                     binding.brushSize.setProgress(viewModel.penSize.value ?: 0f)
                     binding.drawView.drawUtils.setBrushSize((viewModel.penSize.value ?: 0f) * 100)
                 }
@@ -234,6 +226,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     override fun onViewReady() {
+        initData()
         binding.imgBackgroundDraw.loadImage(url = path)
         binding.ervColor.withModels {
             colors.forEachIndexed { index, color ->
@@ -248,86 +241,103 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
-        caculatorView(true)
+        binding.layoutDraw.onGlobalLayoutListener {
+            caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
+        }
         loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
     }
 
-    fun caculatorView(isDelay: Boolean = false) {
+    private fun initData() {
+        // Data when MainActivity is deactivated
+        arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
+            isStartDestination = true
+            path = it
+        }
+        // Data when MainActivity is activated
+        arguments?.getString(Constants.EXTRA_PATH_TO_EDIT)?.let {
+            isStartDestination = true
+            if (it != Constants.EMPTY) this.path = it
+        }
+        args.mediaModel?.let {
+            path = it.path
+        }
+    }
+
+    private fun caculatorView(width: Float, height: Float) {
         Log.d("ngoc", "-------------------------------------------------")
-        CoroutineScope(Dispatchers.Main).launch {
-            if (isDelay) {
-                delay(500)
-            }
-            val ratioView: Float =
-                binding.layoutDraw.width.toFloat() / binding.layoutDraw.height.toFloat()
-            var ratioImage: Float =
-                mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
-            if (ratioView <= ratioImage) {
-                var h: Float = binding.layoutDraw.width / ratioImage
-                var w: Float = binding.layoutDraw.width.toFloat()
-                if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                    h = binding.layoutDraw.width / ratioImage
-                    w = binding.layoutDraw.width.toFloat()
-                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                    var ratioImage1: Float =
-                        mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
-                    Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
-                    if (ratioImage1 <= ratioView) {
-                        Log.d(
-                            "ngoc",
-                            "ratioImage1 <= ratioView: ${binding.layoutDraw.height.toFloat()}"
-                        )
-                        h = binding.layoutDraw.height * ratioImage1
-                        w = binding.layoutDraw.height.toFloat()
-                    } else {
-                        Log.d(
-                            "ngoc",
-                            "ratioImage1 > ratioView: ${binding.layoutDraw.width.toFloat()}"
-                        )
-                        h = binding.layoutDraw.width.toFloat()
-                        w = binding.layoutDraw.width / ratioImage1
+        CoroutineScope(Dispatchers.IO).launch {
+            context?.let { context ->
+                path?.let {
+                    mainBitMap = Glide.with(context).asBitmap().load(path).submit().get()
+                    mainBitMap?.let {
+                        val ratioView: Float =
+                            width / height
+                        var ratioImage: Float =
+                            mainBitMap?.width?.toFloat()?.div(mainBitMap?.height?.toFloat()!!)!!
+                        if (ratioView <= ratioImage) {
+                            var h: Float = width / ratioImage
+                            var w: Float = width
+                            if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                                h = width / ratioImage
+                                w = width
+                            } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                                var ratioImage1: Float =
+                                    mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
+                                Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
+                                if (ratioImage1 <= ratioView) {
+                                    h = height * ratioImage1
+                                    w = height
+                                } else {
+                                    h = width
+                                    w = width / ratioImage1
+                                }
+                            }
+                            Log.d("ngoc", "w: $w, h: $h")
+                            withContext(Dispatchers.Main){
+                                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                                Log.d("TAGGGGG", "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
+                            }
+                        } else {
+                            var h: Float = width / ratioImage
+                            var w: Float = width
+                            if (abs(rotation) == 0f || abs(rotation) == 180f) {
+                                h = width / ratioImage
+                                w =width
+                            } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
+                                h = width
+                                w = width * ratioImage
+                            }
+                            withContext(Dispatchers.Main){
+                                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
+                                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                            }
+                        }
                     }
                 }
-                Log.d("ngoc", "w: $w, h: $h")
-                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
-            } else {
-                var h: Float = binding.layoutDraw.width / ratioImage
-                var w: Float = binding.layoutDraw.width.toFloat()
-                if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                    h = binding.layoutDraw.width / ratioImage
-                    w = binding.layoutDraw.width.toFloat()
-                } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
-                    h = binding.layoutDraw.width.toFloat()
-                    w = binding.layoutDraw.width * ratioImage
-                }
-                Log.d("ngoc", "w: $w, h: $h")
-                binding.imgBackgroundDraw.layoutParams.height = h.toInt()
-                binding.imgBackgroundDraw.layoutParams.width = w.toInt()
             }
             withContext(Dispatchers.Main) {
                 binding.drawView.layoutParams.height = binding.imgBackgroundDraw.layoutParams.height
                 binding.drawView.layoutParams.width = binding.imgBackgroundDraw.layoutParams.width
                 binding.drawView.requestLayout()
                 binding.imgBackgroundDraw.requestLayout()
-                Log.d(
-                    "ngoc",
-                    "layoutDraw w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}"
-                )
-                Log.d("ngoc", "drawView w:${binding.drawView.width}, h:${binding.drawView.height}")
-                Log.d(
-                    "ngoc",
-                    "imgBackgroundDraw w: $${binding.imgBackgroundDraw.width}, h: $${binding.imgBackgroundDraw.height}"
-                )
+                Log.d("TAGGGGG", "image: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
+                Log.d("TAGGGGG", "drawing: ${binding.drawView.height} + ${binding.drawView.width}")
             }
         }
     }
 
     private fun saveFile() {
+        binding.ivSave.isEnabled = false
+        if(mainBitMap == null || context == null){
+            binding.ivSave.isEnabled = true
+        }
         mainBitMap?.let { bm ->
             context?.let { context ->
                 DrawUtils(context, stateImageLoad = {}).export(currentData, bm.width, bm.height) {
-                    CoroutineScope(Dispatchers.Default).launch {
+                    CoroutineScope(Dispatchers.Default + CoroutineExceptionHandler { _, _ ->
+                        binding.ivSave.isEnabled = true
+                    }).launch {
                         runCatching {
                             val bitmap =
                                 Bitmap.createBitmap(it.width, it.height, Bitmap.Config.ARGB_8888)
@@ -352,15 +362,32 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                     runCatching {
                                         FileUtils.getInfoPath(context, file.path){
                                             it?.let { mediaModel ->
+                                                binding.ivSave.isEnabled = true
+                                                removeOldFile()
                                                 context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
                                                 navigation.navToPreview(mediaModel)
                                             }
                                         }
+                                    }.onFailure {
+                                        binding.ivSave.isEnabled = true
+                                        it.printStackTrace()
                                     }
                                 }
                             }
+                        }.onFailure {
+                            binding.ivSave.isEnabled = true
                         }
                     }
+                }
+            }
+        }
+    }
+
+    private fun removeOldFile() {
+        if (isStartDestination){
+            this.path?.let {
+                if (File(it).exists()){
+                    File(it).delete()
                 }
             }
         }

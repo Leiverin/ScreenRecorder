@@ -43,7 +43,7 @@ fun Dialog.openDialogInfo(mediaModel: MediaModel) {
     }
 }
 
-fun Dialog.openDialogDelete(confirm: () -> Unit) {
+fun Dialog.openDialogDelete(des: String? = context.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone), confirm: () -> Unit) {
     val binding = DialogConfirmBinding.inflate(layoutInflater)
     setContentView(binding.root)
     window?.apply {
@@ -61,8 +61,7 @@ fun Dialog.openDialogDelete(confirm: () -> Unit) {
     }
     binding.apply {
         title = context.getString(R.string.delete_question)
-        desc =
-            context.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)
+        desc = des ?: " "
         leftButtonTitle = context.getString(R.string.cancel)
         rightButtonTitle = context.getString(R.string.delete)
         setLeftButtonClick { _ ->

@@ -3,6 +3,7 @@ package com.volio.vn.boom_project
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -17,6 +18,9 @@ import com.google.android.gms.ads.RequestConfiguration
 import com.google.firebase.FirebaseApp
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
+import com.volio.vn.boom_project.engine.activities.CaptureScreenshotActivity
+import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
+import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.splash.SplashFragment
@@ -29,6 +33,10 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class VolioApplication : Application() {
+
+    companion object{
+        var inBackground: Boolean = false
+    }
 
     @Inject
     lateinit var notificationController: NotificationController
@@ -94,10 +102,10 @@ class VolioApplication : Application() {
         }
     }
     private fun configAds() {
-        AdsSDK.init(this,"admod_id.json", "ads_config", BuildConfig.DEBUG)
+        AdsSDK.init(this,"admod_id.json", "ads_config", true)
             .setAdCallback(adCallback)
 //            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
-            .setIgnoreAdResume(SplashFragment::class.java)
+            .setIgnoreAdResume(SplashFragment::class.java, PermissionActivity::class.java, CapturedScreenActivity::class.java, CaptureScreenshotActivity::class.java)
             .setAutoTrackingPaidValueInSdk(false)
 
         val testDeviceIds = listOf("8F804E0906B3F375A5B4CA05F4B60884")
@@ -174,9 +182,11 @@ class VolioApplication : Application() {
 class AppLifecycleListener : DefaultLifecycleObserver {
 
     override fun onStart(owner: LifecycleOwner) {
+        VolioApplication.inBackground = false
     }
 
     override fun onStop(owner: LifecycleOwner) {
 //        Tracking.logEvent("in_background")
+        VolioApplication.inBackground = true
     }
 }

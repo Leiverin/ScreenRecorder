@@ -22,6 +22,10 @@ class VideoEditNavigation(val fragment: VideoEditFragment) : BaseNavigation() {
         }
         navigateTo(R.id.videoEditFragment, directions)
     }
+    fun navToHome() {
+        val directions = VideoEditFragmentDirections.actionVideoEditFragmentToHomeFragment()
+        navigateTo(R.id.videoEditFragment, directions)
+    }
 
     override fun fragment(): BaseFragment<*, *> {
         return fragment

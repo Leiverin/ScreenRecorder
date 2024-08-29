@@ -5,6 +5,9 @@ object Constants {
     const val DIRECTORY = "ScreenRecorder"
     const val bppForH264 = 0.16
     const val EMPTY = "Empty"
+    const val PERCENT_SCREEN = 0.5f
+    var adResumeLoaded = false
+
 
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
@@ -71,4 +74,6 @@ object Constants {
     const val RESOLUTION_720 = 720
     const val RESOLUTION_1080 = 1080
     const val RESOLUTION_2K = 1440
+
+    const val ERROR_NOT_SUPPORT_AUDIO_ENCODER = "0x80001001"
 }

@@ -11,6 +11,9 @@ import com.volio.vn.boom_project.databinding.FragmentImageScreenShortBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareImage
+import com.volio.vn.boom_project.extension.toOrientationString
+import com.volio.vn.boom_project.extension.toSizeString
+import com.volio.vn.boom_project.extension.toTimeFormat
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
 import com.volio.vn.boom_project.itemMedia
@@ -112,7 +115,7 @@ class ImageScreenShortFragment :
                                     dialogInfor?.openDialogInfo(mediaModel)
                                 }, { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete {
+                                        dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,
@@ -132,12 +135,13 @@ class ImageScreenShortFragment :
                             }
                         }
                     } else {
+                        val des = mediaModel.timeCreated.toTimeFormat("HH:mm:ss").plus(" - ").plus(mediaModel.size.toSizeString()).plus(" - ").plus(mediaModel.orientation.toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             name(mediaModel.name)
-                            des(mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(formatSize(mediaModel.size)))
+                            des(des)
                             onClickListener { _ ->
                                 navigation.navToPreview(mediaModel)
                             }
@@ -147,7 +151,7 @@ class ImageScreenShortFragment :
                                 },
                                     { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete {
+                                        dialogDelete?.openDialogDelete(context?.getString(R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,

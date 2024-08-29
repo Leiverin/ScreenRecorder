@@ -8,9 +8,11 @@ interface RecordController {
 
     fun onPreparing()
 
-    fun onStart(state: StateAction): Boolean?
+    fun onStart(context: Context, state: StateAction): Boolean?
 
     fun isReadyToTakeScreenshot(): Boolean
+
+    fun takeScreenshotWhenRecording(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit)
 
     fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit, onReCapture: () -> Unit)
 

@@ -36,9 +36,10 @@
                     android:src="@drawable/ic_setting" />
 
                 <TextView
-                    style="@style/inter_600_12ssp"
+                    style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:textColor="@color/color_2B3A4C"
                     android:gravity="center"
                     android:text="@string/setting" />
             </LinearLayout>
@@ -60,10 +61,11 @@
                     android:src="@drawable/ic_tutorial" />
 
                 <TextView
-                    style="@style/inter_600_12ssp"
+                    style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
+                    android:textColor="@color/color_2B3A4C"
                     android:text="@string/tutorial" />
             </LinearLayout>
 

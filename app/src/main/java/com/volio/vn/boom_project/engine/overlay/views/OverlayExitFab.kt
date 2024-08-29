@@ -17,8 +17,10 @@ import com.volio.vn.boom_project.databinding.LayoutOverlayExitFabBinding
 import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beInvisible
 import com.volio.vn.boom_project.extension.beVisible
+import com.volio.vn.boom_project.extension.getScreenSize
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.windowManager
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.common.utils.getScreenHeight
 import com.volio.vn.common.utils.getScreenWidth
 
@@ -28,16 +30,22 @@ class OverlayExitFab(
     private val binding: LayoutOverlayExitFabBinding =
         DataBindingUtil.inflate(LayoutInflater.from(context), R.layout.layout_overlay_exit_fab, null, true)
     private var params: WindowManager.LayoutParams? = null
-    private val size = Size(getScreenWidth(), getScreenHeight())
     private val anim = ValueAnimator.ofFloat(0f, 1f)
 
     init {
         getParams()
         binding.btnExit.onGlobalLayoutListener {
-            params?.x = (size.width - binding.btnExit.width) / 2
-            params?.y = size.height - binding.btnExit.height
-            context.windowManager.updateViewLayout(binding.root, params)
+            updateViewHide()
         }
+    }
+
+    private fun updateViewHide(refreshY: Boolean = true) {
+        val size = context.windowManager.getScreenSize()
+        params?.x = (size.width - binding.btnExit.width) / 2
+        if (refreshY){
+            params?.y = size.height - binding.btnExit.height
+        }
+        context.windowManager.updateViewLayout(binding.root, params)
     }
 
     private fun getParams() {
@@ -54,6 +62,7 @@ class OverlayExitFab(
 
         // Configure the position of the floating button's first appearance
         params?.gravity = Gravity.START or Gravity.TOP
+        val size = context.windowManager.getScreenSize()
         params?.x = (size.width - binding.btnExit.width) / 2
         params?.y = size.height - binding.btnExit.height
     }
@@ -62,7 +71,8 @@ class OverlayExitFab(
         if (withAnim) {
             runCatching {
                 binding.root.beVisible()
-                val yDst = size.height - size.height / 2.5f
+                val size = context.windowManager.getScreenSize()
+                val yDst = size.height - size.height * Constants.PERCENT_SCREEN
                 handleMove(yDst)
             }.onFailure {
 //                binding.root.beVisible()
@@ -87,6 +97,7 @@ class OverlayExitFab(
     fun hide(withAnim: Boolean) {
         if (withAnim) {
             runCatching {
+                val size = context.windowManager.getScreenSize()
                 val yDst = size.height - binding.btnExit.height
                 handleMove(yDst.toFloat(), true)
             }.onFailure {
@@ -110,7 +121,9 @@ class OverlayExitFab(
     private fun handleMove(yDst: Float, isRemove: Boolean = false) {
         anim.removeAllUpdateListeners()
         anim.cancel()
+        updateViewHide(false)
         val yCurrent = params?.y?.toFloat()
+        Log.d("TAGGGGG", "handleMove: ${yDst} + ${yCurrent}")
         anim.addUpdateListener {
             val value = it.animatedValue as Float
             yCurrent?.let {

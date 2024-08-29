@@ -8,6 +8,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -19,7 +20,9 @@ import com.volio.vn.boom_project.engine.activities.CaptureScreenshotActivity
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.utils.Constants
+import java.security.AccessController.getContext
 import javax.inject.Inject
+
 
 class NotificationManager @Inject constructor(
     private val application: Application
@@ -40,11 +43,15 @@ class NotificationManager @Inject constructor(
         }
     }
 
-    private fun toAppIntent(mainActivity: Class<*>, request: Int, bundle: Bundle? = null) = PendingIntent.getActivity(
+    private fun toAppIntent(mainActivity: Class<*>, request: Int, bundle: Bundle? = null, multiTask: Boolean = false) = PendingIntent.getActivity(
         application,
         request,
         Intent(application, mainActivity).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            flags = if (multiTask){
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+            }else{
+                Intent.FLAG_ACTIVITY_NEW_TASK
+            }
             bundle?.let {
                 putExtras(bundle)
             }
@@ -58,27 +65,39 @@ class NotificationManager @Inject constructor(
         backgroundService: Class<*>,
         stateRecord: StateRecord?
     ): Notification {
+        var isDarkMode = false
+        val nightModeFlags: Int =
+            application.resources.configuration.uiMode and
+                    Configuration.UI_MODE_NIGHT_MASK
+        when (nightModeFlags) {
+            Configuration.UI_MODE_NIGHT_YES -> {
+                isDarkMode = true
+            }
+            Configuration.UI_MODE_NIGHT_NO -> {
+                isDarkMode = false
+            }
+        }
 
         // Normal notification
         val remoteViews = RemoteViews(
             application.packageName,
-            R.layout.layout_notification
+            if(isDarkMode) R.layout.layout_notification_dark else R.layout.layout_notification
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
-            setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnExitNormal, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
             // Event
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST, backgroundService, Constants.ACTION_START_RECORDING))
             setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
-            }))
+            }, true))
 //            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
-            }))
+            }, true))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_NORMAL, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT_NORMAL, backgroundService, Constants.ACTION_EXIT_RECORDING))
             setOnClickPendingIntent(R.id.btnPause, sendService(PAUSE_REQUEST_NORMAL, backgroundService, Constants.ACTION_PAUSE))
@@ -90,22 +109,22 @@ class NotificationManager @Inject constructor(
         // Expand notification
         val remoteViewsExpanded = RemoteViews(
             application.packageName,
-            R.layout.layout_notification_expand
+            if(isDarkMode) R.layout.layout_notification_expand_dark else R.layout.layout_notification_expand
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
-            setViewVisibility(R.id.btnExit, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnExitNormal, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnSetting, stateRecord == StateRecord.STOPPED)
 
 //            setOnClickPendingIntent(R.id.btnRecord, sendService(RECORD_REQUEST_EXPANDED, backgroundService, Constants.ACTION_START_RECORDING))
             setOnClickPendingIntent(R.id.btnRecord, toAppIntent(CaptureScreenshotActivity::class.java, RECORD_REQUEST_EXPANDED, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_RECORD_FROM_NOTIFICATION)
-            }))
+            }, true))
             setOnClickPendingIntent(R.id.btnScreenshot, toAppIntent(CaptureScreenshotActivity::class.java, SCREENSHOT_REQUEST_EXPANDED, Bundle().apply {
                 putInt(Constants.EXTRA_ACTION_TO_SCREENSHOT, Constants.TYPE_FROM_NOTIFICATION)
-            }))
+            }, true))
 //            setOnClickPendingIntent(R.id.btnScreenshot, sendService(SCREENSHOT_REQUEST_EXPANDED, backgroundService, Constants.ACTION_TAKE_SCREENSHOT))
             setOnClickPendingIntent(R.id.btnStop, sendService(STOP_REQUEST_EXPAND, backgroundService, Constants.ACTION_STOP_RECORDING))
             setOnClickPendingIntent(R.id.btnExitNormal, sendService(EXIT_REQUEST_LAYOUT, backgroundService, Constants.ACTION_EXIT_RECORDING))

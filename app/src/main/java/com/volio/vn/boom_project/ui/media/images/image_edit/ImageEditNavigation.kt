@@ -8,7 +8,7 @@ import com.volio.vn.data.models.MediaModel
 class ImageEditNavigation(val fragment: ImageEditFragment) : BaseNavigation() {
 
     fun navToView(mediaModel: MediaModel) {
-        val directions = ImageEditFragmentDirections.actionImageEditFragmentToImageViewFragment(mediaModel)
+        val directions = ImageEditFragmentDirections.actionImageEditFragmentToImageViewFragment()
         navigateTo(R.id.imageEditFragment, directions)
     }
 
@@ -17,6 +17,10 @@ class ImageEditNavigation(val fragment: ImageEditFragment) : BaseNavigation() {
             this.mediaModel = mediaModel
             this.fromEdit = true
         }
+        navigateTo(R.id.imageEditFragment, directions)
+    }
+    fun navToHome() {
+        val directions = ImageEditFragmentDirections.actionImageEditFragmentToHomeFragment()
         navigateTo(R.id.imageEditFragment, directions)
     }
 

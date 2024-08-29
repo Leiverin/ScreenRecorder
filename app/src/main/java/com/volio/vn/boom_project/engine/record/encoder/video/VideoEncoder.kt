@@ -1,6 +1,7 @@
 package com.volio.vn.boom_project.engine.record.encoder.video
 
 import android.content.Context
+import android.graphics.SurfaceTexture
 import android.media.CamcorderProfile
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
@@ -34,18 +35,24 @@ class VideoEncoder(
     private var pauseStartTime: Long = 0
     private var startTimeNs = 0L
 
+    val surfaceTexture = SurfaceTexture(0)
+
+
     override fun prepare(projection: MediaProjection?, handler: Handler) {
+
         val frameRate = MMKVUtils.fpsCurrent
         val scaleByResolution = scaleByResolution()
-
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
         val metrics = DisplayMetrics()
         display.getRealMetrics(metrics)
 
-
         val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
         val mWidth = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.height ?: 1280 else size?.width ?: 720
         val mHeight = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.width ?: 720 else size?.height ?: 1280
+
+        // --------------------------------------------
+        surfaceTexture.setDefaultBufferSize(mWidth, mHeight)
+        val mSurface = Surface(surfaceTexture)
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
@@ -64,7 +71,8 @@ class VideoEncoder(
         // Create instance MediaCodec and config it, take Surface to record
         try {
             codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-            codec?.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            // Surface
+            codec?.configure(format, mSurface, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             surface = codec?.createInputSurface()
             codec?.setCallback(encoderCallback, handler)
         } catch (e: IOException) {

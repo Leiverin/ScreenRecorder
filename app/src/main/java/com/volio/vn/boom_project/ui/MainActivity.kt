@@ -7,7 +7,10 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
+import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
+import com.admob.AdType
+import com.admob.TAdCallback
 import com.admob.ads.open.AdmobOpenResume
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
@@ -30,7 +33,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun layoutRes(): Int = R.layout.activity_main
 
     override fun initView() {
-        wasDestroyMain = false
+        wasStopMain = false
         try {
             val currentLang = MMKV.defaultMMKV().decodeParcelable(
                 Language.LANGUAGE_KEY,
@@ -40,11 +43,15 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             MultiLanguages.setAppLanguage(this, Locale(currentLang!!.locale))// set language
         } catch (_: java.lang.Exception) {
         }
-        intent.extras?.let {
-            setUpNav()
-        }
-        if (!MMKVUtils.isPremium){
-            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume")
+        setUpNav()
+        if (!MMKVUtils.isPremium && !Constants.adResumeLoaded){
+            Log.d("TAGGGG", "initView: run main")
+            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume", object : TAdCallback{
+                override fun onAdLoaded(adUnit: String, adType: AdType) {
+                    super.onAdLoaded(adUnit, adType)
+                    Constants.adResumeLoaded = true
+                }
+            })
         }
     }
 
@@ -56,42 +63,45 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val inflater = navHostFragment.navController.navInflater
         val graph = inflater.inflate(R.navigation.main_nav)
-        navController = navHostFragment.navController
         if (intent.extras != null){
             when(intent.extras!!.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
                 Constants.ACTION_TO_HOME -> {
-                    navController.navigate(R.id.homeFragment)
+                    graph.setStartDestination(R.id.homeFragment)
                 }
                 Constants.ACTION_TO_SETTING -> {
-                    navController.navigate(R.id.settingFragment)
+                    graph.setStartDestination(R.id.settingFragment)
                 }
                 Constants.ACTION_TO_DETAIL_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
-                    moveToDetail(path)
+                    moveToDetail(path, graph)
                 }
                 Constants.ACTION_TO_EDIT_VIDEO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
-                    navController.navigate(R.id.videoEditFragment, Bundle().apply {
-                        putString(Constants.EXTRA_PATH_TO_EDIT, path)
-                    }, null, null)
+                    graph.setStartDestination(R.id.videoEditFragment)
                 }
                 Constants.ACTION_TO_EDIT_PHOTO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
-                    navController.navigate(R.id.imageEditFragment, Bundle().apply {
-                        putString(Constants.EXTRA_PATH_TO_EDIT, path)
-                    }, null, null)
+                    graph.setStartDestination(R.id.imageEditFragment)
                 }
                 else -> {
-                    navController.navigate(R.id.splashFragment)
+                    graph.setStartDestination(R.id.splashFragment)
                 }
             }
         }else{
-            navController.navigate(R.id.splashFragment)
+            graph.setStartDestination(R.id.splashFragment)
         }
+        navController = navHostFragment.navController
         navController.setGraph(graph, intent.extras)
     }
 
-    private fun moveToDetail(path: String?) {
+    private fun moveToDetail(path: String?, navGraph: NavGraph? = null) {
+        if (navGraph != null){
+            path?.let {
+                if (FileUtils.isImage(it.mimeType()))
+                    navGraph.setStartDestination(R.id.imagePreviewFragment)
+                else
+                    navGraph.setStartDestination(R.id.videoPreviewFragment)
+            }
+            return
+        }
         path?.let {
             FileUtils.getInfoPath(this, it){ mediaModel ->
                 if (mediaModel != null){
@@ -115,13 +125,10 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
-    companion object {
-        var wasDestroyMain = false
-    }
-
     override fun onStart() {
         super.onStart()
-        if (isUpsideDownCake()){
+        wasStopMain = false
+         if (isUpsideDownCake()){
             registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), RECEIVER_EXPORTED)
         }else{
             registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
@@ -130,12 +137,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     override fun onStop() {
         super.onStop()
+        wasStopMain = true
         unregisterReceiver(receiver)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        wasDestroyMain = true
     }
 
     private val receiver = object : BroadcastReceiver(){
@@ -161,18 +168,22 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                     }
                 }
                 Constants.ACTION_TO_EDIT_VIDEO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.videoEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
                 Constants.ACTION_TO_EDIT_PHOTO -> {
-                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_EDIT)
+                    val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.imageEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
             }
         }
+    }
+
+    companion object {
+        var wasStopMain = false
     }
 }

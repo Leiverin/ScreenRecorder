@@ -141,21 +141,21 @@ object MMKVUtils {
         }
 
     var enableAppSound: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_APP_SOUND, true)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_APP_SOUND, false)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.ENABLE_APP_SOUND, value)
         }
 
     var enableMicSound: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, true)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, false)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.ENABLE_MIC_SOUND, value)
         }
 
     var enableNoiseReduction: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, true)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.NOISE_REDUCTION, true)
         set(value) {
-            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_MIC_SOUND, value)
+            MMKV.defaultMMKV().encode(MMKVKey.NOISE_REDUCTION, value)
         }
 
 

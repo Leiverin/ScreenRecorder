@@ -8,12 +8,14 @@ import android.os.Looper
 import android.os.VibrationEffect
 import android.view.View
 import androidx.lifecycle.MutableLiveData
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.engine.overlay.views.OverlayButtonFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayCountdownView
 import com.volio.vn.boom_project.engine.overlay.views.OverlayExitFab
 import com.volio.vn.boom_project.engine.overlay.views.OverlayOptionView
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.extension.vibrator
 import com.volio.vn.boom_project.extension.vibratorManager
 import com.volio.vn.boom_project.extension.windowManager
@@ -64,6 +66,8 @@ class OverlayManager @Inject constructor(
         fab.updatePosFab(x, y, moveImmediately)
     }
 
+    private var validToShowFab: Boolean = false
+
     private val onStatusFabListener = object : OverlayButtonFab.IOnEventStatusFabListener {
         override fun onFabCollapse() {
             optionsView.hide(false)
@@ -83,9 +87,15 @@ class OverlayManager @Inject constructor(
         override fun onFocusChanged(isFocus: Boolean) {
             if (isFocus) {
                 if (stateRecord == StateRecord.STOPPED){
-                    fabExitView.show(true)
+                    validToShowFab = true
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        if (validToShowFab){
+                            fabExitView.show(true)
+                        }
+                    }, 120)
                 }
             } else {
+                validToShowFab = false
                 fabExitView.hide(true)
             }
         }
@@ -141,21 +151,25 @@ class OverlayManager @Inject constructor(
     }
 
     override fun countDown(finished: () -> Unit) {
-        val timeCountdown = MMKVUtils.timeCountDown
-        if (timeCountdown <= 0) {
-            this.stateRecord = StateRecord.RECORDING
-            setStatusRecord(this.stateRecord)
-            isCountingDown.value = false
-            countDownView.hide()
-            finished.invoke()
-            return
-        }
-        isCountingDown.value = true
-        countDownView.show()
-        fab.hide()
+        if (isCountingDown.value == false){
+            val timeCountdown = MMKVUtils.timeCountDown
+            if (timeCountdown <= 0) {
+                this.stateRecord = StateRecord.RECORDING
+                setStatusRecord(this.stateRecord)
+                isCountingDown.value = false
+                countDownView.hide()
+                finished.invoke()
+                return
+            }
+            isCountingDown.value = true
+            countDownView.show()
+            fab.hide()
 
-        countDownView.update(timeCountdown.toString())
-        nextCountdown(timeCountdown, finished)
+            countDownView.update(timeCountdown.toString())
+            nextCountdown(timeCountdown, finished)
+        }else{
+            application.toast(application.resources.getString(R.string.time_is_counting_down))
+        }
     }
 
     private fun nextCountdown(
@@ -174,9 +188,11 @@ class OverlayManager @Inject constructor(
                 }, 300)
                 return
             }
-            Handler(Looper.getMainLooper()).postDelayed({
-                nextCountdown(timeCountdown - 1, finished)
-            }, 1000)
+            if (isCountingDown.value == true){
+                Handler(Looper.getMainLooper()).postDelayed({
+                    nextCountdown(timeCountdown - 1, finished)
+                }, 1000)
+            }
         }
     }
 
@@ -193,6 +209,9 @@ class OverlayManager @Inject constructor(
         fabExitView.show(false)
         setCountingTime(stateRecord)
         if (MMKVUtils.enableFab) fab.show(stateRecord) else fab.hide()
+        if (this.stateRecord == StateRecord.STOPPED){
+            isCountingDown.value = false
+        }
     }
 
     private fun setCountingTime(stateRecord: StateRecord) {
@@ -228,6 +247,10 @@ class OverlayManager @Inject constructor(
             }
             countDownView.hide()
         }
+    }
+
+    override fun updatePosFab(width: Int, height: Int) {
+        fab.updatePosByOrientation(width, height)
     }
 
     override fun onStop() {

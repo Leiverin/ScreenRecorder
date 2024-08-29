@@ -16,3 +16,12 @@ fun String.mimeType(): String {
     }
     return ""
 }
+
+fun String.getFileName(): String {
+    val texts = this.split("/")
+    if (texts.isNotEmpty()){
+        return texts[texts.size - 1]
+    }
+    return ""
+
+}

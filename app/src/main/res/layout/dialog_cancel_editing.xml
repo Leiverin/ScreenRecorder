@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="@dimen/_12sdp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.8">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_16sdp">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                style="@style/inter_600_18ssp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent"
+                android:gravity="center"
+                android:text="@string/cancel_editing"
+                android:textColor="@color/color_ff472e"
+                />
+
+            <TextView
+                android:id="@+id/tv_desc"
+                style="@style/inter_600_16ssp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:gravity="center"
+                android:text="@string/string_cancel_editing"
+                android:textColor="@color/color_2b3a4c"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle"
+                tools:text="@string/file_is_editing_do_you_want_to_cancel_and_go_back" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:gravity="center"
+                android:weightSum="2"
+                app:layout_constraintTop_toBottomOf="@id/tv_desc">
+
+                <TextView
+                    android:id="@+id/btnCancel"
+                    style="@style/inter_600_16ssp"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_f0_radius_24"
+                    android:gravity="center"
+                    android:text="@string/no"
+                    android:textColor="@color/color_2b3a4c" />
+
+                <TextView
+                    android:id="@+id/btnOk"
+                    style="@style/inter_600_16ssp"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_f0_radius_24"
+                    android:gravity="center"
+                    android:text="@string/yes"
+                    android:textColor="@color/color_2b3a4c" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

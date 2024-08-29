@@ -7,6 +7,9 @@ import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
+import com.admob.ads.AdsSDK
+import com.admob.ads.open.AdmobOpenResume
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
 import com.volio.vn.boom_project.engine.overlay.OverlayController
@@ -15,11 +18,14 @@ import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.toTimeString
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemMedia
+import com.volio.vn.boom_project.ui.dialog.PermissionDialog
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
@@ -46,15 +52,28 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     @Inject
     lateinit var recordService: RecordServiceController
 
+    private val dialogPermission by lazy { PermissionDialog().apply {
+        onActionAllowPer = {
+            AdsSDK.setEnableOpenAds(false)
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+            launchResultOverlay.launch(intent)
+        }
+        onCanceled = {
+            if (this@HomeFragment.isAdded) dismiss()
+        }
+    } }
+
     private val launchResultOverlay =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+            dismissDialog()
+            AdsSDK.setEnableOpenAds(true)
             if (binding.switchFloatingButton.isChecked) {
                 recordService.startEnableFab(true)
             }
         }
 
-    override fun getLayoutId() = com.volio.vn.boom_project.R.layout.fragment_home
+    override fun getLayoutId() = R.layout.fragment_home
 
     override fun observersData() {
         isUseBackPress = false
@@ -75,9 +94,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             binding.bottomNav.setEnableRecord(!it)
         }
         overlayManager.timeCounting().observe(viewLifecycleOwner){
-            Log.d("TAGGGGG", "observersData: ${it}")
             if (it != 0L){
-                binding.bottomNav.setTimeRecord(it.toTimeString())
+                binding.bottomNav.setTimeRecord((it / 1000).getFormattedDuration(true))
             }else{
                 binding.bottomNav.setStatusRecord(StateRecord.STOPPED)
             }
@@ -110,11 +128,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     recordService.startEnableFab(true)
                 } else {
                     btn.isChecked = false
-                    val intent = Intent(
-                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        "package:${context?.packageName}".toUri()
-                    )
-                    launchResultOverlay.launch(intent)
+                    if (isAdded && !dialogPermission.isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
                 }
             } else {
                 MMKVUtils.enableFab = false
@@ -129,6 +143,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
+        MMKVUtils.firstOpen = false
         initData()
         initRcv()
         getPermission()
@@ -146,9 +161,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->
                         if (mediaModel.typeFile == MediaModel.IS_VIDEO) {
-                            navigation.navToVideoRecorder()
+                            if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()?.getFileName()){
+                                context?.toast(resources.getString(R.string.string_announce_video_recording))
+                            }else{
+                                navigation.navToVideoPreview(mediaModel)
+                            }
                         } else {
-                            navigation.navToScreenShort()
+                            navigation.navToImagePreview(mediaModel)
                         }
                     }
                 }
@@ -182,6 +201,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 viewModel.serviceManager.startService()
             }
         }
+    }
+
+    private fun dismissDialog(){
+        if (isAdded && dialogPermission.isAdded) dialogPermission.dismiss()
     }
 
     override fun onResume() {

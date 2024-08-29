@@ -7,6 +7,7 @@ import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
+import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -20,11 +21,15 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     override val navigation = LanguageNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_language
+
     override fun initListener() {
         binding.ivSelect.setPreventDoubleClick {
             if (currentLang.locale.isNotEmpty()){
                 setLanguage()
             }
+        }
+        binding.btnBack.setPreventDoubleClick {
+            navigation.popBackStack()
         }
     }
 
@@ -33,13 +38,19 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     }
 
     override fun onViewReady() {
+        if (MMKVUtils.firstOpen){
+            isUseBackPress = false
+        }
         currentLang = MMKV.defaultMMKV().decodeParcelable(
             Language.LANGUAGE_KEY,
             Language.LanguageEntity::class.java,
             Language.languages[0]
         )!!
+        if (!MMKVUtils.firstOpen){
+            binding.btnBack.beVisible()
+        }
         initEpoxy()
-        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_small)
+        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_large)
     }
 
     private fun initEpoxy() {
@@ -67,7 +78,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToOnboard()
+            navigation.navToHome()
         } else {
             navigation.popBackStack()
         }

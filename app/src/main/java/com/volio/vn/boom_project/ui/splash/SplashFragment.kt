@@ -36,10 +36,10 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
     override fun getLayoutId() = R.layout.fragment_splash
 
     override fun observersData() {
-
     }
 
     override fun onViewReady() {
+        isUseBackPress = false
         CoroutineScope(Dispatchers.Main).launch {
             delay(1000)
             navigation.changeScreen()

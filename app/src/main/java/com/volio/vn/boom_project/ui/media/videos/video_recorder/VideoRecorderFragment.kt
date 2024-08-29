@@ -9,7 +9,10 @@ import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoRecorderBinding
+import com.volio.vn.boom_project.engine.record.RecordController
+import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareVideoFile
 import com.volio.vn.boom_project.extension.toOrientationString
@@ -31,6 +34,8 @@ import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
+import java.lang.Thread.State
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class VideoRecorderFragment :
@@ -45,6 +50,9 @@ class VideoRecorderFragment :
                 }, 200)
             }
         }
+
+    @Inject
+    lateinit var recordController: RecordController
 
     val viewModel: VideoRecorderViewModel by viewModels()
     val mediaViewModel: MediaViewModel by viewModels()
@@ -110,25 +118,29 @@ class VideoRecorderFragment :
                             time(mediaModel.duration.getFormattedDuration(true))
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             onClickListener { _ ->
-                                navigation.navToPreview(mediaModel)
+                                conditionAction(mediaModel){
+                                    navigation.navToPreview(mediaModel)
+                                }
                             }
                             moreOnClickListener { v ->
-                                showPopup(true, v, {
-                                    dialogInfor?.openDialogInfo(mediaModel)
-                                }, {
-                                    navigation.navToEdit(mediaModel)
-                                }, {
-                                    dialogDelete?.openDialogDelete {
-                                        deleteMedia(mediaModel)
-                                    }
-                                }, {
-                                    context?.let {
-                                        it.shareVideoFile(
-                                            it.packageName,
-                                            mediaModel.path
-                                        )
-                                    }
-                                })
+                                conditionAction(mediaModel){
+                                    showPopup(true, v, {
+                                        dialogInfor?.openDialogInfo(mediaModel)
+                                    }, {
+                                        navigation.navToEdit(mediaModel)
+                                    }, {
+                                        dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
+                                            deleteMedia(mediaModel)
+                                        }
+                                    }, {
+                                        context?.let {
+                                            it.shareVideoFile(
+                                                it.packageName,
+                                                mediaModel.path
+                                            )
+                                        }
+                                    })
+                                }
                             }
                         }
                     } else {
@@ -142,25 +154,29 @@ class VideoRecorderFragment :
                             marquee(true)
                             des(des)
                             onClickListener { _ ->
-                                navigation.navToPreview(mediaModel)
+                                conditionAction(mediaModel){
+                                    navigation.navToPreview(mediaModel)
+                                }
                             }
                             moreOnClickListener { v ->
-                                showPopup(true, v, {
-                                    dialogInfor?.openDialogInfo(mediaModel)
-                                }, {
-                                    navigation.navToEdit(mediaModel)
-                                }, {
-                                    dialogDelete?.openDialogDelete {
-                                        deleteMedia(mediaModel)
-                                    }
-                                }, {
-                                    context?.let {
-                                        it.shareVideoFile(
-                                            it.packageName,
-                                            mediaModel.path
-                                        )
-                                    }
-                                })
+                                conditionAction(mediaModel){
+                                    showPopup(true, v, {
+                                        dialogInfor?.openDialogInfo(mediaModel)
+                                    }, {
+                                        navigation.navToEdit(mediaModel)
+                                    }, {
+                                        dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
+                                            deleteMedia(mediaModel)
+                                        }
+                                    }, {
+                                        context?.let {
+                                            it.shareVideoFile(
+                                                it.packageName,
+                                                mediaModel.path
+                                            )
+                                        }
+                                    })
+                                }
                             }
                             spanSizeOverride { _, _, _ -> 3 }
                         }
@@ -178,6 +194,14 @@ class VideoRecorderFragment :
             launchIntent,
             onSuccess = {},
             onFailed = {})
+    }
+
+    private fun conditionAction(mediaModel: MediaModel, action: (MediaModel) -> Unit){
+        if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()?.getFileName()){
+            context?.toast(R.string.string_announce_video_recording)
+        }else{
+            action.invoke(mediaModel)
+        }
     }
 
     override fun screenName(): String = ""

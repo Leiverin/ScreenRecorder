@@ -9,6 +9,7 @@ import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
+import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
@@ -20,6 +21,7 @@ import android.os.HandlerThread
 import android.util.Log
 import com.volio.vn.boom_project.engine.record.encoder.MediaEncoder
 import com.volio.vn.boom_project.extension.hasRecordPermission
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -48,9 +50,14 @@ class AudioCaptureEncoder(
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         this.handler = handler
-        if (isAllowedAppSound()) prepareRecorder(projection)
-        if (isAllowedMicSound()) prepareVoiceRecorder()
-        if (isAllowedMicSound() || isAllowedAppSound()) prepareEncoder()
+        runCatching {
+            if (isAllowedAppSound()) prepareRecorder(projection)
+            if (isAllowedMicSound()) prepareVoiceRecorder()
+            if (isAllowedMicSound() || isAllowedAppSound()) prepareEncoder()
+        }.onFailure {
+            it.printStackTrace()
+            throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -144,8 +151,39 @@ class AudioCaptureEncoder(
             }
             codec?.configure(audioEncoderFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
         }.onFailure {
-            throw RuntimeException("Failed to prepare audio encoder")
+            it.printStackTrace()
+            throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
         }
+    }
+
+    private fun isAacEncodingSupported(sampleRate: Int, channelCount: Int, bitRate: Int, profile: Int): Boolean {
+        val codecList = MediaCodecList(MediaCodecList.ALL_CODECS)
+        for (i in 0 until codecList.codecInfos.size) {
+            val codecInfo = codecList.codecInfos[i]
+            if (codecInfo.isEncoder) {
+                val types = codecInfo.supportedTypes
+                for (j in types.indices) {
+                    if (types[j] == MediaFormat.MIMETYPE_AUDIO_AAC) {
+                        val capabilities = codecInfo.getCapabilitiesForType(MediaFormat.MIMETYPE_AUDIO_AAC)
+                        val audioCapabilities = capabilities.audioCapabilities
+                        if (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                audioCapabilities.supportedSampleRates.contains(sampleRate) &&
+                                    audioCapabilities.inputChannelCountRanges.any { it.contains(channelCount) } &&
+                                    audioCapabilities.bitrateRange.contains(bitRate) &&
+                                    capabilities.profileLevels.any { it.profile == profile }
+                            } else {
+                                audioCapabilities.supportedSampleRates.contains(sampleRate) &&
+                                audioCapabilities.bitrateRange.contains(bitRate) &&
+                                capabilities.profileLevels.any { it.profile == profile }
+                            }
+                        ) {
+                            return true
+                        }
+                    }
+                }
+            }
+        }
+        return false
     }
 
     override fun startRecording() {
@@ -244,12 +282,12 @@ class AudioCaptureEncoder(
 
     fun mixAudio(micData: ShortArray, internalData: ShortArray): ShortArray {
 
-        adjustVolume(internalData, (100 + MMKVUtils.appVolume) / 100)
+        adjustVolume(internalData, (MMKVUtils.appVolume * 2) / 100)
         val internalAudioBytes = ByteBuffer.allocate(internalData.size * 2)
         internalAudioBytes.asShortBuffer().put(internalData)
         internalAudioBytes.rewind()
 
-        adjustVolume(micData, (100 + MMKVUtils.voiceVolume) / 100)
+        adjustVolume(micData, MMKVUtils.voiceVolume / 100)
         val micAudioBytes = ByteBuffer.allocate(micData.size * 2)
         micAudioBytes.asShortBuffer().put(micData)
         micAudioBytes.rewind()

@@ -14,7 +14,7 @@
             type="android.view.View.OnClickListener" />
     </data>
 
-    <com.volio.vn.boom_project.ui.media.images.image_edit.views.ColorView
+    <com.volio.vn.boom_project.ui.views.ColorView
         xmlns:android="http://schemas.android.com/apk/res/android"
         setColorView="@{color}"
         setSelectView="@{isSelect}"
@@ -23,5 +23,5 @@
         android:layout_marginHorizontal="@dimen/_8sdp"
         android:onClick="@{onClickItem}">
 
-    </com.volio.vn.boom_project.ui.media.images.image_edit.views.ColorView>
+    </com.volio.vn.boom_project.ui.views.ColorView>
 </layout>

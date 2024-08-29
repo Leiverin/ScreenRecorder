@@ -31,6 +31,7 @@
                 android:id="@+id/btnBack"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
+                android:background="@drawable/bg_btn_circle_transparent"
                 android:layout_centerVertical="true"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="@dimen/_12sdp"
@@ -359,7 +360,7 @@
             android:layout_height="0dp"
             android:background="@drawable/bg_loading_ads"
             android:layout_marginTop="@dimen/_16sdp"
-            app:layout_constraintDimensionRatio="328:236"
+            app:layout_constraintDimensionRatio="360:216"
             android:layout_marginHorizontal="@dimen/_16sdp"
             app:layout_constraintTop_toBottomOf="@+id/viewContent"
             >

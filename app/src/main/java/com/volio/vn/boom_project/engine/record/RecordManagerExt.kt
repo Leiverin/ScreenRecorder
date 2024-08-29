@@ -20,6 +20,7 @@ import android.util.Log
 import android.util.Size
 import android.util.TypedValue
 import android.view.Display
+import android.view.Surface
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.record.RecordManager.Companion.PARENT_DIRECTORY
@@ -161,9 +162,9 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
     runCatching {
         val recordingInfo = getRecordingInfo()
         val compatibleScreenSize = compatibleScreenSize(recordingInfo.windowSize.width, recordingInfo.windowSize.height)
-        imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 1)
+        imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 2)
         return projection?.createVirtualDisplay(
-            context.resources.getString(R.string.app_name),
+            "Screenshot",
             recordingInfo.windowSize.width ?: compatibleScreenSize.width,
             recordingInfo.windowSize.height ?: compatibleScreenSize.height,
             recordingInfo.density,
@@ -174,7 +175,7 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
         )
     }.onFailure {
         it.printStackTrace()
-        releaseEncoders(false)
+        releaseEncoders(true)
     }
     return null
 }
@@ -217,6 +218,7 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
                 Handler(Looper.getMainLooper()).postDelayed({
                     onSuccess(file.absolutePath)
                     if (isUpsideDownCake()){
+                        projection?.stop()
                         projection = null
                     }
                 },150)
@@ -224,7 +226,12 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
         }.onFailure {
             Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
             onFail(Constants.TYPE_ERROR_PROJECTION)
-            projection = null
+            if (stateRecordCurrent.value == StateRecord.STOPPED){
+                projection?.stop()
+                projection = null
+            }else{
+
+            }
             it.printStackTrace()
         }
     }

@@ -7,6 +7,7 @@ fun SettingFragment.getStringAudio(): String{
     val listAudio = mutableListOf<String>()
     if (MMKVUtils.enableAppSound) listAudio.add(resources.getString(R.string.app_sound))
     if (MMKVUtils.enableMicSound) listAudio.add(resources.getString(R.string.microphone))
+    if (listAudio.isEmpty()) return resources.getString(R.string.audio_is_disabled)
     return listAudio.joinToString(", ")
 }
 
