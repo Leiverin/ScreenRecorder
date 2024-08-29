@@ -299,11 +299,11 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 Log.d("TAGGGGG", "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
                             }
                         } else {
-                            var h: Float = width / ratioImage
-                            var w: Float = width
+                            var h: Float = height
+                            var w: Float = height * ratioImage
                             if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                                h = width / ratioImage
-                                w =width
+                                h = height
+                                w = height * ratioImage
                             } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
                                 h = width
                                 w = width * ratioImage
