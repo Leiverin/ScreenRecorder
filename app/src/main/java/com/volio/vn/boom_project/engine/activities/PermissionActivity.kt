@@ -1,7 +1,9 @@
 package com.volio.vn.boom_project.engine.activities
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -13,6 +15,7 @@ import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.hasNotificationPermission
+import com.volio.vn.boom_project.extension.isOreo
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.storagePermission
@@ -81,13 +84,19 @@ class PermissionActivity : AppCompatActivity() {
 
     private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
         if (Settings.canDrawOverlays(this)){
-            serviceController.startRecording(false)
+            Handler(Looper.getMainLooper()).postDelayed({
+                serviceController.startRecording(false)
+            }, 600)
         }
         finish()
     }
 
+    @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+//        if (!isOreo()){
+//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+//        }
         intent.extras?.let {
             actionType = it.getInt(Constants.EXTRA_TYPE_ACTION_TO_PERMISSION, Constants.TYPE_RECORDING)
             when(it.getString(Constants.EXTRA_TO_REGISTER_PERMISSION)){

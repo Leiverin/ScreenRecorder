@@ -22,6 +22,7 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.extension.isOreo
 import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.extension.toast
@@ -77,7 +78,13 @@ object FileUtils {
         return false
     }
 
-    fun deleteFile(context: Context?, filePath: String, launchIntent: ActivityResultLauncher<IntentSenderRequest>, onSuccess: () -> Unit, onFailed: () -> Unit){
+    fun deleteFile(
+        context: Context?,
+        filePath: String,
+        launchIntent: ActivityResultLauncher<IntentSenderRequest>,
+        onSuccess: () -> Unit,
+        onFailed: () -> Unit
+    ) {
         context?.let {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 MediaScannerConnection.scanFile(
@@ -109,25 +116,28 @@ object FileUtils {
         }
     }
 
-    fun shareVideo(context: Context?, path: String){
+    fun shareVideo(context: Context?, path: String) {
         context?.let {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "video/*"
                 putExtra(Intent.EXTRA_STREAM, path.toUri())
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            val chooser = Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+            val chooser =
+                Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
             context.startActivity(chooser)
         }
     }
-    fun shareImage(context: Context?, path: String){
+
+    fun shareImage(context: Context?, path: String) {
         context?.let {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/*"
                 putExtra(Intent.EXTRA_STREAM, path.toUri())
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            val chooser = Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+            val chooser =
+                Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
             context.startActivity(chooser)
         }
     }
@@ -327,7 +337,7 @@ object FileUtils {
                                         + query + " OR " + " ( " +
                                         MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE
-                                        + " ) AND "+queryVideo
+                                        + " ) AND " + queryVideo
                                 )
                     }
 
@@ -337,10 +347,10 @@ object FileUtils {
                                         MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
                                         + " ) AND "
-                                        + query + " OR " +" ( " +
+                                        + query + " OR " + " ( " +
                                         MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
-                                        + " ) AND "+ queryVideo
+                                        + " ) AND " + queryVideo
                                 )
                     }
 
@@ -353,13 +363,13 @@ object FileUtils {
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
                                         + " ) AND "
-                                        + query + " OR " +" ( " +
+                                        + query + " OR " + " ( " +
                                         MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE
                                         + " OR "
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE + "="
                                         + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
-                                        + " ) AND "+ queryVideo
+                                        + " ) AND " + queryVideo
                                 )
                     }
                 }
@@ -602,7 +612,7 @@ object FileUtils {
         return resultBuffer.toString()
     }
 
-    fun getInfoPath(context: Context?, path: String, onSuccess: (MediaModel?) -> Unit){
+    fun getInfoPath(context: Context?, path: String, onSuccess: (MediaModel?) -> Unit) {
         val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
             arrayOf(
                 MediaStore.Files.FileColumns.RELATIVE_PATH,
@@ -614,19 +624,42 @@ object FileUtils {
                 MediaStore.Files.FileColumns.SIZE,
                 MediaStore.Files.FileColumns.ORIENTATION,
             )
-        else arrayOf(
-            MediaStore.Files.FileColumns.DATA,
-            MediaStore.Files.FileColumns.DISPLAY_NAME,
-            MediaStore.Files.FileColumns._ID,
-            MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
-            MediaStore.Files.FileColumns.BUCKET_ID,
-            MediaStore.Files.FileColumns.DURATION,
-            MediaStore.Files.FileColumns.SIZE,
-            MediaStore.Files.FileColumns.ORIENTATION,
-        )
+        else
+            if (isOreo())
+                if (isImage(path.mimeType())){
+                    arrayOf(
+                        MediaStore.Files.FileColumns.DATA,
+                        MediaStore.Files.FileColumns.DISPLAY_NAME,
+                        MediaStore.Files.FileColumns._ID,
+                        MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
+                        MediaStore.Files.FileColumns.BUCKET_ID,
+                        MediaStore.Files.FileColumns.SIZE,
+                    )
+                }else{
+                    arrayOf(
+                        MediaStore.Files.FileColumns.DATA,
+                        MediaStore.Files.FileColumns.DISPLAY_NAME,
+                        MediaStore.Files.FileColumns._ID,
+                        MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
+                        MediaStore.Files.FileColumns.BUCKET_ID,
+                        MediaStore.Files.FileColumns.DURATION,
+                        MediaStore.Files.FileColumns.SIZE,
+                    )
+                }
+            else
+                arrayOf(
+                    MediaStore.Files.FileColumns.DATA,
+                    MediaStore.Files.FileColumns.DISPLAY_NAME,
+                    MediaStore.Files.FileColumns._ID,
+                    MediaStore.Files.FileColumns.BUCKET_DISPLAY_NAME,
+                    MediaStore.Files.FileColumns.BUCKET_ID,
+                    MediaStore.Files.FileColumns.DURATION,
+                    MediaStore.Files.FileColumns.SIZE,
+                    MediaStore.Files.FileColumns.ORIENTATION,
+                )
 
-        MediaScannerConnection.scanFile(context, arrayOf(path), null){ path, uri ->
-            loadCursor(context, uri, path, projection){
+        MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
+            loadCursor(context, uri, path, projection) {
                 Handler(Looper.getMainLooper()).post {
                     onSuccess.invoke(it)
                 }
@@ -634,7 +667,13 @@ object FileUtils {
         }
     }
 
-    private fun loadCursor(context: Context?, uri: Uri, path: String, projection: Array<String>, onSuccess: (MediaModel?) -> Unit ){
+    private fun loadCursor(
+        context: Context?,
+        uri: Uri,
+        path: String,
+        projection: Array<String>,
+        onSuccess: (MediaModel?) -> Unit
+    ) {
         val cursor = context?.contentResolver?.query(
             uri,
             projection,
@@ -643,14 +682,26 @@ object FileUtils {
             null
         )
         cursor?.use {
-            if (cursor.moveToFirst()){
+            if (cursor.moveToFirst()) {
                 val idMedia: Long =
                     cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
                 val nameMedia: String =
                     cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
-                val size = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)) ?: 0L
-                val duration = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION)) ?: 0L
-                val orientation = cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION)) ?: 0
+                var size = 0L
+                    if (!isOreo()){
+                        size = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
+                            ?: 0L
+                    }
+                var duration = 0L
+                    if (!isImage(path.mimeType())){
+                        duration = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
+                            ?: 0L
+                    }
+                var orientation = 0
+                    if (!isOreo()){
+                        orientation = cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION))
+                            ?: 0
+                    }
 
                 val mediaModel = MediaModel(
                     idMedia,
@@ -666,7 +717,7 @@ object FileUtils {
                 onSuccess.invoke(mediaModel)
             }
         }
-        if (cursor == null){
+        if (cursor == null) {
             onSuccess.invoke(null)
         }
     }

@@ -1,12 +1,16 @@
 package com.volio.vn.boom_project.utils
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import com.volio.vn.boom_project.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+
 
 fun getDay(day: String, context: Context): String {
     return when (day) {
@@ -56,4 +60,13 @@ fun flipRotateBitmap(source: Bitmap, xFlip: Boolean, yFlip: Boolean, rotate: Flo
     )
     matrix.postRotate(rotate)
     return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
+}
+
+fun hideKeyboard(activity: Activity) {
+    val imm = activity.getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+    var view = activity.currentFocus
+    if (view == null) {
+        view = View(activity)
+    }
+    imm.hideSoftInputFromWindow(view.windowToken, 0)
 }

@@ -21,6 +21,7 @@ import com.volio.vn.boom_project.databinding.LayoutOverlayOptionBinding
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
+import com.volio.vn.boom_project.extension.getScreenSize
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.windowManager
 import com.volio.vn.common.utils.getScreenHeight
@@ -36,7 +37,7 @@ class OverlayOptionView(
     private val context: Context
 ){
     private var params: WindowManager.LayoutParams? = null
-    private val size = Size(getScreenWidth(), getScreenHeight())
+    private var size = context.windowManager.getScreenSize()
     private var initialPos = Pair(0, 0)
     private var padding = context.resources.getDimension(R.dimen._8sdp)
     private var yDisplayRange = Pair(0f, 0f)
@@ -170,6 +171,7 @@ class OverlayOptionView(
     }
 
     private fun showOptions(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit) {
+        size = context.windowManager.getScreenSize()
         yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding) * 2)
 
         // Update position of fab btn when it in the corner of the screen

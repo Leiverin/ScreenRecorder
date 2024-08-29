@@ -153,9 +153,9 @@ object MMKVUtils {
         }
 
     var enableNoiseReduction: Boolean
-        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_MIC_SOUND, true)
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.NOISE_REDUCTION, true)
         set(value) {
-            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_MIC_SOUND, value)
+            MMKV.defaultMMKV().encode(MMKVKey.NOISE_REDUCTION, value)
         }
 
 

@@ -21,6 +21,7 @@ object MMKVKey {
     const val APP_VOICE_VOLUME = "app_voice_volume"
     const val ENABLE_APP_SOUND = "enable_app_sound"
     const val ENABLE_MIC_SOUND = "enable_mic_sound"
+    const val NOISE_REDUCTION = "noise_reduction"
     const val BRUSH_SIZE = "BRUSH_SIZE"
     const val BRUSH_COLOR = "BRUSH_COLOR"
     const val COLOR = "COLOR"

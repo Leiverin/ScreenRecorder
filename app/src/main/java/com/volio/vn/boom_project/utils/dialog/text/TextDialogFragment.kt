@@ -49,6 +49,7 @@ class TextDialogFragment : BaseDialogFragment<DialogFragmentTextBinding>() {
 
     fun setTextToUpdate(textData: TextData?) {
         this.mTextData = textData
+        colorCurrent = textData?.color ?: Color.WHITE
     }
 
     @SuppressLint("SetTextI18n")
@@ -111,9 +112,11 @@ class TextDialogFragment : BaseDialogFragment<DialogFragmentTextBinding>() {
             viewModel.typeStyleText.value = TypeStyleText.WHITE_BACKGROUND
         }
         binding.btnClose.setPreventDoubleClick {
+            binding.edFillText.hideKeyboard()
             dismiss()
         }
         binding.btnDone.setOnClickListener {
+            binding.edFillText.hideKeyboard()
             handleSubmit()
         }
     }

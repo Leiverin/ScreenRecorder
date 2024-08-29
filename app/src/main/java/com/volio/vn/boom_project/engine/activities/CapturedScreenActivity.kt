@@ -1,8 +1,10 @@
 package com.volio.vn.boom_project.engine.activities
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.ConnectivityManager
 import android.os.Bundle
 import android.os.Handler
@@ -14,6 +16,7 @@ import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.VolioApplication
+import com.volio.vn.boom_project.extension.isOreo
 import com.volio.vn.boom_project.extension.mimeType
 import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.extension.startActivity
@@ -38,8 +41,12 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
     }
 
+    @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+//        if (!isOreo()){
+//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+//        }
         resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
         getDataResult()
     }

@@ -2,6 +2,7 @@
 
 package com.volio.vn.boom_project.ui.media.videos.video_edit
 
+import android.media.MediaScannerConnection
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.media3.common.MediaItem
@@ -18,6 +19,7 @@ import com.google.android.exoplayer2.Player.STATE_ENDED
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoEditBinding
+import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.dialog.ConfirmVideoDialog
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
@@ -39,7 +41,6 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     private var isTouching = false
     private var path: String? = null
     private var transformer: Transformer? = null
-    private var isExporting = false
     private var isStartDestination = false
 
     private val onPositionExoChangedListener by lazy {
@@ -113,10 +114,8 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             }
         }
         binding.ivSave.setPreventDoubleClick {
-            if (!isExporting){
-                isExporting = true
-                transformVideo()
-            }
+            binding.ivSave.isEnabled = false
+            transformVideo()
         }
         binding.playerView.setPreventDoubleClick {
             if (exoPlayer?.isPlaying() == true) {
@@ -260,17 +259,28 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
 
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
-        isExporting = false
+        binding.ivSave.isEnabled = true
         showInter {
             pathResult?.let { path ->
                 FileUtils.getInfoPath(context, path){ mediaModel ->
                     mediaModel?.let {
+                        removeOldFile(this.path)
                         Toast.makeText(context, resources.getString(R.string.export_successfully), Toast.LENGTH_SHORT).show()
                         navigation.navToPreview(it)
                     }
                 }
             }
+        }
+    }
 
+    private fun removeOldFile(path: String?) {
+        if (isStartDestination){
+            path?.let {
+                if (File(it).exists()){
+                    File(it).delete()
+                    MediaScannerConnection.scanFile(context, arrayOf(it), null, null)
+                }
+            }
         }
     }
 
@@ -281,13 +291,17 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         exportException: ExportException
     ) {
         super.onError(composition, exportResult, exportException)
-        isExporting = false
-        Toast.makeText(
-            requireContext(),
-            "Transformation Failed${exportException.errorCodeName}",
-            Toast.LENGTH_SHORT
-        ).show()
-        FileUtils.exportFileToGallery(context, pathResult)
+        binding.ivSave.isEnabled = true
+        pathResult?.let {
+            removeOldFile(it)
+        }
+        if (isStartDestination){
+            context?.toast("Unknown error occurred")
+            navigation.navToHome()
+        }else{
+            context?.toast("Unknown error occurred")
+            navigation.popBackStack()
+        }
     }
 
     override fun screenName(): String = ""

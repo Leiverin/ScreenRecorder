@@ -76,4 +76,6 @@ object Constants {
     const val RESOLUTION_2K = 1440
 
     const val ERROR_SCREENSHOT = "Error_create_virtual_screenshot"
+    const val ERROR_NOT_SUPPORT_AUDIO_ENCODER = "0x80001001"
+
 }

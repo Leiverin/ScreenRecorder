@@ -2,6 +2,7 @@ package com.volio.vn.boom_project
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.util.Log
@@ -89,10 +90,19 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
+        Log.d("asasasasas", "isIgnoringBatteryOptimizations: ${isIgnoringBatteryOptimizations(this)}")
         val powerManager = this.getSystemService(Context.POWER_SERVICE) as PowerManager
-        Log.d("TAGGGGG", "onCreate: ${powerManager.isPowerSaveMode}")
+        Log.d("asasasasas", "isPowerSaveMode: ${powerManager.isPowerSaveMode}")
 
     }
+
+    private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
+        val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+
+        return powerManager.isIgnoringBatteryOptimizations(context.packageName)
+    }
+
+
     override fun attachBaseContext(newBase: Context?) {
         kotlin.runCatching {
             super.attachBaseContext(MultiLanguages.attach(newBase))
