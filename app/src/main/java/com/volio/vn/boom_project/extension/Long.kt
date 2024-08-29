@@ -51,7 +51,7 @@ fun Int.toOrientationString(context: Context?): String{
     context?.let {
         return when(this){
             ExifInterface.ORIENTATION_ROTATE_90 -> it.resources.getString(R.string.landscape)
-            ExifInterface.ORIENTATION_ROTATE_180 -> it.resources.getString(R.string.portrait)
+            ExifInterface.ORIENTATION_ROTATE_180 -> it.resources.getString(R.string.landscape)
             ExifInterface.ORIENTATION_ROTATE_270 -> it.resources.getString(R.string.landscape)
             else -> it.resources.getString(R.string.portrait)
         }
