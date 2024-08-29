@@ -25,6 +25,7 @@ import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.flipRotateBitmap
+import com.volio.vn.boom_project.utils.hideKeyboard
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -111,6 +112,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 .apply {
                     onClickDone = {
                         binding.drawView.drawUtils.addText(it)
+                        hideKeyboard(requireActivity())
                     }
                 }
             binding.drawView.drawUtils.setStatusDrawStickerController(false)
@@ -297,11 +299,11 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 Log.d("TAGGGGG", "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
                             }
                         } else {
-                            var h: Float = width / ratioImage
-                            var w: Float = width
+                            var h: Float = height
+                            var w: Float = height * ratioImage
                             if (abs(rotation) == 0f || abs(rotation) == 180f) {
-                                h = width / ratioImage
-                                w =width
+                                h = height
+                                w = height * ratioImage
                             } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
                                 h = width
                                 w = width * ratioImage
