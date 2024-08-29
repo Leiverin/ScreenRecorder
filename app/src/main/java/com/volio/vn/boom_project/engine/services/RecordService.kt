@@ -1,5 +1,8 @@
 package com.volio.vn.boom_project.engine.services
 
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -9,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import android.util.SparseIntArray
@@ -55,7 +59,18 @@ class RecordService : LifecycleService() {
     lateinit var overlayManager: OverlayController
 
     private var elapsedTimeSecond = -1
+
     private var screenStateReceiver: ScreenStateReceiver? = null
+
+    private val configurationReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_CONFIGURATION_CHANGED) {
+                val newWidth = resources.displayMetrics.widthPixels
+                val newHeight = resources.displayMetrics.heightPixels
+                overlayManager.updatePosFab(newWidth, newHeight)
+            }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -77,6 +92,12 @@ class RecordService : LifecycleService() {
         }
         // Receiver state screen
         registerStateScreen()
+        registerConfigurationChangeListener()
+    }
+
+    private fun registerConfigurationChangeListener() {
+        val filter = IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED)
+        registerReceiver(configurationReceiver, filter)
     }
 
     private fun registerStateScreen() {
@@ -89,6 +110,7 @@ class RecordService : LifecycleService() {
             registerReceiver(screenStateReceiver, filter)
         }
     }
+
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
@@ -301,8 +323,15 @@ class RecordService : LifecycleService() {
     }
 
     private fun startImmediately() {
-        recordController.startWithCountdown()
-        updateForeground(StateRecord.RECORDING)
+        runCatching {
+            recordController.startWithCountdown()
+            updateForeground(StateRecord.RECORDING)
+        }.onFailure {
+            it.printStackTrace()
+            MMKVUtils.enableMicSound = false
+            toast(R.string.audio_is_not_supported)
+            overlayManager.setStatusRecord(StateRecord.STOPPED)
+        }
     }
 
     private fun stopRecording() {
@@ -373,13 +402,19 @@ class RecordService : LifecycleService() {
                 ),
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     if (hasRecordPermission())
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                        } else {
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+                        }
                     else
                         ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
                 } else {
                     0
                 }
             )
+        }.onFailure {
+            it.printStackTrace()
         }
     }
 
@@ -389,7 +424,6 @@ class RecordService : LifecycleService() {
             notificationManager.cancel(ID)
         }
         stopSelf()
-
     }
 
     override fun onDestroy() {
@@ -397,6 +431,21 @@ class RecordService : LifecycleService() {
         recordController.onExit()
         overlayManager.onStop()
         isRunning = false
+        runCatching {
+            unregisterReceiver(screenStateReceiver)
+            unregisterReceiver(configurationReceiver)
+        }
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+//        val restartServiceIntent = Intent(applicationContext, this::class.java).also {
+//            it.setPackage(packageName)
+//        }
+//        val restartServicePendingIntent: PendingIntent = PendingIntent.getService(this, 1, restartServiceIntent,
+//            PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE)
+//        val alarmService: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+//        alarmService.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 1000, restartServicePendingIntent)
     }
 
     companion object {
@@ -412,6 +461,12 @@ class RecordService : LifecycleService() {
         }
 
         const val ID = 52
+
+        fun startForeground(context: Context){
+            val intent = Intent(context, RecordService::class.java)
+            context.startForegroundService(intent)
+        }
+
     }
 
 }

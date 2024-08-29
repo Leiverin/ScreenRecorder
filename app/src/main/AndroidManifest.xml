@@ -41,7 +41,7 @@
         <activity
             android:name=".ui.MainActivity"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="adjustPan"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -53,12 +53,10 @@
         <activity android:name=".engine.activities.PermissionActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".engine.activities.CapturedScreenActivity"
             android:excludeFromRecents="true"
-            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 
@@ -71,6 +69,7 @@
         <service android:name=".engine.services.RecordService"
             android:exported="true"
             android:enabled="true"
+            android:priority="1000"
             android:foregroundServiceType="mediaProjection|microphone"
             >
         </service>

@@ -29,6 +29,7 @@ import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -293,6 +294,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                             withContext(Dispatchers.Main){
                                 binding.imgBackgroundDraw.layoutParams.height = h.toInt()
                                 binding.imgBackgroundDraw.layoutParams.width = w.toInt()
+                                Log.d("TAGGGGG", "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
                             }
                         } else {
                             var h: Float = width / ratioImage
@@ -317,15 +319,23 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 binding.drawView.layoutParams.width = binding.imgBackgroundDraw.layoutParams.width
                 binding.drawView.requestLayout()
                 binding.imgBackgroundDraw.requestLayout()
+                Log.d("TAGGGGG", "image: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
+                Log.d("TAGGGGG", "drawing: ${binding.drawView.height} + ${binding.drawView.width}")
             }
         }
     }
 
     private fun saveFile() {
+        binding.ivSave.isEnabled = false
+        if(mainBitMap == null || context == null){
+            binding.ivSave.isEnabled = true
+        }
         mainBitMap?.let { bm ->
             context?.let { context ->
                 DrawUtils(context, stateImageLoad = {}).export(currentData, bm.width, bm.height) {
-                    CoroutineScope(Dispatchers.Default).launch {
+                    CoroutineScope(Dispatchers.Default + CoroutineExceptionHandler { _, _ ->
+                        binding.ivSave.isEnabled = true
+                    }).launch {
                         runCatching {
                             val bitmap =
                                 Bitmap.createBitmap(it.width, it.height, Bitmap.Config.ARGB_8888)
@@ -350,17 +360,32 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                     runCatching {
                                         FileUtils.getInfoPath(context, file.path){
                                             it?.let { mediaModel ->
+                                                binding.ivSave.isEnabled = true
+                                                removeOldFile()
                                                 context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
                                                 navigation.navToPreview(mediaModel)
                                             }
                                         }
                                     }.onFailure {
+                                        binding.ivSave.isEnabled = true
                                         it.printStackTrace()
                                     }
                                 }
                             }
+                        }.onFailure {
+                            binding.ivSave.isEnabled = true
                         }
                     }
+                }
+            }
+        }
+    }
+
+    private fun removeOldFile() {
+        if (isStartDestination){
+            this.path?.let {
+                if (File(it).exists()){
+                    File(it).delete()
                 }
             }
         }

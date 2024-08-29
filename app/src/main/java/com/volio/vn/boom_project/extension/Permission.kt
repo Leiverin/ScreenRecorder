@@ -37,3 +37,5 @@ fun Context.hasOverlayPermission(): Boolean{
 fun isUpsideDownCake() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
 fun isQVersion() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+fun isOreo() = Build.VERSION.SDK_INT == Build.VERSION_CODES.O

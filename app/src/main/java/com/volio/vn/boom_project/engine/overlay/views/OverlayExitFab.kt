@@ -39,10 +39,12 @@ class OverlayExitFab(
         }
     }
 
-    private fun updateViewHide() {
+    private fun updateViewHide(refreshY: Boolean = true) {
         val size = context.windowManager.getScreenSize()
         params?.x = (size.width - binding.btnExit.width) / 2
-        params?.y = size.height - binding.btnExit.height
+        if (refreshY){
+            params?.y = size.height - binding.btnExit.height
+        }
         context.windowManager.updateViewLayout(binding.root, params)
     }
 
@@ -117,10 +119,11 @@ class OverlayExitFab(
     }
 
     private fun handleMove(yDst: Float, isRemove: Boolean = false) {
-        updateViewHide()
         anim.removeAllUpdateListeners()
         anim.cancel()
+        updateViewHide(false)
         val yCurrent = params?.y?.toFloat()
+        Log.d("TAGGGGG", "handleMove: ${yDst} + ${yCurrent}")
         anim.addUpdateListener {
             val value = it.animatedValue as Float
             yCurrent?.let {

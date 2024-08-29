@@ -23,7 +23,6 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutBtnFabBinding
-import com.volio.vn.boom_project.databinding.LayoutBtnFabBindingImpl
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
@@ -217,6 +216,33 @@ class OverlayButtonFab(
         }
     }
 
+    fun updatePosByOrientation(width: Int, height: Int){
+        runCatching {
+            updateView()
+            setValueFab(1f)
+            if (width > height){
+                // When landscape orientation
+                if ((params?.x ?: 0) < height / 2){
+                    params?.x = padding.toInt()
+                }else{
+                    params?.x = width - binding.btnFab.width
+                }
+            }else{
+                // When portrait orientation
+                if ((params?.x ?: 0) > width / 2){
+                    params?.x = width - binding.btnFab.width
+                }else{
+                    params?.x = padding.toInt()
+                }
+            }
+            context.windowManager.updateViewLayout(binding.root, params)
+            handlerMove.removeCallbacks(runnableMove)
+            handlerMove.postDelayed(runnableMove, 2000)
+        }.onFailure {
+            it.printStackTrace()
+        }
+    }
+
     // Handle action of floating button
     @SuppressLint("ClickableViewAccessibility")
     private fun initAction() {
@@ -284,6 +310,7 @@ class OverlayButtonFab(
             anim?.removeAllUpdateListeners()
             anim?.removeAllListeners()
             handle.removeCallbacks(runnable)
+            handlerMove.removeCallbacks(runnableMove)
             setValueFab(1f)
             onEventStatusFabListener?.onFocusChanged(true)
             binding.btnFab.x = 0f
@@ -323,6 +350,7 @@ class OverlayButtonFab(
 
     // Handle anim move to left or right when floating button in the middle of screen
     private fun handleMove() {
+        updateView()
         if (params?.x!! > realWidth / 2) {
             val duration =
                 DURATION_ANIM - DURATION_ANIM * ((params!!.x - realWidth / 2f).div(realWidth / 2f))

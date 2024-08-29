@@ -27,8 +27,10 @@ import android.view.Display
 import android.view.PixelCopy
 import android.view.Surface
 import androidx.lifecycle.MutableLiveData
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
+import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.record.encoder.audio.AudioCaptureEncoder
 import com.volio.vn.boom_project.engine.record.encoder.video.VideoEncoder
 import com.volio.vn.boom_project.extension.displayManager
@@ -50,6 +52,7 @@ import javax.inject.Inject
 class RecordManager @Inject constructor(
     val application: Application
 ): RecordController {
+
     private var codecThread: HandlerThread? = null
     val handler = Handler(Looper.getMainLooper())
 
@@ -98,6 +101,7 @@ class RecordManager @Inject constructor(
         }.onFailure {
             it.printStackTrace()
             releaseEncoders(isUpsideDownCake())
+            throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
         }
     }
 
@@ -294,9 +298,14 @@ class RecordManager @Inject constructor(
     }
 
     override fun startWithCountdown() {
-        initMuxer()
-        onPreparing()
-        createVisualDisplayAndStart()
+        runCatching {
+            initMuxer()
+            onPreparing()
+            createVisualDisplayAndStart()
+        }.onFailure {
+            it.printStackTrace()
+            throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
+        }
     }
 
     override fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent) {
@@ -350,7 +359,6 @@ class RecordManager @Inject constructor(
     }
 
     fun releaseEncoders(isExit: Boolean = false) {
-        Log.d("TAGGGGG", "releaseEncoders: Release encoder")
         stateRecordCurrent.value = StateRecord.STOPPED
         audioCaptureEncoder.stopRecording()
         videoEncoder.stopRecording()

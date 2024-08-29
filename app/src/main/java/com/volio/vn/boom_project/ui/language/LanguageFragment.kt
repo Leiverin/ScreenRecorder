@@ -38,6 +38,9 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     }
 
     override fun onViewReady() {
+        if (MMKVUtils.firstOpen){
+            isUseBackPress = false
+        }
         currentLang = MMKV.defaultMMKV().decodeParcelable(
             Language.LANGUAGE_KEY,
             Language.LanguageEntity::class.java,

@@ -21,6 +21,8 @@ interface OverlayController {
 
     fun statusFab(isVisible: Boolean)
 
+    fun updatePosFab(width: Int, height: Int)
+
     fun onStop()
 
 }

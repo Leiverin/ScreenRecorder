@@ -8,6 +8,7 @@ import com.volio.vn.boom_project.databinding.FragmentImageViewBinding
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_preview.ImagePreviewFragmentArgs
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.common.utils.setBackPressListener
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -31,6 +32,9 @@ class ImageViewFragment : BaseFragment<FragmentImageViewBinding, ImageViewNaviga
         }
         args.path?.let {
             if (it != Constants.EMPTY) binding.imgPreview.loadImage(url = it)
+        }
+        setBackPressListener(binding.btnBack) {
+            navigation.popBackStack()
         }
     }
 
