@@ -26,6 +26,7 @@ import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.exportFileToGallery
 import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.flipRotateBitmap
+import com.volio.vn.boom_project.utils.hideKeyboard
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -120,6 +121,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 .apply {
                     onClickDone = {
                         binding.drawView.drawUtils.addText(it)
+                        hideKeyboard(requireActivity())
                     }
                 }
             binding.drawView.drawUtils.setStatusDrawStickerController(false)
