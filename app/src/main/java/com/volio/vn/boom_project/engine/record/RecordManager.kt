@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageFormat
 import android.graphics.Rect
 import android.graphics.YuvImage
+import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -71,6 +72,8 @@ class RecordManager @Inject constructor(
     private var intent: Intent? = null
     private var resultCode: Int? = null
     private var size: Size = Size(720, 1492)
+    var recordingVirtualDisplay: VirtualDisplay? = null
+    var screenshotVirtualDisplay: VirtualDisplay? = null
 
     var onDurationChanged: (Long) -> Unit = {}
 
@@ -278,16 +281,18 @@ class RecordManager @Inject constructor(
             return
         }
         try {
-            createScreenShotVisualDisplay(application)
+            screenshotVirtualDisplay = createScreenShotVisualDisplay(application)
             captureScreenshot(application, onSuccess, onFailure, onReCapture = {
                 application.toast("Unknown error occurred")
                 projection?.stop()
                 projection = null
             })
-        }catch (ex: SecurityException){
+        }catch (ex: Exception){
             ex.printStackTrace()
+            Log.d("TAGGGGG", "error 2: ${ex.message}")
             projection?.stop()
             projection = null
+            releaseEncoders(isUpsideDownCake())
             onFailure.invoke(Constants.TYPE_ERROR_SECURITY)
             return
         }
@@ -350,10 +355,13 @@ class RecordManager @Inject constructor(
     }
 
     fun releaseEncoders(isExit: Boolean = false) {
-        Log.d("TAGGGGG", "releaseEncoders: Release encoder")
         stateRecordCurrent.value = StateRecord.STOPPED
         audioCaptureEncoder.stopRecording()
         videoEncoder.stopRecording()
+        screenshotVirtualDisplay?.release()
+        recordingVirtualDisplay?.release()
+        screenshotVirtualDisplay = null
+        recordingVirtualDisplay = null
         if (projection != null) {
             projection?.stop()
             if (isExit){
@@ -389,6 +397,7 @@ class RecordManager @Inject constructor(
                     imageReader?.close()
                 }
                 if (image == null) {
+                    Log.d("TAGGGGG", "error3:")
                     onFail.invoke(Constants.TYPE_ERROR_PROJECTION)
                 }
             },150)

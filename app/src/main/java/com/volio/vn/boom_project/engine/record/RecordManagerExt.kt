@@ -89,7 +89,7 @@ fun RecordManager.windowSize(): Size {
 }
 
 fun RecordManager.createVisualDisplayAndStart(){
-    createVisualDisplay()
+    recordingVirtualDisplay = createVisualDisplay()
 }
 
 fun RecordManager.createVisualDisplay(): VirtualDisplay? {
@@ -110,7 +110,7 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             videoEncoder.surface,
             null,
-            handler
+            null
         )
     }.onFailure {
         return null
@@ -171,15 +171,17 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             imageReader?.surface,
             null,
-            handler
+            null
         )
     }.onFailure {
         it.printStackTrace()
-        releaseEncoders(true)
+        if (stateRecordCurrent.value == StateRecord.RECORDING){
+            releaseEncoders(true)
+        }
+        throw RuntimeException(Constants.ERROR_SCREENSHOT)
     }
     return null
 }
-
 
 private val validWidthSizes = listOf(
     4320,

@@ -3,6 +3,7 @@ package com.volio.vn.boom_project
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
+import android.os.PowerManager
 import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
@@ -88,6 +89,9 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
+        val powerManager = this.getSystemService(Context.POWER_SERVICE) as PowerManager
+        Log.d("TAGGGGG", "onCreate: ${powerManager.isPowerSaveMode}")
+
     }
     override fun attachBaseContext(newBase: Context?) {
         kotlin.runCatching {
