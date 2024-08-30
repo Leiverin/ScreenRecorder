@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
 import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Bundle
@@ -314,6 +315,7 @@ class RecordService : LifecycleService() {
 //            startRequestPermission(Constants.REGISTER_RECORD_AUDIO)
 //            return
 //        }
+
         if (!Settings.canDrawOverlays(this)) {
             startRequestPermission(Constants.REGISTER_OVERLAY)
             return
@@ -332,6 +334,7 @@ class RecordService : LifecycleService() {
         }.onFailure {
             it.printStackTrace()
             MMKVUtils.enableMicSound = false
+            recordController.getPath()?.let { it1 -> File(it1).delete() }
             toast(R.string.audio_is_not_supported)
             overlayManager.setStatusRecord(StateRecord.STOPPED)
         }
@@ -389,10 +392,6 @@ class RecordService : LifecycleService() {
         )
     }
 
-    private fun updateUI() {
-
-    }
-
     private fun updateForeground(stateRecord: StateRecord) {
         runCatching {
             ServiceCompat.startForeground(
@@ -438,17 +437,6 @@ class RecordService : LifecycleService() {
             unregisterReceiver(screenStateReceiver)
             unregisterReceiver(configurationReceiver)
         }
-    }
-
-    override fun onTaskRemoved(rootIntent: Intent?) {
-        super.onTaskRemoved(rootIntent)
-//        val restartServiceIntent = Intent(applicationContext, this::class.java).also {
-//            it.setPackage(packageName)
-//        }
-//        val restartServicePendingIntent: PendingIntent = PendingIntent.getService(this, 1, restartServiceIntent,
-//            PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE)
-//        val alarmService: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-//        alarmService.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 1000, restartServicePendingIntent)
     }
 
     companion object {

@@ -8,9 +8,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
+import com.admob.ads.AdsSDK
 import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.services.RecordServiceController
@@ -20,7 +22,10 @@ import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.boom_project.extension.projectionManager
 import com.volio.vn.boom_project.extension.storagePermission
 import com.volio.vn.boom_project.ui.dialog.PermissionDialog
+import com.volio.vn.boom_project.ui.home.HomeFragment
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.XiaomiUtilities
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -38,8 +43,18 @@ class PermissionActivity : AppCompatActivity() {
 
     private val dialogPermission by lazy { PermissionDialog().apply {
         onActionAllowPer = {
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
-            launchResultOverlay.launch(intent)
+            if (XiaomiUtilities.isMIUI()){
+                if (Settings.canDrawOverlays(context)){
+                    XiaomiUtilities.openSettingXiaomi(xiaomiActivityResultLauncher){
+                    }
+                }else{
+                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
+                    launchResultOverlay.launch(intent)
+                }
+            }else{
+                val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${packageName}".toUri())
+                launchResultOverlay.launch(intent)
+            }
         }
         onCanceled = {
             finish()
@@ -84,12 +99,38 @@ class PermissionActivity : AppCompatActivity() {
 
     private val launchResultOverlay = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
         if (Settings.canDrawOverlays(this)){
-            Handler(Looper.getMainLooper()).postDelayed({
-                serviceController.startRecording(false)
-            }, 600)
+            if (XiaomiUtilities.isMIUI()){
+                if (XiaomiUtilities.withXiaomi(this, false)){
+                    if (!isUpsideDownCake()){
+                        serviceController.startForegroundService()
+                    }
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        serviceController.startRecording(false)
+                    }, 600)
+                }
+            }else{
+                Handler(Looper.getMainLooper()).postDelayed({
+                    serviceController.startRecording(false)
+                }, 600)
+            }
         }
         finish()
     }
+
+
+    private val xiaomiActivityResultLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) {
+            if (Settings.canDrawOverlays(this)){
+                if (XiaomiUtilities.withXiaomi(this, false)) {
+                    serviceController.startRecording(false)
+                    finish()
+                }else{
+                    if(!dialogPermission.isAdded ) dialogPermission.show(supportFragmentManager, this::class.java.name)
+                }
+            }
+        }
 
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -89,7 +89,11 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
                         context,
                         it,
                         launchIntent,
-                        onSuccess = {},
+                        onSuccess = {
+                            Handler(Looper.getMainLooper()).postDelayed({
+                                navigation.popBackStack()
+                            }, 200)
+                        },
                         onFailed = {})
                 }
             }

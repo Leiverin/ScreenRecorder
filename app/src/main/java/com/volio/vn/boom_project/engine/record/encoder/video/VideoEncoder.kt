@@ -1,8 +1,10 @@
 package com.volio.vn.boom_project.engine.record.encoder.video
 
 import android.content.Context
+import android.graphics.PixelFormat
 import android.graphics.SurfaceTexture
 import android.media.CamcorderProfile
+import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
@@ -35,9 +37,8 @@ class VideoEncoder(
     private var pauseStartTime: Long = 0
     private var startTimeNs = 0L
 
-    val surfaceTexture = SurfaceTexture(0)
-    var mSurface: Surface = MediaCodec.createPersistentInputSurface()
-
+    var imageCapture: ImageReader? = null
+    var captureSurface: Surface? = null
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
         surface = MediaCodec.createPersistentInputSurface()
@@ -50,6 +51,9 @@ class VideoEncoder(
         val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
         val mWidth = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.height ?: 1280 else size?.width ?: 720
         val mHeight = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.width ?: 720 else size?.height ?: 1280
+
+        imageCapture = ImageReader.newInstance(mWidth, mHeight, PixelFormat.RGBA_8888, 2)
+        captureSurface = imageCapture?.surface
 
         // --------------------------------------------
 //        surfaceTexture.setDefaultBufferSize(mWidth, mHeight)
@@ -73,7 +77,7 @@ class VideoEncoder(
         try {
             codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             // Surface
-            codec?.configure(format, mSurface, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec?.configure(format, captureSurface, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             codec?.setInputSurface(surface!!)
             codec?.setCallback(encoderCallback, handler)
         } catch (e: IOException) {
@@ -142,6 +146,8 @@ class VideoEncoder(
             onCodecCallback?.onOutputFormatChanged(format)
         }
     }
+
+
 
     override fun startRecording() {
         runCatching {

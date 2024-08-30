@@ -71,7 +71,11 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
                         context,
                         it,
                         launchIntent,
-                        onSuccess = {},
+                        onSuccess = {
+                            Handler(Looper.getMainLooper()).postDelayed({
+                                navigation.popBackStack()
+                            }, 200)
+                        },
                         onFailed = {})
                 }
             }

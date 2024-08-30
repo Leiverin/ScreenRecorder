@@ -62,14 +62,12 @@
 
         <activity android:name=".engine.activities.CaptureScreenshotActivity"
             android:excludeFromRecents="true"
-            android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/AppTheme.Transparent"/>
 
         <service android:name=".engine.services.RecordService"
             android:exported="true"
             android:enabled="true"
-            android:priority="1000"
             android:foregroundServiceType="mediaProjection|microphone"
             >
         </service>
@@ -95,7 +93,6 @@
                 <action android:name="android.intent.action.SCREEN_OFF" />
             </intent-filter>
         </receiver>
-
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

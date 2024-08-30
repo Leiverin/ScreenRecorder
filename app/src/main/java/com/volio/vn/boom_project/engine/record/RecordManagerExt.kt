@@ -113,6 +113,7 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
             null
         )
     }.onFailure {
+        outputFile?.delete()
         return null
     }
     return null
@@ -154,6 +155,7 @@ fun RecordManager.initMuxer() {
             mediaMuxer = MediaMuxer(it.canonicalPath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
         }
     } catch (ioe: IOException) {
+        outputFile?.delete()
         throw java.lang.RuntimeException("MediaMuxer creation failed", ioe)
     }
 }
@@ -178,6 +180,7 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
         if (stateRecordCurrent.value == StateRecord.RECORDING){
             releaseEncoders(true)
         }
+        outputFile?.delete()
         throw RuntimeException(Constants.ERROR_SCREENSHOT)
     }
     return null
@@ -227,6 +230,7 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
             }
         }.onFailure {
             Log.d("TAGGGG", "saveToFiles: TYPE_ERROR_PROJECTION")
+            outputFile?.delete()
             onFail(Constants.TYPE_ERROR_PROJECTION)
             if (stateRecordCurrent.value == StateRecord.STOPPED){
                 projection?.stop()

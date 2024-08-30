@@ -3,8 +3,13 @@ package com.volio.vn.boom_project.utils
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.content.Context
+import android.content.Intent
 import android.os.Process
+import android.provider.Settings
 import android.text.TextUtils
+import androidx.activity.result.ActivityResultLauncher
+import com.volio.vn.boom_project.BuildConfig
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 
 object XiaomiUtilities {
 
@@ -46,9 +51,9 @@ object XiaomiUtilities {
         return null
     }
 
-    fun isCustomPermissionGranted(context: Context, permission: Int): Boolean {
+    fun isCustomPermissionGranted(context: Context?, permission: Int): Boolean {
         try {
-            val mgr = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+            val mgr = context?.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
             val m = AppOpsManager::class.java.getMethod(
                 "checkOpNoThrow",
                 Int::class.javaPrimitiveType,
@@ -60,5 +65,35 @@ object XiaomiUtilities {
         } catch (e: Exception) {
         }
         return true
+    }
+
+     fun openSettingXiaomi(xiaomiActivityResultLauncher: ActivityResultLauncher<Intent>, onFailed: () -> Unit) {
+         val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
+        intent.setClassName(
+            "com.miui.securitycenter",
+            "com.miui.permcenter.permissions.PermissionsEditorActivity"
+        )
+        intent.putExtra("extra_pkgname", BuildConfig.APPLICATION_ID)
+        runCatching {
+            xiaomiActivityResultLauncher.launch(intent)
+        }.onFailure {
+            onFailed.invoke()
+        }
+    }
+
+    fun withXiaomi(context: Context?, enableFabCondition: Boolean = true): Boolean {
+        context?.let {
+            return if (enableFabCondition){
+                isCustomPermissionGranted(it, OP_BACKGROUND_START_ACTIVITY) &&
+                        Settings.canDrawOverlays(context) &&
+                        MMKVUtils.enableFab &&
+                        isCustomPermissionGranted(it, OP_SHOW_WHEN_LOCKED)
+            }else{
+                isCustomPermissionGranted(it, OP_BACKGROUND_START_ACTIVITY) &&
+                        Settings.canDrawOverlays(context) &&
+                        isCustomPermissionGranted(it, OP_SHOW_WHEN_LOCKED)
+            }
+        }
+        return false
     }
 }

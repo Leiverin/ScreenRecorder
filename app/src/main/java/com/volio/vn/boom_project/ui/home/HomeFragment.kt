@@ -1,9 +1,12 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
+import android.app.AppOpsManager
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import android.util.Log
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
@@ -30,6 +33,7 @@ import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.XiaomiUtilities
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
@@ -52,11 +56,41 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     @Inject
     lateinit var recordService: RecordServiceController
 
+    private val xiaomiActivityResultLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) {
+            if (withXiaomi(false)) {
+                binding.switchFloatingButton.isChecked = withXiaomi(false)
+                MMKVUtils.enableMicSound = true
+                dismissDialog()
+                AdsSDK.setEnableOpenAds(true)
+                if (!isUpsideDownCake()){
+                    recordService.startForegroundService()
+                }
+                if (binding.switchFloatingButton.isChecked) {
+                    recordService.startEnableFab(true)
+                }
+            }else{
+                if(!dialogPermission.isAdded && isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
+            }
+        }
+
     private val dialogPermission by lazy { PermissionDialog().apply {
         onActionAllowPer = {
             AdsSDK.setEnableOpenAds(false)
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
-            launchResultOverlay.launch(intent)
+            if (XiaomiUtilities.isMIUI()){
+                if (Settings.canDrawOverlays(context)){
+                    XiaomiUtilities.openSettingXiaomi(xiaomiActivityResultLauncher){
+                    }
+                }else{
+                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+                    launchResultOverlay.launch(intent)
+                }
+            }else{
+                val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+                launchResultOverlay.launch(intent)
+            }
         }
         onCanceled = {
             if (this@HomeFragment.isAdded) dismiss()
@@ -65,11 +99,22 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     private val launchResultOverlay =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
-            dismissDialog()
-            AdsSDK.setEnableOpenAds(true)
-            if (binding.switchFloatingButton.isChecked) {
-                recordService.startEnableFab(true)
+            if (XiaomiUtilities.isMIUI()){
+                if(XiaomiUtilities.withXiaomi(context, false)){
+                    binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+                    dismissDialog()
+                    AdsSDK.setEnableOpenAds(true)
+                    if (binding.switchFloatingButton.isChecked) {
+                        recordService.startEnableFab(true)
+                    }
+                }
+            }else{
+                binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
+                dismissDialog()
+                AdsSDK.setEnableOpenAds(true)
+                if (binding.switchFloatingButton.isChecked) {
+                    recordService.startEnableFab(true)
+                }
             }
         }
 
@@ -124,8 +169,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         binding.switchFloatingButton.setOnCheckedChangeListener { btn, isChecked ->
             if (isChecked) {
                 if (Settings.canDrawOverlays(context)) {
-                    MMKVUtils.enableFab = true
-                    recordService.startEnableFab(true)
+                    if (XiaomiUtilities.isMIUI()){
+                        if (XiaomiUtilities.withXiaomi(context, false)){
+                            MMKVUtils.enableFab = true
+                            recordService.startEnableFab(true)
+                        }else{
+                            if (isAdded && !dialogPermission.isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
+                            btn.isChecked = false
+                        }
+                    }else{
+                        MMKVUtils.enableFab = true
+                        recordService.startEnableFab(true)
+                    }
                 } else {
                     btn.isChecked = false
                     if (isAdded && !dialogPermission.isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
@@ -135,11 +190,27 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 recordService.startEnableFab(false)
             }
         }
-        binding.switchFloatingButton.isChecked =
-            Settings.canDrawOverlays(context) && MMKVUtils.enableFab
+        binding.switchFloatingButton.isChecked = if (XiaomiUtilities.isMIUI()) withXiaomi() else Settings.canDrawOverlays(context) && MMKVUtils.enableFab
+
         binding.btnImages.setPreventDoubleClick {
             navigation.navToScreenShort()
         }
+    }
+
+    private fun withXiaomi(enableFabCondition: Boolean = true): Boolean {
+        context?.let {
+            return if (enableFabCondition){
+                XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY) &&
+                        Settings.canDrawOverlays(context) &&
+                        MMKVUtils.enableFab &&
+                        XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_SHOW_WHEN_LOCKED)
+            }else{
+                XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY) &&
+                        Settings.canDrawOverlays(context) &&
+                        XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_SHOW_WHEN_LOCKED)
+            }
+        }
+        return false
     }
 
     override fun onViewReady() {

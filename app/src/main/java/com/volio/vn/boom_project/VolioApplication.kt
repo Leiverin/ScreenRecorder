@@ -91,14 +91,10 @@ class VolioApplication : Application() {
             .init(this)
         configAds()
         Log.d("asasasasas", "isIgnoringBatteryOptimizations: ${isIgnoringBatteryOptimizations(this)}")
-        val powerManager = this.getSystemService(Context.POWER_SERVICE) as PowerManager
-        Log.d("asasasasas", "isPowerSaveMode: ${powerManager.isPowerSaveMode}")
-
     }
 
     private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-
         return powerManager.isIgnoringBatteryOptimizations(context.packageName)
     }
 

@@ -6,9 +6,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageFormat
+import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.YuvImage
 import android.hardware.display.VirtualDisplay
+import android.media.Image
 import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -107,6 +109,7 @@ class RecordManager @Inject constructor(
             videoEncoder.startRecording()
         }.onFailure {
             it.printStackTrace()
+            outputFile?.delete()
             releaseEncoders(isUpsideDownCake())
         }
     }
@@ -167,46 +170,11 @@ class RecordManager @Inject constructor(
         ) {
             if (muxerStarted){
                 runCatching {
-                    if (isScreenShot){
-                        saveFrameAsBitmap(outputBuffer, bufferInfo)
-                    }else{
-                        mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
-                    }
+                    mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
                 }.onFailure {
                     it.printStackTrace()
                 }
             }
-        }
-    }
-
-    private var isScreenShot = false
-
-    private fun saveFrameAsBitmap(buffer: ByteBuffer, bufferInfo: MediaCodec.BufferInfo) {
-        val display = application.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
-        val metrics = DisplayMetrics()
-        display.getRealMetrics(metrics)
-        val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
-        val bitmap = Bitmap.createBitmap(size?.width ?: 720, size?.height ?: 1280, Bitmap.Config.ARGB_8888)
-        val expectedSize = (size?.width ?: 720) * (size?.height ?: 1280) * 4
-        videoEncoder.surface?.let {
-            PixelCopy.request(it, bitmap, { copyResult ->
-                if (copyResult == PixelCopy.SUCCESS) {
-                    // Save 'bitmap' as a screenshot
-                    Log.d("TAGGGG", "saveFrameAsBitmap: success")
-                } else {
-                    Log.d("TAGGGG", "saveFrameAsBitmap: failed + $copyResult")
-                    // Handle error
-                }
-                isScreenShot = false
-            }, Handler(Looper.getMainLooper()))
-        }
-
-    }
-
-    private fun saveBitmapToFile(bitmap: Bitmap) {
-        val file = File(application.getExternalFilesDir(null), "screenshot_${System.currentTimeMillis()}.png")
-        FileOutputStream(file).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
     }
 
@@ -228,31 +196,18 @@ class RecordManager @Inject constructor(
         onSuccess: (String) -> Unit,
         onFailure: (Int) -> Unit
     ) {
-        isScreenShot = true
-//        videoEncoder.mSurface?.let {
-//            videoEncoder.onPause()
-//            audioCaptureEncoder.onPause()
-//            captureScreenshot(it){ bitmap ->
-//                if (bitmap != null){
-//                    Log.d("TAGGGG", "takeScreenshotWhenRecording: $bitmap")
-//                }else{
-//                    Log.d("TAGGGG", "Failed to take screenshot")
-//                }
-//                videoEncoder.onResume()
-//                audioCaptureEncoder.onResume()
-//            }
-//        }
+        captureScreenshotWhileRecording(onSuccess, onFailure)
     }
 
-    private fun captureScreenshot(surface: Surface, callback: (Bitmap?) -> Unit) {
-        val info = getRecordingInfo()
-        val size = SizeEncoderUtils.getSizeSupport(Size(info.windowSize.width, info.windowSize.height))
-        val bitmap = Bitmap.createBitmap(size!!.width, size!!.height, Bitmap.Config.ARGB_8888)
-        PixelCopy.request(surface, bitmap, { result ->
-            if (result == PixelCopy.SUCCESS) {
-                callback.invoke(bitmap)
-            } else {
-                callback.invoke(null)
+    private fun captureScreenshotWhileRecording(
+        onSuccess: (String) -> Unit,
+        onFailure: (Int) -> Unit
+    ) {
+        videoEncoder.imageCapture?.setOnImageAvailableListener({
+            val image = it.acquireLatestImage()
+            image?.let {
+                val bitmap = imageToBitmap(image)
+                Log.d("TAGGGGGG", "captureScreenshotWhileRecording: $bitmap")
             }
         }, Handler(Looper.getMainLooper()))
     }
@@ -290,6 +245,7 @@ class RecordManager @Inject constructor(
         }catch (ex: Exception){
             ex.printStackTrace()
             Log.d("TAGGGGG", "error 2: ${ex.message}")
+            outputFile?.delete()
             projection?.stop()
             projection = null
             releaseEncoders(isUpsideDownCake())
@@ -305,6 +261,7 @@ class RecordManager @Inject constructor(
             createVisualDisplayAndStart()
         }.onFailure {
             it.printStackTrace()
+            outputFile?.delete()
             throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
         }
     }
@@ -428,7 +385,8 @@ class RecordManager @Inject constructor(
                 ex.printStackTrace()
                 projection?.stop()
                 projection = null
-                application.toast("Failed to generate video by too short")
+                outputFile?.delete()
+                application.toast("Something went wrong")
                 if (outputFile?.exists() == true) outputFile?.delete()
             }
         }

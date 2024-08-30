@@ -151,7 +151,7 @@ class OverlayManager @Inject constructor(
     }
 
     override fun countDown(finished: () -> Unit) {
-        if (isCountingDown.value == false){
+        if (isCountingDown.value == false && this.stateRecord == StateRecord.STOPPED){
             val timeCountdown = MMKVUtils.timeCountDown
             if (timeCountdown <= 0) {
                 this.stateRecord = StateRecord.RECORDING
