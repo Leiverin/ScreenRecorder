@@ -90,7 +90,11 @@ fun RecordManager.windowSize(): Size {
 }
 
 fun RecordManager.createVisualDisplayAndStart(){
-    recordingVirtualDisplay = createVisualDisplay()
+    runCatching {
+        recordingVirtualDisplay = createVisualDisplay()
+    }.onFailure {
+        throw RuntimeException(Constants.ERROR_CREATE_VISUAL)
+    }
 }
 
 fun RecordManager.createVisualDisplay(): VirtualDisplay? {
@@ -114,8 +118,10 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
             null
         )
     }.onFailure {
+        projection?.stop()
+        projection = null
         outputFile?.delete()
-        return null
+        throw RuntimeException(Constants.ERROR_CREATE_VISUAL)
     }
     return null
 }

@@ -84,6 +84,7 @@ class NotificationManager @Inject constructor(
             if(isDarkMode) R.layout.layout_notification_dark else R.layout.layout_notification
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnScreenshot, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)
@@ -112,6 +113,7 @@ class NotificationManager @Inject constructor(
             if(isDarkMode) R.layout.layout_notification_expand_dark else R.layout.layout_notification_expand
         ).apply {
             setViewVisibility(R.id.btnRecord, stateRecord == StateRecord.STOPPED)
+            setViewVisibility(R.id.btnScreenshot, stateRecord == StateRecord.STOPPED)
             setViewVisibility(R.id.btnStop, stateRecord != StateRecord.STOPPED)
             setViewVisibility(R.id.btnResume, stateRecord == StateRecord.PAUSED)
             setViewVisibility(R.id.btnPause, stateRecord == StateRecord.RECORDING)

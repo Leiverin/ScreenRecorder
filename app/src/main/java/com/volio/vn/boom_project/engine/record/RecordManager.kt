@@ -262,6 +262,9 @@ class RecordManager @Inject constructor(
         }.onFailure {
             it.printStackTrace()
             outputFile?.delete()
+            if (it.message == Constants.ERROR_CREATE_VISUAL){
+                throw RuntimeException(Constants.ERROR_CREATE_VISUAL)
+            }
             throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
         }
     }

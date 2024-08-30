@@ -144,7 +144,8 @@ class VideoRecorderFragment :
                             }
                         }
                     } else {
-                        val des = mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size.toSizeString()).plus(" - ").plus(mediaModel.id.toString().toOrientationString(context))
+                        val des = mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size.toSizeString())
+//                            .plus(" - ").plus(mediaModel.id.toString().toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
