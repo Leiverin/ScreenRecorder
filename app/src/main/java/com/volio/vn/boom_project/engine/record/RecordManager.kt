@@ -95,16 +95,19 @@ class RecordManager @Inject constructor(
             codecThread?.start()
             codecHandler = Handler(codecThread?.looper!!)
             if (application.hasRecordPermission()){
-                audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
-                audioCaptureEncoder.prepare(projection, codecHandler!!)
-                audioCaptureEncoder.startRecording()
+                runCatching {
+                    audioCaptureEncoder.onEventCodecCallback = audioCaptureEncoderCallback
+                    audioCaptureEncoder.prepare(projection, codecHandler!!)
+                    audioCaptureEncoder.startRecording()
+                }.onFailure {
+                    throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
+                }
             }
             videoEncoder.prepare(projection, codecHandler!!)
             videoEncoder.startRecording()
         }.onFailure {
             it.printStackTrace()
             releaseEncoders(isUpsideDownCake())
-            throw RuntimeException(Constants.ERROR_NOT_SUPPORT_AUDIO_ENCODER)
         }
     }
 
@@ -166,8 +169,9 @@ class RecordManager @Inject constructor(
                 runCatching {
                     if (isScreenShot){
                         saveFrameAsBitmap(outputBuffer, bufferInfo)
+                    }else{
+                        mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
                     }
-                    mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
                 }.onFailure {
                     it.printStackTrace()
                 }
@@ -182,29 +186,21 @@ class RecordManager @Inject constructor(
         val metrics = DisplayMetrics()
         display.getRealMetrics(metrics)
         val size = SizeEncoderUtils.getSizeSupport(Size(metrics.widthPixels, metrics.heightPixels))
-//        val bitmap = Bitmap.createBitmap(size?.width ?: 720, size?.height ?: 1280, Bitmap.Config.ARGB_8888)
-//        val expectedSize = (size?.width ?: 720) * (size?.height ?: 1280) * 4
-//        if (buffer.remaining() > expectedSize) {
-//            buffer.position(bufferInfo.offset)
-//            buffer.limit(bufferInfo.offset + bufferInfo.size)
-//            bitmap.copyPixelsFromBuffer(buffer)
-//            saveBitmapToFile(bitmap)
-//            isScreenShot = false
-//        }
+        val bitmap = Bitmap.createBitmap(size?.width ?: 720, size?.height ?: 1280, Bitmap.Config.ARGB_8888)
+        val expectedSize = (size?.width ?: 720) * (size?.height ?: 1280) * 4
+        videoEncoder.surface?.let {
+            PixelCopy.request(it, bitmap, { copyResult ->
+                if (copyResult == PixelCopy.SUCCESS) {
+                    // Save 'bitmap' as a screenshot
+                    Log.d("TAGGGG", "saveFrameAsBitmap: success")
+                } else {
+                    Log.d("TAGGGG", "saveFrameAsBitmap: failed + $copyResult")
+                    // Handle error
+                }
+                isScreenShot = false
+            }, Handler(Looper.getMainLooper()))
+        }
 
-        val yuvBuffer = ByteArray(bufferInfo.size)
-        buffer.get(yuvBuffer)
-
-        // Assuming colorFormat is COLOR_FormatYUV420SemiPlanar (NV12)
-        val yuvImage = YuvImage(yuvBuffer, ImageFormat.NV21, size?.width ?: 720, size?.height ?: 1280, null)
-
-        val out = ByteArrayOutputStream()
-        yuvImage.compressToJpeg(Rect(0, 0, size?.width ?: 720, size?.height ?: 1280), 100, out)
-        val imageBytes = out.toByteArray()
-
-        val bitmapp = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
-        Log.d("TAGGGG","saveFrameAsBitmap: $bitmapp")
-        isScreenShot = false
     }
 
     private fun saveBitmapToFile(bitmap: Bitmap) {
@@ -232,8 +228,8 @@ class RecordManager @Inject constructor(
         onSuccess: (String) -> Unit,
         onFailure: (Int) -> Unit
     ) {
-//        isScreenShot = true
-//        videoEncoder.surface?.let {
+        isScreenShot = true
+//        videoEncoder.mSurface?.let {
 //            videoEncoder.onPause()
 //            audioCaptureEncoder.onPause()
 //            captureScreenshot(it){ bitmap ->

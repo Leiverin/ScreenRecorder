@@ -249,7 +249,7 @@ class RecordService : LifecycleService() {
             startRequestPermission(Constants.REGISTER_NOTIFICATION, Constants.TYPE_TAKE_SCREENSHOT)
             return
         }
-//        if (recordController.stateRecord().value == StateRecord.STOPPED) {
+        if (recordController.stateRecord().value == StateRecord.STOPPED) {
             if (recordController.isReadyToTakeScreenshot()) {
                 overlayManager.statusFab(false)
                 Handler(Looper.getMainLooper()).postDelayed({
@@ -273,16 +273,16 @@ class RecordService : LifecycleService() {
                     )
                 }, 300)
             }
-//        } else {
-//            recordController.takeScreenshotWhenRecording(
-//                onSuccess = {
-//
-//                },
-//                onFailure = {
-//
-//                }
-//            )
-//        }
+        } else {
+            recordController.takeScreenshotWhenRecording(
+                onSuccess = {
+
+                },
+                onFailure = {
+
+                }
+            )
+        }
     }
 
 

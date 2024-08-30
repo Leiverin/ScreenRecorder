@@ -36,10 +36,11 @@ class VideoEncoder(
     private var startTimeNs = 0L
 
     val surfaceTexture = SurfaceTexture(0)
+    var mSurface: Surface = MediaCodec.createPersistentInputSurface()
 
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
-
+        surface = MediaCodec.createPersistentInputSurface()
         val frameRate = MMKVUtils.fpsCurrent
         val scaleByResolution = scaleByResolution()
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
@@ -51,8 +52,8 @@ class VideoEncoder(
         val mHeight = if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) size?.width ?: 720 else size?.height ?: 1280
 
         // --------------------------------------------
-        surfaceTexture.setDefaultBufferSize(mWidth, mHeight)
-        val mSurface = Surface(surfaceTexture)
+//        surfaceTexture.setDefaultBufferSize(mWidth, mHeight)
+//        mSurface = Surface(surfaceTexture)
 
         // Initial recording
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, mWidth, mHeight)
@@ -73,9 +74,10 @@ class VideoEncoder(
             codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             // Surface
             codec?.configure(format, mSurface, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-            surface = codec?.createInputSurface()
+            codec?.setInputSurface(surface!!)
             codec?.setCallback(encoderCallback, handler)
         } catch (e: IOException) {
+            e.printStackTrace()
             release()
         }
     }
