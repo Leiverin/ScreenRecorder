@@ -25,11 +25,14 @@ import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
 import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
+import com.volio.vn.boom_project.ui.language.Language
 import com.volio.vn.boom_project.ui.splash.SplashFragment
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.zxy.recovery.callback.RecoveryCallback
 import com.zxy.recovery.core.Recovery
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 
@@ -57,7 +60,17 @@ class VolioApplication : Application() {
         MultiLanguages.init(this)
 
         notificationController.createChannel()
-
+        if (MMKVUtils.firstOpen){
+            try {
+                val currentLang = MMKV.defaultMMKV().decodeParcelable(
+                    Language.LANGUAGE_KEY,
+                    Language.LanguageEntity::class.java,
+                    Language.languages[0]
+                )?: Language.languages[0]
+                MultiLanguages.setAppLanguage(this, Locale(currentLang.locale))// set language
+            } catch (_: java.lang.Exception) {
+            }
+        }
         ProcessLifecycleOwner.get().lifecycle.addObserver(AppLifecycleListener())
         Recovery.getInstance()
             .debug(BuildConfig.DEBUG)
