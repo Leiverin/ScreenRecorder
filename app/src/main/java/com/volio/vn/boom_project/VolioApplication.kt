@@ -112,7 +112,7 @@ class VolioApplication : Application() {
         }
     }
     private fun configAds() {
-        AdsSDK.init(this,"admod_id.json", "ads_config", BuildConfig.DEBUG)
+        AdsSDK.init(this,"admod_id.json", "ads_config", false)
             .setAdCallback(adCallback)
 //            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
             .setIgnoreAdResume(SplashFragment::class.java, PermissionActivity::class.java, CapturedScreenActivity::class.java, CaptureScreenshotActivity::class.java)

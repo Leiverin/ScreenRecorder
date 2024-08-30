@@ -28,5 +28,6 @@ object MMKVKey {
     const val PEN_OPACITY_SIZE = "PEN_OPACITY_SIZE"
     const val ERASER_SIZE = "ERASER_SIZE"
     const val PEN_OPACITY_COLOR = "PEN_OPACITY_COLOR"
+    const val LIST_LANDSCAPE = "list_landscape"
 
 }

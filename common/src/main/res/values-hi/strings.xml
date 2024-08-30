@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">रिकॉर्डिंग के दौरान सेटिंग्स समायोजित नहीं की जा सकतीं</string>
     <string name="explore">अन्वेषण करें</string>
     <string name="export_successfully">सफलतापूर्वक निर्यात करें</string>
+    <string name="allow_permission">अनुमति दें</string>
+    <string name="string_permission">फ्लोटिंग विंडो और अन्य सुविधाजनक संचालन का आनंद लेने के लिए पॉप-अप अनुमति दें</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="string_cancel_editing">फ़ाइल संपादन कर रही है, क्या आप रद्द करना और वापस जाना चाहते हैं?</string>
+    <string name="string_delete_photo">क्या आप इस फ़ोटो को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता</string>
+    <string name="string_announce_video_recording">यह वह वीडियो है जिसे आप रिकॉर्ड कर रहे हैं</string>
+    <string name="audio_is_disabled">ऑडियो अक्षम है</string>
+    <string name="time_is_counting_down">समय उल्टी गिनती कर रहा है</string>
+    <string name="audio_is_not_supported">ऑडियो समर्थित नहीं है</string>
+    <string name="high">उच्च</string>
+    <string name="medium">मध्यम</string>
+    <string name="low">कम</string>
+    <string name="saved_path">सहेजा गया पथ:</string>
+    <string name="something_went_wrong">कुछ गलत हो गया</string>
 </resources>

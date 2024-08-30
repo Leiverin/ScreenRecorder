@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">No se pueden ajustar las configuraciones durante la grabación</string>
     <string name="explore">Explorar</string>
     <string name="export_successfully">Exportar exitosamente</string>
+    <string name="allow_permission">Permitir permiso</string>
+    <string name="string_permission">Permita el permiso emergente para disfrutar de la ventana flotante y otras operaciones convenientes</string>
+    <string name="allow">Permitir</string>
+    <string name="string_cancel_editing">El archivo se está editando, ¿quieres cancelarlo y regresar?</string>
+    <string name="string_delete_photo">¿Quieres eliminar esta foto? Esta acción no se puede deshacer.</string>
+    <string name="string_announce_video_recording">Este es el video que estás grabando</string>
+    <string name="audio_is_disabled">El audio está deshabilitado</string>
+    <string name="time_is_counting_down">El tiempo está contando atrás</string>
+    <string name="audio_is_not_supported">El audio no es compatible</string>
+    <string name="high">Alta</string>
+    <string name="medium">Mediana</string>
+    <string name="low">Baja</string>
+    <string name="saved_path">Ruta guardada:</string>
+    <string name="something_went_wrong">Algo salió mal</string>
 </resources>

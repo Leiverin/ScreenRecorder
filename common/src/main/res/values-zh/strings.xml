@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">录制时无法调整设置</string>
     <string name="explore">探索</string>
     <string name="export_successfully">导出成功</string>
+    <string name="allow_permission">允许许可</string>
+    <string name="string_permission">允许弹窗权限，享受悬浮窗等便捷操作</string>
+    <string name="allow">允许</string>
+    <string name="string_cancel_editing">文件正在编辑，您要取消并返回吗？</string>
+    <string name="string_delete_photo">您想删除这张照片吗？此操作无法撤消</string>
+    <string name="string_announce_video_recording">这是您正在录制的视频</string>
+    <string name="audio_is_disabled">音频已禁用</string>
+    <string name="time_is_counting_down">时间正在倒计时</string>
+    <string name="audio_is_not_supported">不支持音频</string>
+    <string name="high">高</string>
+    <string name="medium">中</string>
+    <string name="low">低</string>
+    <string name="saved_path">保存路径：</string>
+    <string name="something_went_wrong">出了点问题</string>
 </resources>

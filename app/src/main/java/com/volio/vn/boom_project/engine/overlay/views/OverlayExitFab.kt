@@ -123,7 +123,6 @@ class OverlayExitFab(
         anim.cancel()
         updateViewHide(false)
         val yCurrent = params?.y?.toFloat()
-        Log.d("TAGGGGG", "handleMove: ${yDst} + ${yCurrent}")
         anim.addUpdateListener {
             val value = it.animatedValue as Float
             yCurrent?.let {

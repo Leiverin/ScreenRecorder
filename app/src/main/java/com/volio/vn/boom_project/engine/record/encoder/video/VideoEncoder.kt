@@ -41,7 +41,7 @@ class VideoEncoder(
     var captureSurface: Surface? = null
 
     override fun prepare(projection: MediaProjection?, handler: Handler) {
-        surface = MediaCodec.createPersistentInputSurface()
+//        surface = MediaCodec.createPersistentInputSurface()
         val frameRate = MMKVUtils.fpsCurrent
         val scaleByResolution = scaleByResolution()
         val display = context.displayManager.getDisplay(Display.DEFAULT_DISPLAY)
@@ -77,8 +77,8 @@ class VideoEncoder(
         try {
             codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             // Surface
-            codec?.configure(format, captureSurface, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-            codec?.setInputSurface(surface!!)
+            codec?.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            surface = codec?.createInputSurface()
             codec?.setCallback(encoderCallback, handler)
         } catch (e: IOException) {
             e.printStackTrace()

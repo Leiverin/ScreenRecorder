@@ -158,6 +158,23 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.NOISE_REDUCTION, value)
         }
 
+    var listLandscape: String
+        get() = MMKV.defaultMMKV().decodeString(MMKVKey.LIST_LANDSCAPE, "") ?: ""
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.LIST_LANDSCAPE, value)
+        }
 
+    fun getListLandscape(): List<String>{
+        return listLandscape.split(",").filter { it.isNotBlank() }
+    }
+
+    fun addLandscape(landscapeId: String?){
+        if (landscapeId.isNullOrBlank()) return
+        val list = getListLandscape()
+        if (!list.contains(landscapeId)) {
+            val newList = list + landscapeId
+            listLandscape = newList.joinToString(",")
+        }
+    }
 
 }

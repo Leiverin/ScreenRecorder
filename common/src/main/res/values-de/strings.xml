@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">Einstellungen können während der Aufnahme nicht angepasst werden</string>
     <string name="explore">Erkunden</string>
     <string name="export_successfully">Erfolgreich exportiert</string>
+    <string name="allow_permission">Berechtigung zulassen</string>
+    <string name="string_permission">Erlauben Sie die Popup-Berechtigung, um das schwebende Fenster und andere praktische Vorgänge zu genießen</string>
+    <string name="allow">Zulassen</string>
+    <string name="string_cancel_editing">Datei wird gerade bearbeitet. Möchten Sie den Vorgang abbrechen und zurückgehen?</string>
+    <string name="string_delete_photo">Möchten Sie dieses Foto löschen? Diese Aktion kann nicht rückgängig gemacht werden</string>
+    <string name="string_announce_video_recording">Dies ist das Video, das Sie aufnehmen</string>
+    <string name="audio_is_disabled">Audio ist deaktiviert</string>
+    <string name="time_is_counting_down">Die Zeit läuft ab</string>
+    <string name="audio_is_not_supported">Audio wird nicht unterstützt</string>
+    <string name="high">Hoch</string>
+    <string name="medium">Mittel</string>
+    <string name="low">Niedrig</string>
+    <string name="saved_path">Gespeicherter Pfad:</string>
+    <string name="something_went_wrong">Etwas ist schief gelaufen</string>
 </resources>

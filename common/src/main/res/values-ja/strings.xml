@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">録画中は設定を調整できません</string>
     <string name="explore">探索する</string>
     <string name="export_successfully">正常にエクスポートされました</string>
+    <string name="allow_permission">許可を許可する</string>
+    <string name="string_permission">フローティングウィンドウやその他の便利な操作を楽しむためにポップアップ許可を許可します</string>
+    <string name="allow">許可</string>
+    <string name="string_cancel_editing">ファイルを編集中です。キャンセルして戻りますか?</string>
+    <string name="string_delete_photo">この写真を削除しますか?この操作は元に戻せません</string>
+    <string name="string_announce_video_recording">これはあなたが録画しているビデオです</string>
+    <string name="audio_is_disabled">オーディオが無効になっています</string>
+    <string name="time_is_counting_down">時間はカウントダウン中です</string>
+    <string name="audio_is_not_supported">音声はサポートされていません</string>
+    <string name="high">高</string>
+    <string name="medium">中</string>
+    <string name="low">低</string>
+    <string name="saved_path">保存されたパス:</string>
+    <string name="something_went_wrong">問題が発生しました</string>
 </resources>

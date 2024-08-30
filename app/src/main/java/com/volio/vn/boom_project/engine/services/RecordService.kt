@@ -21,6 +21,7 @@ import android.view.Surface
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.data.model.Orientation
 import com.volio.vn.boom_project.data.receiver.ScreenStateReceiver
 import com.volio.vn.boom_project.engine.activities.CapturedScreenActivity
 import com.volio.vn.boom_project.engine.activities.PermissionActivity
@@ -345,7 +346,11 @@ class RecordService : LifecycleService() {
         updateForeground(StateRecord.STOPPED)
         recordController.onStop {
             recordController.getPath()?.let {
-                MediaScannerConnection.scanFile(application, arrayOf(it), null, null)
+                MediaScannerConnection.scanFile(application, arrayOf(it), null){ path, uri ->
+                    if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                        MMKVUtils.addLandscape(uri.toString().split("/").lastOrNull())
+                    }
+                }
                 if (File(it).exists()) {
                     if (MMKVUtils.enablePopupAfterCaptured) {
                         moveToCapturedScreen(it)

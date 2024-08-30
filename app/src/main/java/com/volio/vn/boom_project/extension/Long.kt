@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.media.ExifInterface
 import com.volio.vn.boom_project.R
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -57,4 +58,10 @@ fun Int.toOrientationString(context: Context?): String{
         }
     }
     return "Null"
+}
+fun String.toOrientationString(context: Context?): String{
+    context?.let {
+        return if (MMKVUtils.getListLandscape().contains(this)) context.resources.getString(R.string.landscape) else context.resources.getString(R.string.portrait)
+    }
+    return "null"
 }

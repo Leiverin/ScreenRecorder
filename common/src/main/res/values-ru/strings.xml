@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">Невозможно изменить настройки во время записи.</string>
     <string name="explore">Исследуйте</string>
     <string name="export_successfully">Экспорт выполнен успешно.</string>
+    <string name="allow_permission">Разрешить разрешение</string>
+    <string name="string_permission">Разрешить всплывающим окнам пользоваться плавающим окном и другими удобными операциями.</string>
+    <string name="allow">Разрешить</string>
+    <string name="string_cancel_editing">Файл редактируется. Вы хотите отменить его и вернуться назад?</string>
+    <string name="string_delete_photo">Хотите удалить эту фотографию? Это действие нельзя отменить.</string>
+    <string name="string_announce_video_recording">Это видео, которое вы записываете.</string>
+    <string name="audio_is_disabled">Аудио отключено.</string>
+    <string name="time_is_counting_down"> Время идет обратный отсчет.</string>
+    <string name="audio_is_not_supported">Аудио не поддерживается.</string>
+    <string name="high">Высокое</string>
+    <string name="medium">Средний</string>
+    <string name="low">Низкий</string>
+    <string name="saved_path">Сохраненный путь:</string>
+    <string name="something_went_wrong">Что-то пошло не так.</string>
 </resources>

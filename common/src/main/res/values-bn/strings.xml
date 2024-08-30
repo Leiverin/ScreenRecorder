@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">রেকর্ডিংয়ের সময় সেটিংস সামঞ্জস্য করা যাবে না</string>
     <string name="explore">অন্বেষণ করুন</string>
     <string name="export_successfully">সফলভাবে রপ্তানি</string>
+    <string name="allow_permission">অনুমতি দিন</string>
+    <string name="string_permission"> ভাসমান উইন্ডো এবং অন্যান্য সুবিধাজনক ক্রিয়াকলাপ উপভোগ করার জন্য পপ-আপ অনুমতির অনুমতি দিন</string>
+    <string name="allow">অনুমতি দিন</string>
+    <string name="string_cancel_editing">ফাইল সম্পাদনা করা হচ্ছে, আপনি কি বাতিল করে ফিরে যেতে চান?</string>
+    <string name="string_delete_photo">আপনি কি এই ছবি মুছে দিতে চান? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না৷</string>
+    <string name="string_announce_video_recording">এই ভিডিওটি আপনি রেকর্ড করছেন</string>
+    <string name="audio_is_disabled">অডিও অক্ষম করা হয়েছে</string>
+    <string name="time_is_counting_down"> সময় গণনা করা হচ্ছে</string>
+    <string name="audio_is_not_supported">অডিও সমর্থিত নয়</string>
+    <string name="high">উচ্চ</string>
+    <string name="medium">মাঝারি</string>
+    <string name="low"> কম</string>
+    <string name="saved_path"> সংরক্ষিত পথ:</string>
+    <string name="something_went_wrong">কিছু ভুল হয়েছে</string>
 </resources>

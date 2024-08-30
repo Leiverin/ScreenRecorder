@@ -41,7 +41,7 @@ class OverlayOptionView(
     private var initialPos = Pair(0, 0)
     private var padding = context.resources.getDimension(R.dimen._8sdp)
     private var yDisplayRange = Pair(0f, 0f)
-    private var windowHeight = getScreenHeight()
+    private var windowHeight = size.height
     private var alreadyHidden = false
     private var stateCurrent = StateRecord.STOPPED
     private var numViewDisplay = 4
@@ -81,6 +81,10 @@ class OverlayOptionView(
             onEventOptionsListener?.onStartRecording()
             hide(true)
         }
+        binding.btnHome.setPreventDoubleClick {
+            onEventOptionsListener?.onHome()
+            hide(true)
+        }
         binding.btnPause.setPreventDoubleClick {
             if (wasEnabled){
                 wasEnabled = false
@@ -100,6 +104,10 @@ class OverlayOptionView(
                 onEventOptionsListener?.onStop()
                 hide(true)
             }
+        }
+        binding.btnHomeRecording.setPreventDoubleClick {
+            onEventOptionsListener?.onHome()
+            hide(true)
         }
     }
 
@@ -126,12 +134,16 @@ class OverlayOptionView(
     fun show(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit){
         runCatching {
             if (binding.root.windowToken == null){
-                context.windowManager.addView(binding.root, params)
+                val sizeChange = context.windowManager.getScreenSize()
                 alreadyHidden = false
                 binding.btnClose.beVisible()
+                context.windowManager.addView(binding.root, params)
                 binding.root.onGlobalLayoutListener {
-                    initialPos = Pair(x, y)
-                    updatePosView(x, y)
+                    size = Size(binding.viewContainer.width, sizeChange.height)
+                    windowHeight = size.height
+                    val posX = if (x > size.width - binding.btnClose.width) size.width - binding.btnClose.width else x
+                    initialPos = Pair(posX, y)
+                    updatePosView(posX, y)
                     stateCurrent = stateRecord
                     if (stateCurrent == StateRecord.PAUSED){
                         binding.imgPause.setImageResource(R.drawable.ic_resume_fab)
@@ -140,7 +152,7 @@ class OverlayOptionView(
                     }
                     // Số view hiện thị khi expanded fab
                     numViewDisplay = if (stateRecord == StateRecord.STOPPED) 4 else 3
-                    showOptions(stateRecord, x, y, onPosChanged)
+                    showOptions(stateRecord, posX, y, onPosChanged)
                 }
             }
         }.onFailure {
@@ -172,6 +184,7 @@ class OverlayOptionView(
 
     private fun showOptions(stateRecord: StateRecord, x: Int, y: Int, onPosChanged: (Int, Int) -> Unit) {
         size = context.windowManager.getScreenSize()
+        windowHeight = size.height
         yDisplayRange = Pair(binding.btnClose.height + padding, windowHeight - (binding.btnClose.height + padding) * 2)
 
         // Update position of fab btn when it in the corner of the screen
@@ -212,7 +225,7 @@ class OverlayOptionView(
                 val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
 
                 // posPlus is 4 coz this is in order of view
-                moveOptions(i,4, xDst, yDst, true)
+                moveOptions(i,5, xDst, yDst, true)
             }
         }
 
@@ -255,7 +268,8 @@ class OverlayOptionView(
 
     private fun hideOptions(onEnd: () -> Unit){
         for (i in 0 until numViewDisplay) {
-            moveOptions(i, if(stateCurrent == StateRecord.STOPPED) 1 else 4, initialPos.first, initialPos.second, false){ pos ->
+            // Fix position in here
+            moveOptions(i, if(stateCurrent == StateRecord.STOPPED) 1 else 5, initialPos.first, initialPos.second, false){ pos ->
                if (pos == numViewDisplay - 1){
                    onEnd.invoke()
                }

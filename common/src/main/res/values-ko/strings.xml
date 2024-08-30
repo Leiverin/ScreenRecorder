@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">녹화 중에는 설정을 조정할 수 없습니다.</string>
     <string name="explore">탐색</string>
     <string name="export_successfully">내보내기가 성공했습니다.</string>
+    <string name="allow_permission">권한 허용</string>
+    <string name="string_permission">플로팅 창 및 기타 편리한 작업을 즐기기 위해 팝업 권한을 허용합니다.</string>
+    <string name="allow">허용</string>
+    <string name="string_cancel_editing">파일을 수정하는 중입니다. 취소하고 돌아가시겠어요?</string>
+    <string name="string_delete_photo">이 사진을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
+    <string name="string_announce_video_recording">녹화 중인 동영상입니다.</string>
+    <string name="audio_is_disabled">오디오가 비활성화되었습니다.</string>
+    <string name="time_is_counting_down">시간이 카운트다운되고 있습니다.</string>
+    <string name="audio_is_not_supported">오디오는 지원되지 않습니다.</string>
+    <string name="high">높음</string>
+    <string name="medium">중형</string>
+    <string name="low">낮음</string>
+    <string name="saved_path">저장된 경로:</string>
+    <string name="something_went_wrong">문제가 발생했습니다.</string>
 </resources>

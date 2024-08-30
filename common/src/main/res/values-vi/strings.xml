@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">Không thể điều chỉnh cài đặt trong khi ghi</string>
     <string name="explore">Khám phá</string>
     <string name="export_successfully">Xuất thành công</string>
+    <string name="allow_permission">Cho phép</string>
+    <string name="string_permission">Cho phép quyền bật lên để tận hưởng cửa sổ nổi và các thao tác thuận tiện khác</string>
+    <string name="allow">Cho phép</string>
+    <string name="string_cancel_editing">File đang chỉnh sửa, bạn có muốn hủy và quay lại không?</string>
+    <string name="string_delete_photo">Bạn có muốn xóa ảnh này không? Không thể hoàn tác hành động này</string>
+    <string name="string_announce_video_recording">Đây là video bạn đang quay</string>
+    <string name="audio_is_disabled">Âm thanh bị tắt</string>
+    <string name="time_is_counting_down">Thời gian đang đếm ngược</string>
+    <string name="audio_is_not_supported">Âm thanh không được hỗ trợ</string>
+    <string name="high">Cao</string>
+    <string name="medium">Trung bình</string>
+    <string name="low">Thấp</string>
+    <string name="saved_path">Đường dẫn đã lưu:</string>
+    <string name="something_went_wrong">Đã xảy ra lỗi</string>
 </resources>

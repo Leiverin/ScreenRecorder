@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording"> نمی توان تنظیمات را در حین ضبط تنظیم کرد</string>
     <string name="explore"> کاوش</string>
     <string name="export_successfully"> صادرات با موفقیت انجام شد</string>
+    <string name="allow_permission"> اجازه اجازه</string>
+    <string name="string_permission"> به اجازه پاپ آپ برای لذت بردن از پنجره شناور و سایر عملیات راحت اجازه دهید</string>
+    <string name="allow">اجازه دهید</string>
+    <string name="string_cancel_editing"> فایل در حال ویرایش است، آیا می خواهید لغو کنید و به عقب برگردید؟</string>
+    <string name="string_delete_photo">آیا می خواهید این عکس را حذف کنید؟ این عمل قابل لغو نیست</string>
+    <string name="string_announce_video_recording">این ویدیویی است که در حال ضبط آن هستید</string>
+    <string name="audio_is_disabled"> صدا غیرفعال است</string>
+    <string name="time_is_counting_down"> زمان در حال شمارش معکوس است</string>
+    <string name="audio_is_not_supported"> صدا پشتیبانی نمی شود</string>
+    <string name="high"> بالا</string>
+    <string name="medium"> متوسط</string>
+    <string name="low"> کم</string>
+    <string name="saved_path"> مسیر ذخیره شده:</string>
+    <string name="something_went_wrong"> مشکلی پیش آمد</string>
 </resources>

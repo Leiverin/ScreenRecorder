@@ -126,7 +126,7 @@ class OverlayButtonFab(
         isFirstAppear: Boolean = false,
     ) {
         size = context.windowManager.getScreenSize()
-        realWidth = size.width - binding.btnFab.width
+        realWidth = size.width - binding.btnFab.width / 2
         if(isFirstAppear){
             params?.x = padding.toInt()
         }
@@ -270,7 +270,7 @@ class OverlayButtonFab(
 
     private fun actionUp(event: MotionEvent) {
         val size = context.windowManager.getScreenSize()
-        realWidth = size.width - binding.btnFab.width
+        realWidth = size.width - binding.btnFab.width / 2
         params?.let {
             if (event.rawX.toInt() in rangeXToClose.first..rangeXToClose.second &&
                 event.rawY in rangeYToClose.first..rangeYToClose.second &&
@@ -283,7 +283,6 @@ class OverlayButtonFab(
             }
             onEventStatusFabListener?.onFocusChanged(false)
             if (event.eventTime - event.downTime < 120) {
-                Log.d("TAGGGGG", "actionUp: ${params?.x} + ${size.width}")
                 onEventStatusFabListener?.onClickFab(
                     binding.btnFab,
                     params?.x ?: 0,
@@ -291,6 +290,7 @@ class OverlayButtonFab(
                 )
             }
         }
+        Log.d("TAGGGGG", "actionUp: ${params?.x} + ${params?.y}")
     }
 
     private fun resetToFirstPos() {

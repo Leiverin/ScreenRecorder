@@ -29,6 +29,7 @@ class ResultCaptureDialog (
     override fun onViewReady() {
         initData()
         initEvents()
+        binding.tvTitle.isSelected = true
         loadBannerLarge(binding.layoutAds, "ADMOB_Banner_Finish")
     }
 

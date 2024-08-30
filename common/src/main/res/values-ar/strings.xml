@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">لا يمكن ضبط الإعدادات أثناء التسجيل</string>
     <string name="explore">استكشف</string>
     <string name="export_successfully">التصدير بنجاح</string>
+    <string name="allow_permission">السماح بالإذن</string>
+    <string name="string_permission">السماح بالإذن المنبثق للاستمتاع بالنافذة العائمة والعمليات المريحة الأخرى</string>
+    <string name="allow">السماح</string>
+    <string name="string_cancel_editing">الملف قيد التعديل، هل تريد الإلغاء والعودة؟</string>
+    <string name="string_delete_photo">هل تريد حذف هذه الصورة؟ لا يمكن التراجع عن هذا الإجراء</string>
+    <string name="string_announce_video_recording">هذا هو الفيديو الذي تقوم بتسجيله</string>
+    <string name="audio_is_disabled">الصوت معطل</string>
+    <string name="time_is_counting_down">الوقت هو العد التنازلي</string>
+    <string name="audio_is_not_supported">الصوت غير مدعوم</string>
+    <string name="high">عالية</string>
+    <string name="medium">متوسط</string>
+    <string name="low">منخفض</string>
+    <string name="saved_path"> المسار المحفوظ:</string>
+    <string name="something_went_wrong">حدث خطأ ما</string>
 </resources>

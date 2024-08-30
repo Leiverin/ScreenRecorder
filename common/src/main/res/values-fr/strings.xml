@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">Impossible de régler les paramètres pendant l\'enregistrement</string>
     <string name="explore">Explorer</string>
     <string name="export_successfully">Exportez avec succès</string>
+    <string name="allow_permission">Autoriser l\'autorisation</string>
+    <string name="string_permission">Autoriser l\'autorisation contextuelle pour profiter de la fenêtre flottante et d\'autres opérations pratiques</string>
+    <string name="allow">Autoriser</string>
+    <string name="string_cancel_editing">Le fichier est en cours de modification, souhaitez-vous annuler et revenir en arrière?</string>
+    <string name="string_delete_photo">Voulez-vous supprimer cette photo? Cette action ne peut pas être annulée</string>
+    <string name="string_announce_video_recording">Voici la vidéo que vous enregistrez</string>
+    <string name="audio_is_disabled">L\'audio est désactivé</string>
+    <string name="time_is_counting_down">Le temps compte à rebours</string>
+    <string name="audio_is_not_supported">L\'audio n\'est pas pris en charge</string>
+    <string name="high">Élevé</string>
+    <string name="medium">Moyenne</string>
+    <string name="low">Faible</string>
+    <string name="saved_path">Chemin enregistré:</string>
+    <string name="something_went_wrong">Quelque chose s\'est mal passé</string>
 </resources>

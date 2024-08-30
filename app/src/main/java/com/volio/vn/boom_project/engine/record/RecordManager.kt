@@ -386,7 +386,7 @@ class RecordManager @Inject constructor(
                 projection?.stop()
                 projection = null
                 outputFile?.delete()
-                application.toast("Something went wrong")
+                application.toast(application.resources.getString(R.string.something_went_wrong))
                 if (outputFile?.exists() == true) outputFile?.delete()
             }
         }

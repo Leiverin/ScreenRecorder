@@ -145,4 +145,18 @@
     <string name="cannot_adjust_settings_while_recording">ไม่สามารถปรับการตั้งค่าขณะบันทึกได้</string>
     <string name="explore">สำรวจ</string>
     <string name="export_successfully">ส่งออกสำเร็จ</string>
+    <string name="allow_permission">อนุญาต</string>
+    <string name="string_permission">อนุญาตป๊อปอัปเพื่อเพลิดเพลินกับหน้าต่างลอยและการทำงานที่สะดวกสบายอื่น ๆ</string>
+    <string name="allow">อนุญาต</string>
+    <string name="string_cancel_editing">ไฟล์กำลังแก้ไข ยกเลิกแล้วย้อนกลับไหม?</string>
+    <string name="string_delete_photo">คุณต้องการลบรูปภาพนี้หรือไม่? การดำเนินการนี้ไม่สามารถยกเลิกได้</string>
+    <string name="string_announce_video_recording">นี่คือวิดีโอที่คุณกำลังบันทึก</string>
+    <string name="audio_is_disabled">ปิดเสียงอยู่</string>
+    <string name="time_is_counting_down">เวลากำลังนับถอยหลัง</string>
+    <string name="audio_is_not_supported">ไม่รองรับเสียง</string>
+    <string name="high">สูง</string>
+    <string name="medium">ปานกลาง</string>
+    <string name="low">ต่ำ</string>
+    <string name="saved_path">เส้นทางที่บันทึกไว้:</string>
+    <string name="something_went_wrong">มีบางอย่างผิดพลาด</string>
 </resources>

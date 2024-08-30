@@ -62,7 +62,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
 
     private fun initRvQuality() {
         binding.rvQuality.withModels {
-            DataUtils.listMbps().forEachIndexed { index, pair ->
+            DataUtils.listMbps(context).forEachIndexed { index, pair ->
                 itemVideoSettings {
                     id(index)
                     text(pair.first)

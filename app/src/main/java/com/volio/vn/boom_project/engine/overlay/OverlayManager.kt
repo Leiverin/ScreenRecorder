@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.VibrationEffect
+import android.util.Log
 import android.view.View
 import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.R

@@ -1,12 +1,15 @@
 package com.volio.vn.boom_project.utils
 
+import android.content.Context
+import com.volio.vn.boom_project.R
+
 object DataUtils {
 
-    fun listMbps() = arrayListOf(
-        Pair("Auto", 0),
-        Pair("High", 14 * 1000000),
-        Pair("Medium", 8 * 1000000),
-        Pair("Low", 4 * 1000000),
+    fun listMbps(context: Context?) = arrayListOf(
+        Pair(context?.resources?.getString(R.string.auto) ?: "Auto", 0),
+        Pair(context?.resources?.getString(R.string.high) ?: "High", 14 * 1000000),
+        Pair(context?.resources?.getString(R.string.medium) ?: "Medium", 8 * 1000000),
+        Pair(context?.resources?.getString(R.string.low) ?: "Low", 4 * 1000000),
     )
 
     fun listResolutions() = arrayListOf(
