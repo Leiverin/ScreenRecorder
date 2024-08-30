@@ -7,6 +7,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import com.admob.AdType
@@ -141,10 +144,25 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         unregisterReceiver(receiver)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onResume() {
+        super.onResume()
+        hideSystemNavigation()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        hideSystemNavigation()
+    }
+    private fun hideSystemNavigation() {
+        this.let { act ->
+            WindowCompat.getInsetsController(act.window, binding.root).let {
+                it.hide(WindowInsetsCompat.Type.navigationBars())
+                it.hide(WindowInsetsCompat.Type.statusBars())
+                it.systemBarsBehavior =
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        }
+    }
     private val receiver = object : BroadcastReceiver(){
         override fun onReceive(context: Context, intent: Intent) {
             val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment

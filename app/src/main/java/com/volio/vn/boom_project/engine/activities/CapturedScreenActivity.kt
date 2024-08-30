@@ -11,6 +11,9 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
@@ -44,9 +47,6 @@ class CapturedScreenActivity: AppCompatActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        if (!isOreo()){
-//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-//        }
         resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
         getDataResult()
     }

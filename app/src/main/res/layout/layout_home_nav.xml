@@ -94,6 +94,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
+                    android:singleLine="true"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:ellipsize="marquee"
                     marquee="@{true}"
                     android:text="@string/start_recording"
                     android:textColor="@color/color_main" />

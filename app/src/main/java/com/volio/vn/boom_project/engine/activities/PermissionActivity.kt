@@ -12,6 +12,9 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.admob.ads.AdsSDK
 import com.volio.vn.boom_project.engine.overlay.OverlayController
 import com.volio.vn.boom_project.engine.record.RecordController
@@ -101,9 +104,7 @@ class PermissionActivity : AppCompatActivity() {
         if (Settings.canDrawOverlays(this)){
             if (XiaomiUtilities.isMIUI()){
                 if (XiaomiUtilities.withXiaomi(this, false)){
-                    if (!isUpsideDownCake()){
-                        serviceController.startForegroundService()
-                    }
+                    serviceController.startForegroundService()
                     Handler(Looper.getMainLooper()).postDelayed({
                         serviceController.startRecording(false)
                     }, 600)
@@ -154,6 +155,26 @@ class PermissionActivity : AppCompatActivity() {
                     launchIntent.launch(projectionManager.createScreenCaptureIntent())
                 }
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hideSystemNavigation()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        hideSystemNavigation()
+    }
+    private fun hideSystemNavigation() {
+        this.let { act ->
+//            WindowCompat.getInsetsController(act.window, binding.root).let {
+//                it.hide(WindowInsetsCompat.Type.navigationBars())
+//                it.hide(WindowInsetsCompat.Type.statusBars())
+//                it.systemBarsBehavior =
+//                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+//            }
         }
     }
 

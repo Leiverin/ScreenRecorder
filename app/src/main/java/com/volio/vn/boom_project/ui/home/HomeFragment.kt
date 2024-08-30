@@ -65,9 +65,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 MMKVUtils.enableMicSound = true
                 dismissDialog()
                 AdsSDK.setEnableOpenAds(true)
-                if (!isUpsideDownCake()){
-                    recordService.startForegroundService()
-                }
+                recordService.startForegroundService()
                 if (binding.switchFloatingButton.isChecked) {
                     recordService.startEnableFab(true)
                 }
