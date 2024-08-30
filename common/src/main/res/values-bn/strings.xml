@@ -159,4 +159,5 @@
     <string name="low"> কম</string>
     <string name="saved_path"> সংরক্ষিত পথ:</string>
     <string name="something_went_wrong">কিছু ভুল হয়েছে</string>
+    <string name="rate_now">এখনই রেট দিন</string>
 </resources>

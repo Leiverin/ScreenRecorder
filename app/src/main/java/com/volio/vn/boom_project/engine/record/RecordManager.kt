@@ -170,6 +170,9 @@ class RecordManager @Inject constructor(
         ) {
             if (muxerStarted){
                 runCatching {
+                    if (stateRecordCurrent.value == StateRecord.STOPPED){
+                        stateRecordCurrent.value = StateRecord.RECORDING
+                    }
                     mediaMuxer?.writeSampleData(videoEncoder.trackIndex, outputBuffer, bufferInfo)
                 }.onFailure {
                     it.printStackTrace()
@@ -254,11 +257,15 @@ class RecordManager @Inject constructor(
         }
     }
 
-    override fun startWithCountdown() {
+    override fun startWithCountdown(onFailed: () -> Unit) {
         runCatching {
             initMuxer()
             onPreparing()
-            createVisualDisplayAndStart()
+            createVisualDisplayAndStart{
+                projection?.stop()
+                projection = null
+                onFailed.invoke()
+            }
         }.onFailure {
             it.printStackTrace()
             outputFile?.delete()

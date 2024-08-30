@@ -159,4 +159,5 @@
     <string name="low"> Baixo</string>
     <string name="saved_path">Caminho salvo:</string>
     <string name="something_went_wrong">Algo deu errado</string>
+    <string name="rate_now">Avalie agora</string>
 </resources>

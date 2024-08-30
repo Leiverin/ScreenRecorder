@@ -159,4 +159,5 @@
     <string name="low">Niedrig</string>
     <string name="saved_path">Gespeicherter Pfad:</string>
     <string name="something_went_wrong">Etwas ist schief gelaufen</string>
+    <string name="rate_now">Jetzt bewerten</string>
 </resources>

@@ -159,4 +159,5 @@
     <string name="low">Baja</string>
     <string name="saved_path">Ruta guardada:</string>
     <string name="something_went_wrong">Algo salió mal</string>
+    <string name="rate_now">Califica ahora</string>
 </resources>

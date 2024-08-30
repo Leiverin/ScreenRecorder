@@ -159,4 +159,5 @@
     <string name="low">Низкий</string>
     <string name="saved_path">Сохраненный путь:</string>
     <string name="something_went_wrong">Что-то пошло не так.</string>
+    <string name="rate_now">Оцените сейчас</string>
 </resources>

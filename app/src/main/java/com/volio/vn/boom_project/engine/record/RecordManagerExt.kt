@@ -89,10 +89,11 @@ fun RecordManager.windowSize(): Size {
     }
 }
 
-fun RecordManager.createVisualDisplayAndStart(){
+fun RecordManager.createVisualDisplayAndStart(onFailed: () -> Unit){
     runCatching {
         recordingVirtualDisplay = createVisualDisplay()
     }.onFailure {
+        onFailed.invoke()
         throw RuntimeException(Constants.ERROR_CREATE_VISUAL)
     }
 }
@@ -107,6 +108,7 @@ fun RecordManager.createVisualDisplay(): VirtualDisplay? {
         }else {
             recordingInfo.windowSize.height
         }
+        stateRecordCurrent.value = StateRecord.RECORDING
         return projection?.createVirtualDisplay(
             application.resources.getString(R.string.app_name),
             mWidth,

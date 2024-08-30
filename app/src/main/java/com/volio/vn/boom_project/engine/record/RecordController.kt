@@ -16,7 +16,7 @@ interface RecordController {
 
     fun takeScreenShot(onSuccess: (String) -> Unit, onFailure: (Int) -> Unit, onReCapture: () -> Unit)
 
-    fun startWithCountdown()
+    fun startWithCountdown(onFailed: () -> Unit)
 
     fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent)
 

@@ -163,4 +163,6 @@
     <string name="low">Low</string>
     <string name="saved_path">Saved path:</string>
     <string name="something_went_wrong">Something went wrong</string>
+    <string name="rate_now">Rate now</string>
+
 </resources>

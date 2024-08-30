@@ -159,4 +159,5 @@
     <string name="low">낮음</string>
     <string name="saved_path">저장된 경로:</string>
     <string name="something_went_wrong">문제가 발생했습니다.</string>
+    <string name="rate_now">지금 평가해 보세요</string>
 </resources>

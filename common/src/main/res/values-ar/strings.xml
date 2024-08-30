@@ -159,4 +159,5 @@
     <string name="low">منخفض</string>
     <string name="saved_path"> المسار المحفوظ:</string>
     <string name="something_went_wrong">حدث خطأ ما</string>
+    <string name="rate_now"> قيم الآن</string>
 </resources>

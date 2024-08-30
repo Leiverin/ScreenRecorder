@@ -265,7 +265,7 @@ class RecordService : LifecycleService() {
                             overlayManager.statusFab(true)
                         },
                         onFailure = {
-                            if (it == Constants.TYPE_ERROR_SECURITY){
+                            if (it == Constants.TYPE_ERROR_SECURITY) {
                                 overlayManager.statusFab(true)
                             }
                             overlayManager.setStatusRecord(StateRecord.STOPPED)
@@ -330,7 +330,9 @@ class RecordService : LifecycleService() {
 
     private fun startImmediately() {
         runCatching {
-            recordController.startWithCountdown()
+            recordController.startWithCountdown {
+                overlayManager.setStatusRecord(StateRecord.STOPPED)
+            }
             updateForeground(StateRecord.RECORDING)
         }.onFailure {
             it.printStackTrace()
@@ -346,16 +348,22 @@ class RecordService : LifecycleService() {
         updateForeground(StateRecord.STOPPED)
         recordController.onStop {
             recordController.getPath()?.let {
-                MediaScannerConnection.scanFile(application, arrayOf(it), null){ path, uri ->
-                    if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                MediaScannerConnection.scanFile(application, arrayOf(it), null) { path, uri ->
+                    if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) {
                         MMKVUtils.addLandscape(uri.toString().split("/").lastOrNull())
                     }
                 }
                 if (File(it).exists()) {
-                    if (MMKVUtils.enablePopupAfterCaptured) {
-                        moveToCapturedScreen(it)
+                    if (File(it).length() == 0L) {
+                        File(it).delete()
+                        toast(resources.getString(R.string.file_has_no_data))
                     } else {
-                        toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                        if (MMKVUtils.enablePopupAfterCaptured) {
+                            moveToCapturedScreen(it)
+                        } else {
+                            toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                        }
+
                     }
                 } else {
                     toast(resources.getString(R.string.file_not_found))
@@ -458,7 +466,7 @@ class RecordService : LifecycleService() {
 
         const val ID = 52
 
-        fun startForeground(context: Context){
+        fun startForeground(context: Context) {
             val intent = Intent(context, RecordService::class.java)
             context.startForegroundService(intent)
         }

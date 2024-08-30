@@ -159,4 +159,5 @@
     <string name="low">低</string>
     <string name="saved_path">保存されたパス:</string>
     <string name="something_went_wrong">問題が発生しました</string>
+    <string name="rate_now">今すぐ評価してください</string>
 </resources>
