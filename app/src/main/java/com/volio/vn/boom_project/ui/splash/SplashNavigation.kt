@@ -62,17 +62,28 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
         }
     }
 
-    private fun showInterSplash(onDone: () -> Unit) {
-        showInter(space = "ADMOB_Interstitial_Splash") {
-            onDone.invoke()
-        }
-    }
-
     private fun showOpenAdsSplash(action: () -> Unit) {
         AdmobOpenSplash.show(
             "ADMOB_AppOpenAds_Splash",
             15000L,
             onPaidValueListener = {
+//                Tracking.logPairValueOpen(
+//                    fragment.screenName(),
+//                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+//                    it
+//                )
+            },
+            nextAction = {
+                action()
+            }
+        )
+    }
+
+    private fun showInterSplash(action: () -> Unit) {
+        AdmobInterSplash.show(
+            "ADMOB_Interstitial_Splash",
+            15000L,
+            showAdCallback = object : TAdCallback{
 //                Tracking.logPairValueOpen(
 //                    fragment.screenName(),
 //                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
