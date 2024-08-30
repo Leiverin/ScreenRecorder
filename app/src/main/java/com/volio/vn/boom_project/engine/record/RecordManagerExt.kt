@@ -11,6 +11,7 @@ import android.media.ImageReader
 import android.media.MediaCodec
 import android.media.MediaFormat
 import android.media.MediaMuxer
+import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Environment
 import android.os.Handler
@@ -219,7 +220,11 @@ fun RecordManager.saveToFiles(context: Context, bm: Bitmap, onSuccess: (String) 
                 bm.compress(Bitmap.CompressFormat.JPEG, 100, this)
             }.close()
             withContext(Dispatchers.Main){
-                FileUtils.exportFileToGallery(context, file.absolutePath)
+                MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), null){ path, uri ->
+                    if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                        MMKVUtils.addLandscape(uri.toString().split("/").lastOrNull())
+                    }
+                }
                 Handler(Looper.getMainLooper()).postDelayed({
                     onSuccess(file.absolutePath)
                     if (isUpsideDownCake()){

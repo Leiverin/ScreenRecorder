@@ -135,7 +135,7 @@ class ImageScreenShortFragment :
                             }
                         }
                     } else {
-                        val des = mediaModel.timeCreated.toTimeFormat("HH:mm:ss").plus(" - ").plus(mediaModel.size.toSizeString()).plus(" - ").plus(mediaModel.orientation.toOrientationString(context))
+                        val des = mediaModel.timeCreated.toTimeFormat("HH:mm:ss").plus(" - ").plus(mediaModel.size.toSizeString()).plus(" - ").plus(mediaModel.id.toString().toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)
                             setPath(mediaModel.path)
