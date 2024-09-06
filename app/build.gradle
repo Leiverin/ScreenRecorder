@@ -147,6 +147,9 @@ dependencies {
     implementation 'com.github.voliovietnam:Ads-SDK:2.2.2'
 
     implementation 'com.vdurmont:emoji-java:3.1.3'
+
+    // Iap
+    implementation 'com.github.voliovietnam:LibIAP:1.1.6'
 }
 
 kapt {

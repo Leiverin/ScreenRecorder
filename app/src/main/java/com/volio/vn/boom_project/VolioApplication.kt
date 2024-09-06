@@ -105,6 +105,7 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
+
     }
 
     private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
@@ -128,7 +129,7 @@ class VolioApplication : Application() {
     private fun configAds() {
         AdsSDK.init(this,"admod_id.json", "ads_config", false)
             .setAdCallback(adCallback)
-//            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
+            .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
             .setIgnoreAdResume(SplashFragment::class.java, PermissionActivity::class.java, CapturedScreenActivity::class.java, CaptureScreenshotActivity::class.java)
             .setAutoTrackingPaidValueInSdk(false)
 
@@ -149,37 +150,29 @@ class VolioApplication : Application() {
             // Log AdClick inside AdSdk
         }
 
-
         override fun onAdClosed(adUnit: String, adType: AdType) {
         }
-
 
         override fun onAdDismissedFullScreenContent(adUnit: String, adType: AdType) {
         }
 
-
         override fun onAdShowedFullScreenContent(adUnit: String, adType: AdType) {
         }
-
 
         override fun onAdFailedToShowFullScreenContent(error : String, adUnit: String, adType: AdType) {
             toastDebug("  onAdFailedToShowFullScreenContent($adUnit, $adType)")
         }
 
-
         override fun onAdFailedToLoad(adUnit: String, adType: AdType, error: LoadAdError) {
             toastDebug("  onAdFailedToLoad($adUnit, $adType)")
         }
 
-
         override fun onAdImpression(adUnit: String, adType: AdType) {
         }
-
 
         override fun onAdLoaded(adUnit: String, adType: AdType) {
             toastDebug("  onAdLoaded($adUnit, $adType)")
         }
-
 
         override fun onAdOpened(adUnit: String, adType: AdType) {
         }
