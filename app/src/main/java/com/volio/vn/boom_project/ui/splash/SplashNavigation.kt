@@ -86,6 +86,14 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
             "ADMOB_Interstitial_Splash",
             15000L,
             showAdCallback = object : TAdCallback{
+                override fun onPaidValueListener(bundle: Bundle) {
+                    super.onPaidValueListener(bundle)
+                    Tracking.logShowInterScreenParams(
+                        fragment.screenName(),
+                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+                        bundle
+                    )
+                }
             },
             nextAction = {
                 action()
