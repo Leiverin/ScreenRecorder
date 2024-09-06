@@ -6,6 +6,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentVideoPlayBinding
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -61,5 +62,5 @@ class VideoPlayFragment : BaseFragment<FragmentVideoPlayBinding, VideoPlayNaviga
         super.onDestroyView()
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenVideoView
 }

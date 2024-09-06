@@ -24,6 +24,7 @@ import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.getScreenSize
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.windowManager
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import com.volio.vn.common.utils.getScreenHeight
 import com.volio.vn.common.utils.getScreenWidth
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -66,22 +67,37 @@ class OverlayOptionView(
             hide(true)
         }
         binding.btnHome.setPreventDoubleClick {
+            Tracking.logParams("hit_4_2"){
+                param("option", "home")
+            }
             onEventOptionsListener?.onHome()
             hide(true)
         }
         binding.btnSetting.setPreventDoubleClick {
+            Tracking.logParams("hit_4_2"){
+                param("option", "setting")
+            }
             onEventOptionsListener?.onSetting()
             hide(true)
         }
         binding.btnScreenShot.setPreventDoubleClick {
+            Tracking.logParams("hit_4_2"){
+                param("option", "screenshot")
+            }
             onEventOptionsListener?.onScreenShot()
             hide(true)
         }
         binding.btnRecord.setPreventDoubleClick {
+            Tracking.logParams("hit_4_2"){
+                param("option", "recording")
+            }
             onEventOptionsListener?.onStartRecording()
             hide(true)
         }
         binding.btnHome.setPreventDoubleClick {
+            Tracking.logParams("hit_4_2"){
+                param("option", "home")
+            }
             onEventOptionsListener?.onHome()
             hide(true)
         }

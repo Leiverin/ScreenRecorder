@@ -10,6 +10,7 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemVideoSettings
 import com.volio.vn.boom_project.utils.DataUtils
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -39,7 +40,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
         initRvResolutions()
         initRvQuality()
         initRvFps()
-        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large)
+        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large, screenName())
     }
 
     private fun initRvFps() {
@@ -111,7 +112,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenSettingVideo
 
     private fun actionWithCondition(action: () -> Unit){
         if(recordController.stateRecord().value != StateRecord.STOPPED){

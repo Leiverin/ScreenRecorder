@@ -35,6 +35,8 @@ import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.XiaomiUtilities
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -157,6 +159,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 if (recordController.stateRecord().value != StateRecord.STOPPED) {
                     viewModel.serviceManager.stopRecording(false)
                 } else {
+                    Tracking.logEvent("hit_4_1")
                     viewModel.serviceManager.startRecording(true)
                 }
             }
@@ -216,7 +219,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         initData()
         initRcv()
         getPermission()
-        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home")
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home", screenName())
     }
 
     private fun initRcv() {
@@ -281,6 +284,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenHome
 
 }

@@ -21,6 +21,7 @@ import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -73,7 +74,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
     override fun onViewReady() {
         initData()
         initEvents()
-        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large)
+        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large, screenName())
     }
 
     private fun initData() {
@@ -161,7 +162,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
         binding.progressMicSound.setProgress(volumeMicSound)
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenSettingAudio
 
     private fun actionWithCondition(actionWhileRecording: (() -> Unit)? = null, action: () -> Unit){
         if(recordController.stateRecord().value != StateRecord.STOPPED){

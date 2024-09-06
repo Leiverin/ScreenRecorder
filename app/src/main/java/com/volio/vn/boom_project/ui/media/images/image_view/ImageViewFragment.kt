@@ -8,6 +8,7 @@ import com.volio.vn.boom_project.databinding.FragmentImageViewBinding
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.media.images.image_preview.ImagePreviewFragmentArgs
 import com.volio.vn.boom_project.utils.Constants
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -20,7 +21,6 @@ class ImageViewFragment : BaseFragment<FragmentImageViewBinding, ImageViewNaviga
     override val navigation = ImageViewNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_image_view
-
 
     override fun observersData() {
 
@@ -38,5 +38,5 @@ class ImageViewFragment : BaseFragment<FragmentImageViewBinding, ImageViewNaviga
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenPhotoView
 }

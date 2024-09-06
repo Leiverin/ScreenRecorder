@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,7 +25,10 @@ import com.admob.ads.nativead.AdmobNative
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.Constants.FULL_SCREEN
+import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.popup.openPopup
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 
 /**
  * BaseFragment define một số function cơ bản
@@ -110,8 +114,14 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
 
     }
 
+    override fun onPause() {
+        super.onPause()
+        ScreenTracking.onScreenPause(screenName())
+    }
+
     override fun onResume() {
         super.onResume()
+        ScreenTracking.onScreenResume(screenName())
 //        setFullScreen()
     }
 
@@ -183,7 +193,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }
 
-    fun loadNative(viewGroup: ViewGroup, space: String, layoutId: Int) {
+    fun loadNative(viewGroup: ViewGroup, space: String, layoutId: Int, screenName: String = screenName()) {
         if (isNetworkConnected()) {
             viewGroup.gone(false)
             AdmobNative.show(
@@ -194,7 +204,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
                 callback = object : TAdCallback {
                     override fun onPaidValueListener(bundle: Bundle) {
                         super.onPaidValueListener(bundle)
-//                        Tracking.logPairValueNative(screenName(), bundle)
+                        Tracking.logPairValueNative(screenName, bundle)
                     }
                 }
             )
@@ -215,7 +225,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
                 callback = object : TAdCallback {
                     override fun onPaidValueListener(bundle: Bundle) {
                         super.onPaidValueListener(bundle)
-//                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
+                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
                     }
                 }
             )
@@ -233,7 +243,7 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
                 callback = object : TAdCallback {
                     override fun onPaidValueListener(bundle: Bundle) {
                         super.onPaidValueListener(bundle)
-//                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
+                        Tracking.logPairValueBanner(if (currentScreen == "") screenName() else currentScreen, bundle)
                     }
                 }
             )
@@ -251,11 +261,11 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
             callback = object : TAdCallback {
                 override fun onPaidValueListener(bundle: Bundle) {
                     super.onPaidValueListener(bundle)
-//                    Tracking.logShowInterScreenParams(
-//                        fragment.screenName(),
-//                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
-//                        bundle
-//                    )
+                    Tracking.logShowInterScreenParams(
+                        screenName(),
+                        nextScreen,
+                        bundle
+                    )
                 }
             },
             nextAction = {
