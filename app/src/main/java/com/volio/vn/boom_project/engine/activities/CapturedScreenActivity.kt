@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.media3.extractor.mp4.Track
 import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
@@ -28,12 +29,15 @@ import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.dialog.ResultCaptureDialog
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import kotlin.system.exitProcess
 
 class CapturedScreenActivity: AppCompatActivity() {
 
     private var resultCaptureDialog: ResultCaptureDialog? = null
     private var path: String? = ""
+    private var isImage: Boolean = false
 
     private val launchDelete = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){
         if (it.resultCode == Activity.RESULT_OK){
@@ -55,6 +59,7 @@ class CapturedScreenActivity: AppCompatActivity() {
         intent.extras?.let {
             path = it.getString(Constants.EXTRA_PATH_TO_RESULT)
             path?.let {
+                isImage = FileUtils.isImage(path!!.mimeType())
                 resultCaptureDialog?.apply {
                     setPath(path!!)
                     onEventResultCapturedListener = onEventCapturedListener
@@ -66,11 +71,17 @@ class CapturedScreenActivity: AppCompatActivity() {
 
     private val onEventCapturedListener = object : ResultCaptureDialog.IOnResultCapturedListener{
         override fun onMoveToDetail() {
+            Tracking.logParams("hit_100_1"){
+                param( "option", "detail")
+            }
             handleMoveToAnotherScreen(Constants.ACTION_TO_DETAIL_VIDEO, true)
             finish()
         }
 
         override fun onShare() {
+            Tracking.logParams(getEventName()){
+                param( "option", "share")
+            }
             path?.let {
                 if (FileUtils.isImage(it.mimeType())){
                     FileUtils.shareImage(this@CapturedScreenActivity, it)
@@ -81,6 +92,9 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onDelete() {
+            Tracking.logParams(getEventName()){
+                param( "option", "delete")
+            }
             path?.let {
                 FileUtils.deleteFile(this@CapturedScreenActivity, it, launchDelete, onSuccess = {
                     resultCaptureDialog?.dismissDialog()
@@ -91,10 +105,13 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onMoveToCut() {
+            Tracking.logParams(getEventName()){
+                param( "option", "cut")
+            }
             if (MainActivity.wasStopMain){
                 handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_VIDEO, true)
             }else{
-                showInter{
+                showInter(nextScreen = ScreenTracking.screenTrimVideo){
                     handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_VIDEO, true)
                 }
             }
@@ -102,10 +119,13 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onMoveToEdit() {
+            Tracking.logParams(getEventName()){
+                param("option", "trim")
+            }
             if (MainActivity.wasStopMain){
                 handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_PHOTO, true)
             }else{
-                showInter{
+                showInter(nextScreen = ScreenTracking.screenEditScreenshot){
                     handleMoveToAnotherScreen(Constants.ACTION_TO_EDIT_PHOTO, true)
                 }
             }
@@ -113,11 +133,17 @@ class CapturedScreenActivity: AppCompatActivity() {
         }
 
         override fun onMoveToHome() {
+            Tracking.logParams(getEventName()){
+                param( "option", "home")
+            }
             handleMoveToAnotherScreen(Constants.ACTION_TO_HOME, true)
             finish()
         }
 
         override fun onClose() {
+            Tracking.logParams(getEventName()){
+                param( "option", "x")
+            }
             finish()
         }
     }
@@ -153,17 +179,27 @@ class CapturedScreenActivity: AppCompatActivity() {
             callback = object : TAdCallback {
                 override fun onPaidValueListener(bundle: Bundle) {
                     super.onPaidValueListener(bundle)
-//                    Tracking.logShowInterScreenParams(
-//                        fragment.screenName(),
-//                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
-//                        bundle
-//                    )
+                    Tracking.logShowInterScreenParams(ScreenTracking.screenCaptured, nextScreen, bundle)
                 }
             },
             nextAction = {
                 action.invoke()
             }
         )
+    }
+
+    private fun getEventName(): String{
+        return if (isImage) "hit_101_1" else "hit_100_1"
+    }
+
+    override fun onResume() {
+        super.onResume()
+        ScreenTracking.onScreenResume(ScreenTracking.screenCaptured)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        ScreenTracking.onScreenPause(ScreenTracking.screenCaptured)
     }
 
 }

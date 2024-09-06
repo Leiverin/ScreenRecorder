@@ -9,6 +9,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentOnboardingBinding
 import com.volio.vn.boom_project.itemOnboard
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setPreventDoubleClick
 
 class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNavigation>() {
@@ -71,6 +72,6 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
         })
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenOnboarding
 
 }

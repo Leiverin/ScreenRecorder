@@ -10,6 +10,7 @@ import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setPreventDoubleClick
 import java.util.Locale
 
@@ -50,7 +51,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             binding.btnBack.beVisible()
         }
         initEpoxy()
-        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_large)
+        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_large, screenName())
     }
 
     private fun initEpoxy() {
@@ -83,6 +84,6 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             navigation.popBackStack()
         }
     }
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenLanguage
 
 }

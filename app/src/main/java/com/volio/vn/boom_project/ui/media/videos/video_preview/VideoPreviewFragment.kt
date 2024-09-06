@@ -18,6 +18,7 @@ import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
@@ -122,8 +123,8 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
     }
 
     override fun onViewReady() {
-        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview")
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview", screenName())
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenOptionsEditVideo
 }

@@ -18,6 +18,7 @@ import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.boom_project.overlay.SimpleFloatingWindow
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +47,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding, SplashNavigation>() {
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenSplash
 
     companion object {
         private const val REQUEST_CODE_DRAW_OVERLAY_PERMISSION = 5

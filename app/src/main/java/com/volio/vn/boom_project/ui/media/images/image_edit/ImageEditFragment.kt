@@ -27,6 +27,7 @@ import com.volio.vn.boom_project.utils.dialog.text.TextDialogFragment
 import com.volio.vn.boom_project.utils.flipRotateBitmap
 import com.volio.vn.boom_project.utils.hideKeyboard
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -244,7 +245,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.layoutDraw.onGlobalLayoutListener {
             caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
-        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
+        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small, screenName())
     }
 
     private fun initData() {
@@ -357,7 +358,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 lastBmp.compress(Bitmap.CompressFormat.PNG, 80, this)
                             }.close()
                             withContext(Dispatchers.Main) {
-                                showInter {
+                                showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
 //                                    exportFileToGallery(context, file.path)
                                     runCatching {
                                         FileUtils.getInfoPath(context, file.path){
@@ -393,7 +394,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenEditScreenshot
 
     companion object {
         val colors: MutableList<Int> = mutableListOf(

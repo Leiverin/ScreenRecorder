@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import androidx.fragment.app.viewModels
 import com.test.dialognew.DialogLib
 import com.test.dialognew.DialogNewInterface
+import com.test.dialognew.RateCallback
 import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
@@ -19,6 +20,8 @@ import com.volio.vn.boom_project.extension.plusAction
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import com.volio.vn.common.utils.openBrowser
 import com.volio.vn.common.utils.sendShareApp
 import com.volio.vn.common.utils.setBackPressListener
@@ -109,7 +112,16 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             navigation.navToLanguage()
         }
         binding.btnRate.setPreventDoubleClick {
-            DialogLib.showDialogRate(requireContext(), screenName(), null, null, {})
+            DialogLib.showDialogRate(requireContext(), screenName(), object : DialogNewInterface{
+                override fun onCancelFB() {}
+                override fun onCancelRate() {}
+                override fun onFB(count: Int, text: String) {}
+                override fun onRate(count: Int) {
+                    Tracking.logParams("hit_102_1"){
+                        param("star", count.toString())
+                    }
+                }
+            }, null, {})
         }
         binding.btnFeedback.setPreventDoubleClick {
             DialogLib.showDialogFeedBack(
@@ -117,7 +129,12 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
                 screenName(),
                 object : DialogNewInterface {
                     override fun onRate(count: Int) {}
-                    override fun onFB(count: Int, text: String) {}
+                    override fun onFB(count: Int, text: String) {
+                        Tracking.logParams("hit_103_1"){
+                            param("feedback_op", count.toString())
+                            param("other_fb", if (count != 3) "null" else text)
+                        }
+                    }
                     override fun onCancelRate() {}
                     override fun onCancelFB() {}
                 }
@@ -166,7 +183,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
                 IntentFilter(context?.packageName?.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST))
             )
         }
-        loadAdaptiveBanner(binding.layoutAds, "ADMOB_Banner_setting")
+        loadAdaptiveBanner(binding.layoutAds, "ADMOB_Banner_setting", screenName())
     }
 
     private fun initData() {
@@ -176,7 +193,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             resources.getString(R.string.version).plus(BuildConfig.VERSION_NAME)
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenSetting
 
     override fun onDestroyView() {
         context?.unregisterReceiver(receiver)
