@@ -215,7 +215,7 @@ object DialogLib {
             }
 
             override fun afterTextChanged(s: Editable?) {
-                if (opt == 4) {
+                if (opt == 3) {
                     if (view.edFeedback.text.isEmpty()) {
                         view.btnSubmit.setBackgroundResource(R.drawable.bg_button_rate_gray)
                         view.btnSubmit.isEnabled = false
@@ -263,7 +263,7 @@ object DialogLib {
 //                    }
 
                     else -> {
-                        opt = 4
+                        opt = 3
                         view.edFeedback.visibility = View.VISIBLE
                         if (view.edFeedback.text.isEmpty()) {
                             view.btnSubmit.setBackgroundResource(R.drawable.bg_button_rate_gray)

@@ -13,6 +13,7 @@ import androidx.navigation.fragment.findNavController
 import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
+import com.volio.vn.boom_project.utils.tracking.Tracking
 
 abstract class BaseNavigation {
 
@@ -121,11 +122,7 @@ abstract class BaseNavigation {
             callback = object : TAdCallback {
                 override fun onPaidValueListener(bundle: Bundle) {
                     super.onPaidValueListener(bundle)
-//                    Tracking.logShowInterScreenParams(
-//                        fragment.screenName(),
-//                        if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
-//                        bundle
-//                    )
+                    Tracking.logShowInterScreenParams(fragment().screenName(), nextScreen, bundle)
                 }
             },
             nextAction = {

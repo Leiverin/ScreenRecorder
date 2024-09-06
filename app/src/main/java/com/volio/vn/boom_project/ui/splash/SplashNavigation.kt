@@ -18,6 +18,8 @@ import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.splash.SplashFragment
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 
 class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     override fun fragment(): BaseFragment<*, *> = fragment
@@ -67,11 +69,11 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
             "ADMOB_AppOpenAds_Splash",
             15000L,
             onPaidValueListener = {
-//                Tracking.logPairValueOpen(
-//                    fragment.screenName(),
-//                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
-//                    it
-//                )
+                Tracking.logPairValueOpen(
+                    fragment.screenName(),
+                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
+                    it
+                )
             },
             nextAction = {
                 action()
@@ -84,11 +86,6 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
             "ADMOB_Interstitial_Splash",
             15000L,
             showAdCallback = object : TAdCallback{
-//                Tracking.logPairValueOpen(
-//                    fragment.screenName(),
-//                    if (MMKVUtils.firstOpen) ScreenTracking.screenLanguage else ScreenTracking.screenHome,
-//                    it
-//                )
             },
             nextAction = {
                 action()

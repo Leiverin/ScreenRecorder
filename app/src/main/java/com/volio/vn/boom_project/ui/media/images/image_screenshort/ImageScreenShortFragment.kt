@@ -27,6 +27,7 @@ import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
@@ -77,7 +78,7 @@ class ImageScreenShortFragment :
     override fun onViewReady() {
         initRcv()
         getPermission()
-        loadNative(binding.layoutAds, "ADMOB_Native_Cate", R.layout.layout_native_small)
+        loadNative(binding.layoutAds, "ADMOB_Native_Cate", R.layout.layout_native_small, screenName())
     }
 
     private fun getPermission() {
@@ -178,5 +179,5 @@ class ImageScreenShortFragment :
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenScreenshot
 }

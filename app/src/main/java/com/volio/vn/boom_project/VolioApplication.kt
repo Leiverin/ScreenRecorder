@@ -28,6 +28,8 @@ import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.language.Language
 import com.volio.vn.boom_project.ui.splash.SplashFragment
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import com.zxy.recovery.callback.RecoveryCallback
 import com.zxy.recovery.core.Recovery
 import dagger.hilt.android.HiltAndroidApp
@@ -103,7 +105,6 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
-        Log.d("asasasasas", "isIgnoringBatteryOptimizations: ${isIgnoringBatteryOptimizations(this)}")
     }
 
     private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
@@ -188,9 +189,9 @@ class VolioApplication : Application() {
             val type = bundle.getString("ad_type")
             val id = bundle.getString("ad_unit_id")
 
-//            if (type == "OpenApp" && id == "ca-app-pub-8187491187762346/8130718298"){
-//                Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
-//            }
+            if (type == "OpenApp" && id == "ca-app-pub-8541569573502186/6290983396"){
+                Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
+            }
         }
     }
 
@@ -209,7 +210,7 @@ class AppLifecycleListener : DefaultLifecycleObserver {
     }
 
     override fun onStop(owner: LifecycleOwner) {
-//        Tracking.logEvent("in_background")
+        Tracking.logEvent("in_background")
         VolioApplication.inBackground = true
     }
 }
