@@ -12,6 +12,7 @@ import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.admob.ads.AdsSDK
 import com.admob.ads.open.AdmobOpenResume
+import com.admob.app_update.Update
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
@@ -215,6 +216,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun onViewReady() {
+        Update.checkShowUpdate()
         MMKVUtils.firstOpen = false
         initData()
         initRcv()
