@@ -85,32 +85,34 @@ object FileUtils {
         onSuccess: () -> Unit,
         onFailed: () -> Unit
     ) {
-        context?.let {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                MediaScannerConnection.scanFile(
-                    it,
-                    arrayOf(filePath),
-                    null
-                ) { _: String, uri: Uri ->
-                    val pendingIntent =
-                        MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
-                    val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
-                    launchIntent.launch(intentSenderRequest)
-                }
-            } else {
-                val file = File(filePath)
-                if (file.exists()) {
-                    if (file.delete()) {
-                        exportFileToGallery(context, filePath)
-                        it.toast(context.resources.getString(R.string.delete_successfully))
-                        onSuccess()
-                    } else {
-                        it.toast(context.resources.getString(R.string.failed_to_delete))
-                        onFailed.invoke()
+        runCatching {
+            context?.let {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    MediaScannerConnection.scanFile(
+                        it,
+                        arrayOf(filePath),
+                        null
+                    ) { _: String, uri: Uri ->
+                        val pendingIntent =
+                            MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
+                        val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+                        launchIntent.launch(intentSenderRequest)
                     }
                 } else {
-                    it.toast(context.resources.getString(R.string.file_not_found))
-                    onFailed.invoke()
+                    val file = File(filePath)
+                    if (file.exists()) {
+                        if (file.delete()) {
+                            exportFileToGallery(context, filePath)
+                            it.toast(context.resources.getString(R.string.delete_successfully))
+                            onSuccess()
+                        } else {
+                            it.toast(context.resources.getString(R.string.failed_to_delete))
+                            onFailed.invoke()
+                        }
+                    } else {
+                        it.toast(context.resources.getString(R.string.file_not_found))
+                        onFailed.invoke()
+                    }
                 }
             }
         }
@@ -657,11 +659,12 @@ object FileUtils {
                     MediaStore.Files.FileColumns.SIZE,
                     MediaStore.Files.FileColumns.ORIENTATION,
                 )
-
-        MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
-            loadCursor(context, uri, path, projection) {
-                Handler(Looper.getMainLooper()).post {
-                    onSuccess.invoke(it)
+        runCatching {
+            MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
+                loadCursor(context, uri, path, projection) {
+                    Handler(Looper.getMainLooper()).post {
+                        onSuccess.invoke(it)
+                    }
                 }
             }
         }

@@ -269,7 +269,7 @@ class AudioCaptureEncoder(
             codec: MediaCodec,
             e: MediaCodec.CodecException
         ) {
-            Log.e("TAGGGGG", "MediaCodec " + codec.name + " onError:", e)
+//            Log.e("TAGGGGG", "MediaCodec " + codec.name + " onError:", e)
         }
 
         override fun onOutputFormatChanged(

@@ -350,7 +350,9 @@ class RecordService : LifecycleService() {
             recordController.getPath()?.let {
                 MediaScannerConnection.scanFile(application, arrayOf(it), null) { path, uri ->
                     if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal) {
-                        MMKVUtils.addLandscape(uri.toString().split("/").lastOrNull())
+                        runCatching {
+                            MMKVUtils.addLandscape(uri.toString().split("/").lastOrNull())
+                        }
                     }
                 }
                 if (File(it).exists()) {

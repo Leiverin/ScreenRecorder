@@ -229,7 +229,7 @@ class OverlayManager @Inject constructor(
             }, 1000)
         }
         if (stateRecord == StateRecord.STOPPED) {
-            timeCounting.value = 0L
+            timeCounting.postValue(0L)
             fab.setTimeCounting(stateRecord, timeCounting.value!!)
         }
     }

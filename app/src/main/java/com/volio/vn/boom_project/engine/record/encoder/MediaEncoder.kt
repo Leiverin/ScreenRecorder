@@ -30,10 +30,12 @@ abstract class MediaEncoder {
     }
 
     fun release(){
-        codec?.stop()
-        codec?.release()
-        codec = null
-        trackIndex = -1
+        runCatching {
+            codec?.stop()
+            codec?.release()
+            codec = null
+            trackIndex = -1
+        }
     }
 
 }

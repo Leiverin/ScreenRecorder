@@ -13,6 +13,7 @@ import com.volio.vn.boom_project.extension.toTimeString
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.common.utils.setPreventDoubleClick
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,12 +82,14 @@ class ResultCaptureDialog (
     }
 
     private fun getDurationOfVideo() {
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.IO + CoroutineExceptionHandler { _, throwable -> }).launch {
             val retriever = MediaMetadataRetriever()
-            retriever.setDataSource(path)
-            val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-            withContext(Dispatchers.Main){
-                binding.tvDuration.text = ((duration?.toLongOrNull() ?: 1L) / 1000L).getFormattedDuration(true)
+            runCatching {
+                retriever.setDataSource(path)
+                val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                withContext(Dispatchers.Main){
+                    binding.tvDuration.text = ((duration?.toLongOrNull() ?: 1L) / 1000L).getFormattedDuration(true)
+                }
             }
             retriever.release()
         }
