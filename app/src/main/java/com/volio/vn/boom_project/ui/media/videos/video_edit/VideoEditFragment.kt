@@ -27,6 +27,7 @@ import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.FileUtils.getFolderSaved
 import com.volio.vn.boom_project.utils.exo_player.VideoCutterView
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
@@ -205,7 +206,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             if (it != Constants.EMPTY) this.path = it
         }
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
-        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small)
+        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small, screenName())
     }
 
     override fun onDestroyView() {
@@ -260,7 +261,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
         binding.ivSave.isEnabled = true
-        showInter {
+        showInter(nextScreen = ScreenTracking.screenOptionsEditVideo) {
             pathResult?.let { path ->
                 FileUtils.getInfoPath(context, path){ mediaModel ->
                     mediaModel?.let {
@@ -304,5 +305,5 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         }
     }
 
-    override fun screenName(): String = ""
+    override fun screenName(): String = ScreenTracking.screenTrimVideo
 }
