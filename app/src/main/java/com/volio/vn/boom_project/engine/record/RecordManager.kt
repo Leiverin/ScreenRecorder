@@ -277,16 +277,18 @@ class RecordManager @Inject constructor(
     }
 
     override fun onReceiveProjection(context: Context, resultCode: Int, intent: Intent) {
-        if (this.resultCode == null && !isUpsideDownCake()){
-            this.resultCode = resultCode
-            this.intent = intent
+        runCatching {
+            if (this.resultCode == null && !isUpsideDownCake()){
+                this.resultCode = resultCode
+                this.intent = intent
+            }
+            projection = if (!isUpsideDownCake()){
+                context.projectionManager.getMediaProjection(this.resultCode!!, this.intent!!)
+            }else{
+                context.projectionManager.getMediaProjection(resultCode, intent)
+            }
+            projection?.registerCallback(projectionCallback, handler)
         }
-        projection = if (!isUpsideDownCake()){
-            context.projectionManager.getMediaProjection(this.resultCode!!, this.intent!!)
-        }else{
-            context.projectionManager.getMediaProjection(resultCode, intent)
-        }
-        projection?.registerCallback(projectionCallback, handler)
     }
 
     private val projectionCallback = object : MediaProjection.Callback(){

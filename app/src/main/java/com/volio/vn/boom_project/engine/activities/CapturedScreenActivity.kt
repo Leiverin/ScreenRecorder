@@ -42,8 +42,10 @@ class CapturedScreenActivity: AppCompatActivity() {
     private val launchDelete = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){
         if (it.resultCode == Activity.RESULT_OK){
             Handler(Looper.getMainLooper()).postDelayed({
-                resultCaptureDialog?.dismissDialog()
-                finish()
+                runCatching {
+                    resultCaptureDialog?.dismissDialog()
+                    finish()
+                }
             }, 100)
         }
     }
@@ -51,7 +53,7 @@ class CapturedScreenActivity: AppCompatActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
+        resultCaptureDialog = ResultCaptureDialog()
         getDataResult()
     }
 
@@ -63,7 +65,7 @@ class CapturedScreenActivity: AppCompatActivity() {
                 resultCaptureDialog?.apply {
                     setPath(path!!)
                     onEventResultCapturedListener = onEventCapturedListener
-                    showDialog()
+                    showDialog(childFragmentManager)
                 }
             }
         }
