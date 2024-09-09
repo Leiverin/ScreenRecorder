@@ -53,7 +53,7 @@ class CapturedScreenActivity: AppCompatActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        resultCaptureDialog = ResultCaptureDialog(supportFragmentManager)
+        resultCaptureDialog = ResultCaptureDialog()
         getDataResult()
     }
 
@@ -65,7 +65,7 @@ class CapturedScreenActivity: AppCompatActivity() {
                 resultCaptureDialog?.apply {
                     setPath(path!!)
                     onEventResultCapturedListener = onEventCapturedListener
-                    showDialog()
+                    showDialog(childFragmentManager)
                 }
             }
         }

@@ -19,9 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class ResultCaptureDialog (
-    private val fragmentManager: FragmentManager,
-): BaseDialog<DialogResultCapturedBinding>() {
+class ResultCaptureDialog (): BaseDialog<DialogResultCapturedBinding>() {
 
     private var path: String = ""
 
@@ -97,7 +95,7 @@ class ResultCaptureDialog (
 
     override fun layoutRes(): Int = R.layout.dialog_result_captured
 
-    fun showDialog(){
+    fun showDialog(fragmentManager: FragmentManager){
         if (!this.isAdded){ show(fragmentManager, this::class.java.name) }
     }
 

@@ -628,7 +628,7 @@ object FileUtils {
             )
         else
             if (isOreo())
-                if (isImage(path.mimeType())){
+                if (isImage(path.mimeType())) {
                     arrayOf(
                         MediaStore.Files.FileColumns.DATA,
                         MediaStore.Files.FileColumns.DISPLAY_NAME,
@@ -637,7 +637,7 @@ object FileUtils {
                         MediaStore.Files.FileColumns.BUCKET_ID,
                         MediaStore.Files.FileColumns.SIZE,
                     )
-                }else{
+                } else {
                     arrayOf(
                         MediaStore.Files.FileColumns.DATA,
                         MediaStore.Files.FileColumns.DISPLAY_NAME,
@@ -691,20 +691,23 @@ object FileUtils {
                 val nameMedia: String =
                     cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
                 var size = 0L
-                    if (!isOreo()){
-                        size = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
+                if (!isOreo()) {
+                    size =
+                        cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
                             ?: 0L
-                    }
+                }
                 var duration = 0L
-                    if (!isImage(path.mimeType())){
-                        duration = cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
+                if (!isImage(path.mimeType())) {
+                    duration =
+                        cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
                             ?: 0L
-                    }
+                }
                 var orientation = 0
-                    if (!isOreo()){
-                        orientation = cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION))
+                if (!isOreo()) {
+                    orientation =
+                        cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION))
                             ?: 0
-                    }
+                }
 
                 val mediaModel = MediaModel(
                     idMedia,
