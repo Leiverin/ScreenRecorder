@@ -65,7 +65,7 @@ class CapturedScreenActivity: AppCompatActivity() {
                 resultCaptureDialog?.apply {
                     setPath(path!!)
                     onEventResultCapturedListener = onEventCapturedListener
-                    showDialog(childFragmentManager)
+                    showDialog(supportFragmentManager)
                 }
             }
         }
