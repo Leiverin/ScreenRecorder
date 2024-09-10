@@ -88,15 +88,19 @@ object FileUtils {
         runCatching {
             context?.let {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    MediaScannerConnection.scanFile(
-                        it,
-                        arrayOf(filePath),
-                        null
-                    ) { _: String, uri: Uri ->
-                        val pendingIntent =
-                            MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
-                        val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
-                        launchIntent.launch(intentSenderRequest)
+                    if (File(filePath).exists()){
+                        MediaScannerConnection.scanFile(
+                            it,
+                            arrayOf(filePath),
+                            null
+                        ) { _: String, uri: Uri ->
+                            runCatching {
+                                val pendingIntent =
+                                    MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
+                                val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+                                launchIntent.launch(intentSenderRequest)
+                            }
+                        }
                     }
                 } else {
                     val file = File(filePath)
