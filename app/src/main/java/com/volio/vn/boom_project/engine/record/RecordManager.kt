@@ -151,12 +151,16 @@ class RecordManager @Inject constructor(
                 videoEncoder.trackIndex = mediaMuxer?.addTrack(mediaFormat) ?: -1
             }
             if (!muxerStarted && videoEncoder.trackIndex >= 0 && makeSureAudioCapturePrepared()) {
-                stateRecordCurrent.postValue(StateRecord.RECORDING)
-                if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
-                    mediaMuxer?.setOrientationHint(90)
+                runCatching {
+                    stateRecordCurrent.postValue(StateRecord.RECORDING)
+                    if (MMKVUtils.orientation == Orientation.LANDSCAPE.ordinal){
+                        mediaMuxer?.setOrientationHint(90)
+                    }
+                    mediaMuxer?.start()
+                    muxerStarted = true
+                }.onFailure {
+                    application.toast("Unknown error")
                 }
-                mediaMuxer?.start()
-                muxerStarted = true
             }
         }
 

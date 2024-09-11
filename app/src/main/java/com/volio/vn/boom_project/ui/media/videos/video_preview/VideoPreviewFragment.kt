@@ -60,7 +60,11 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
             if (it.resultCode == Activity.RESULT_OK) {
                 context?.toast(R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
-                    navigation.popBackStack()
+                    if(args.fromEdit || fromMain){
+                        navigation.navToHome()
+                    }else{
+                        navigation.popBackStack()
+                    }
                 }, 200)
             }
         }
@@ -92,7 +96,11 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
                         launchIntent,
                         onSuccess = {
                             Handler(Looper.getMainLooper()).postDelayed({
-                                navigation.popBackStack()
+                                if(args.fromEdit || fromMain){
+                                    navigation.navToHome()
+                                }else{
+                                    navigation.popBackStack()
+                                }
                             }, 200)
                         },
                         onFailed = {})

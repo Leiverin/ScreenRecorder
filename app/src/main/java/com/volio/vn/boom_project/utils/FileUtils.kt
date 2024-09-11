@@ -101,6 +101,9 @@ object FileUtils {
                                 launchIntent.launch(intentSenderRequest)
                             }
                         }
+                    }else{
+                        it.toast(context.resources.getString(R.string.file_not_found))
+                        onFailed.invoke()
                     }
                 } else {
                     val file = File(filePath)
@@ -664,10 +667,12 @@ object FileUtils {
                     MediaStore.Files.FileColumns.ORIENTATION,
                 )
         runCatching {
-            MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
-                loadCursor(context, uri, path, projection) {
-                    Handler(Looper.getMainLooper()).post {
-                        onSuccess.invoke(it)
+            if (File(path).exists()){
+                MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
+                    loadCursor(context, uri, path, projection) {
+                        Handler(Looper.getMainLooper()).post {
+                            onSuccess.invoke(it)
+                        }
                     }
                 }
             }
@@ -681,54 +686,59 @@ object FileUtils {
         projection: Array<String>,
         onSuccess: (MediaModel?) -> Unit
     ) {
-        val cursor = context?.contentResolver?.query(
-            uri,
-            projection,
-            null,
-            null,
-            null
-        )
-        cursor?.use {
-            if (cursor.moveToFirst()) {
-                val idMedia: Long =
-                    cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
-                val nameMedia: String =
-                    cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
-                var size = 0L
-                if (!isOreo()) {
-                    size =
-                        cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
-                            ?: 0L
-                }
-                var duration = 0L
-                if (!isImage(path.mimeType())) {
-                    duration =
-                        cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
-                            ?: 0L
-                }
-                var orientation = 0
-                if (!isOreo()) {
-                    orientation =
-                        cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION))
-                            ?: 0
-                }
+        runCatching {
+            val cursor = context?.contentResolver?.query(
+                uri,
+                projection,
+                null,
+                null,
+                null
+            )
+            cursor?.use {
+                if (cursor.moveToFirst()) {
+                    val idMedia: Long =
+                        cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
+                    val nameMedia: String =
+                        cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
+                    var size = 0L
+                    if (!isOreo()) {
+                        size =
+                            cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
+                                ?: 0L
+                    }
+                    var duration = 0L
+                    if (!isImage(path.mimeType())) {
+                        duration =
+                            cursor.getLongOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION))
+                                ?: 0L
+                    }
+                    var orientation = 0
+                    if (!isOreo()) {
+                        orientation =
+                            cursor.getIntOrNull(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.ORIENTATION))
+                                ?: 0
+                    }
 
-                val mediaModel = MediaModel(
-                    idMedia,
-                    nameMedia,
-                    uri.toString(),
-                    path,
-                    File(path).lastModified(),
-                    size,
-                    if (isImage(path.mimeType())) MediaModel.PHOTO else MediaModel.VIDEO,
-                    if (duration != 0L) duration / 1000L else 0L,
-                    orientation
-                )
-                onSuccess.invoke(mediaModel)
+                    val mediaModel = MediaModel(
+                        idMedia,
+                        nameMedia,
+                        uri.toString(),
+                        path,
+                        File(path).lastModified(),
+                        size,
+                        if (isImage(path.mimeType())) MediaModel.PHOTO else MediaModel.VIDEO,
+                        if (duration != 0L) duration / 1000L else 0L,
+                        orientation
+                    )
+                    onSuccess.invoke(mediaModel)
+                }
             }
-        }
-        if (cursor == null) {
+            if (cursor == null) {
+                onSuccess.invoke(null)
+            }
+        }.onFailure {
             onSuccess.invoke(null)
+            it.printStackTrace()
         }
     }
 
