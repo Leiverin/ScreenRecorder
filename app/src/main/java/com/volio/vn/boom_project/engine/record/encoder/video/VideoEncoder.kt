@@ -165,9 +165,11 @@ class VideoEncoder(
     // Bị nhiều khi pause, resume ở đây là do P-Frames phải dựa vào th I-Frames để generate ra frame tiếp theo
     // Mà P-Frames không nhận ra được thằng I-Frames trước đó của nó nên P-Frames không có đủ thông tin để xử lý khung hình nên sẽ bị vỡ
     private fun forceKeyFrame() {
-        val params = Bundle()
-        params.putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
-        codec?.setParameters(params)
+        runCatching {
+            val params = Bundle()
+            params.putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+            codec?.setParameters(params)
+        }
     }
 
     fun onPause() {

@@ -20,9 +20,11 @@ class ServiceManager @Inject constructor(
 
     override fun startForegroundService() {
         // Start foreground service with type media projection
-        application.startService(Intent(application, RecordService::class.java).apply {
-            action = application.packageName.plusAction(Constants.ACTION_START_FOREGROUND)
-        })
+        runCatching {
+            application.startService(Intent(application, RecordService::class.java).apply {
+                action = application.packageName.plusAction(Constants.ACTION_START_FOREGROUND)
+            })
+        }
     }
 
     override fun startRecording(isReal: Boolean) {

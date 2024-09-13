@@ -38,7 +38,11 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             if (it.resultCode == Activity.RESULT_OK) {
                 context?.toast(R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
-                    navigation.popBackStack()
+                    if (fromMain || args.fromEdit){
+                        navigation.navToHome()
+                    }else{
+                        navigation.popBackStack()
+                    }
                 }, 200)
             }
         }
@@ -74,7 +78,11 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
                         launchIntent,
                         onSuccess = {
                             Handler(Looper.getMainLooper()).postDelayed({
-                                navigation.popBackStack()
+                                if (fromMain || args.fromEdit){
+                                    navigation.navToHome()
+                                }else{
+                                    navigation.popBackStack()
+                                }
                             }, 200)
                         },
                         onFailed = {})

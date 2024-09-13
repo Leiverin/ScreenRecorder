@@ -128,7 +128,7 @@ class PermissionActivity : AppCompatActivity() {
                     serviceController.startRecording(false)
                     finish()
                 }else{
-                    if(!dialogPermission.isAdded ) dialogPermission.show(supportFragmentManager, this::class.java.name)
+                    if(!dialogPermission.isAdded) dialogPermission.show(supportFragmentManager, this::class.java.name)
                 }
             }
         }
