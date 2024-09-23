@@ -2,4 +2,5 @@
     <string name="app_name" translatable="false">ScreenRecorder</string>
     <string name="admob_app_id" translatable="false">ca-app-pub-8541569573502186~5395907963</string>
     <string name="file_has_no_data">File has no data</string>
+    <string name="go_to_next_screen">Go to next screen</string>
 </resources>

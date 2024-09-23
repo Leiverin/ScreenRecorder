@@ -47,7 +47,9 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
 
     fun navToOnboard() {
         showInter(nextScreen = ScreenTracking.screenOnboarding) {
-            val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
+            val directions = HomeFragmentDirections.actionHomeFragmentToOnboardingFragment().apply {
+                this.isTutorial = true
+            }
             navigateTo(R.id.homeFragment, directions)
         }
     }

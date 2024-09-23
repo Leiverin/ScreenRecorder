@@ -19,6 +19,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     val viewModel: LanguageViewModel by viewModels()
 
     var currentLang: Language.LanguageEntity = Language.languages[0]
+
     override val navigation = LanguageNavigation(this)
 
     override fun getLayoutId() = R.layout.fragment_language
@@ -79,7 +80,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToHome()
+            navigation.navToOnboard()
         } else {
             navigation.popBackStack()
         }
