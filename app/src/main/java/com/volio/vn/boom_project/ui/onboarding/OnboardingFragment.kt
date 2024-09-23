@@ -21,11 +21,9 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
     override fun getLayoutId() = R.layout.fragment_onboarding
     override fun initListener() {
         binding.btnNext.setPreventDoubleClick {
-            Log.d("ngoc", "i: ${viewModel.currentIndex.value!!}")
             if (viewModel.currentIndex.value!! < 2) {
                 binding.viewPager2.currentItem = viewModel.currentIndex.value!! + 1
             } else {
-                Log.d("ngoc", "navToHome")
                 navigation.navToHome()
             }
         }
