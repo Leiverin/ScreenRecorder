@@ -3,19 +3,24 @@ package com.volio.vn.boom_project.ui.setting.setting
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 
 class SettingNavigation(val fragment: SettingFragment) : BaseNavigation() {
 
     override fun fragment(): BaseFragment<*, *> = fragment
 
     fun navToSettingAudio() {
-        val directions = SettingFragmentDirections.actionSettingFragmentToSettingAudioFragment()
-        navigateTo(R.id.settingFragment, directions)
+        showInter(nextScreen = ScreenTracking.screenSettingAudio) {
+            val directions = SettingFragmentDirections.actionSettingFragmentToSettingAudioFragment()
+            navigateTo(R.id.settingFragment, directions)
+        }
     }
 
     fun navToSettingVideoQuality() {
-        val directions = SettingFragmentDirections.actionSettingFragmentToSettingVideoQualityFragment()
-        navigateTo(R.id.settingFragment, directions)
+        showInter(nextScreen = ScreenTracking.screenSettingVideo) {
+            val directions = SettingFragmentDirections.actionSettingFragmentToSettingVideoQualityFragment()
+            navigateTo(R.id.settingFragment, directions)
+        }
     }
 
     fun navToHome(){

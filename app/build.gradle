@@ -19,7 +19,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 1
-        versionName "dev_1.1.4"
+        versionName "dev_1.1.5"
         setProperty("archivesBaseName", "ScreenRecorder_$versionName")
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -55,14 +55,16 @@ android {
 dependencies {
 
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: "libs", include: ["*.aar"])
     implementation project(path: ':common')
     implementation project(path: ':data')
     implementation project(path: ':resource_di')
     implementation project(path: ':sticker')
     implementation project(path: ':DialogNew')
-
+    implementation project(path: ':DialogNew')
+    implementation files('libs/runtime-permission-kotlin-1.1.2.aar')
     // Permission
-    implementation 'com.github.florent37:runtime-permission-kotlin:1.1.2'
+//    implementation 'com.github.florent37:runtime-permission-kotlin:1.1.2'
     implementation 'com.github.permissions-dispatcher:permissionsdispatcher:4.9.2'
     kapt 'com.github.permissions-dispatcher:permissionsdispatcher-processor:4.9.2'
 
@@ -81,7 +83,7 @@ dependencies {
     androidTestImplementation 'androidx.test:runner:1.5.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 
-    implementation 'com.jaeger.statusbarutil:library:1.5.1'
+//    implementation 'com.jaeger.statusbarutil:library:1.5.1'
 
     // ViewModel & LiveData
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0"
@@ -118,7 +120,7 @@ dependencies {
     implementation 'com.github.iwgang:simplifyspan:2.2'
 
     // Crash for Tester
-    implementation 'com.zxy.android:recovery:1.0.0'
+//    implementation 'com.zxy.android:recovery:1.0.0'
 
     implementation "com.jakewharton.timber:timber:5.0.1"
 
