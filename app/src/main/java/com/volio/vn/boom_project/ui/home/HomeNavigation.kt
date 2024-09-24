@@ -9,8 +9,10 @@ import com.volio.vn.data.models.MediaModel
 class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
 
     fun navToSetting() {
-        val directions = HomeFragmentDirections.actionHomeFragmentToSettingFragment()
-        navigateTo(R.id.homeFragment, directions)
+        showInter(nextScreen = ScreenTracking.screenSetting) {
+            val directions = HomeFragmentDirections.actionHomeFragmentToSettingFragment()
+            navigateTo(R.id.homeFragment, directions)
+        }
     }
 
     fun navToVideoRecorder() {

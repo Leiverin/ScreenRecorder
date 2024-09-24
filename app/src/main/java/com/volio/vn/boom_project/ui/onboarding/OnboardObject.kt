@@ -10,11 +10,11 @@ data class OnboardObject(
     val titleRes: Int
 ) {
     companion object {
-        fun onboardObjects(context: Context?, isTutorial: Boolean): List<OnboardObject> {
+        fun onboardObjects(isNetworkConnected: Boolean, isTutorial: Boolean): List<OnboardObject> {
             val list = arrayListOf<OnboardObject>()
             list.add(OnboardObject(R.drawable.img_onboarding_1, R.string.onboarding_0))
             list.add(OnboardObject(R.drawable.img_onboarding_2, R.string.onboarding_1))
-            if (context?.isNetworkConnected() == true && !isTutorial){
+            if (isNetworkConnected && !isTutorial){
                 list.add(OnboardObject(-1, -1))
             }
             list.add(OnboardObject(R.drawable.img_onboarding_3, R.string.onboarding_2))

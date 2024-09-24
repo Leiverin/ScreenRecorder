@@ -22,6 +22,9 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
 
     val viewModel: OnboardingViewModel by viewModels()
 
+    private val list = mutableListOf<OnboardObject>()
+    private var isNetworkConnected = false
+
     private val args by navArgs<OnboardingFragmentArgs>()
 
     override val navigation = OnboardingNavigation(this)
@@ -44,6 +47,9 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
 
     override fun onViewReady() {
         MMKVUtils.firstOpen = false
+        isNetworkConnected = isNetworkConnected()
+        list.clear()
+        list.addAll(OnboardObject.onboardObjects(isNetworkConnected, args.isTutorial))
         setBackPressListener {
             if (binding.viewPager2.currentItem > 0){
                 binding.viewPager2.currentItem = viewModel.currentIndex.value!! - 1
@@ -62,7 +68,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
     private fun initViewPager() {
         val controller = object : EpoxyController() {
             override fun buildModels() {
-                OnboardObject.onboardObjects(context, args.isTutorial).forEachIndexed { index, onboardObject ->
+                list.forEachIndexed { index, onboardObject ->
                     if (onboardObject.titleRes == -1){
                         itemAdsNative{
                             id(-1)
@@ -90,10 +96,10 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
                 super.onPageSelected(position)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
-                        if (isNetworkConnected() && !args.isTutorial) 3 else 2 -> getText(R.string.get_started)
+                        if (isNetworkConnected && !args.isTutorial) 3 else 2 -> getText(R.string.get_started)
                         else -> getText(R.string.next)
                     }
-                if (OnboardObject.onboardObjects(context, args.isTutorial)[position].titleRes == -1){
+                if (list[position].titleRes == -1){
                     binding.viewBottom.beGone()
                     binding.viewPager2.isUserInputEnabled = false
                 }else{
