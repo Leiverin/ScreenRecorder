@@ -211,7 +211,7 @@ class OverlayManager @Inject constructor(
         setCountingTime(stateRecord)
         if (MMKVUtils.enableFab) fab.show(stateRecord) else fab.hide()
         if (this.stateRecord == StateRecord.STOPPED){
-            isCountingDown.value = false
+            isCountingDown.postValue(false)
         }
     }
 

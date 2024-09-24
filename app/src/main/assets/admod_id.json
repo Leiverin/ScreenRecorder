@@ -31,6 +31,12 @@
       "isEnable": "enable"
     },
     {
+      "spaceName": "ADMOB_Native_Onboarding-Full",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/1310037300",
+      "isEnable": "enable"
+    },
+    {
       "spaceName": "ADMOB_Banner_Finish",
       "adsType": "banner",
       "id": "ca-app-pub-8541569573502186/6123462433",
