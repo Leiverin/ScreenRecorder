@@ -20,6 +20,7 @@ import com.bumptech.glide.Glide
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.ui.views.ColorView
 import com.volio.vn.boom_project.ui.views.ProgressSoundView
+import com.volio.vn.boom_project.utils.haveInternet
 import com.volio.vn.boom_project.utils.isNetworkConnected
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.boom_project.utils.tracking.Tracking
@@ -63,7 +64,7 @@ fun ColorView.setSelectView(isSelect: Boolean?) {
 
 @BindingAdapter("rlDrawableRes")
 fun RelativeLayout.loadBackground(rlDrawableRes: Drawable?) {
-    if (rlDrawableRes == null){
+    if (rlDrawableRes == null) {
         this.setBackgroundColor(Color.TRANSPARENT)
         return
     }
@@ -154,12 +155,12 @@ fun View.visibleAnimAlpha(isVisible: Boolean) {
 }
 
 @BindingAdapter("setColorRes")
-fun View.setColorRes(int: Int){
+fun View.setColorRes(int: Int) {
     this.setBackgroundColor(int)
 }
 
 @BindingAdapter("loadNative")
-fun ViewGroup.loadNative(space: String){
+fun ViewGroup.loadNative(space: String) {
     if (context.isNetworkConnected()) {
         this.gone(false)
         AdmobNative.show(
@@ -180,8 +181,28 @@ fun ViewGroup.loadNative(space: String){
 }
 
 @BindingAdapter("setEnableView")
-fun ProgressSoundView.setEnableView(boolean: Boolean){
+fun ProgressSoundView.setEnableView(boolean: Boolean) {
     this.enableTouch(boolean)
 }
 
+@BindingAdapter(value = ["loadNativeDialog"], requireAll = true)
+fun ViewGroup.loadNativeDialog(spaceName: String) {
+    if (!haveInternet()) {
+        this.visibility = View.GONE
+    } else {
+        this.gone(false)
+        AdmobNative.show(
+            this,
+            spaceName,
+            R.layout.layout_native_dialog,
+            false,
+            callback = object : TAdCallback {
+                override fun onPaidValueListener(bundle: Bundle) {
+                    super.onPaidValueListener(bundle)
+                    Tracking.logPairValueNative(ScreenTracking.screenHome, bundle)
+                }
+            }
+        )
+    }
+}
 
