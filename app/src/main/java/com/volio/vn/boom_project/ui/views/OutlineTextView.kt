@@ -75,11 +75,13 @@ class OutlineTextView : AppCompatTextView {
         postInvalidate()
     }
 
-    fun setGradientColor(startColor: Int, endColor: Int){
-        val shader = LinearGradient(0f,0f, width.toFloat(), paint.textSize, intArrayOf(
-            startColor,
-            endColor
-        ), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
+    fun setGradientColor(startColor: Int, endColor: Int) {
+        val shader = LinearGradient(
+            0f, 0f, width.toFloat(), paint.textSize, intArrayOf(
+                startColor,
+                endColor
+            ), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
+        )
         paint.shader = shader
         postInvalidate()
     }

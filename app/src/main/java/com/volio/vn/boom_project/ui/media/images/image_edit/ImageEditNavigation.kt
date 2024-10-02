@@ -13,12 +13,14 @@ class ImageEditNavigation(val fragment: ImageEditFragment) : BaseNavigation() {
     }
 
     fun navToPreview(mediaModel: MediaModel) {
-        val directions = ImageEditFragmentDirections.actionImageEditFragmentToImagePreviewFragment().apply{
-            this.mediaModel = mediaModel
-            this.fromEdit = true
-        }
+        val directions =
+            ImageEditFragmentDirections.actionImageEditFragmentToImagePreviewFragment().apply {
+                this.mediaModel = mediaModel
+                this.fromEdit = true
+            }
         navigateTo(R.id.imageEditFragment, directions)
     }
+
     fun navToHome() {
         val directions = ImageEditFragmentDirections.actionImageEditFragmentToHomeFragment()
         navigateTo(R.id.imageEditFragment, directions)

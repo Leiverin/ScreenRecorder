@@ -96,17 +96,17 @@
     <string name="default_lang">Par défaut</string>
     <string name="english">anglais</string>
     <string name="spanish">Espagnol</string>
-    <string name="france">France</string>
-    <string name="korea">Corée</string>
+    <string name="france">Français</string>
+    <string name="korea">Coréen</string>
     <string name="hindi">Non</string>
     <string name="portuguese">Portugais</string>
     <string name="bengal">Bengale</string>
     <string name="chinese">Chinois</string>
-    <string name="german">Allemands</string>
-    <string name="russia">Russie</string>
-    <string name="japan">Japon</string>
+    <string name="german">allemand</string>
+    <string name="russia">russe</string>
+    <string name="japan">Japonais</string>
     <string name="arabic">Arabe</string>
-    <string name="thailand">Thaïlande</string>
+    <string name="thailand">Thaï</string>
     <string name="vietnamese">vietnamien</string>
     <string name="persian">persan</string>
     <string name="string_file_saved">Le fichier a été enregistré dans:</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">Chemin enregistré:</string>
     <string name="something_went_wrong">Quelque chose s\'est mal passé</string>
     <string name="rate_now">Évaluez maintenant</string>
+    <string name="file_has_no_data">Le fichier ne contient aucune donnée</string>
+    <string name="go_to_next_screen">Aller à l\'écran suivant</string>
+    <string name="loading1">Chargement...</string>
+    <string name="please_wait_a_few_secconds">Veuillez patienter quelques secondes</string>
+    <string name="done">Terminé</string>
+    <string name="let_s_start_using">Commençons à utiliser</string>
 </resources>

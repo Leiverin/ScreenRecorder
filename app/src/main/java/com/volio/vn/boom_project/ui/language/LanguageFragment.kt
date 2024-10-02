@@ -9,6 +9,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
+import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -18,16 +19,17 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
 
     val viewModel: LanguageViewModel by viewModels()
 
-    var currentLang: Language.LanguageEntity = Language.languages[0]
-
+    var currentLang: Language.LanguageEntity? = null//Language.languages[0]
     override val navigation = LanguageNavigation(this)
-
+    var isReloadNative = false
     override fun getLayoutId() = R.layout.fragment_language
 
     override fun initListener() {
         binding.ivSelect.setPreventDoubleClick {
-            if (currentLang.locale.isNotEmpty()){
-                setLanguage()
+            currentLang?.let {
+                if (it.locale.isNotEmpty()) {
+                    setLanguage()
+                }
             }
         }
         binding.btnBack.setPreventDoubleClick {
@@ -40,19 +42,24 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     }
 
     override fun onViewReady() {
-        if (MMKVUtils.firstOpen){
+        if (MMKVUtils.firstOpen) {
             isUseBackPress = false
-        }
-        currentLang = MMKV.defaultMMKV().decodeParcelable(
-            Language.LANGUAGE_KEY,
-            Language.LanguageEntity::class.java,
-            Language.languages[0]
-        )!!
-        if (!MMKVUtils.firstOpen){
+        } else {
             binding.btnBack.beVisible()
+            currentLang = MMKV.defaultMMKV().decodeParcelable(
+                Language.LANGUAGE_KEY,
+                Language.LanguageEntity::class.java,
+                Language.languages[0]
+            )!!
+            binding.ivSelect.loadImage(drawableRes = R.drawable.ic_done)
         }
         initEpoxy()
-        loadNative(binding.layoutAds, "ADMOB_Native_Language", R.layout.layout_native_large, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Language",
+            R.layout.layout_native_large,
+            screenName()
+        )
     }
 
     private fun initEpoxy() {
@@ -60,13 +67,23 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             Language.languages.forEach { languauge ->
                 itemLanguage {
                     id(languauge.locale)
-                    isChecked(currentLang.locale == languauge.locale)
-                    isDefault(languauge.locale == "en")
+                    isChecked(currentLang?.locale == languauge.locale)
+                    isDefault(false)
                     language(languauge.language)
                     iconRes(languauge.iconRes)
                     onClick(View.OnClickListener {
                         currentLang = languauge
                         binding.ervLanguage.requestModelBuild()
+                        binding.ivSelect.loadImage(drawableRes = R.drawable.ic_done)
+                        if (!isReloadNative) {
+                            isReloadNative = true
+                            loadNative(
+                                binding.layoutAds,
+                                "ADMOB_Native_Language-request",
+                                R.layout.layout_native_large,
+                                screenName()
+                            )
+                        }
                     })
                 }
             }
@@ -76,7 +93,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     private fun setLanguage() {
         MMKV.defaultMMKV().encode(Language.LANGUAGE_KEY, currentLang)
         try {
-            MultiLanguages.setAppLanguage(context, Locale(currentLang.locale))
+            MultiLanguages.setAppLanguage(context, currentLang?.locale?.let { Locale(it) })
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
@@ -85,6 +102,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
             navigation.popBackStack()
         }
     }
+
     override fun screenName(): String = ScreenTracking.screenLanguage
 
 }

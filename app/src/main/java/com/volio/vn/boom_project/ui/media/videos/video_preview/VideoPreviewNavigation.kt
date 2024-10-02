@@ -11,9 +11,10 @@ class VideoPreviewNavigation(val fragment: VideoPreviewFragment) : BaseNavigatio
     fun navToEdit(mediaModel: MediaModel?) {
         showInter(nextScreen = ScreenTracking.screenTrimVideo) {
             val directions =
-                VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment().apply {
-                    this.mediaModel = mediaModel
-                }
+                VideoPreviewFragmentDirections.actionVideoPreviewFragmentToVideoEditFragment()
+                    .apply {
+                        this.mediaModel = mediaModel
+                    }
             navigateTo(R.id.videoPreviewFragment, directions)
         }
     }

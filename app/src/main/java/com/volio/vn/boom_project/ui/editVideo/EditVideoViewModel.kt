@@ -5,5 +5,4 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class EditVideoViewModel @Inject constructor() : BaseViewModel() {
-}
+class EditVideoViewModel @Inject constructor() : BaseViewModel()

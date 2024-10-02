@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
+
     <data>
+
         <variable
             name="isSelect"
             type="Boolean" />
@@ -14,8 +16,7 @@
             type="android.view.View.OnClickListener" />
     </data>
 
-    <com.volio.vn.boom_project.ui.views.ColorView
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    <com.volio.vn.boom_project.ui.views.ColorView xmlns:android="http://schemas.android.com/apk/res/android"
         setColorView="@{color}"
         setSelectView="@{isSelect}"
         android:layout_width="@dimen/_40sdp"

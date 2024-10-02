@@ -5,7 +5,7 @@ import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawContext
 
 internal class ChangeBackgroundAction(
     private val newColor: Int,
-): Action {
+) : Action {
 
     override fun perform(context: DrawContext) {
         context.backgroundColor = newColor

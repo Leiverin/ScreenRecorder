@@ -10,9 +10,13 @@ class VideoPlayNavigation(val fragment: VideoPlayFragment) : BaseNavigation() {
         return fragment
     }
 
-    fun navToHome(){
+    fun navToHome() {
         val directions = VideoPlayFragmentDirections.actionVideoPlayFragmentToHomeFragment()
         navigateTo(R.id.VideoPlayFragment, directions)
+    }
+
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
     }
 
 }

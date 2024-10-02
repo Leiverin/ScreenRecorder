@@ -39,9 +39,9 @@
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:textColor="@color/color_2B3A4C"
                     android:gravity="center"
-                    android:text="@string/setting" />
+                    android:text="@string/setting"
+                    android:textColor="@color/color_2B3A4C" />
             </LinearLayout>
 
             <LinearLayout
@@ -65,8 +65,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textColor="@color/color_2B3A4C"
-                    android:text="@string/tutorial" />
+                    android:text="@string/tutorial"
+                    android:textColor="@color/color_2B3A4C" />
             </LinearLayout>
 
             <LinearLayout
@@ -91,13 +91,13 @@
                 <TextView
                     android:id="@+id/tv_start_record"
                     style="@style/inter_700_14ssp"
+                    marquee="@{true}"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_24sdp"
-                    android:gravity="center"
-                    android:singleLine="true"
-                    android:marqueeRepeatLimit="marquee_forever"
                     android:ellipsize="marquee"
-                    marquee="@{true}"
+                    android:gravity="center"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:singleLine="true"
                     android:text="@string/start_recording"
                     android:textColor="@color/color_main" />
             </LinearLayout>

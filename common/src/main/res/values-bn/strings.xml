@@ -8,7 +8,7 @@
     <string name="start_now">এখনই শুরু করুন</string>
     <string name="video_saved">ভিডিও সংরক্ষিত</string>
     <string name="loading_ads"> বিজ্ঞাপন লোড হচ্ছে...</string>
-    <string name="file_not_exists">ফাইল বিদ্যমান নেই</string>
+    <string name="file_not_exists"> ফাইলটি বিদ্যমান নেই</string>
     <string name="file_not_found">ফাইল পাওয়া যায়নি</string>
     <string name="screenshot_saved">স্ক্রিনশট সংরক্ষিত</string>
     <string name="delete_successfully">সফলভাবে মুছুন</string>
@@ -35,7 +35,7 @@
     <string name="yesterday">গতকাল</string>
     <string name="info_des">File_name_Introducing the Compose এর পরিচয় - Introducing the Compose Introducing the - Introducing the Com</string>
     <string name="size"> আকার:</string>
-    <string name="format">ফর্ম্যাট:</string>
+    <string name="format">ফরম্যাট:</string>
     <string name="date_created"> তৈরির তারিখ:</string>
     <string name="close">বন্ধ</string>
     <string name="delete_question">মুছবেন?</string>
@@ -96,17 +96,17 @@
     <string name="default_lang">ডিফল্ট</string>
     <string name="english">ইংরেজি</string>
     <string name="spanish">স্প্যানিশ</string>
-    <string name="france">ফ্রান্স</string>
-    <string name="korea">কোরিয়া</string>
+    <string name="france">ফরাসি</string>
+    <string name="korea">কোরিয়ান</string>
     <string name="hindi">না</string>
     <string name="portuguese">পর্তুগিজ</string>
     <string name="bengal">বাংলা</string>
     <string name="chinese">চীনা</string>
     <string name="german">জার্মান</string>
-    <string name="russia">রাশিয়া</string>
-    <string name="japan">জাপান</string>
+    <string name="russia">রাশিয়ান</string>
+    <string name="japan">জাপানিজ</string>
     <string name="arabic">আরবি</string>
-    <string name="thailand">থাইল্যান্ড</string>
+    <string name="thailand">থাই</string>
     <string name="vietnamese">ভিয়েতনামি</string>
     <string name="persian">পার্সিয়ান</string>
     <string name="string_file_saved"> ফাইলটি এতে সংরক্ষিত হয়েছে:</string>
@@ -125,7 +125,7 @@
     <string name="your_feedback_is_useful">আপনার মতামত দরকারী</string>
     <string name="you_must_choose_star">আপনাকে অবশ্যই তারকা নির্বাচন করতে হবে</string>
     <string name="thank_you_for_rating_our_app">আমাদের অ্যাপকে রেটিং দেওয়ার জন্য আপনাকে ধন্যবাদ</string>
-    <string name="you_need_install_gmail">আপনাকে জিমেইল ইন্সটল করতে হবে</string>
+    <string name="you_need_install_gmail">আপনার জিমেইল ইন্সটল করতে হবে</string>
     <string name="we_like_too">আমরা আপনাকেও পছন্দ করি! আপনার প্রতিক্রিয়া জন্য ধন্যবাদ</string>
     <string name="oh_no_please_leave_us_some_feedback">ওহ, না!\nদয়া করে আমাদের কিছু প্রতিক্রিয়া জানান!</string>
     <string name="please_enter_feedback"> অনুগ্রহ করে মতামত লিখুন</string>
@@ -160,4 +160,10 @@
     <string name="saved_path"> সংরক্ষিত পথ:</string>
     <string name="something_went_wrong">কিছু ভুল হয়েছে</string>
     <string name="rate_now">এখনই রেট দিন</string>
+    <string name="file_has_no_data">ফাইলের কোনো ডেটা নেই</string>
+    <string name="go_to_next_screen"> পরবর্তী স্ক্রিনে যান</string>
+    <string name="loading1">লোড হচ্ছে...</string>
+    <string name="please_wait_a_few_secconds">অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন</string>
+    <string name="done"> সম্পন্ন</string>
+    <string name="let_s_start_using">আসুন ব্যবহার করা শুরু করি</string>
 </resources>

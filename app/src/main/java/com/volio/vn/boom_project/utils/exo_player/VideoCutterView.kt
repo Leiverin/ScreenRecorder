@@ -230,7 +230,12 @@ class VideoCutterView @JvmOverloads constructor(
     }
 
     private fun drawBg(canvas: Canvas) {
-        rectBg.set(timeToPixel(timeStart), currentTimeHeight, timeToPixel(timeEnd), currentTimeHeight + getHeightBitmap() - borderSize * 2 )
+        rectBg.set(
+            timeToPixel(timeStart),
+            currentTimeHeight,
+            timeToPixel(timeEnd),
+            currentTimeHeight + getHeightBitmap() - borderSize * 2
+        )
         canvas.drawRoundRect(rectBg, radius, radius, paintRectBg)
     }
 

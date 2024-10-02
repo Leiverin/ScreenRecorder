@@ -9,9 +9,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentImageScreenShortBinding
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
-import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareImage
-import com.volio.vn.boom_project.extension.toOrientationString
 import com.volio.vn.boom_project.extension.toSizeString
 import com.volio.vn.boom_project.extension.toTimeFormat
 import com.volio.vn.boom_project.extension.toast
@@ -22,7 +20,6 @@ import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
-import com.volio.vn.boom_project.utils.FileUtils.formatSize
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -78,7 +75,12 @@ class ImageScreenShortFragment :
     override fun onViewReady() {
         initRcv()
         getPermission()
-        loadNative(binding.layoutAds, "ADMOB_Native_Cate", R.layout.layout_native_small, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Cate",
+            R.layout.layout_native_small,
+            screenName()
+        )
     }
 
     private fun getPermission() {
@@ -136,7 +138,8 @@ class ImageScreenShortFragment :
                             }
                         }
                     } else {
-                        val des = mediaModel.timeCreated.toTimeFormat("HH:mm:ss").plus(" - ").plus(mediaModel.size.toSizeString())
+                        val des = mediaModel.timeCreated.toTimeFormat("HH:mm:ss").plus(" - ")
+                            .plus(mediaModel.size.toSizeString())
 //                            .plus(" - ").plus(mediaModel.id.toString().toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)

@@ -3,12 +3,16 @@ package com.volio.vn.boom_project.utils.dialog
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.CountDownTimer
 import android.view.Gravity
 import android.view.WindowManager
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.DialogConfirmBinding
 import com.volio.vn.boom_project.databinding.DialogInformationBinding
+import com.volio.vn.boom_project.databinding.DialogRecordLoadingBinding
 import com.volio.vn.boom_project.extension.toSizeString
+import com.volio.vn.boom_project.ui.setTextRes
+import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 
 
@@ -43,7 +47,56 @@ fun Dialog.openDialogInfo(mediaModel: MediaModel) {
     }
 }
 
-fun Dialog.openDialogDelete(des: String? = context.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone), confirm: () -> Unit) {
+fun Dialog.openDialogRecordLoading(callBack: () -> Unit) {
+    val binding = DialogRecordLoadingBinding.inflate(layoutInflater)
+    setContentView(binding.root)
+    window?.apply {
+        setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT
+        )
+        setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        attributes.apply {
+            gravity = Gravity.CENTER
+        }
+        setCancelable(false)
+        setCanceledOnTouchOutside(false)
+        show()
+    }
+    binding.apply {
+        val max = 2000
+        var isDone = false
+        binding.apply {
+            progressBar.max = max
+            progressBar.progress = 0
+            object : CountDownTimer(max.toLong(), 100) {
+                override fun onTick(p0: Long) {
+                    progressBar.progress = (max - p0).toInt()
+                }
+
+                override fun onFinish() {
+                    isDone = true
+                    progressBar.progress = max
+                    tvTitle.setTextRes(R.string.done)
+                    tvDesc.setTextRes(R.string.let_s_start_using)
+                    btnOk.setBackgroundResource(R.drawable.bg_orange_radius_50)
+                }
+            }.start()
+            space = "ADMOB_Native_popup"
+            btnOk.setPreventDoubleClick {
+                if (isDone) {
+                    dismiss()
+                    callBack.invoke()
+                }
+            }
+        }
+    }
+}
+
+fun Dialog.openDialogDelete(
+    des: String? = context.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone),
+    confirm: () -> Unit
+) {
     val binding = DialogConfirmBinding.inflate(layoutInflater)
     setContentView(binding.root)
     window?.apply {

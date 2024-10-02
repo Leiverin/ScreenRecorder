@@ -1,50 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
 
     </data>
 
     <RelativeLayout
+        android:id="@+id/viewContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/black_40"
-        android:id="@+id/viewContainer"
-        >
+        android:background="@color/black_40">
+
         <RelativeLayout
             android:id="@+id/btnClose"
             android:layout_width="@dimen/_56sdp"
-            android:layout_height="@dimen/_56sdp"
-            >
+            android:layout_height="@dimen/_56sdp">
 
             <ImageView
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:layout_centerInParent="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_bg_fab"
-                />
+                android:src="@drawable/ic_bg_fab" />
 
             <ImageView
                 android:id="@+id/imgFab"
                 android:layout_width="@dimen/_32sdp"
                 android:layout_height="@dimen/_32sdp"
                 android:layout_centerInParent="true"
-                android:src="@drawable/ic_close_white"
-                />
+                android:src="@drawable/ic_close_white" />
         </RelativeLayout>
 
-<!--        View idle -->
+        <!--        View idle -->
 
         <RelativeLayout
             android:id="@+id/btnHome"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -59,9 +54,8 @@
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -76,9 +70,8 @@
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -93,9 +86,8 @@
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -105,15 +97,14 @@
 
         </RelativeLayout>
 
-<!--        View when starting record -->
+        <!--        View when starting record -->
         <RelativeLayout
             android:id="@+id/btnHomeRecording"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -128,9 +119,8 @@
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/imgPause"
@@ -146,9 +136,8 @@
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_margin="@dimen/_8sdp"
-            android:visibility="gone"
             android:alpha="0"
-            >
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="match_parent"

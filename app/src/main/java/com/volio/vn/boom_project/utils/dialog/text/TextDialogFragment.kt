@@ -191,8 +191,4 @@ class TextDialogFragment : BaseDialogFragment<DialogFragmentTextBinding>() {
         binding.rvColor.requestModelBuild()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-    }
-
 }

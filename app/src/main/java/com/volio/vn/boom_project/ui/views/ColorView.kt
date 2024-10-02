@@ -6,7 +6,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
-import com.volio.vn.boom_project.R
 import kotlin.math.min
 
 class ColorView @JvmOverloads constructor(
@@ -39,7 +38,7 @@ class ColorView @JvmOverloads constructor(
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
-        paintSelect.strokeWidth =( (min(width, height) / 2f) - (min(width, height) / 2.6f) ) / 1.5f
+        paintSelect.strokeWidth = ((min(width, height) / 2f) - (min(width, height) / 2.6f)) / 1.5f
     }
 
     override fun onDraw(canvas: Canvas) {

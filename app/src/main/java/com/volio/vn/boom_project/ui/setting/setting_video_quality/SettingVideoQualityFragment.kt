@@ -17,7 +17,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBinding, SettingVideoQualityNavigation>() {
+class SettingVideoQualityFragment :
+    BaseFragment<FragmentSettingVideoQualityBinding, SettingVideoQualityNavigation>() {
 
     @Inject
     lateinit var recordController: RecordController
@@ -40,7 +41,12 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
         initRvResolutions()
         initRvQuality()
         initRvFps()
-        loadNative(binding.layoutAds, "ADMOB_Native_settingVideo", R.layout.layout_native_large, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_settingVideo",
+            R.layout.layout_native_large,
+            screenName()
+        )
     }
 
     private fun initRvFps() {
@@ -50,7 +56,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     id(index)
                     text(if (i == 0) context?.resources?.getString(R.string.auto) else i.toString())
                     isSelected(fpsCurrent == i)
-                    onClick{ _ ->
+                    onClick { _ ->
                         actionWithCondition {
                             fpsCurrent = i
                             binding.rvFps.requestModelBuild()
@@ -68,7 +74,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     id(index)
                     text(pair.first)
                     isSelected(bitRateCurrent == pair.second)
-                    onClick{ _ ->
+                    onClick { _ ->
                         actionWithCondition {
                             bitRateCurrent = pair.second
                             binding.rvQuality.requestModelBuild()
@@ -86,7 +92,7 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
                     id(index)
                     text(pair.first)
                     isSelected(resolution == pair.second)
-                    onClick{ _ ->
+                    onClick { _ ->
                         actionWithCondition {
                             resolution = pair.second
                             binding.rvResolution.requestModelBuild()
@@ -114,10 +120,10 @@ class SettingVideoQualityFragment : BaseFragment<FragmentSettingVideoQualityBind
 
     override fun screenName(): String = ScreenTracking.screenSettingVideo
 
-    private fun actionWithCondition(action: () -> Unit){
-        if(recordController.stateRecord().value != StateRecord.STOPPED){
+    private fun actionWithCondition(action: () -> Unit) {
+        if (recordController.stateRecord().value != StateRecord.STOPPED) {
             context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
-        }else{
+        } else {
             action.invoke()
         }
     }

@@ -7,8 +7,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_F5F5F5"
-        >
+        android:background="@color/color_F5F5F5">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/toolbar"
@@ -21,8 +20,8 @@
                 style="@style/inter_600_18ssp"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:gravity="center"
                 android:layout_marginStart="@dimen/_12sdp"
+                android:gravity="center"
                 android:text="@string/select_language"
                 android:textColor="@color/color_2B3A4C"
                 app:layout_constraintStart_toEndOf="@+id/btnBack" />
@@ -31,14 +30,13 @@
                 android:id="@+id/btnBack"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/_8sdp"
-                android:layout_alignParentStart="true"
-                >
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -47,11 +45,12 @@
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_back_setting" />
             </RelativeLayout>
+
             <ImageView
                 android:id="@+id/ivSelect"
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
-                android:src="@drawable/ic_done"
+                android:src="@drawable/ic_done_gray"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -71,8 +70,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@color/color_F0F0F0"
-            app:layout_constraintDimensionRatio="360:216"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="360:216">
 
             <TextView
                 android:layout_width="wrap_content"

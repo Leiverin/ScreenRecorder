@@ -1,6 +1,5 @@
 package com.volio.vn.boom_project.ui.onboarding
 
-import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
 import androidx.viewpager2.widget.ViewPager2
@@ -51,12 +50,12 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
         list.clear()
         list.addAll(OnboardObject.onboardObjects(isNetworkConnected, args.isTutorial))
         setBackPressListener {
-            if (binding.viewPager2.currentItem > 0){
+            if (binding.viewPager2.currentItem > 0) {
                 binding.viewPager2.currentItem = viewModel.currentIndex.value!! - 1
-            }else{
-                if (args.isTutorial){
+            } else {
+                if (args.isTutorial) {
                     navigation.popBackStack()
-                }else{
+                } else {
                     exitProcess(0)
                 }
             }
@@ -69,15 +68,15 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
         val controller = object : EpoxyController() {
             override fun buildModels() {
                 list.forEachIndexed { index, onboardObject ->
-                    if (onboardObject.titleRes == -1){
-                        itemAdsNative{
+                    if (onboardObject.titleRes == -1) {
+                        itemAdsNative {
                             id(-1)
                             space("ADMOB_Native_Onboarding-Full")
-                            onClickNext{ _ ->
+                            onClickNext { _ ->
                                 binding.viewPager2.currentItem = viewModel.currentIndex.value!! + 1
                             }
                         }
-                    }else{
+                    } else {
                         itemOnboard {
                             id(index)
                             imageRes(onboardObject.imageRes)
@@ -96,13 +95,13 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
                 super.onPageSelected(position)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
-                        if (isNetworkConnected && !args.isTutorial) 3 else 2 -> getText(R.string.get_started)
-                        else -> getText(R.string.next)
-                    }
-                if (list[position].titleRes == -1){
+                    if (isNetworkConnected && !args.isTutorial) 3 else 2 -> getText(R.string.get_started)
+                    else -> getText(R.string.next)
+                }
+                if (list[position].titleRes == -1) {
                     binding.viewBottom.beGone()
                     binding.viewPager2.isUserInputEnabled = false
-                }else{
+                } else {
                     binding.viewBottom.beVisible()
                     binding.viewPager2.isUserInputEnabled = true
                 }

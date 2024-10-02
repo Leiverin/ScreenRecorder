@@ -2,7 +2,6 @@ package com.volio.vn.boom_project.ui
 
 import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Context.RECEIVER_EXPORTED
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
@@ -47,9 +46,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         } catch (_: java.lang.Exception) {
         }
         setUpNav()
-        if (!MMKVUtils.isPremium && !Constants.adResumeLoaded){
+        if (!MMKVUtils.isPremium && !Constants.adResumeLoaded) {
             Log.d("TAGGGG", "initView: run main")
-            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume", object : TAdCallback{
+            AdmobOpenResume.load("ADMOB_AppOpenAds_Resume", object : TAdCallback {
                 override fun onAdLoaded(adUnit: String, adType: AdType) {
                     super.onAdLoaded(adUnit, adType)
                     Constants.adResumeLoaded = true
@@ -62,33 +61,39 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     }
 
-    private fun setUpNav(){
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+    private fun setUpNav() {
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val inflater = navHostFragment.navController.navInflater
         val graph = inflater.inflate(R.navigation.main_nav)
-        if (intent.extras != null){
-            when(intent.extras!!.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
+        if (intent.extras != null) {
+            when (intent.extras!!.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)) {
                 Constants.ACTION_TO_HOME -> {
                     graph.setStartDestination(R.id.homeFragment)
                 }
+
                 Constants.ACTION_TO_SETTING -> {
                     graph.setStartDestination(R.id.settingFragment)
                 }
+
                 Constants.ACTION_TO_DETAIL_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     moveToDetail(path, graph)
                 }
+
                 Constants.ACTION_TO_EDIT_VIDEO -> {
                     graph.setStartDestination(R.id.videoEditFragment)
                 }
+
                 Constants.ACTION_TO_EDIT_PHOTO -> {
                     graph.setStartDestination(R.id.imageEditFragment)
                 }
+
                 else -> {
                     graph.setStartDestination(R.id.splashFragment)
                 }
             }
-        }else{
+        } else {
             graph.setStartDestination(R.id.splashFragment)
         }
         navController = navHostFragment.navController
@@ -96,7 +101,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     }
 
     private fun moveToDetail(path: String?, navGraph: NavGraph? = null) {
-        if (navGraph != null){
+        if (navGraph != null) {
             path?.let {
                 if (FileUtils.isImage(it.mimeType()))
                     navGraph.setStartDestination(R.id.imagePreviewFragment)
@@ -106,13 +111,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             return
         }
         path?.let {
-            FileUtils.getInfoPath(this, it){ mediaModel ->
-                if (mediaModel != null){
+            FileUtils.getInfoPath(this, it) { mediaModel ->
+                if (mediaModel != null) {
                     if (mediaModel.typeFile == MediaModel.VIDEO) {
                         navController.navigate(R.id.videoPreviewFragment, Bundle().apply {
                             putParcelable(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW, mediaModel)
                         }, null, null)
-                    }else{
+                    } else {
                         navController.navigate(R.id.imagePreviewFragment, Bundle().apply {
                             putParcelable(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW, mediaModel)
                         }, null, null)
@@ -131,10 +136,17 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun onStart() {
         super.onStart()
         wasStopMain = false
-         if (isUpsideDownCake()){
-            registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)), RECEIVER_EXPORTED)
-        }else{
-            registerReceiver(receiver, IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)))
+        if (isUpsideDownCake()) {
+            registerReceiver(
+                receiver,
+                IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST)),
+                RECEIVER_EXPORTED
+            )
+        } else {
+            registerReceiver(
+                receiver,
+                IntentFilter(packageName.plusAction(Constants.ACTION_CHANGE_SCREEN_BROADCAST))
+            )
         }
     }
 
@@ -153,6 +165,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         super.onWindowFocusChanged(hasFocus)
         hideSystemNavigation()
     }
+
     private fun hideSystemNavigation() {
         this.let { act ->
             WindowCompat.getInsetsController(act.window, binding.root).let {
@@ -163,34 +176,40 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             }
         }
     }
-    private val receiver = object : BroadcastReceiver(){
+
+    private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+            val navHostFragment =
+                supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
             navController = navHostFragment.navController
             val currentDestinationId = navController.currentDestination?.id
-            when(intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)){
+            when (intent.extras?.getString(Constants.EXTRA_ACTION_TO_CHANGE_SCREEN)) {
                 Constants.ACTION_TO_SETTING -> {
-                    if (currentDestinationId != R.id.settingFragment){
+                    if (currentDestinationId != R.id.settingFragment) {
                         navController.navigate(R.id.settingFragment)
                     }
                 }
+
                 Constants.ACTION_TO_HOME -> {
                     if (currentDestinationId != R.id.homeFragment) {
                         navController.navigate(R.id.homeFragment)
                     }
                 }
+
                 Constants.ACTION_TO_DETAIL_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     path?.let {
                         moveToDetail(path)
                     }
                 }
+
                 Constants.ACTION_TO_EDIT_VIDEO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.videoEditFragment, Bundle().apply {
                         putString(Constants.EXTRA_PATH_TO_EDIT, path)
                     }, null, null)
                 }
+
                 Constants.ACTION_TO_EDIT_PHOTO -> {
                     val path = intent.extras?.getString(Constants.EXTRA_PATH_TO_DETAIL)
                     navController.navigate(R.id.imageEditFragment, Bundle().apply {

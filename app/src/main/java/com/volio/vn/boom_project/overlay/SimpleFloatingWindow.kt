@@ -19,7 +19,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.databinding.LayoutFloatingWindowBinding
 import kotlin.math.abs
 
-class SimpleFloatingWindow constructor(private val context: Context) {
+class SimpleFloatingWindow(private val context: Context) {
     lateinit var binding:LayoutFloatingWindowBinding
     private var windowManager: WindowManager? = null
         get() {

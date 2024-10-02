@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.volio.model.TypeStyleText
 import javax.inject.Inject
 
-class TextDialogViewModel @Inject constructor(): ViewModel() {
+class TextDialogViewModel @Inject constructor() : ViewModel() {
     val typeStyleText = MutableLiveData(TypeStyleText.NORMAL)
 
 }

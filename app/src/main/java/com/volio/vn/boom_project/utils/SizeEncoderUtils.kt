@@ -18,12 +18,17 @@ object SizeEncoderUtils {
         listSize.add(createVideoSize(ratioModel, 480, "480p", 480))
         listSize.add(createVideoSize(ratioModel, 360, "360p", 360))
         listSize.add(createVideoSize(ratioModel, 240, "240p", 240))
-        val listSizeSupport =  checkSupport(listSize)
+        val listSizeSupport = checkSupport(listSize)
         return listSizeSupport.minByOrNull { abs(it.width - ratioModel.width) }
     }
 
 
-    private fun createVideoSize(ratioModel: Size, size: Int, name: String, targetPixel: Int): SizeVideo {
+    private fun createVideoSize(
+        ratioModel: Size,
+        size: Int,
+        name: String,
+        targetPixel: Int
+    ): SizeVideo {
         var width = size
         var height = size
         if (ratioModel.width < ratioModel.height) {

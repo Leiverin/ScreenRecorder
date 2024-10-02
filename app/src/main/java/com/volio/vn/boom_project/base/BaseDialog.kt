@@ -78,10 +78,6 @@ abstract class BaseDialog<M: ViewDataBinding>: DialogFragment(){
                 layoutId,
                 false,
                 callback = object : TAdCallback {
-                    override fun onPaidValueListener(bundle: Bundle) {
-                        super.onPaidValueListener(bundle)
-//                        Tracking.logPairValueNative(screenName(), bundle)
-                    }
                 }
             )
         } else {
@@ -97,10 +93,6 @@ abstract class BaseDialog<M: ViewDataBinding>: DialogFragment(){
                 space,
                 false,
                 callback = object : TAdCallback {
-                    override fun onPaidValueListener(bundle: Bundle) {
-                        super.onPaidValueListener(bundle)
-//                        Tracking.logPairValueNative(screenName(), bundle)
-                    }
                 }
             )
         }else{
