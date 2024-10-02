@@ -68,7 +68,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
                 itemLanguage {
                     id(languauge.locale)
                     isChecked(currentLang?.locale == languauge.locale)
-                    isDefault(languauge.locale == "en")
+                    isDefault(false)
                     language(languauge.language)
                     iconRes(languauge.iconRes)
                     onClick(View.OnClickListener {

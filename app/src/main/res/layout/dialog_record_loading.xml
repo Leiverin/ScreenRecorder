@@ -73,7 +73,9 @@
                     android:layout_marginTop="12dp"
                     android:background="@drawable/bg_orange_light_radius_50"
                     android:gravity="center"
+                    android:layout_marginBottom="@dimen/_12sdp"
                     android:text="@string/ok"
+                    app:layout_constraintBottom_toTopOf="@id/layoutAds"
                     android:textColor="@color/white"
                     app:layout_constraintTop_toBottomOf="@id/progress_bar"
                     tools:layout_editor_absoluteX="18dp" />
@@ -82,13 +84,12 @@
                     android:id="@+id/layoutAds"
                     loadNativeDialog="@{space}"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_104sdp"
+                    android:visibility="gone"
                     android:layout_marginHorizontal="@dimen/_8sdp"
-                    android:layout_marginTop="@dimen/_12sdp"
                     android:layout_marginBottom="@dimen/_8sdp"
                     android:background="@drawable/bg_f0f0f0_12"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/btnOk"
                     tools:layout_editor_absoluteX="0dp">
 
                     <TextView
