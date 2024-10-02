@@ -55,6 +55,18 @@
       "isEnable": "enable"
     },
     {
+      "spaceName": "ADMOB_Native_popup",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/2375916395",
+      "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_Language-request",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/7169078070",
+      "isEnable": "enable"
+    },
+    {
       "spaceName": "ADMOB_Banner_setting",
       "adsType": "banner",
       "id": "ca-app-pub-8541569573502186/7983339016",

@@ -61,7 +61,7 @@
     <string name="normal">ปกติ</string>
     <string name="performance">ประสิทธิภาพ</string>
     <string name="keep_recording_when_screen_s_off">บันทึกต่อเมื่อปิดหน้าจอ</string>
-    <string name="string_popup_window_result">หน้าต่างป๊อปอัพหลังจากบันทึกและสกรีนช็อต</string>
+    <string name="string_popup_window_result">หน้าต่างป๊อปอัปหลังจากบันทึกและสกรีนช็อต</string>
     <string name="system_settings">การตั้งค่าระบบ:</string>
     <string name="language">ภาษา</string>
     <string name="rate_us">ให้คะแนนเรา</string>
@@ -78,7 +78,7 @@
     <string name="countdown_before_start">นับถอยหลังก่อนเริ่ม</string>
     <string name="app_sound">เสียงแอพ</string>
     <string name="microphone">ไมโครโฟน</string>
-    <string name="noise_reduction">การลดเสียงรบกวน</string>
+    <string name="noise_reduction">ลดเสียงรบกวน</string>
     <string name="record_sound_in_the_device">บันทึกเสียงในเครื่อง</string>
     <string name="record_your_voice">บันทึกเสียงของคุณ</string>
     <string name="reduce_noise_but_may_affect_sound_quality">ลดเสียงรบกวนแต่อาจส่งผลต่อคุณภาพเสียง</string>
@@ -96,7 +96,7 @@
     <string name="default_lang">ค่าเริ่มต้น</string>
     <string name="english">ภาษาอังกฤษ</string>
     <string name="spanish">ภาษาสเปน</string>
-    <string name="france">ฝรั่งเศส</string>
+    <string name="france">ภาษาฝรั่งเศส</string>
     <string name="korea">เกาหลี</string>
     <string name="hindi">ไม่ใช่</string>
     <string name="portuguese">โปรตุเกส</string>
@@ -104,9 +104,9 @@
     <string name="chinese">ภาษาจีน</string>
     <string name="german">เยอรมัน</string>
     <string name="russia">รัสเซีย</string>
-    <string name="japan">ญี่ปุ่น</string>
+    <string name="japan">ภาษาญี่ปุ่น</string>
     <string name="arabic">ภาษาอาหรับ</string>
-    <string name="thailand">ประเทศไทย</string>
+    <string name="thailand">ไทย</string>
     <string name="vietnamese">เวียดนาม</string>
     <string name="persian">เปอร์เซีย</string>
     <string name="string_file_saved">ไฟล์ถูกบันทึกไว้ใน:</string>

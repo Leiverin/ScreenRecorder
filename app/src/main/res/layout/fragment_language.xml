@@ -51,7 +51,7 @@
                 android:id="@+id/ivSelect"
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
-                android:src="@drawable/ic_done"
+                android:src="@drawable/ic_done_gray"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
