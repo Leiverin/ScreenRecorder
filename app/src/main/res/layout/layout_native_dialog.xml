@@ -13,10 +13,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/bg_f0f0f0_12"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="280:108"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -91,6 +90,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_4sdp"
                 android:layout_marginBottom="@dimen/_8sdp"
                 android:background="@drawable/bg_orange_radius_50"
                 android:fontFamily="@font/poppins_bold"
