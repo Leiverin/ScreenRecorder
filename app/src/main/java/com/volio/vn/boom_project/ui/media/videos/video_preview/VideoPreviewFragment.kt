@@ -35,21 +35,22 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
     override val navigation = VideoPreviewNavigation(this)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (args.mediaModel == null){
+        if (args.mediaModel == null) {
             fromMain = true
             // Data when MainActivity is deactivated
             arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
                 fromMain = true
-                FileUtils.getInfoPath(context, it){ mediaModel ->
+                FileUtils.getInfoPath(context, it) { mediaModel ->
                     this.mediaModel = mediaModel
                     viewModel.mediaModel.postValue(mediaModel)
                 }
             }
             // Data when MainActivity is activated
-            arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)?.let {
-                mediaModel = it
-            }
-        }else{
+            arguments?.getObjectParcelable<MediaModel>(Constants.EXTRA_MEDIA_MODEL_TO_PREVIEW)
+                ?.let {
+                    mediaModel = it
+                }
+        } else {
             mediaModel = args.mediaModel
         }
         viewModel.mediaModel.postValue(mediaModel)
@@ -60,9 +61,9 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
             if (it.resultCode == Activity.RESULT_OK) {
                 context?.toast(R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
-                    if(args.fromEdit || fromMain){
+                    if (args.fromEdit || fromMain) {
                         navigation.navToHome()
-                    }else{
+                    } else {
                         navigation.popBackStack()
                     }
                 }, 200)
@@ -73,9 +74,9 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
 
     override fun initListener() {
         setBackPressListener(binding.ivBack) {
-            if (args.fromEdit || fromMain){
+            if (args.fromEdit || fromMain) {
                 navigation.navToHome()
-            }else{
+            } else {
                 navigation.popBackStack()
             }
         }
@@ -88,7 +89,10 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
             navigation.navToEdit(mediaModel)
         }
         binding.btnDelete.setPreventDoubleClick {
-            dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone) ?: "") {
+            dialogDelete?.openDialogDelete(
+                context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)
+                    ?: ""
+            ) {
                 mediaModel?.path?.let {
                     FileUtils.deleteFile(
                         context,
@@ -96,9 +100,9 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
                         launchIntent,
                         onSuccess = {
                             Handler(Looper.getMainLooper()).postDelayed({
-                                if(args.fromEdit || fromMain){
+                                if (args.fromEdit || fromMain) {
                                     navigation.navToHome()
-                                }else{
+                                } else {
                                     navigation.popBackStack()
                                 }
                             }, 200)

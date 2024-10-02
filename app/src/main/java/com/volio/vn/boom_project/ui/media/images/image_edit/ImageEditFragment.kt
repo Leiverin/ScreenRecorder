@@ -58,9 +58,9 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
 
     override fun initListener() {
         setBackPressListener(binding.ivClose) {
-            if (isStartDestination){
+            if (isStartDestination) {
                 navigation.navToHome()
-            }else{
+            } else {
                 navigation.popBackStack()
             }
         }
@@ -166,7 +166,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
             override fun isTouchDown(isTouch: Boolean) {}
         }
         binding.drawView.onChangeText = { textData ->
-            val index = currentData.listText.indexOf(textData) ?: -1
+            val index = currentData.listText.indexOf(textData)
             if (index > -1) {
                 val textDialogFragment = TextDialogFragment()
                     .apply {
@@ -245,7 +245,12 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.layoutDraw.onGlobalLayoutListener {
             caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
-        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Edit",
+            R.layout.layout_native_small,
+            screenName()
+        )
     }
 
     private fun initData() {
@@ -283,8 +288,12 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 w = width
                             } else if (abs(rotation) == 90f || abs(rotation) == 270f) {
                                 var ratioImage1: Float =
-                                    mainBitMap?.height?.toFloat()?.div(mainBitMap?.width?.toFloat()!!)!!
-                                Log.d("ngoc", "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}")
+                                    mainBitMap?.height?.toFloat()
+                                        ?.div(mainBitMap?.width?.toFloat()!!)!!
+                                Log.d(
+                                    "ngoc",
+                                    "w:${binding.layoutDraw.width}, h:${binding.layoutDraw.height}"
+                                )
                                 if (ratioImage1 <= ratioView) {
                                     h = height * ratioImage1
                                     w = height
@@ -294,10 +303,13 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 }
                             }
                             Log.d("ngoc", "w: $w, h: $h")
-                            withContext(Dispatchers.Main){
+                            withContext(Dispatchers.Main) {
                                 binding.imgBackgroundDraw.layoutParams.height = h.toInt()
                                 binding.imgBackgroundDraw.layoutParams.width = w.toInt()
-                                Log.d("TAGGGGG", "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
+                                Log.d(
+                                    "TAGGGGG",
+                                    "caculatorView: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}"
+                                )
                             }
                         } else {
                             var h: Float = height
@@ -309,7 +321,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 h = width
                                 w = width * ratioImage
                             }
-                            withContext(Dispatchers.Main){
+                            withContext(Dispatchers.Main) {
                                 binding.imgBackgroundDraw.layoutParams.height = h.toInt()
                                 binding.imgBackgroundDraw.layoutParams.width = w.toInt()
                             }
@@ -322,7 +334,10 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 binding.drawView.layoutParams.width = binding.imgBackgroundDraw.layoutParams.width
                 binding.drawView.requestLayout()
                 binding.imgBackgroundDraw.requestLayout()
-                Log.d("TAGGGGG", "image: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}")
+                Log.d(
+                    "TAGGGGG",
+                    "image: ${binding.imgBackgroundDraw.height} + ${binding.imgBackgroundDraw.width}"
+                )
                 Log.d("TAGGGGG", "drawing: ${binding.drawView.height} + ${binding.drawView.width}")
             }
         }
@@ -330,7 +345,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
 
     private fun saveFile() {
         binding.ivSave.isEnabled = false
-        if(mainBitMap == null || context == null){
+        if (mainBitMap == null || context == null) {
             binding.ivSave.isEnabled = true
         }
         mainBitMap?.let { bm ->
@@ -361,11 +376,14 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
 //                                    exportFileToGallery(context, file.path)
                                     runCatching {
-                                        FileUtils.getInfoPath(context, file.path){
+                                        FileUtils.getInfoPath(context, file.path) {
                                             it?.let { mediaModel ->
                                                 binding.ivSave.isEnabled = true
                                                 removeOldFile()
-                                                context.toast(R.string.save_successfully, Toast.LENGTH_SHORT)
+                                                context.toast(
+                                                    R.string.save_successfully,
+                                                    Toast.LENGTH_SHORT
+                                                )
                                                 navigation.navToPreview(mediaModel)
                                             }
                                         }
@@ -385,9 +403,9 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
     }
 
     private fun removeOldFile() {
-        if (isStartDestination){
+        if (isStartDestination) {
             this.path?.let {
-                if (File(it).exists()){
+                if (File(it).exists()) {
                     File(it).delete()
                 }
             }

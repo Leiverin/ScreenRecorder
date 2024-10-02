@@ -11,12 +11,12 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <TextView
-                android:layout_marginTop="@dimen/_16sdp"
-                android:layout_marginHorizontal="@dimen/_16sdp"
                 android:id="@+id/tvDay"
                 style="@style/inter_600_12ssp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
                 android:text="Today"
                 android:textColor="@color/color_2b3a4c"
                 app:layout_constraintTop_toTopOf="parent" />

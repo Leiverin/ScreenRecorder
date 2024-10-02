@@ -7,7 +7,6 @@ import android.content.IntentFilter
 import androidx.fragment.app.viewModels
 import com.test.dialognew.DialogLib
 import com.test.dialognew.DialogNewInterface
-import com.test.dialognew.RateCallback
 import com.volio.vn.boom_project.BuildConfig
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
@@ -42,7 +41,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
     override fun initListener() {
         binding.btnAudioSettings.setPreventDoubleClick {
-            actionWithCondition{
+            actionWithCondition {
                 navigation.navToSettingAudio()
             }
         }
@@ -112,12 +111,12 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             navigation.navToLanguage()
         }
         binding.btnRate.setPreventDoubleClick {
-            DialogLib.showDialogRate(requireContext(), screenName(), object : DialogNewInterface{
+            DialogLib.showDialogRate(requireContext(), screenName(), object : DialogNewInterface {
                 override fun onCancelFB() {}
                 override fun onCancelRate() {}
                 override fun onFB(count: Int, text: String) {}
                 override fun onRate(count: Int) {
-                    Tracking.logParams("hit_102_1"){
+                    Tracking.logParams("hit_102_1") {
                         param("star", count.toString())
                     }
                 }
@@ -130,11 +129,12 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
                 object : DialogNewInterface {
                     override fun onRate(count: Int) {}
                     override fun onFB(count: Int, text: String) {
-                        Tracking.logParams("hit_103_1"){
+                        Tracking.logParams("hit_103_1") {
                             param("feedback_op", count.toString())
                             param("other_fb", if (count != 3) "null" else text)
                         }
                     }
+
                     override fun onCancelRate() {}
                     override fun onCancelFB() {}
                 }
@@ -210,10 +210,10 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
         }
     }
 
-   private fun actionWithCondition(action: () -> Unit){
-        if(recordController.stateRecord().value != StateRecord.STOPPED){
+    private fun actionWithCondition(action: () -> Unit) {
+        if (recordController.stateRecord().value != StateRecord.STOPPED) {
             context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
-        }else{
+        } else {
             action.invoke()
         }
     }

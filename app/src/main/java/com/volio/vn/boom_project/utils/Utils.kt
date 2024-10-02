@@ -60,7 +60,7 @@ fun flipRotateBitmap(source: Bitmap, xFlip: Boolean, yFlip: Boolean, rotate: Flo
         source.height / 2f
     )
     matrix.postRotate(rotate)
-    return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
+    return Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
 }
 
 fun hideKeyboard(activity: Activity) {

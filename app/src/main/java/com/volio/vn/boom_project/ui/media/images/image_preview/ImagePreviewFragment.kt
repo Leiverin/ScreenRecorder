@@ -38,9 +38,9 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             if (it.resultCode == Activity.RESULT_OK) {
                 context?.toast(R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
-                    if (fromMain || args.fromEdit){
+                    if (fromMain || args.fromEdit) {
                         navigation.navToHome()
-                    }else{
+                    } else {
                         navigation.popBackStack()
                     }
                 }, 200)
@@ -58,9 +58,9 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             }
         }
         setBackPressListener(binding.ivBack) {
-            if (fromMain || args.fromEdit){
+            if (fromMain || args.fromEdit) {
                 navigation.navToHome()
-            }else{
+            } else {
                 navigation.popBackStack()
             }
         }
@@ -78,9 +78,9 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
                         launchIntent,
                         onSuccess = {
                             Handler(Looper.getMainLooper()).postDelayed({
-                                if (fromMain || args.fromEdit){
+                                if (fromMain || args.fromEdit) {
                                     navigation.navToHome()
-                                }else{
+                                } else {
                                     navigation.popBackStack()
                                 }
                             }, 200)
@@ -120,7 +120,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
         // Data when MainActivity is deactivated
         arguments?.getString(Constants.EXTRA_PATH_TO_DETAIL)?.let {
             fromMain = true
-            FileUtils.getInfoPath(context, it){ mediaModel ->
+            FileUtils.getInfoPath(context, it) { mediaModel ->
                 this.mediaModel = mediaModel
                 mediaModel?.path?.let { path -> updateData(path) }
             }
@@ -128,13 +128,15 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
         args.mediaModel?.let {
             mediaModel = it
         }
-        args.path?.let { if (it != Constants.EMPTY){
-            mediaModel?.path = it
-            path = it
-        }}
+        args.path?.let {
+            if (it != Constants.EMPTY) {
+                mediaModel?.path = it
+                path = it
+            }
+        }
     }
 
-    private fun updateData(path: String){
+    private fun updateData(path: String) {
         binding.tvTitle.text = File(path).name
         binding.ivMedia.loadImage(url = path)
     }

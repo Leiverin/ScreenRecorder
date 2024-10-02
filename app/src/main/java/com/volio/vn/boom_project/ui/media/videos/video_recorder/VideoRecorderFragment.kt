@@ -3,7 +3,6 @@ package com.volio.vn.boom_project.ui.media.videos.video_recorder
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.volio.vn.boom_project.R
@@ -15,7 +14,6 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.shareVideoFile
-import com.volio.vn.boom_project.extension.toOrientationString
 import com.volio.vn.boom_project.extension.toSizeString
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDay
@@ -25,7 +23,6 @@ import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
 import com.volio.vn.boom_project.utils.FileUtils
-import com.volio.vn.boom_project.utils.FileUtils.formatSize
 import com.volio.vn.boom_project.utils.dialog.openDialogDelete
 import com.volio.vn.boom_project.utils.dialog.openDialogInfo
 import com.volio.vn.boom_project.utils.getDay
@@ -35,7 +32,6 @@ import com.volio.vn.common.utils.setBackPressListener
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.data.models.MediaModel
 import dagger.hilt.android.AndroidEntryPoint
-import java.lang.Thread.State
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -87,7 +83,12 @@ class VideoRecorderFragment :
     override fun onViewReady() {
         initRcv()
         getPermission()
-        loadNative(binding.layoutAds, "ADMOB_Native_Cate", R.layout.layout_native_small, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Cate",
+            R.layout.layout_native_small,
+            screenName()
+        )
     }
 
     private fun getPermission() {
@@ -119,12 +120,12 @@ class VideoRecorderFragment :
                             time(mediaModel.duration.getFormattedDuration(true))
                             isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                             onClickListener { _ ->
-                                conditionAction(mediaModel){
+                                conditionAction(mediaModel) {
                                     navigation.navToPreview(mediaModel)
                                 }
                             }
                             moreOnClickListener { v ->
-                                conditionAction(mediaModel){
+                                conditionAction(mediaModel) {
                                     showPopup(true, v, {
                                         dialogInfor?.openDialogInfo(mediaModel)
                                     }, {
@@ -145,7 +146,8 @@ class VideoRecorderFragment :
                             }
                         }
                     } else {
-                        val des = mediaModel.duration.getFormattedDuration(true).plus(" - ").plus(mediaModel.size.toSizeString())
+                        val des = mediaModel.duration.getFormattedDuration(true).plus(" - ")
+                            .plus(mediaModel.size.toSizeString())
 //                            .plus(" - ").plus(mediaModel.id.toString().toOrientationString(context))
                         itemMediaList {
                             id(mediaModel.id)
@@ -156,12 +158,12 @@ class VideoRecorderFragment :
                             marquee(true)
                             des(des)
                             onClickListener { _ ->
-                                conditionAction(mediaModel){
+                                conditionAction(mediaModel) {
                                     navigation.navToPreview(mediaModel)
                                 }
                             }
                             moreOnClickListener { v ->
-                                conditionAction(mediaModel){
+                                conditionAction(mediaModel) {
                                     showPopup(true, v, {
                                         dialogInfor?.openDialogInfo(mediaModel)
                                     }, {
@@ -198,10 +200,12 @@ class VideoRecorderFragment :
             onFailed = {})
     }
 
-    private fun conditionAction(mediaModel: MediaModel, action: (MediaModel) -> Unit){
-        if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()?.getFileName()){
+    private fun conditionAction(mediaModel: MediaModel, action: (MediaModel) -> Unit) {
+        if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()
+                ?.getFileName()
+        ) {
             context?.toast(R.string.string_announce_video_recording)
-        }else{
+        } else {
             action.invoke(mediaModel)
         }
     }

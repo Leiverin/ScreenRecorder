@@ -67,8 +67,11 @@ object XiaomiUtilities {
         return true
     }
 
-     fun openSettingXiaomi(xiaomiActivityResultLauncher: ActivityResultLauncher<Intent>, onFailed: () -> Unit) {
-         val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
+    fun openSettingXiaomi(
+        xiaomiActivityResultLauncher: ActivityResultLauncher<Intent>,
+        onFailed: () -> Unit
+    ) {
+        val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
         intent.setClassName(
             "com.miui.securitycenter",
             "com.miui.permcenter.permissions.PermissionsEditorActivity"
@@ -83,12 +86,12 @@ object XiaomiUtilities {
 
     fun withXiaomi(context: Context?, enableFabCondition: Boolean = true): Boolean {
         context?.let {
-            return if (enableFabCondition){
+            return if (enableFabCondition) {
                 isCustomPermissionGranted(it, OP_BACKGROUND_START_ACTIVITY) &&
                         Settings.canDrawOverlays(context) &&
                         MMKVUtils.enableFab &&
                         isCustomPermissionGranted(it, OP_SHOW_WHEN_LOCKED)
-            }else{
+            } else {
                 isCustomPermissionGranted(it, OP_BACKGROUND_START_ACTIVITY) &&
                         Settings.canDrawOverlays(context) &&
                         isCustomPermissionGranted(it, OP_SHOW_WHEN_LOCKED)

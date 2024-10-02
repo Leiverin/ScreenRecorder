@@ -5,7 +5,7 @@ import com.volio.vn.boom_project.base.BaseDialog
 import com.volio.vn.boom_project.databinding.DialogRequestOverlayPermissionBinding
 import com.volio.vn.common.utils.setPreventDoubleClick
 
-class PermissionDialog: BaseDialog<DialogRequestOverlayPermissionBinding>() {
+class PermissionDialog : BaseDialog<DialogRequestOverlayPermissionBinding>() {
 
     var onActionAllowPer: () -> Unit = {}
     var onCanceled: () -> Unit = {}

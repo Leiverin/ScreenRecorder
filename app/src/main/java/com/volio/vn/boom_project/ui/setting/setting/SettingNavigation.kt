@@ -18,18 +18,19 @@ class SettingNavigation(val fragment: SettingFragment) : BaseNavigation() {
 
     fun navToSettingVideoQuality() {
         showInter(nextScreen = ScreenTracking.screenSettingVideo) {
-            val directions = SettingFragmentDirections.actionSettingFragmentToSettingVideoQualityFragment()
+            val directions =
+                SettingFragmentDirections.actionSettingFragmentToSettingVideoQualityFragment()
             navigateTo(R.id.settingFragment, directions)
         }
     }
 
-    fun navToHome(){
+    fun navToHome() {
         val directions = SettingFragmentDirections.actionSettingFragmentToHomeFragment()
         navigateTo(R.id.settingFragment, directions)
     }
 
 
-    fun navToLanguage(){
+    fun navToLanguage() {
         val directions = SettingFragmentDirections.actionSettingFragmentToLanguageFragment()
         navigateTo(R.id.settingFragment, directions)
     }

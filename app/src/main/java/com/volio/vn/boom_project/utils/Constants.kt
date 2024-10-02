@@ -84,6 +84,7 @@ object Constants {
     const val ERROR_CREATE_VISUAL = "projection_must_be_stop"
 
 }
+
 fun View.haveInternet(): Boolean {
     var haveConnectedWifi = false
     var haveConnectedMobile = false

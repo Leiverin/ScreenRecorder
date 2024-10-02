@@ -5,7 +5,7 @@ import com.volio.vn.boom_project.base.BaseDialog
 import com.volio.vn.boom_project.databinding.DialogCancelEditingBinding
 import com.volio.vn.common.utils.setPreventDoubleClick
 
-class ConfirmVideoDialog: BaseDialog<DialogCancelEditingBinding>() {
+class ConfirmVideoDialog : BaseDialog<DialogCancelEditingBinding>() {
 
     var onEventPositive: () -> Unit = {}
 

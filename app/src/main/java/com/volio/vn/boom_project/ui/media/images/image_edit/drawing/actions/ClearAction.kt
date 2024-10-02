@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Rect
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawContext
 
-internal class ClearAction: Action {
+internal class ClearAction : Action {
 
     override fun perform(context: DrawContext) {
         context.brushToolBitmaps.layerBitmap.eraseColor(0)

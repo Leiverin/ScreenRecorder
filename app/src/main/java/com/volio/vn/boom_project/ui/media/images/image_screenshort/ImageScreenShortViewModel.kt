@@ -7,7 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class ImageScreenShortViewModel @Inject constructor() : BaseViewModel(){
+class ImageScreenShortViewModel @Inject constructor() : BaseViewModel() {
     val viewMode = MutableLiveData(MMKVUtils.isViewBoxMode)
     fun changeMode() {
         viewMode.postValue(!viewMode.value!!)

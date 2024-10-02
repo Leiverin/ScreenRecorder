@@ -14,25 +14,26 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/action_record"
                 android:layout_width="@dimen/_24sdp"
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/record"
-                android:src="@drawable/ic_record_notifcation"/>
+                android:src="@drawable/ic_record_notifcation" />
+
             <TextView
                 android:id="@+id/tvRecord"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingVertical="@dimen/_2sdp"
                 android:singleLine="true"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/record" />
+                android:text="@string/record"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -41,10 +42,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/action_shot"
                 android:layout_width="@dimen/_24sdp"
@@ -54,14 +55,14 @@
 
             <TextView
                 android:id="@+id/tvScreenshot"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/color_2B3A4C"
-                android:singleLine="true"
                 android:paddingVertical="@dimen/_2sdp"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/screenshot" />
+                android:singleLine="true"
+                android:text="@string/screenshot"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -69,12 +70,12 @@
             android:id="@+id/btnPause"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="gone"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
             <ImageView
                 android:id="@+id/actionPause"
                 android:layout_width="@dimen/_24sdp"
@@ -85,14 +86,14 @@
 
             <TextView
                 android:id="@+id/tvPause"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/color_2B3A4C"
-                android:singleLine="true"
                 android:paddingVertical="@dimen/_2sdp"
-                android:textSize="@dimen/_8ssp"
-                style="@style/text_style_10_bold"
-                android:text="@string/pause" />
+                android:singleLine="true"
+                android:text="@string/pause"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -101,11 +102,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
             <ImageView
                 android:id="@+id/actionResume"
                 android:layout_width="@dimen/_24sdp"
@@ -116,14 +117,14 @@
 
             <TextView
                 android:id="@+id/tvResume"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/color_2B3A4C"
-                android:singleLine="true"
                 android:paddingVertical="@dimen/_2sdp"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/resume" />
+                android:singleLine="true"
+                android:text="@string/resume"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -132,11 +133,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
             <ImageView
                 android:id="@+id/action_stop"
                 android:layout_width="@dimen/_24sdp"
@@ -147,14 +148,14 @@
 
             <TextView
                 android:id="@+id/tvStop"
-                android:layout_width="wrap_content"
-                android:singleLine="true"
-                android:paddingVertical="@dimen/_2sdp"
-                android:layout_height="wrap_content"
-                android:textColor="@color/color_2B3A4C"
                 style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/stop" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_2sdp"
+                android:singleLine="true"
+                android:text="@string/stop"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -163,10 +164,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/action_home"
                 android:layout_width="@dimen/_24sdp"
@@ -177,14 +178,14 @@
 
             <TextView
                 android:id="@+id/tvHome"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingVertical="@dimen/_2sdp"
-                android:textColor="@color/color_2B3A4C"
                 android:singleLine="true"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/home" />
+                android:text="@string/home"
+                android:textColor="@color/color_2B3A4C"
+                android:textSize="@dimen/_8ssp" />
 
         </LinearLayout>
 
@@ -193,10 +194,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/action_setting"
                 android:layout_width="@dimen/_24sdp"
@@ -204,16 +205,17 @@
                 android:contentDescription="@string/settings"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_settings_notification" />
+
             <TextView
                 android:id="@+id/tvSetting"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingVertical="@dimen/_2sdp"
                 android:singleLine="true"
-                style="@style/text_style_10_bold"
+                android:text="@string/settings"
                 android:textColor="@color/color_2B3A4C"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/settings" />
+                android:textSize="@dimen/_8ssp" />
         </LinearLayout>
 
         <LinearLayout
@@ -221,10 +223,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
             android:background="?android:selectableItemBackground"
-            >
+            android:gravity="center"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/action_exit"
                 android:layout_width="@dimen/_24sdp"
@@ -232,16 +234,17 @@
                 android:contentDescription="@string/exit"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_exit_notification" />
+
             <TextView
                 android:id="@+id/tvExit"
+                style="@style/text_style_10_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingVertical="@dimen/_2sdp"
                 android:singleLine="true"
+                android:text="@string/exit"
                 android:textColor="@color/color_2B3A4C"
-                style="@style/text_style_10_bold"
-                android:textSize="@dimen/_8ssp"
-                android:text="@string/exit" />
+                android:textSize="@dimen/_8ssp" />
         </LinearLayout>
 
 

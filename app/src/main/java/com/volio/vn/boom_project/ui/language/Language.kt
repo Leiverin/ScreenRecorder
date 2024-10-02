@@ -101,9 +101,10 @@ object Language {
         override fun toString(): String {
             return "LanguageEntity(iconRes=$iconRes, language=$language, locale='$locale')"
         }
-        companion object{
-            fun default():LanguageEntity{
-                return LanguageEntity(0,0,"")
+
+        companion object {
+            fun default(): LanguageEntity {
+                return LanguageEntity(0, 0, "")
             }
         }
     }

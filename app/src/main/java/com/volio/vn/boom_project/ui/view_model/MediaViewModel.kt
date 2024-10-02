@@ -1,7 +1,6 @@
 package com.volio.vn.boom_project.ui.view_model
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.volio.vn.boom_project.base.BaseViewModel
 import com.volio.vn.boom_project.utils.FileUtils
@@ -25,7 +24,7 @@ class MediaViewModel @Inject constructor(
     fun getListMediaHome(context: Context) = CoroutineScope(Dispatchers.IO).launch {
         val list = arrayListOf<MediaModel>()
         FileUtils.getListMediaOfApp(context, MediaModel.IS_ALL) {
-            CoroutineScope(Dispatchers.IO).launch{
+            CoroutineScope(Dispatchers.IO).launch {
                 it.forEachIndexed { index, mediaModel ->
                     if (index < 9) {
                         list.add(mediaModel)
@@ -43,7 +42,8 @@ class MediaViewModel @Inject constructor(
         FileUtils.getListMediaOfApp(context, type) {
             CoroutineScope(Dispatchers.Default).launch {
                 it.forEach { mediaModel ->
-                    if (section.isEmpty() || !section.map { it.name }.contains(mediaModel.getDate())) {
+                    if (section.isEmpty() || !section.map { it.name }
+                            .contains(mediaModel.getDate())) {
                         section.add(
                             SectionMediaModel(
                                 mediaModel.getDate(),

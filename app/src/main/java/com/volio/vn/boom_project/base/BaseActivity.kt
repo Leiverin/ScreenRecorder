@@ -36,14 +36,6 @@ abstract class BaseActivity<T: ViewDataBinding>: AppCompatActivity() {
         observeData()
     }
 
-    override fun onResume() {
-        super.onResume()
-    }
-
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-    }
-
     private fun hideNavigationSystem(){
         WindowCompat.getInsetsController(window, binding.root).let {
             it.hide(WindowInsetsCompat.Type.navigationBars())
@@ -57,7 +49,7 @@ abstract class BaseActivity<T: ViewDataBinding>: AppCompatActivity() {
 
     private val currentNavDestination: NavDestination?
         get() {
-            return navController?.currentDestination
+            return navController.currentDestination
         }
 
 
@@ -77,7 +69,7 @@ abstract class BaseActivity<T: ViewDataBinding>: AppCompatActivity() {
     ) {
         fun executeNavigate(onDone: () -> Unit = {}) {
             if (navController != null && currentNavDestination?.id == currentNavId) {
-                navController?.addOnDestinationChangedListener(object :
+                navController.addOnDestinationChangedListener(object :
                     NavController.OnDestinationChangedListener {
                     override fun onDestinationChanged(
                         controller: NavController,
@@ -85,14 +77,14 @@ abstract class BaseActivity<T: ViewDataBinding>: AppCompatActivity() {
                         arguments: Bundle?
                     ) {
                         if (destination.id != currentNavId) {
-                            navController?.removeOnDestinationChangedListener(this)
+                            navController.removeOnDestinationChangedListener(this)
                             onDone()
                         }
 
                     }
 
                 })
-                navController?.navigate(directions, navOptions)
+                navController.navigate(directions, navOptions)
                 return
             }
         }
@@ -127,11 +119,11 @@ abstract class BaseActivity<T: ViewDataBinding>: AppCompatActivity() {
     }
 
     fun popBackStack() {
-        navController?.popBackStack()
+        navController.popBackStack()
     }
 
     fun popBackStack(currentNavId: Int,inclusive:Boolean) {
-        navController?.popBackStack(currentNavId, inclusive = inclusive)
+        navController.popBackStack(currentNavId, inclusive = inclusive)
     }
 
 }

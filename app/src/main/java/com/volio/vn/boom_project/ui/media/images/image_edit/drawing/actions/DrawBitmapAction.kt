@@ -1,6 +1,11 @@
 package com.volio.vn.boom_project.ui.media.images.image_edit.drawing.actions
 
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
 import com.volio.vn.boom_project.ui.media.images.image_edit.drawing.DrawContext
 
 private var SRC_PAINT = Paint().apply {
@@ -11,7 +16,7 @@ internal class DrawBitmapAction(
     private val srcBitmap: Bitmap,
     private val srcRect: Rect,
     private val dstRect: Rect,
-): Action {
+) : Action {
 
     override val size: Int
         get() = srcBitmap.byteCount

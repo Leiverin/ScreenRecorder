@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/main"
@@ -12,6 +13,7 @@
             android:id="@+id/player_exo_input"
             android:layout_width="match_parent"
             android:layout_height="200dp"
+            android:layout_marginBottom="16dp"
             app:resize_mode="fixed_height"
             app:show_buffering="when_playing"
             app:show_fastforward_button="true"
@@ -19,7 +21,6 @@
             app:show_previous_button="false"
             app:show_rewind_button="true"
             app:show_subtitle_button="true"
-            android:layout_marginBottom="16dp"
             app:use_artwork="true"
             app:use_controller="true" />
 
@@ -27,29 +28,29 @@
         <androidx.media3.ui.PlayerView
             android:id="@+id/player_exo_output"
             android:layout_width="match_parent"
-            android:layout_marginBottom="20dp"
             android:layout_height="200dp"
+            android:layout_marginBottom="20dp"
+            android:visibility="gone"
             app:resize_mode="fixed_height"
             app:show_buffering="when_playing"
             app:show_fastforward_button="true"
             app:show_next_button="false"
             app:show_previous_button="false"
-            android:visibility="gone"
             app:show_rewind_button="true"
             app:show_subtitle_button="true"
             app:use_artwork="true"
             app:use_controller="true" />
 
         <CheckBox
+            android:id="@+id/btn_audio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/btn_audio"
             android:text="@string/label_remove_audio" />
 
         <CheckBox
+            android:id="@+id/btn_trim"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/btn_trim"
             android:text="@string/label_trim_starting_3_sec" />
 
 

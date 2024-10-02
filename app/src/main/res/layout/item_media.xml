@@ -31,9 +31,9 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
-        android:onClick="@{onClickListener}"
+        android:layout_height="wrap_content"
         android:layout_margin="@dimen/_8sdp"
-        android:layout_height="wrap_content">
+        android:onClick="@{onClickListener}">
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
@@ -62,8 +62,8 @@
                     app:layout_constraintDimensionRatio="96:40" />
 
                 <TextView
-                    visible="@{isVideo}"
                     style="@style/inter_500_12ssp"
+                    visible="@{isVideo}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="@dimen/_8sdp"
@@ -80,16 +80,17 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:tint="@color/white" />
+
                 <ImageView
                     visible="@{isShowMore}"
                     android:layout_width="@dimen/_24sdp"
                     android:layout_height="@dimen/_24sdp"
-                    android:src="@drawable/ic_more"
-                    app:tint="@color/white"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
                     android:layout_margin="@dimen/_4sdp"
-                    android:onClick="@{moreOnClickListener}"/>
+                    android:onClick="@{moreOnClickListener}"
+                    android:src="@drawable/ic_more"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/white" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.cardview.widget.CardView>
     </androidx.constraintlayout.widget.ConstraintLayout>

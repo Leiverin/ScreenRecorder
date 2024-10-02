@@ -80,7 +80,8 @@ class BrushSizeViewVertical @JvmOverloads constructor(
             0f + borderBackgroundPath,
             canvas.width.toFloat() - borderBackgroundPath,
             pointToArc - borderBackgroundPath,
-            -180f, 180f,
+            -180f,
+            180f,
             false
         )
 
@@ -95,7 +96,7 @@ class BrushSizeViewVertical @JvmOverloads constructor(
         val cy = (height - width * 0.5f) - (height - width) * progress
         pathProgress.rewind()
         pathProgress.moveTo(width / 2f, height.toFloat())
-        pathProgress.lineTo( (width * 0.5f) - (width * 0.5f * progress), cy)
+        pathProgress.lineTo((width * 0.5f) - (width * 0.5f * progress), cy)
         pathProgress.lineTo((width * 0.5f) + (width * 0.5f * progress), cy)
         pathProgress.close()
         paint.color = Color.WHITE

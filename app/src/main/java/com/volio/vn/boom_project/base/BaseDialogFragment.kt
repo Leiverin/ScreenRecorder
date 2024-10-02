@@ -21,10 +21,6 @@ abstract class BaseDialogFragment<M : ViewDataBinding> : DialogFragment() {
 
     protected lateinit var binding: M
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -40,10 +36,6 @@ abstract class BaseDialogFragment<M : ViewDataBinding> : DialogFragment() {
         setLayout(1)
         setBackgroundDialog()
         onViewReady()
-    }
-
-    override fun show(manager: FragmentManager, tag: String?) {
-        super.show(manager, tag)
     }
 
     private fun setLayout(value: Int) {
