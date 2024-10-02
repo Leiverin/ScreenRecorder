@@ -64,7 +64,7 @@ fun Dialog.openDialogRecordLoading(callBack: () -> Unit) {
         show()
     }
     binding.apply {
-        val max = 2400
+        val max = 2000
         var isDone = false
         binding.apply {
             progressBar.max = max
