@@ -160,4 +160,10 @@
     <string name="saved_path"> المسار المحفوظ:</string>
     <string name="something_went_wrong">حدث خطأ ما</string>
     <string name="rate_now"> قيم الآن</string>
+    <string name="file_has_no_data">الملف لا يحتوي على بيانات</string>
+    <string name="go_to_next_screen"> انتقل إلى الشاشة التالية</string>
+    <string name="loading1">جاري التحميل...</string>
+    <string name="please_wait_a_few_secconds">يرجى الانتظار بضع ثوان</string>
+    <string name="done">تم</string>
+    <string name="let_s_start_using"> لنبدأ في الاستخدام</string>
 </resources>

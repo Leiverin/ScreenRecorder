@@ -160,4 +160,10 @@
     <string name="saved_path">เส้นทางที่บันทึกไว้:</string>
     <string name="something_went_wrong">มีบางอย่างผิดพลาด</string>
     <string name="rate_now">ให้คะแนนทันที</string>
+    <string name="file_has_no_data">ไฟล์ไม่มีข้อมูล</string>
+    <string name="go_to_next_screen">ไปที่หน้าจอถัดไป</string>
+    <string name="loading1">กำลังโหลด...</string>
+    <string name="please_wait_a_few_secconds">กรุณารอสักครู่</string>
+    <string name="done">เสร็จแล้ว</string>
+    <string name="let_s_start_using">มาเริ่มใช้กัน</string>
 </resources>

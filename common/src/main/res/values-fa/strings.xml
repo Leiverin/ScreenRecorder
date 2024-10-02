@@ -160,4 +160,10 @@
     <string name="saved_path"> مسیر ذخیره شده:</string>
     <string name="something_went_wrong"> مشکلی پیش آمد</string>
     <string name="rate_now"> اکنون امتیاز دهید</string>
+    <string name="file_has_no_data"> فایل داده ای ندارد</string>
+    <string name="go_to_next_screen"> رفتن به صفحه بعدی</string>
+    <string name="loading1"> در حال بارگیری...</string>
+    <string name="please_wait_a_few_secconds">لطفا چند ثانیه صبر کنید</string>
+    <string name="done"> انجام شد</string>
+    <string name="let_s_start_using"> بیایید استفاده را شروع کنیم</string>
 </resources>

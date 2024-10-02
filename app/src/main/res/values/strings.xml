@@ -1,10 +1,4 @@
 <resources>
     <string name="app_name" translatable="false">ScreenRecorder</string>
     <string name="admob_app_id" translatable="false">ca-app-pub-8541569573502186~5395907963</string>
-    <string name="file_has_no_data">File has no data</string>
-    <string name="go_to_next_screen">Go to next screen</string>
-    <string name="loading1">Loading...</string>
-    <string name="please_wait_a_few_secconds">Please wait a few secconds</string>
-    <string name="done">Done</string>
-    <string name="let_s_start_using">Let’s start using</string>
 </resources>

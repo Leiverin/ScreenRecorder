@@ -160,4 +160,10 @@
     <string name="saved_path">Caminho salvo:</string>
     <string name="something_went_wrong">Algo deu errado</string>
     <string name="rate_now">Avalie agora</string>
+    <string name="file_has_no_data">O arquivo não contém dados</string>
+    <string name="go_to_next_screen">Vá para a próxima tela</string>
+    <string name="loading1">Carregando...</string>
+    <string name="please_wait_a_few_secconds">Aguarde alguns segundos</string>
+    <string name="done">Concluído</string>
+    <string name="let_s_start_using">Vamos começar a usar</string>
 </resources>

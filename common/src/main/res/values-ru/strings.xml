@@ -160,4 +160,10 @@
     <string name="saved_path">Сохраненный путь:</string>
     <string name="something_went_wrong">Что-то пошло не так.</string>
     <string name="rate_now">Оцените сейчас</string>
+    <string name="file_has_no_data">В файле нет данных.</string>
+    <string name="go_to_next_screen">Перейти к следующему экрану</string>
+    <string name="loading1">Загрузка...</string>
+    <string name="please_wait_a_few_secconds">Пожалуйста, подождите несколько секунд.</string>
+    <string name="done">Готово</string>
+    <string name="let_s_start_using">Начнем использовать</string>
 </resources>

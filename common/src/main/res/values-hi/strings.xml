@@ -160,4 +160,10 @@
     <string name="saved_path">सहेजा गया पथ:</string>
     <string name="something_went_wrong">कुछ गलत हो गया</string>
     <string name="rate_now">अभी रेट करें</string>
+    <string name="file_has_no_data">फ़ाइल में कोई डेटा नहीं है</string>
+    <string name="go_to_next_screen">अगली स्क्रीन पर जाएं</string>
+    <string name="loading1">लोड हो रहा है...</string>
+    <string name="please_wait_a_few_secconds">कृपया कुछ सेकंड प्रतीक्षा करें</string>
+    <string name="done">हो गया</string>
+    <string name="let_s_start_using">आइए उपयोग शुरू करें</string>
 </resources>

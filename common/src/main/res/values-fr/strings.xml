@@ -160,4 +160,10 @@
     <string name="saved_path">Chemin enregistré:</string>
     <string name="something_went_wrong">Quelque chose s\'est mal passé</string>
     <string name="rate_now">Évaluez maintenant</string>
+    <string name="file_has_no_data">Le fichier ne contient aucune donnée</string>
+    <string name="go_to_next_screen">Aller à l\'écran suivant</string>
+    <string name="loading1">Chargement...</string>
+    <string name="please_wait_a_few_secconds">Veuillez patienter quelques secondes</string>
+    <string name="done">Terminé</string>
+    <string name="let_s_start_using">Commençons à utiliser</string>
 </resources>

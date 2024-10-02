@@ -160,4 +160,10 @@
     <string name="saved_path"> সংরক্ষিত পথ:</string>
     <string name="something_went_wrong">কিছু ভুল হয়েছে</string>
     <string name="rate_now">এখনই রেট দিন</string>
+    <string name="file_has_no_data">ফাইলের কোনো ডেটা নেই</string>
+    <string name="go_to_next_screen"> পরবর্তী স্ক্রিনে যান</string>
+    <string name="loading1">লোড হচ্ছে...</string>
+    <string name="please_wait_a_few_secconds">অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন</string>
+    <string name="done"> সম্পন্ন</string>
+    <string name="let_s_start_using">আসুন ব্যবহার করা শুরু করি</string>
 </resources>

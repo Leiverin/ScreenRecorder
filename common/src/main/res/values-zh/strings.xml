@@ -160,4 +160,10 @@
     <string name="saved_path">保存路径：</string>
     <string name="something_went_wrong">出了点问题</string>
     <string name="rate_now">立即评分</string>
+    <string name="file_has_no_data">文件没有数据</string>
+    <string name="go_to_next_screen">转到下一个屏幕</string>
+    <string name="loading1">正在加载...</string>
+    <string name="please_wait_a_few_secconds">请等待几秒钟</string>
+    <string name="done">完成</string>
+    <string name="let_s_start_using">让我们开始使用</string>
 </resources>

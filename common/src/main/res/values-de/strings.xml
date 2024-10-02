@@ -160,4 +160,10 @@
     <string name="saved_path">Gespeicherter Pfad:</string>
     <string name="something_went_wrong">Etwas ist schief gelaufen</string>
     <string name="rate_now">Jetzt bewerten</string>
+    <string name="file_has_no_data">Datei enthält keine Daten</string>
+    <string name="go_to_next_screen">Gehe zum nächsten Bildschirm</string>
+    <string name="loading1">Laden...</string>
+    <string name="please_wait_a_few_secconds">Bitte warten Sie ein paar Sekunden</string>
+    <string name="done">Fertig</string>
+    <string name="let_s_start_using">Lassen Sie uns mit der Verwendung beginnen</string>
 </resources>

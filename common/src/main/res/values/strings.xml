@@ -165,4 +165,10 @@
     <string name="something_went_wrong">Something went wrong</string>
     <string name="rate_now">Rate now</string>
 
+    <string name="file_has_no_data">File has no data</string>
+    <string name="go_to_next_screen">Go to next screen</string>
+    <string name="loading1">Loading...</string>
+    <string name="please_wait_a_few_secconds">Please wait a few secconds</string>
+    <string name="done">Done</string>
+    <string name="let_s_start_using">Let’s start using</string>
 </resources>

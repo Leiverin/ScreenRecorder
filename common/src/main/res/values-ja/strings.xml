@@ -90,7 +90,7 @@
     <string name="select_language">言語を選択してください</string>
     <string name="onboarding_0">高品質でビデオを録画</string>
     <string name="onboarding_1">画面を素早くキャプチャ</string>
-    <string name="onboarding_2">ワンクリックで共有&amp;保存</string>
+    <string name="onboarding_2">ワンクリックで共有&保存</string>
     <string name="next">次へ</string>
     <string name="get_started">始めましょう</string>
     <string name="default_lang">デフォルト</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">保存されたパス:</string>
     <string name="something_went_wrong">問題が発生しました</string>
     <string name="rate_now">今すぐ評価してください</string>
+    <string name="file_has_no_data">ファイルにはデータがありません</string>
+    <string name="go_to_next_screen">次の画面に進みます</string>
+    <string name="loading1">読み込み中...</string>
+    <string name="please_wait_a_few_secconds">数秒お待ちください</string>
+    <string name="done">完了</string>
+    <string name="let_s_start_using">使ってみましょう</string>
 </resources>
