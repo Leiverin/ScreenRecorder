@@ -97,7 +97,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToHome()
+            navigation.navToOnboard()
         } else {
             navigation.popBackStack()
         }

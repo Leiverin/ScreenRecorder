@@ -7,14 +7,22 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
+import com.admob.TAdCallback
+import com.admob.ads.nativead.AdmobNative
 import com.bumptech.glide.Glide
+import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.ui.views.ColorView
 import com.volio.vn.boom_project.ui.views.ProgressSoundView
+import com.volio.vn.boom_project.utils.isNetworkConnected
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
+import com.volio.vn.boom_project.utils.tracking.Tracking
 import java.io.File
 import java.nio.ByteBuffer
 
@@ -148,6 +156,27 @@ fun View.visibleAnimAlpha(isVisible: Boolean) {
 @BindingAdapter("setColorRes")
 fun View.setColorRes(int: Int){
     this.setBackgroundColor(int)
+}
+
+@BindingAdapter("loadNative")
+fun ViewGroup.loadNative(space: String){
+    if (context.isNetworkConnected()) {
+        this.gone(false)
+        AdmobNative.show(
+            this,
+            space,
+            R.layout.item_native_fullscreen,
+            false,
+            callback = object : TAdCallback {
+                override fun onPaidValueListener(bundle: Bundle) {
+                    super.onPaidValueListener(bundle)
+                    Tracking.logPairValueNative(ScreenTracking.screenOnboarding, bundle)
+                }
+            }
+        )
+    } else {
+        this.gone(true)
+    }
 }
 
 @BindingAdapter("setEnableView")

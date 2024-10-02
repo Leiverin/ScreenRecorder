@@ -105,7 +105,6 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
-
     }
 
     private fun isIgnoringBatteryOptimizations(context: Context): Boolean {

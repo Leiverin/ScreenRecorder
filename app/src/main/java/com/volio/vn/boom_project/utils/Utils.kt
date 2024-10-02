@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.net.ConnectivityManager
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import com.volio.vn.boom_project.R
@@ -69,4 +70,9 @@ fun hideKeyboard(activity: Activity) {
         view = View(activity)
     }
     imm.hideSoftInputFromWindow(view.windowToken, 0)
+}
+
+fun Context?.isNetworkConnected(): Boolean {
+    val cm = this?.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+    return cm?.activeNetworkInfo != null && cm.activeNetworkInfo?.isConnected ?: false
 }
