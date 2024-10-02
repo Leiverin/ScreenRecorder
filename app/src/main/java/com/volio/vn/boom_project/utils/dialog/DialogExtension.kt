@@ -66,28 +66,28 @@ fun Dialog.openDialogRecordLoading(callBack: () -> Unit) {
     binding.apply {
         val max = 2400
         var isDone = false
-        binding.progressBar.max = max
-        binding.progressBar.progress = 0
-        val timer = object : CountDownTimer(max.toLong(), 100) {
-            override fun onTick(p0: Long) {
-                binding.progressBar.progress = (max - p0).toInt()
-                isDone = false
-            }
+        binding.apply {
+            progressBar.max = max
+            progressBar.progress = 0
+            object : CountDownTimer(max.toLong(), 100) {
+                override fun onTick(p0: Long) {
+                    progressBar.progress = (max - p0).toInt()
+                }
 
-            override fun onFinish() {
-                isDone = true
-                progressBar.progress = max
-                binding.tvTitle.setTextRes(R.string.done)
-                binding.tvDesc.setTextRes(R.string.let_s_start_using)
-                binding.btnOk.setBackgroundResource(R.drawable.bg_orange_radius_50)
-            }
-        }
-        timer.start()
-        binding.space = "ADMOB_Native_popup"
-        binding.btnOk.setPreventDoubleClick {
-            if (isDone) {
-                dismiss()
-                callBack.invoke()
+                override fun onFinish() {
+                    isDone = true
+                    progressBar.progress = max
+                    tvTitle.setTextRes(R.string.done)
+                    tvDesc.setTextRes(R.string.let_s_start_using)
+                    btnOk.setBackgroundResource(R.drawable.bg_orange_radius_50)
+                }
+            }.start()
+            space = "ADMOB_Native_popup"
+            btnOk.setPreventDoubleClick {
+                if (isDone) {
+                    dismiss()
+                    callBack.invoke()
+                }
             }
         }
     }
