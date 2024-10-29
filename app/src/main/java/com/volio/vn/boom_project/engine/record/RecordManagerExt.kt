@@ -176,8 +176,8 @@ fun RecordManager.createScreenShotVisualDisplay(context: Context): VirtualDispla
         imageReader = ImageReader.newInstance(recordingInfo.windowSize.width, recordingInfo.windowSize.height, PixelFormat.RGBA_8888, 2)
         return projection?.createVirtualDisplay(
             "Screenshot",
-            recordingInfo.windowSize.width ?: compatibleScreenSize.width,
-            recordingInfo.windowSize.height ?: compatibleScreenSize.height,
+            recordingInfo.windowSize.width,
+            recordingInfo.windowSize.height,
             recordingInfo.density,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             imageReader?.surface,

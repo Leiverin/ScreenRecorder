@@ -13,8 +13,7 @@
             android:id="@+id/btnExit"
             android:layout_width="@dimen/_80sdp"
             android:layout_height="@dimen/_80sdp"
-            android:src="@drawable/ic_exit_fab"
-            />
+            android:src="@drawable/ic_exit_fab" />
 
     </FrameLayout>
 </layout>

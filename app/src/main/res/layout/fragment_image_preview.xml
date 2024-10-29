@@ -78,10 +78,10 @@
             <LinearLayout
                 android:id="@+id/btnEdit"
                 android:layout_width="0dp"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:layout_height="match_parent"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:layout_width="@dimen/_24sdp"
@@ -96,9 +96,9 @@
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
                     android:gravity="center"
                     android:text="@string/edit"
-                    android:layout_marginTop="@dimen/_2sdp"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
             </LinearLayout>
@@ -106,10 +106,10 @@
             <LinearLayout
                 android:id="@+id/btnDelete"
                 android:layout_width="0dp"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:layout_height="match_parent"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:layout_width="@dimen/_24sdp"
@@ -124,8 +124,8 @@
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
                     android:layout_marginTop="@dimen/_2sdp"
+                    android:gravity="center"
                     android:text="@string/delete"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -134,10 +134,10 @@
             <LinearLayout
                 android:id="@+id/btnShare"
                 android:layout_width="0dp"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:layout_height="match_parent"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:layout_width="@dimen/_24sdp"
@@ -152,8 +152,8 @@
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
                     android:layout_marginTop="@dimen/_2sdp"
+                    android:gravity="center"
                     android:text="@string/share"
                     android:textColor="@color/color_2b3a4c"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -165,8 +165,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@drawable/bg_f0f0f0_12"
-            app:layout_constraintDimensionRatio="360:104"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="360:104">
 
             <TextView
                 android:layout_width="wrap_content"

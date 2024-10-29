@@ -38,7 +38,8 @@ class TestActivity : AppCompatActivity(), Player.Listener, Transformer.Listener 
     private var transformer: Transformer? = null
     private var filePath: File? = null
 
-        private val videoUrl = "https://cdn-uploader.volio.vn/data/store/2024-07-31/1722411270_trending7.mp4"
+    private val videoUrl =
+        "https://cdn-uploader.volio.vn/data/store/2024-07-31/1722411270_trending7.mp4"
     private val fileName = "MediaFileTrans.mp4"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -197,6 +198,10 @@ class TestActivity : AppCompatActivity(), Player.Listener, Transformer.Listener 
     ) {
         super.onError(composition, exportResult, exportException)
         binding.playerExoOutput.visibility = View.GONE
-        Toast.makeText(this, "Transformation Failed${exportException.errorCodeName}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            this,
+            "Transformation Failed${exportException.errorCodeName}",
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }

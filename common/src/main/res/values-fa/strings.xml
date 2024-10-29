@@ -1,7 +1,7 @@
 <resources>
     <string name="label_remove_audio"> حذف صدا</string>
     <string name="label_trim_starting_3_sec"> از 3 ثانیه شروع کنید</string>
-    <string name="label_add_zoom_effect"> افکت زوم را اضافه کنید</string>
+    <string name="label_add_zoom_effect">افکت زوم را اضافه کنید</string>
     <string name="label_rotate"> چرخش</string>
     <string name="label_grayscale"> مقیاس خاکستری</string>
     <string name="label_transform_media"> تبدیل رسانه</string>
@@ -11,7 +11,7 @@
     <string name="file_not_exists">فایل وجود ندارد</string>
     <string name="file_not_found">فایل پیدا نشد</string>
     <string name="screenshot_saved"> اسکرین شات ذخیره شد</string>
-    <string name="delete_successfully"> با موفقیت حذف شد</string>
+    <string name="delete_successfully"> حذف با موفقیت</string>
     <string name="save_successfully"> با موفقیت ذخیره شود</string>
     <string name="failed_to_delete"> حذف نشد</string>
     <string name="share_video_via"> به اشتراک گذاری ویدیو از طریق</string>
@@ -46,7 +46,7 @@
     <string name="no"> خیر</string>
     <string name="yes"> بله</string>
     <string name="trim_video"> برش ویدیو</string>
-    <string name="mute_video"> ویدیو را نادیده بگیرید</string>
+    <string name="mute_video">صامت کردن ویدیو</string>
     <string name="un_mute_video">صامت کردن ویدیو</string>
     <string name="floating_record_tool"> ابزار ضبط شناور</string>
     <string name="videos"> فیلم ها</string>
@@ -74,14 +74,14 @@
     <string name="string_fps_settings">FPS - فریم در ثانیه</string>
     <string name="portrait"> پرتره</string>
     <string name="landscape"> چشم انداز</string>
-    <string name="off">خاموش</string>
+    <string name="off"> خاموش</string>
     <string name="countdown_before_start"> شمارش معکوس قبل از شروع</string>
     <string name="app_sound">صدای برنامه</string>
     <string name="microphone"> میکروفون</string>
     <string name="noise_reduction"> کاهش نویز</string>
     <string name="record_sound_in_the_device"> ضبط صدا در دستگاه</string>
     <string name="record_your_voice"> صدای خود را ضبط کنید</string>
-    <string name="reduce_noise_but_may_affect_sound_quality"> نویز را کاهش دهید اما ممکن است بر کیفیت صدا تأثیر بگذارد</string>
+    <string name="reduce_noise_but_may_affect_sound_quality"> کاهش نویز اما ممکن است بر کیفیت صدا تأثیر بگذارد</string>
     <string name="set_up_successfully"> با موفقیت راه اندازی شد</string>
     <string name="muted"> بی صدا</string>
     <string name="version">"نسخه:"</string>
@@ -96,23 +96,23 @@
     <string name="default_lang"> پیش فرض</string>
     <string name="english"> انگلیسی</string>
     <string name="spanish"> اسپانیایی</string>
-    <string name="france">فرانسه</string>
-    <string name="korea"> کره</string>
+    <string name="france"> فرانسوی</string>
+    <string name="korea"> کره ای</string>
     <string name="hindi"> خیر</string>
     <string name="portuguese"> پرتغالی</string>
     <string name="bengal">بنگال</string>
     <string name="chinese">چینی</string>
-    <string name="german"> آلمانی ها</string>
-    <string name="russia"> روسیه</string>
-    <string name="japan">ژاپن</string>
+    <string name="german"> آلمانی</string>
+    <string name="russia"> روسی</string>
+    <string name="japan">ژاپنی</string>
     <string name="arabic">عربی</string>
-    <string name="thailand"> تایلند</string>
+    <string name="thailand"> تایلندی</string>
     <string name="vietnamese">ویتنامی</string>
     <string name="persian">فارسی</string>
     <string name="string_file_saved">فایل در:</string>
     <string name="type_your_text_here"> متن خود را اینجا تایپ کنید</string>
     <string name="i_cannot_connect_with_friends"> من نمی توانم با دوستان ارتباط برقرار کنم</string>
-    <string name="do_not_have_the_functions_i_need_give_us_more_details"> توابع مورد نیاز من را ندارید (جزئیات بیشتری به ما بدهید)</string>
+    <string name="do_not_have_the_functions_i_need_give_us_more_details"> عملکردهای مورد نیاز من را ندارید (جزئیات بیشتری را به ما بدهید)</string>
     <string name="my_flash_does_not_work_when_using_function_of_the_app"> برنامه کار نمی کند</string>
     <string name="i_do_not_like_the_default_flash_modes"> استفاده از برنامه سخت است</string>
     <string name="i_would_like_to_have_specific_instructions_for_use">تبلیغات خیلی زیاد</string>
@@ -160,4 +160,10 @@
     <string name="saved_path"> مسیر ذخیره شده:</string>
     <string name="something_went_wrong"> مشکلی پیش آمد</string>
     <string name="rate_now"> اکنون امتیاز دهید</string>
+    <string name="file_has_no_data"> فایل داده ای ندارد</string>
+    <string name="go_to_next_screen"> رفتن به صفحه بعدی</string>
+    <string name="loading1"> در حال بارگیری...</string>
+    <string name="please_wait_a_few_secconds">لطفا چند ثانیه صبر کنید</string>
+    <string name="done"> انجام شد</string>
+    <string name="let_s_start_using"> بیایید استفاده را شروع کنیم</string>
 </resources>

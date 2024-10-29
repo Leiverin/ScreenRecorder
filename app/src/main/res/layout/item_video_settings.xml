@@ -6,7 +6,7 @@
         <variable
             name="isSelected"
             type="Boolean" />
-        
+
         <variable
             name="text"
             type="String" />
@@ -20,20 +20,19 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/_8sdp"
-        >
+        android:layout_marginEnd="@dimen/_8sdp">
+
         <TextView
             android:id="@+id/btnAuto"
+            style="@style/text_style_12_bold"
+            marquee="@{true}"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_32sdp"
+            android:background="@{isSelected ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
+            android:gravity="center"
             android:onClick="@{onClick}"
             android:paddingHorizontal="@dimen/_18sdp"
-            android:gravity="center"
             android:text="@{text}"
-            android:background="@{isSelected ? @drawable/bg_ff472e_42 : @drawable/bg_e1e1e1_42 }"
-            style="@style/text_style_12_bold"
-            android:textColor="@{isSelected ? @color/white: @color/color_2B3A4C }"
-            marquee="@{true}"
-            />
+            android:textColor="@{isSelected ? @color/white: @color/color_2B3A4C }" />
     </LinearLayout>
 </layout>

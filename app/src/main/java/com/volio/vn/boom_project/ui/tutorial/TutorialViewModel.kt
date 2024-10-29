@@ -5,5 +5,4 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class TutorialViewModel @Inject constructor() : BaseViewModel() {
-}
+class TutorialViewModel @Inject constructor() : BaseViewModel()

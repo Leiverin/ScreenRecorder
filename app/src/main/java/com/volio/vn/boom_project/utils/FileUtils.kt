@@ -12,30 +12,23 @@ import android.os.Build
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
-import androidx.core.net.toUri
-import com.volio.vn.boom_project.extension.toast
 import android.os.StatFs
 import android.provider.MediaStore
-import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
+import androidx.core.net.toUri
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.extension.isOreo
 import com.volio.vn.boom_project.extension.mimeType
-import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.data.models.MediaModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withContext
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 object FileUtils {
 
@@ -88,7 +81,7 @@ object FileUtils {
         runCatching {
             context?.let {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    if (File(filePath).exists()){
+                    if (File(filePath).exists()) {
                         MediaScannerConnection.scanFile(
                             it,
                             arrayOf(filePath),
@@ -96,12 +89,16 @@ object FileUtils {
                         ) { _: String, uri: Uri ->
                             runCatching {
                                 val pendingIntent =
-                                    MediaStore.createDeleteRequest(it.contentResolver, arrayListOf(uri))
-                                val intentSenderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+                                    MediaStore.createDeleteRequest(
+                                        it.contentResolver,
+                                        arrayListOf(uri)
+                                    )
+                                val intentSenderRequest =
+                                    IntentSenderRequest.Builder(pendingIntent).build()
                                 launchIntent.launch(intentSenderRequest)
                             }
                         }
-                    }else{
+                    } else {
                         it.toast(context.resources.getString(R.string.file_not_found))
                         onFailed.invoke()
                     }
@@ -667,7 +664,7 @@ object FileUtils {
                     MediaStore.Files.FileColumns.ORIENTATION,
                 )
         runCatching {
-            if (File(path).exists()){
+            if (File(path).exists()) {
                 MediaScannerConnection.scanFile(context, arrayOf(path), null) { path, uri ->
                     loadCursor(context, uri, path, projection) {
                         Handler(Looper.getMainLooper()).post {

@@ -32,21 +32,21 @@ class CustomBottomNavigation @JvmOverloads constructor(
         binding.tvStartRecord.isSelected = true
     }
 
-    fun setStatusRecord(stateRecord: StateRecord){
-        if(stateRecord == StateRecord.STOPPED){
+    fun setStatusRecord(stateRecord: StateRecord) {
+        if (stateRecord == StateRecord.STOPPED) {
             binding.ivStartRecord.setImageResource(R.drawable.ic_start_record)
             binding.tvStartRecord.text = context.getString(R.string.start_recording)
             binding.tvStartRecord.isSelected = true
-        }else{
+        } else {
             binding.ivStartRecord.setImageResource(R.drawable.ic_stop_fab)
         }
     }
 
-    fun setEnableRecord(isEnable: Boolean){
+    fun setEnableRecord(isEnable: Boolean) {
         binding.btnStartRecord.isEnabled = isEnable
     }
 
-    fun setTimeRecord(timeRecording: String){
+    fun setTimeRecord(timeRecording: String) {
         binding.tvStartRecord.text = timeRecording
     }
 

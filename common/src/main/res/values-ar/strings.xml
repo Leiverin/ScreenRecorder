@@ -13,9 +13,9 @@
     <string name="screenshot_saved">تم حفظ لقطة الشاشة</string>
     <string name="delete_successfully"> تم الحذف بنجاح</string>
     <string name="save_successfully">حفظ بنجاح</string>
-    <string name="failed_to_delete">فشل الحذف</string>
+    <string name="failed_to_delete">فشل في الحذف</string>
     <string name="share_video_via">مشاركة الفيديو عبر</string>
-    <string name="record">سجل</string>
+    <string name="record"> سجل</string>
     <string name="screenshot">لقطة شاشة</string>
     <string name="pause"> وقفة</string>
     <string name="stop">توقف</string>
@@ -96,17 +96,17 @@
     <string name="default_lang">افتراضي</string>
     <string name="english">الإنجليزية</string>
     <string name="spanish">الإسبانية</string>
-    <string name="france">فرنسا</string>
-    <string name="korea">كوريا</string>
+    <string name="france">الفرنسية</string>
+    <string name="korea">الكورية</string>
     <string name="hindi"> لا</string>
     <string name="portuguese">البرتغالية</string>
     <string name="bengal"> البنغال</string>
     <string name="chinese">الصينية</string>
-    <string name="german">الألمان</string>
-    <string name="russia">روسيا</string>
-    <string name="japan">اليابان</string>
+    <string name="german">الألمانية</string>
+    <string name="russia">الروسية</string>
+    <string name="japan">اليابانية</string>
     <string name="arabic">عربي</string>
-    <string name="thailand"> تايلاند</string>
+    <string name="thailand">التايلاندية</string>
     <string name="vietnamese">الفيتنامية</string>
     <string name="persian">الفارسية</string>
     <string name="string_file_saved">تم حفظ الملف في:</string>
@@ -160,4 +160,10 @@
     <string name="saved_path"> المسار المحفوظ:</string>
     <string name="something_went_wrong">حدث خطأ ما</string>
     <string name="rate_now"> قيم الآن</string>
+    <string name="file_has_no_data">الملف لا يحتوي على بيانات</string>
+    <string name="go_to_next_screen"> انتقل إلى الشاشة التالية</string>
+    <string name="loading1">جاري التحميل...</string>
+    <string name="please_wait_a_few_secconds">يرجى الانتظار بضع ثوان</string>
+    <string name="done">تم</string>
+    <string name="let_s_start_using"> لنبدأ في الاستخدام</string>
 </resources>

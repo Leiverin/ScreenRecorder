@@ -111,32 +111,32 @@ object MMKVUtils {
         }
     var penOpacitySize: Float
         get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.PEN_OPACITY_SIZE, 0.2f)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.PEN_OPACITY_SIZE, value)
         }
     var eraserSize: Float
         get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.ERASER_SIZE, 0.2f)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.ERASER_SIZE, value)
         }
     var penOpacityColor: Int
         get() = MMKV.defaultMMKV().decodeInt(MMKVKey.PEN_OPACITY_COLOR, Color.BLACK)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.PEN_OPACITY_COLOR, value)
         }
     var brushColor: Int
         get() = MMKV.defaultMMKV().decodeInt(MMKVKey.BRUSH_COLOR, Color.BLACK)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.BRUSH_COLOR, value)
         }
     var currentColor: Int
         get() = MMKV.defaultMMKV().decodeInt(MMKVKey.COLOR, Color.BLACK)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.COLOR, value)
         }
     var brushSize: Float
         get() = MMKV.defaultMMKV().decodeFloat(MMKVKey.BRUSH_SIZE, 0.2f)
-        set(value){
+        set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.BRUSH_SIZE, value)
         }
 
@@ -176,11 +176,11 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.TIME_GAP_NATIVE_COLLAPSE, value)
         }
 
-    fun getListLandscape(): List<String>{
+    fun getListLandscape(): List<String> {
         return listLandscape.split(",").filter { it.isNotBlank() }
     }
 
-    fun addLandscape(landscapeId: String?){
+    fun addLandscape(landscapeId: String?) {
         if (landscapeId.isNullOrBlank()) return
         val list = getListLandscape()
         if (!list.contains(landscapeId)) {

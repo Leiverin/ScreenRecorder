@@ -10,7 +10,8 @@ class OnboardingNavigation(val fragment: OnboardingFragment) : BaseNavigation() 
     override fun fragment(): BaseFragment<*, *> {
         return fragment
     }
-    fun navToHome(){
+
+    fun navToHome() {
         val directions = OnboardingFragmentDirections.actionOnboardingFragmentToHomeFragment()
         navigateTo(R.id.onboardingFragment, directions)
     }

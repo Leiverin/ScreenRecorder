@@ -96,17 +96,17 @@
     <string name="default_lang">по умолчанию</string>
     <string name="english">Английский</string>
     <string name="spanish">Испанский</string>
-    <string name="france">Франция</string>
-    <string name="korea">Корея</string>
+    <string name="france">Французский</string>
+    <string name="korea">корейский</string>
     <string name="hindi">Нет</string>
     <string name="portuguese">Португальский</string>
     <string name="bengal"> Бенгальский</string>
     <string name="chinese">Китайский</string>
-    <string name="german">Немцы</string>
-    <string name="russia">Россия</string>
-    <string name="japan">Япония</string>
+    <string name="german">Немецкий</string>
+    <string name="russia">Русский</string>
+    <string name="japan">японский</string>
     <string name="arabic">арабский</string>
-    <string name="thailand">Таиланд</string>
+    <string name="thailand">Тайский</string>
     <string name="vietnamese">Вьетнамский</string>
     <string name="persian">персидский</string>
     <string name="string_file_saved">Файл сохранен в:</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">Сохраненный путь:</string>
     <string name="something_went_wrong">Что-то пошло не так.</string>
     <string name="rate_now">Оцените сейчас</string>
+    <string name="file_has_no_data">В файле нет данных.</string>
+    <string name="go_to_next_screen">Перейти к следующему экрану</string>
+    <string name="loading1">Загрузка...</string>
+    <string name="please_wait_a_few_secconds">Пожалуйста, подождите несколько секунд.</string>
+    <string name="done">Готово</string>
+    <string name="let_s_start_using">Начнем использовать</string>
 </resources>

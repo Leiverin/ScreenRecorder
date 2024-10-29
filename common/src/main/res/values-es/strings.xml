@@ -12,7 +12,7 @@
     <string name="file_not_found">Archivo no encontrado</string>
     <string name="screenshot_saved">Captura de pantalla guardada</string>
     <string name="delete_successfully">Eliminar correctamente</string>
-    <string name="save_successfully">Guardar exitosamente</string>
+    <string name="save_successfully">Guardar correctamente</string>
     <string name="failed_to_delete">No se pudo eliminar</string>
     <string name="share_video_via">Compartir vídeo a través de</string>
     <string name="record">Grabar</string>
@@ -96,17 +96,17 @@
     <string name="default_lang">Predeterminada</string>
     <string name="english">Inglés</string>
     <string name="spanish">Español</string>
-    <string name="france">Francia</string>
-    <string name="korea">Corea</string>
+    <string name="france">Francés</string>
+    <string name="korea">coreana</string>
     <string name="hindi">No</string>
     <string name="portuguese">Portugués</string>
     <string name="bengal">Bengala</string>
     <string name="chinese">Chino</string>
-    <string name="german">alemanes</string>
-    <string name="russia">Rusia</string>
-    <string name="japan">Japón</string>
+    <string name="german">Alemán</string>
+    <string name="russia">ruso</string>
+    <string name="japan">japonesa</string>
     <string name="arabic">árabe</string>
-    <string name="thailand">Tailandia</string>
+    <string name="thailand">Tailandés</string>
     <string name="vietnamese">vietnamita</string>
     <string name="persian">persa</string>
     <string name="string_file_saved">El archivo se ha guardado en:</string>
@@ -133,7 +133,7 @@
     <string name="ok">OK</string>
     <string name="i_don_t_want_to_see_ads">No quiero ver anuncios</string>
     <string name="i_don_t_know_how_to_use">No sé cómo usarla</string>
-    <string name="please_support_us">Por favor apóyanos</string>
+    <string name="please_support_us">Por favor apóyenos</string>
     <string name="support_us_desc">Nuestro equipo está trabajando arduamente para desarrollar esta aplicación y los anuncios lo hacen posible. Ofrecemos una versión sin publicidad para una mejor experiencia con el precio más barato de una taza de café. Gracias por simpatizar con nosotros ♥️</string>
     <string name="no_ads_experience">Sin experiencia en anuncios</string>
     <string name="ad_text_loading">Cargando anuncios…</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">Ruta guardada:</string>
     <string name="something_went_wrong">Algo salió mal</string>
     <string name="rate_now">Califica ahora</string>
+    <string name="file_has_no_data">El archivo no tiene datos</string>
+    <string name="go_to_next_screen">Ir a la siguiente pantalla</string>
+    <string name="loading1">Cargando...</string>
+    <string name="please_wait_a_few_secconds">Espera unos segundos</string>
+    <string name="done">Listo</string>
+    <string name="let_s_start_using">Comencemos a usar</string>
 </resources>

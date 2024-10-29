@@ -1,24 +1,20 @@
 package com.volio.vn.boom_project.ui.home
 
 import android.annotation.SuppressLint
-import android.app.AppOpsManager
-import android.content.Context
+import android.app.Dialog
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.admob.ads.AdsSDK
-import com.admob.ads.open.AdmobOpenResume
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentHomeBinding
 import com.volio.vn.boom_project.engine.overlay.OverlayController
-import com.volio.vn.boom_project.engine.overlay.OverlayManager
 import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
@@ -29,7 +25,6 @@ import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
-import com.volio.vn.boom_project.extension.toTimeString
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.dialog.PermissionDialog
@@ -40,6 +35,7 @@ import com.volio.vn.boom_project.utils.AdsUtils
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.XiaomiUtilities
+import com.volio.vn.boom_project.utils.dialog.openDialogRecordLoading
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.boom_project.utils.tracking.Tracking
@@ -54,6 +50,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     val viewModel: HomeViewModel by viewModels()
     val mediaViewModel: MediaViewModel by viewModels()
     override val navigation = HomeNavigation(this)
+
+    val loadingDialog by lazy { context?.let { Dialog(it) } }
 
     @Inject
     lateinit var recordController: RecordController
@@ -91,36 +89,47 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 if (binding.switchFloatingButton.isChecked) {
                     recordService.startEnableFab(true)
                 }
-            }else{
-                if(!dialogPermission.isAdded && isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
+            } else {
+                if (!dialogPermission.isAdded && isAdded) dialogPermission.show(
+                    childFragmentManager,
+                    HomeFragment::class.java.name
+                )
             }
         }
 
-    private val dialogPermission by lazy { PermissionDialog().apply {
-        onActionAllowPer = {
-            AdsSDK.setEnableOpenAds(false)
-            if (XiaomiUtilities.isMIUI()){
-                if (Settings.canDrawOverlays(context)){
-                    XiaomiUtilities.openSettingXiaomi(xiaomiActivityResultLauncher){
+    private val dialogPermission by lazy {
+        PermissionDialog().apply {
+            onActionAllowPer = {
+                AdsSDK.setEnableOpenAds(false)
+                if (XiaomiUtilities.isMIUI()) {
+                    if (Settings.canDrawOverlays(context)) {
+                        XiaomiUtilities.openSettingXiaomi(xiaomiActivityResultLauncher) {
+                        }
+                    } else {
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            "package:${context?.packageName}".toUri()
+                        )
+                        launchResultOverlay.launch(intent)
                     }
-                }else{
-                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
+                } else {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        "package:${context?.packageName}".toUri()
+                    )
                     launchResultOverlay.launch(intent)
                 }
-            }else{
-                val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context?.packageName}".toUri())
-                launchResultOverlay.launch(intent)
+            }
+            onCanceled = {
+                if (this@HomeFragment.isAdded) dismiss()
             }
         }
-        onCanceled = {
-            if (this@HomeFragment.isAdded) dismiss()
-        }
-    } }
+    }
 
     private val launchResultOverlay =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (XiaomiUtilities.isMIUI()){
-                if(XiaomiUtilities.withXiaomi(context, false)){
+            if (XiaomiUtilities.isMIUI()) {
+                if (XiaomiUtilities.withXiaomi(context, false)) {
                     binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
                     dismissDialog()
                     AdsSDK.setEnableOpenAds(true)
@@ -128,7 +137,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                         recordService.startEnableFab(true)
                     }
                 }
-            }else{
+            } else {
                 binding.switchFloatingButton.isChecked = Settings.canDrawOverlays(context)
                 dismissDialog()
                 AdsSDK.setEnableOpenAds(true)
@@ -155,13 +164,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         binding.btnPermission.setPreventDoubleClick {
             getPermission()
         }
-        overlayManager.isCountingDown().observe(viewLifecycleOwner){
+        overlayManager.isCountingDown().observe(viewLifecycleOwner) {
             binding.bottomNav.setEnableRecord(!it)
         }
-        overlayManager.timeCounting().observe(viewLifecycleOwner){
-            if (it != 0L){
+        overlayManager.timeCounting().observe(viewLifecycleOwner) {
+            if (it != 0L) {
                 binding.bottomNav.setTimeRecord((it / 1000).getFormattedDuration(true))
-            }else{
+            } else {
                 binding.bottomNav.setStatusRecord(StateRecord.STOPPED)
             }
         }
@@ -179,8 +188,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                 if (recordController.stateRecord().value != StateRecord.STOPPED) {
                     viewModel.serviceManager.stopRecording(false)
                 } else {
-                    Tracking.logEvent("hit_4_1")
-                    viewModel.serviceManager.startRecording(true)
+                    loadingDialog?.openDialogRecordLoading {
+                        Tracking.logEvent("hit_4_1")
+                        viewModel.serviceManager.startRecording(true)
+                    }
                 }
             }
         }
@@ -190,28 +201,35 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         binding.switchFloatingButton.setOnCheckedChangeListener { btn, isChecked ->
             if (isChecked) {
                 if (Settings.canDrawOverlays(context)) {
-                    if (XiaomiUtilities.isMIUI()){
-                        if (XiaomiUtilities.withXiaomi(context, false)){
+                    if (XiaomiUtilities.isMIUI()) {
+                        if (XiaomiUtilities.withXiaomi(context, false)) {
                             MMKVUtils.enableFab = true
                             recordService.startEnableFab(true)
-                        }else{
-                            if (isAdded && !dialogPermission.isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
+                        } else {
+                            if (isAdded && !dialogPermission.isAdded) dialogPermission.show(
+                                childFragmentManager,
+                                HomeFragment::class.java.name
+                            )
                             btn.isChecked = false
                         }
-                    }else{
+                    } else {
                         MMKVUtils.enableFab = true
                         recordService.startEnableFab(true)
                     }
                 } else {
                     btn.isChecked = false
-                    if (isAdded && !dialogPermission.isAdded) dialogPermission.show(childFragmentManager, HomeFragment::class.java.name)
+                    if (isAdded && !dialogPermission.isAdded) dialogPermission.show(
+                        childFragmentManager,
+                        HomeFragment::class.java.name
+                    )
                 }
             } else {
                 MMKVUtils.enableFab = false
                 recordService.startEnableFab(false)
             }
         }
-        binding.switchFloatingButton.isChecked = if (XiaomiUtilities.isMIUI()) withXiaomi() else Settings.canDrawOverlays(context) && MMKVUtils.enableFab
+        binding.switchFloatingButton.isChecked =
+            if (XiaomiUtilities.isMIUI()) withXiaomi() else Settings.canDrawOverlays(context) && MMKVUtils.enableFab
 
         binding.btnImages.setPreventDoubleClick {
             navigation.navToScreenShort()
@@ -220,15 +238,27 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     private fun withXiaomi(enableFabCondition: Boolean = true): Boolean {
         context?.let {
-            return if (enableFabCondition){
-                XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY) &&
+            return if (enableFabCondition) {
+                XiaomiUtilities.isCustomPermissionGranted(
+                    it,
+                    XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY
+                ) &&
                         Settings.canDrawOverlays(context) &&
                         MMKVUtils.enableFab &&
-                        XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_SHOW_WHEN_LOCKED)
-            }else{
-                XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY) &&
+                        XiaomiUtilities.isCustomPermissionGranted(
+                            it,
+                            XiaomiUtilities.OP_SHOW_WHEN_LOCKED
+                        )
+            } else {
+                XiaomiUtilities.isCustomPermissionGranted(
+                    it,
+                    XiaomiUtilities.OP_BACKGROUND_START_ACTIVITY
+                ) &&
                         Settings.canDrawOverlays(context) &&
-                        XiaomiUtilities.isCustomPermissionGranted(it, XiaomiUtilities.OP_SHOW_WHEN_LOCKED)
+                        XiaomiUtilities.isCustomPermissionGranted(
+                            it,
+                            XiaomiUtilities.OP_SHOW_WHEN_LOCKED
+                        )
             }
         }
         return false
@@ -274,9 +304,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     isVideo(mediaModel.typeFile == MediaModel.VIDEO)
                     onClickListener { _ ->
                         if (mediaModel.typeFile == MediaModel.IS_VIDEO) {
-                            if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()?.getFileName()){
+                            if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()
+                                    ?.getFileName()
+                            ) {
                                 context?.toast(resources.getString(R.string.string_announce_video_recording))
-                            }else{
+                            } else {
                                 navigation.navToVideoPreview(mediaModel)
                             }
                         } else {
@@ -316,7 +348,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         }
     }
 
-    private fun dismissDialog(){
+    private fun dismissDialog() {
         if (isAdded && dialogPermission.isAdded) dialogPermission.dismiss()
     }
 
@@ -335,5 +367,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     override fun screenName(): String = ScreenTracking.screenHome
-
+    override fun onDestroyView() {
+        super.onDestroyView()
+        if (loadingDialog?.isShowing == true) {
+            loadingDialog?.dismiss()
+        }
+    }
 }

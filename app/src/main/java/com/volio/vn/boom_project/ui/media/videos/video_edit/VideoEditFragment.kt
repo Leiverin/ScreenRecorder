@@ -60,9 +60,9 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     private val dialogConfirmVideo by lazy {
         ConfirmVideoDialog().apply {
             onEventPositive = {
-                if (isStartDestination){
+                if (isStartDestination) {
                     navigation.navToHome()
-                }else{
+                } else {
                     navigation.popBackStack()
                 }
             }
@@ -104,12 +104,12 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     override fun getLayoutId() = R.layout.fragment_video_edit
     override fun initListener() {
         setBackPressListener(binding.ivBack) {
-            if(isTouching && !dialogConfirmVideo.isAdded && isAdded){
+            if (isTouching && !dialogConfirmVideo.isAdded && isAdded) {
                 dialogConfirmVideo.show(childFragmentManager, this::class.java.name)
-            }else{
-                if (isStartDestination){
+            } else {
+                if (isStartDestination) {
                     navigation.navToHome()
-                }else{
+                } else {
                     navigation.popBackStack()
                 }
             }
@@ -206,7 +206,12 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
             if (it != Constants.EMPTY) this.path = it
         }
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
-        loadNative(binding.layoutAds, "ADMOB_Native_Edit", R.layout.layout_native_small, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Edit",
+            R.layout.layout_native_small,
+            screenName()
+        )
     }
 
     override fun onDestroyView() {
@@ -263,10 +268,14 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         binding.ivSave.isEnabled = true
         showInter(nextScreen = ScreenTracking.screenOptionsEditVideo) {
             pathResult?.let { path ->
-                FileUtils.getInfoPath(context, path){ mediaModel ->
+                FileUtils.getInfoPath(context, path) { mediaModel ->
                     mediaModel?.let {
                         removeOldFile(this.path)
-                        Toast.makeText(context, resources.getString(R.string.export_successfully), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            context,
+                            resources.getString(R.string.export_successfully),
+                            Toast.LENGTH_SHORT
+                        ).show()
                         navigation.navToPreview(it)
                     }
                 }
@@ -275,9 +284,9 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     }
 
     private fun removeOldFile(path: String?) {
-        if (isStartDestination){
+        if (isStartDestination) {
             path?.let {
-                if (File(it).exists()){
+                if (File(it).exists()) {
                     File(it).delete()
                     MediaScannerConnection.scanFile(context, arrayOf(it), null, null)
                 }
@@ -296,10 +305,10 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         pathResult?.let {
             removeOldFile(it)
         }
-        if (isStartDestination){
+        if (isStartDestination) {
             context?.toast("Unknown error occurred")
             navigation.navToHome()
-        }else{
+        } else {
             context?.toast("Unknown error occurred")
             navigation.popBackStack()
         }

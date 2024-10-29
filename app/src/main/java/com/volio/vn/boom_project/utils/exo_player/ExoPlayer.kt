@@ -94,7 +94,8 @@ class ExoPlayer(
             addListener(this@ExoPlayer)
         }
     }
-    fun addListener(listener:Player.Listener){
+
+    fun addListener(listener: Player.Listener) {
         player.addListener(listener)
     }
 
@@ -154,7 +155,6 @@ class ExoPlayer(
     }
 
 
-
     override fun onSeekChanged(positionMillis: Long) = player.seekTo(positionMillis)
 
 
@@ -186,7 +186,8 @@ class ExoPlayer(
         }
 
     }
-    fun setRepeatMode(isPlayWhenReady: Boolean, isRepeat: Boolean){
+
+    fun setRepeatMode(isPlayWhenReady: Boolean, isRepeat: Boolean) {
         player.apply {
             playWhenReady = isPlayWhenReady
             repeatMode = if (isRepeat) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
@@ -226,7 +227,7 @@ class ExoPlayer(
     }
 
 
-    fun isFinished() : Boolean {
+    fun isFinished(): Boolean {
         return player.playbackState == Player.STATE_ENDED
     }
 

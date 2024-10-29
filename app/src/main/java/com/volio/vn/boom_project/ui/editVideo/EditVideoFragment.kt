@@ -5,32 +5,21 @@ import android.content.pm.PackageManager
 import android.media.MediaMetadataRetriever
 import android.view.View
 import android.widget.Toast
-import androidx.annotation.OptIn
 import androidx.fragment.app.viewModels
-import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
-import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
-import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
-import androidx.media3.effect.Crop
-import androidx.media3.effect.RgbFilter
-import androidx.media3.effect.ScaleAndRotateTransformation
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.transformer.Composition
-import androidx.media3.transformer.Composition.HDR_MODE_KEEP_HDR
 import androidx.media3.transformer.EditedMediaItem
-import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
-import com.google.common.collect.ImmutableList
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentEditVideoBinding
-import com.volio.vn.boom_project.utils.exo_player.MatrixTransformationFactory
 import com.volio.vn.common.utils.setPreventDoubleClick
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
@@ -39,7 +28,8 @@ import java.io.IOException
 @Suppress("DEPRECATION")
 @UnstableApi
 @AndroidEntryPoint
-class EditVideoFragment : BaseFragment<FragmentEditVideoBinding, EditVideoNavigation>(), Player.Listener, Transformer.Listener  {
+class EditVideoFragment : BaseFragment<FragmentEditVideoBinding, EditVideoNavigation>(),
+    Player.Listener, Transformer.Listener {
     private var inputPlayer: ExoPlayer? = null
     private var outputPlayer: ExoPlayer? = null
     private var playbackPosition = 0L
@@ -47,7 +37,8 @@ class EditVideoFragment : BaseFragment<FragmentEditVideoBinding, EditVideoNaviga
     private var transformer: Transformer? = null
     private var filePath: File? = null
 
-    private val videoUrl = "https://cdn-uploader.volio.vn/data/store/2024-07-31/1722411270_trending7.mp4"
+    private val videoUrl =
+        "https://cdn-uploader.volio.vn/data/store/2024-07-31/1722411270_trending7.mp4"
     private val fileName = "MediaFileTrans.mp4"
     val viewModel: EditVideoViewModel by viewModels()
 
@@ -65,11 +56,11 @@ class EditVideoFragment : BaseFragment<FragmentEditVideoBinding, EditVideoNaviga
         }
     }
 
-//    @OptIn(UnstableApi::class)
+    //    @OptIn(UnstableApi::class)
     override fun onViewReady() {
         val retriever = MediaMetadataRetriever()
 //        retriever.set
-}
+    }
 
     override fun screenName(): String = ""
     private fun initInputPlayer() {
@@ -200,6 +191,10 @@ class EditVideoFragment : BaseFragment<FragmentEditVideoBinding, EditVideoNaviga
     ) {
         super.onError(composition, exportResult, exportException)
         binding.playerExoOutput.visibility = View.GONE
-        Toast.makeText(requireContext(), "Transformation Failed${exportException.errorCodeName}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            requireContext(),
+            "Transformation Failed${exportException.errorCodeName}",
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }

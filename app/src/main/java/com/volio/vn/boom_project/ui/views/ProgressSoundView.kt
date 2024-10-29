@@ -6,7 +6,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
@@ -69,7 +68,9 @@ class ProgressSoundView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        if (radiusCircle == 0f){ radiusCircle = height / 2f }
+        if (radiusCircle == 0f) {
+            radiusCircle = height / 2f
+        }
         drawBg(canvas)
         drawProgress(canvas)
         drawDots(canvas)
@@ -78,7 +79,12 @@ class ProgressSoundView @JvmOverloads constructor(
 
     private fun drawBg(canvas: Canvas) {
         context?.let {
-            rectBg.set(radiusCircle, padding, canvas.width.toFloat() - radiusCircle, canvas.height.toFloat() - padding)
+            rectBg.set(
+                radiusCircle,
+                padding,
+                canvas.width.toFloat() - radiusCircle,
+                canvas.height.toFloat() - padding
+            )
             paintBg.color = ContextCompat.getColor(it, R.color.color_E1E1E1)
             canvas.drawRoundRect(rectBg, canvas.height / 2f, canvas.height / 2f, paintBg)
         }
@@ -87,7 +93,12 @@ class ProgressSoundView @JvmOverloads constructor(
     private fun drawProgress(canvas: Canvas) {
         context?.let {
             val xPos = (progress / max) * canvas.width
-            rectProgress.set(radiusCircle, padding, xPos - radiusCircle, canvas.height.toFloat() - padding)
+            rectProgress.set(
+                radiusCircle,
+                padding,
+                xPos - radiusCircle,
+                canvas.height.toFloat() - padding
+            )
             paintBg.color = ContextCompat.getColor(it, R.color.color_FF472E)
             canvas.drawRoundRect(rectProgress, canvas.height / 2f, canvas.height / 2f, paintBg)
         }
@@ -95,8 +106,13 @@ class ProgressSoundView @JvmOverloads constructor(
 
     private fun drawDots(canvas: Canvas) {
         val distance = canvas.width / dotCount
-        for (i in 1 until dotCount){
-            canvas.drawCircle((distance * i).toFloat(), canvas.height / 2f, (canvas.height - 2 * padding - paddingDot) / 2f, paintDot)
+        for (i in 1 until dotCount) {
+            canvas.drawCircle(
+                (distance * i).toFloat(),
+                canvas.height / 2f,
+                (canvas.height - 2 * padding - paddingDot) / 2f,
+                paintDot
+            )
         }
     }
 
@@ -108,23 +124,26 @@ class ProgressSoundView @JvmOverloads constructor(
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent?): Boolean {
-        event?.let{
-            if (enabledTouch){
-                if (it.x in 0f..width.toFloat()){
+        event?.let {
+            if (enabledTouch) {
+                if (it.x in 0f..width.toFloat()) {
                     val dx = it.x / width * max
-                    when(it.action){
+                    when (it.action) {
                         MotionEvent.ACTION_DOWN -> {
                             setProgress(dx)
                             onProgressChanged.invoke(progress.roundToInt())
                         }
+
                         MotionEvent.ACTION_MOVE -> {
                             setProgress(dx)
                             onProgressChanged.invoke(progress.roundToInt())
                         }
+
                         MotionEvent.ACTION_UP -> {
                             setProgress(dx)
                             onProgressChanged.invoke(progress.roundToInt())
                         }
+
                         else -> return false
                     }
                 }

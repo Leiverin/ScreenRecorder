@@ -211,14 +211,14 @@
 
             <TextView
                 android:id="@+id/textView4"
+                style="@style/text_style_14_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:gravity="center"
-                style="@style/text_style_14_medium"
                 android:lineHeight="@dimen/_22sdp"
-                android:textColor="@color/color_44565B"
                 android:text="@string/to_be_able_to_fully_and_effectively_use_the_app_s_features_you_need_to_allow_the_app_to_access_permissions"
+                android:textColor="@color/color_44565B"
                 app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
             <TextView

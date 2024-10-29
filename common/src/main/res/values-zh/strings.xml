@@ -67,7 +67,7 @@
     <string name="rate_us">给我们评分</string>
     <string name="feedback">反馈</string>
     <string name="privacy_policy">隐私政策</string>
-    <string name="share_app">分享应用程序</string>
+    <string name="share_app">共享应用程序</string>
     <string name="check_for_update">检查更新</string>
     <string name="resolution">分辨率</string>
     <string name="quality">质量</string>
@@ -96,17 +96,17 @@
     <string name="default_lang">默认</string>
     <string name="english">英语</string>
     <string name="spanish">西班牙语</string>
-    <string name="france">法国</string>
-    <string name="korea">韩国</string>
+    <string name="france">法语</string>
+    <string name="korea">韩语</string>
     <string name="hindi">否</string>
     <string name="portuguese">葡萄牙语</string>
     <string name="bengal">孟加拉</string>
     <string name="chinese">中文</string>
-    <string name="german">德国人</string>
-    <string name="russia">俄罗斯</string>
-    <string name="japan">日本</string>
+    <string name="german">德语</string>
+    <string name="russia">俄语</string>
+    <string name="japan">日语</string>
     <string name="arabic">阿拉伯语</string>
-    <string name="thailand">泰国</string>
+    <string name="thailand">泰语</string>
     <string name="vietnamese">越南语</string>
     <string name="persian">波斯语</string>
     <string name="string_file_saved">文件已保存在：</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">保存路径：</string>
     <string name="something_went_wrong">出了点问题</string>
     <string name="rate_now">立即评分</string>
+    <string name="file_has_no_data">文件没有数据</string>
+    <string name="go_to_next_screen">转到下一个屏幕</string>
+    <string name="loading1">正在加载...</string>
+    <string name="please_wait_a_few_secconds">请等待几秒钟</string>
+    <string name="done">完成</string>
+    <string name="let_s_start_using">让我们开始使用</string>
 </resources>

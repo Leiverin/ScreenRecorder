@@ -1,5 +1,9 @@
 package com.volio.vn.boom_project.utils
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.view.View
+
 object Constants {
     const val FULL_SCREEN = true
     const val DIRECTORY = "ScreenRecorder"
@@ -82,4 +86,28 @@ object Constants {
     const val ERROR_CREATE_VISUAL = "projection_must_be_stop"
 
     var nativeCollapseId = "ca-app-pub-8541569573502186/7781187675"
+}
+
+fun View.haveInternet(): Boolean {
+    var haveConnectedWifi = false
+    var haveConnectedMobile = false
+    return try {
+        val cm = context
+            .getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val netInfo = cm.allNetworkInfo
+        for (ni in netInfo) {
+            if (ni.typeName
+                    .equals("WIFI", ignoreCase = true)
+            ) if (ni.isConnected) haveConnectedWifi = true
+            if (ni.typeName
+                    .equals("MOBILE", ignoreCase = true)
+            ) if (ni.isConnected) haveConnectedMobile = true
+        }
+        haveConnectedWifi || haveConnectedMobile
+    } catch (e: Exception) {
+        System.err.println(e.toString())
+        false
+    }
+
+
 }

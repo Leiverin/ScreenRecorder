@@ -22,20 +22,22 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         }
     }
 
-    fun navToVideoPreview(mediaModel: MediaModel){
+    fun navToVideoPreview(mediaModel: MediaModel) {
         showInter(nextScreen = ScreenTracking.screenOptionsEditVideo) {
-            val directions = HomeFragmentDirections.actionHomeFragmentToVideoPreviewFragment().apply{
-                this.mediaModel = mediaModel
-            }
+            val directions =
+                HomeFragmentDirections.actionHomeFragmentToVideoPreviewFragment().apply {
+                    this.mediaModel = mediaModel
+                }
             navigateTo(R.id.homeFragment, directions)
         }
     }
 
-    fun navToImagePreview(mediaModel: MediaModel){
+    fun navToImagePreview(mediaModel: MediaModel) {
         showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
-            val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
-                this.mediaModel = mediaModel
-            }
+            val directions =
+                HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
+                    this.mediaModel = mediaModel
+                }
             navigateTo(R.id.homeFragment, directions)
         }
     }
@@ -55,6 +57,7 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
             navigateTo(R.id.homeFragment, directions)
         }
     }
+
     fun navToDetail(path: String?) {
         val directions = HomeFragmentDirections.actionHomeFragmentToVideoPlayFragment().apply {
             this.path = path
@@ -62,6 +65,7 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
         }
         navigateTo(R.id.homeFragment, directions)
     }
+
     fun navToDetailImage(path: String?) {
         val directions = HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
             this.mediaModel = null

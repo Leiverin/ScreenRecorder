@@ -11,12 +11,14 @@ class ImagePreviewNavigation(val fragment: ImagePreviewFragment) : BaseNavigatio
     fun navToEdit(mediaModel: MediaModel) {
         showInter(nextScreen = ScreenTracking.screenEditScreenshot) {
             val directions =
-                ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment().apply {
-                    this.mediaModel = mediaModel
-                }
+                ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageEditFragment()
+                    .apply {
+                        this.mediaModel = mediaModel
+                    }
             navigateTo(R.id.imagePreviewFragment, directions)
         }
     }
+
     fun navToPreview(mediaModel: MediaModel?, path: String?) {
         val directions =
             ImagePreviewFragmentDirections.actionImagePreviewFragmentToImageViewFragment().apply {
@@ -26,7 +28,7 @@ class ImagePreviewNavigation(val fragment: ImagePreviewFragment) : BaseNavigatio
         navigateTo(R.id.imagePreviewFragment, directions)
     }
 
-    fun navToHome(){
+    fun navToHome() {
         val directions = ImagePreviewFragmentDirections.actionImagePreviewFragmentToHomeFragment()
         navigateTo(R.id.imagePreviewFragment, directions)
     }

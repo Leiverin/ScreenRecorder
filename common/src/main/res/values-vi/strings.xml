@@ -96,17 +96,17 @@
     <string name="default_lang">Mặc định</string>
     <string name="english">Tiếng Anh</string>
     <string name="spanish">Tiếng Tây Ban Nha</string>
-    <string name="france">Pháp</string>
-    <string name="korea">Hàn Quốc</string>
+    <string name="france">Tiếng Pháp</string>
+    <string name="korea">Tiếng Hàn</string>
     <string name="hindi">Không</string>
     <string name="portuguese">Tiếng Bồ Đào Nha</string>
     <string name="bengal">Tiếng Bengal</string>
     <string name="chinese">Tiếng Trung</string>
-    <string name="german">Người Đức</string>
-    <string name="russia">Nga</string>
-    <string name="japan">Nhật Bản</string>
+    <string name="german">Tiếng Đức</string>
+    <string name="russia">Tiếng Nga</string>
+    <string name="japan">Tiếng Nhật</string>
     <string name="arabic">Tiếng Ả Rập</string>
-    <string name="thailand">Thái Lan</string>
+    <string name="thailand">Thai</string>
     <string name="vietnamese">Tiếng Việt</string>
     <string name="persian">Tiếng Ba Tư</string>
     <string name="string_file_saved">Tệp đã được lưu ở:</string>
@@ -160,4 +160,10 @@
     <string name="saved_path">Đường dẫn đã lưu:</string>
     <string name="something_went_wrong">Đã xảy ra lỗi</string>
     <string name="rate_now">Đánh giá ngay</string>
+    <string name="file_has_no_data">Tệp không có dữ liệu</string>
+    <string name="go_to_next_screen">Chuyển tới màn hình tiếp theo</string>
+    <string name="loading1">Đang tải...</string>
+    <string name="please_wait_a_few_secconds">Vui lòng đợi vài giây</string>
+    <string name="done">Xong</string>
+    <string name="let_s_start_using">Hãy bắt đầu sử dụng</string>
 </resources>
