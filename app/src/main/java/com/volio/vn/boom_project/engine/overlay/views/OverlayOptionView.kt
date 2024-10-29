@@ -47,7 +47,7 @@ class OverlayOptionView(
     private var stateCurrent = StateRecord.STOPPED
     private var numViewDisplay = 4
     private var wasEnabled = true
-    private var countDisplayWhenRecord = 4
+    private var countDisplayWhenRecord = 5
 
     var onEventOptionsListener: IOnEventOptionsListener? = null
     var onOptionsHidden: (Int, Int) -> Unit = {_, _ -> }
@@ -122,10 +122,10 @@ class OverlayOptionView(
                 hide(true)
             }
         }
-//        binding.btnHomeRecording.setPreventDoubleClick {
-//            onEventOptionsListener?.onHome()
-//            hide(true)
-//        }
+        binding.btnHomeRecording.setPreventDoubleClick {
+            onEventOptionsListener?.onHome()
+            hide(true)
+        }
     }
 
     private fun getParams() {

@@ -98,21 +98,21 @@
         </RelativeLayout>
 
         <!--        View when starting record -->
-<!--        <RelativeLayout-->
-<!--            android:id="@+id/btnHomeRecording"-->
-<!--            android:layout_width="@dimen/_40sdp"-->
-<!--            android:layout_height="@dimen/_40sdp"-->
-<!--            android:layout_margin="@dimen/_8sdp"-->
-<!--            android:alpha="0"-->
-<!--            android:visibility="gone">-->
+        <RelativeLayout
+            android:id="@+id/btnHomeRecording"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_margin="@dimen/_8sdp"
+            android:alpha="0"
+            android:visibility="gone">
 
-<!--            <ImageView-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:scaleType="centerCrop"-->
-<!--                android:src="@drawable/ic_home_record" />-->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_home_record" />
 
-<!--        </RelativeLayout>-->
+        </RelativeLayout>
 
         <RelativeLayout
             android:id="@+id/btnPause"
