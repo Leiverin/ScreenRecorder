@@ -12,12 +12,18 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.admob.AdType
+import com.admob.Ads
 import com.admob.TAdCallback
 import com.admob.ads.AdsSDK
+import com.admob.isEnable
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.google.firebase.FirebaseApp
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.google.firebase.remoteconfig.ktx.remoteConfigSettings
+import com.google.gson.Gson
 import com.hjq.language.MultiLanguages
 import com.tencent.mmkv.MMKV
 import com.volio.vn.boom_project.engine.activities.CaptureScreenshotActivity
@@ -27,6 +33,7 @@ import com.volio.vn.boom_project.engine.notifications.NotificationController
 import com.volio.vn.boom_project.ui.MainActivity
 import com.volio.vn.boom_project.ui.language.Language
 import com.volio.vn.boom_project.ui.splash.SplashFragment
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.boom_project.utils.tracking.Tracking
@@ -34,6 +41,7 @@ import com.zxy.recovery.callback.RecoveryCallback
 import com.zxy.recovery.core.Recovery
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
+import java.lang.Exception
 import java.util.Locale
 import javax.inject.Inject
 
@@ -70,7 +78,7 @@ class VolioApplication : Application() {
                     Language.languages[0]
                 )?: Language.languages[0]
                 MultiLanguages.setAppLanguage(this, Locale(currentLang.locale))// set language
-            } catch (_: java.lang.Exception) {
+            } catch (_: Exception) {
             }
         }
         ProcessLifecycleOwner.get().lifecycle.addObserver(AppLifecycleListener())
@@ -105,6 +113,28 @@ class VolioApplication : Application() {
             .silent(false, Recovery.SilentMode.RECOVER_ACTIVITY_STACK)
             .init(this)
         configAds()
+        getRemoteData()
+    }
+
+    private fun getRemoteData() {
+        Firebase.remoteConfig.apply {
+            setConfigSettingsAsync(remoteConfigSettings { minimumFetchIntervalInSeconds = 0 })
+            setDefaultsAsync(R.xml.remote_config_defaults)
+            fetchAndActivate().addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    runCatching {
+                        val data = getString("ads_config")
+                        val ads = Gson().fromJson(data, Ads::class.java)
+                        val nativeCollapse = ads.listAdsChild.find { it.spaceName == "ADMOB_Native_collab-home" }
+                        if (nativeCollapse != null){
+                            Constants.nativeCollapseId = if (nativeCollapse.isEnable()) nativeCollapse.adsId else ""
+                        }
+                        MMKVUtils.timeGapNativeCollapse = getLong(Constants.TIME_GAP_NATIVE_COLLAPSE)
+                        MMKVUtils.enableNativeCollapse = getBoolean(Constants.ENABLE_NATIVE_COLLAPSE)
+                    }
+                }
+            }
+        }
     }
 
     private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
@@ -112,12 +142,12 @@ class VolioApplication : Application() {
         return powerManager.isIgnoringBatteryOptimizations(context.packageName)
     }
 
-
     override fun attachBaseContext(newBase: Context?) {
         kotlin.runCatching {
             super.attachBaseContext(MultiLanguages.attach(newBase))
         }
     }
+
     private fun foreSetLightMode(){
         kotlin.runCatching {
             if(AppCompatDelegate.getDefaultNightMode() != AppCompatDelegate.MODE_NIGHT_NO){
@@ -125,6 +155,7 @@ class VolioApplication : Application() {
             }
         }
     }
+
     private fun configAds() {
         AdsSDK.init(this,"admod_id.json", "ads_config", false)
             .setAdCallback(adCallback)

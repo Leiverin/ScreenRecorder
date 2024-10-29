@@ -29,5 +29,7 @@ object MMKVKey {
     const val ERASER_SIZE = "ERASER_SIZE"
     const val PEN_OPACITY_COLOR = "PEN_OPACITY_COLOR"
     const val LIST_LANDSCAPE = "list_landscape"
+    const val NATIVE_COLLAPSE = "native_collapse"
+    const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
 
 }
