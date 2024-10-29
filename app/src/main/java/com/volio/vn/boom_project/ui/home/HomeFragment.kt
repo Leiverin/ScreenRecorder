@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
@@ -21,6 +23,8 @@ import com.volio.vn.boom_project.engine.record.RecordController
 import com.volio.vn.boom_project.engine.record.StateRecord
 import com.volio.vn.boom_project.engine.services.RecordServiceController
 import com.volio.vn.boom_project.extension.askWriteStoragePermission
+import com.volio.vn.boom_project.extension.beGone
+import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
@@ -32,6 +36,8 @@ import com.volio.vn.boom_project.ui.dialog.PermissionDialog
 import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.ui.view_model.MediaViewModel
 import com.volio.vn.boom_project.ui.visible
+import com.volio.vn.boom_project.utils.AdsUtils
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.FileUtils
 import com.volio.vn.boom_project.utils.XiaomiUtilities
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -57,6 +63,20 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     @Inject
     lateinit var recordService: RecordServiceController
+
+    private val handlerCollapse = Handler(Looper.getMainLooper())
+
+    private val runnableCollapse = object : Runnable{
+        override fun run() {
+            if (isAdded && view != null && Constants.nativeCollapseId != "" && isNetworkConnected() && MMKVUtils.enableNativeCollapse){
+                AdsUtils.loadNativeCollapsible(activity, viewLifecycleOwner, Constants.nativeCollapseId, binding.layoutAdsNative, false){
+                    handlerCollapse.removeCallbacks(this)
+                    handlerCollapse.postDelayed(this, MMKVUtils.timeGapNativeCollapse)
+                }
+                handlerCollapse.postDelayed(this, MMKVUtils.timeGapNativeCollapse)
+            }
+        }
+    }
 
     private val xiaomiActivityResultLauncher: ActivityResultLauncher<Intent> =
         registerForActivityResult(
@@ -219,7 +239,28 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
         initData()
         initRcv()
         getPermission()
-        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home", screenName())
+        initAds()
+    }
+
+    private fun initAds() {
+        if (isNetworkConnected()){
+            binding.layoutAds.beVisible()
+            binding.layoutAdsNative.beVisible()
+            binding.viewDecorator.beVisible()
+            if (MMKVUtils.enableNativeCollapse && Constants.nativeCollapseId != ""){
+                AdsUtils.loadNativeCollapsible(activity, viewLifecycleOwner, Constants.nativeCollapseId, binding.layoutAdsNative, true){
+                    handlerCollapse.removeCallbacks(runnableCollapse)
+                    handlerCollapse.postDelayed(runnableCollapse, MMKVUtils.timeGapNativeCollapse)
+                }
+            }else{
+                binding.viewDecorator.beGone()
+                loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home", screenName())
+            }
+        }else{
+            binding.viewDecorator.beGone()
+            binding.layoutAds.beGone()
+            binding.layoutAdsNative.beGone()
+        }
     }
 
     private fun initRcv() {
@@ -282,6 +323,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     override fun onResume() {
         super.onResume()
         binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
+        if (isNetworkConnected() && MMKVUtils.enableNativeCollapse){
+            handlerCollapse.removeCallbacks(runnableCollapse)
+            handlerCollapse.post(runnableCollapse)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handlerCollapse.removeCallbacks(runnableCollapse)
     }
 
     override fun screenName(): String = ScreenTracking.screenHome
