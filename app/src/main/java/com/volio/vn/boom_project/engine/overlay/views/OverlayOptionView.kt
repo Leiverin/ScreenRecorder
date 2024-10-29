@@ -47,6 +47,7 @@ class OverlayOptionView(
     private var stateCurrent = StateRecord.STOPPED
     private var numViewDisplay = 4
     private var wasEnabled = true
+    private var countDisplayWhenRecord = 5
 
     var onEventOptionsListener: IOnEventOptionsListener? = null
     var onOptionsHidden: (Int, Int) -> Unit = {_, _ -> }
@@ -241,7 +242,7 @@ class OverlayOptionView(
                 val yDst: Int = ((binding.btnClose.y + binding.btnClose.height / 8f) + sin(angleCurrent) * (radius)).toInt()
 
                 // posPlus is 4 coz this is in order of view
-                moveOptions(i,5, xDst, yDst, true)
+                moveOptions(i,countDisplayWhenRecord, xDst, yDst, true)
             }
         }
 
@@ -285,7 +286,7 @@ class OverlayOptionView(
     private fun hideOptions(onEnd: () -> Unit){
         for (i in 0 until numViewDisplay) {
             // Fix position in here
-            moveOptions(i, if(stateCurrent == StateRecord.STOPPED) 1 else 5, initialPos.first, initialPos.second, false){ pos ->
+            moveOptions(i, if(stateCurrent == StateRecord.STOPPED) 1 else countDisplayWhenRecord, initialPos.first, initialPos.second, false){ pos ->
                if (pos == numViewDisplay - 1){
                    onEnd.invoke()
                }

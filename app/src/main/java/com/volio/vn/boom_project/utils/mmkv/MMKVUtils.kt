@@ -164,6 +164,18 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.LIST_LANDSCAPE, value)
         }
 
+    var enableNativeCollapse: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.NATIVE_COLLAPSE, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.NATIVE_COLLAPSE, value)
+        }
+
+    var timeGapNativeCollapse: Long
+        get() = MMKV.defaultMMKV().decodeLong(MMKVKey.TIME_GAP_NATIVE_COLLAPSE, 10000L)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.TIME_GAP_NATIVE_COLLAPSE, value)
+        }
+
     fun getListLandscape(): List<String> {
         return listLandscape.split(",").filter { it.isNotBlank() }
     }

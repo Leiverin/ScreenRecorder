@@ -12,6 +12,8 @@ object Constants {
     const val PERCENT_SCREEN = 0.5f
     var adResumeLoaded = false
 
+    const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
+    const val ENABLE_NATIVE_COLLAPSE = "enable_native_collapse"
 
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
@@ -83,6 +85,7 @@ object Constants {
     const val ERROR_NOT_SUPPORT_AUDIO_ENCODER = "0x80001001"
     const val ERROR_CREATE_VISUAL = "projection_must_be_stop"
 
+    var nativeCollapseId = "ca-app-pub-8541569573502186/7781187675"
 }
 
 fun View.haveInternet(): Boolean {

@@ -89,6 +89,12 @@
       "adsType": "native",
       "id": "ca-app-pub-8541569573502186/9104848995",
       "isEnable": "enable"
+    },
+    {
+      "spaceName": "ADMOB_Native_collab-home",
+      "adsType": "native",
+      "id": "ca-app-pub-8541569573502186/7781187675",
+      "isEnable": "enable"
     }
   ]
 }

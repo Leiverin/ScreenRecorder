@@ -7,6 +7,7 @@ import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 import com.admob.ads.nativead.AdmobNative
+import com.admob.ads.open.AdmobOpenResume
 import com.admob.ads.open.AdmobOpenSplash
 import com.admob.cmp.GDPRUtils
 import com.volio.vn.boom_project.BuildConfig
@@ -19,18 +20,20 @@ import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.boom_project.utils.tracking.Tracking
 
 class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
+
     override fun fragment(): BaseFragment<*, *> = fragment
-    fun navToHome() {
+
+    fun navToHome(){
         val directions = SplashFragmentDirections.actionSplashFragmentToHomeFragment()
         navigateTo(R.id.splashFragment, directions)
     }
 
-    fun navToEdit() {
+    fun navToEdit(){
         val directions = SplashFragmentDirections.actionSplashFragmentToEditVideoFragment()
         navigateTo(R.id.splashFragment, directions)
     }
 
-    fun navToLanguage() {
+    fun navToLanguage(){
         val directions = SplashFragmentDirections.actionSplashFragmentToLanguageFragment()
         navigateTo(R.id.splashFragment, directions)
     }

@@ -122,7 +122,6 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
     override fun onResume() {
         super.onResume()
         ScreenTracking.onScreenResume(screenName())
-//        setFullScreen()
     }
 
     private fun setFullScreen() {

@@ -282,13 +282,20 @@
             app:layout_constraintBottom_toTopOf="@id/layoutAds"
             app:layout_constraintDimensionRatio="360:152" />
 
+        <View
+            android:id="@+id/viewDecorator"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="#787878"
+            app:layout_constraintBottom_toTopOf="@+id/layoutAds"
+            />
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@drawable/bg_f0f0f0_12"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="320:50">
+            app:layout_constraintDimensionRatio="360:104"
+            app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -297,6 +304,13 @@
                 android:text="@string/loading_ads"
                 android:textColor="@color/black" />
         </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/layoutAdsNative"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_f0f0f0_12"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
