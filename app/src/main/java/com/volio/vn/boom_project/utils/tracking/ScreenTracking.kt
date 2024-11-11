@@ -30,7 +30,6 @@ object ScreenTracking {
         if (currentScreen != screenName) {
             previousScreen = currentScreen
             currentScreen = screenName
-            Log.d("TAGGGGGG", "onScreenResume: $previousScreen + $currentScreen")
         }
         currentScreenEnterTimer = System.currentTimeMillis()
     }
