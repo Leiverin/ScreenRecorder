@@ -15,6 +15,11 @@ object Constants {
     const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
     const val ENABLE_NATIVE_COLLAPSE = "enable_native_collapse"
 
+    // Screen first open
+    const val LANGUAGE_SCREEN = 1
+    const val ONBOARDING_SCREEN = 2
+    const val FAVOURITE_SCREEN = 3
+
     // Action
     const val ACTION_START_FOREGROUND = "action_start_foreground"
     const val ACTION_UPDATE_STATE_FAB = "action_update_state_fab"
@@ -85,7 +90,7 @@ object Constants {
     const val ERROR_NOT_SUPPORT_AUDIO_ENCODER = "0x80001001"
     const val ERROR_CREATE_VISUAL = "projection_must_be_stop"
 
-    var nativeCollapseId = "ca-app-pub-8541569573502186/7781187675"
+    var nativeCollapseId = "ca-app-pub-8541569573502186/1602684337"
 }
 
 fun View.haveInternet(): Boolean {

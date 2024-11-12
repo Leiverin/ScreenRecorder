@@ -152,6 +152,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     override fun getLayoutId() = R.layout.fragment_home
 
     override fun observersData() {
+        MMKVUtils.firstOpen = false
         isUseBackPress = false
         viewModel.stateCurrent.observe(viewLifecycleOwner) {
         }

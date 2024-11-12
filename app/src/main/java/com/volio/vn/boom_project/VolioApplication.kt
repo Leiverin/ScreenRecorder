@@ -123,7 +123,7 @@ class VolioApplication : Application() {
                     runCatching {
                         val data = getString("ads_config")
                         val ads = Gson().fromJson(data, Ads::class.java)
-                        val nativeCollapse = ads.listAdsChild.find { it.spaceName == "ADMOB_Native_collab-home" }
+                        val nativeCollapse = ads.listAdsChild.find { it.spaceName == "Admob_Native_GeneralID" }
                         if (nativeCollapse != null){
                             Constants.nativeCollapseId = if (nativeCollapse.isEnable()) nativeCollapse.adsId else ""
                         }

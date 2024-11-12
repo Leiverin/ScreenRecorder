@@ -17,5 +17,13 @@ data class OnboardObject(
             list.add(OnboardObject(R.drawable.img_onboarding_3, R.string.onboarding_2))
             return list
         }
+        fun onboardingChristmasObjects(isNetworkConnected: Boolean, isTutorial: Boolean): List<OnboardObject>{
+            val list = mutableListOf(
+                OnboardObject(R.drawable.bg_onboarding_christmas_first, R.string.onboarding_0),
+                OnboardObject(R.drawable.bg_onboarding_christmas_second, R.string.onboarding_2_christmas),
+            )
+            if (isNetworkConnected && !isTutorial) list.add(1, OnboardObject(-1, -1))
+            return list
+        }
     }
 }

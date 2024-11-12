@@ -93,11 +93,9 @@ abstract class BaseFragment<V : ViewDataBinding, N : BaseNavigation> :
         initListener()
     }
 
-
     open fun getDataBundle(arguments: Bundle?) {
 
     }
-
 
     @LayoutRes
     abstract fun getLayoutId(): Int
