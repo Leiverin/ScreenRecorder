@@ -245,7 +245,12 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         binding.layoutDraw.onGlobalLayoutListener {
             caculatorView(binding.layoutDraw.width.toFloat(), binding.layoutDraw.height.toFloat())
         }
-        loadNative(binding.layoutAds, "Admob_Native_GeneralID", R.layout.layout_native_small, screenName())
+        loadNative(
+            binding.layoutAds,
+            "ADMOB_Native_Edit",
+            R.layout.layout_native_small,
+            screenName()
+        )
     }
 
     private fun initData() {
@@ -368,7 +373,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 lastBmp.compress(Bitmap.CompressFormat.PNG, 80, this)
                             }.close()
                             withContext(Dispatchers.Main) {
-                                showInter(space = "Admob_Interstitial_GeneralID", nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
+                                showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
 //                                    exportFileToGallery(context, file.path)
                                     runCatching {
                                         FileUtils.getInfoPath(context, file.path) {

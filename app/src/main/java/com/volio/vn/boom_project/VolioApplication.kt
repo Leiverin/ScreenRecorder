@@ -123,12 +123,13 @@ class VolioApplication : Application() {
                     runCatching {
                         val data = getString("ads_config")
                         val ads = Gson().fromJson(data, Ads::class.java)
-                        val nativeCollapse = ads.listAdsChild.find { it.spaceName == "Admob_Native_GeneralID" }
+                        val nativeCollapse = ads.listAdsChild.find { it.spaceName == "ADMOB_Native_collab-home" }
                         if (nativeCollapse != null){
                             Constants.nativeCollapseId = if (nativeCollapse.isEnable()) nativeCollapse.adsId else ""
                         }
                         MMKVUtils.timeGapNativeCollapse = getLong(Constants.TIME_GAP_NATIVE_COLLAPSE)
                         MMKVUtils.enableNativeCollapse = getBoolean(Constants.ENABLE_NATIVE_COLLAPSE)
+                        MMKVUtils.enableFavouriteScreen = getBoolean(Constants.ENABLE_FAVOURITE_SCREEN)
                     }
                 }
             }

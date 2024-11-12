@@ -3,6 +3,7 @@ package com.volio.vn.boom_project.ui.favourite
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
+import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 
 class FavouriteNavigation(val fragment: FavouriteFragment) : BaseNavigation() {
 
@@ -11,8 +12,10 @@ class FavouriteNavigation(val fragment: FavouriteFragment) : BaseNavigation() {
     }
 
     fun navToHome(){
-        val directions = FavouriteFragmentDirections.actionFavouriteFragmentToHomeFragment()
-        navigateTo(R.id.favouriteFragment, directions)
+        showInter(nextScreen = ScreenTracking.screenHome){
+            val directions = FavouriteFragmentDirections.actionFavouriteFragmentToHomeFragment()
+            navigateTo(R.id.favouriteFragment, directions)
+        }
     }
 
 }

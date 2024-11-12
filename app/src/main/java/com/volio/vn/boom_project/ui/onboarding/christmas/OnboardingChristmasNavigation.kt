@@ -11,8 +11,13 @@ class OnboardingChristmasNavigation(val fragment: OnboardingChristmasFragment) :
         return fragment
     }
 
-    fun navToHome() {
+    fun navToOnboardingChristmas() {
         val directions = OnboardingChristmasFragmentDirections.actionOnboardingChristmasFragmentToFavouriteFragment()
+        navigateTo(R.id.onboardingChristmasFragment, directions)
+    }
+
+    fun navToHome() {
+        val directions = OnboardingChristmasFragmentDirections.actionOnboardingChristmasFragmentToHomeFragment()
         navigateTo(R.id.onboardingChristmasFragment, directions)
     }
 

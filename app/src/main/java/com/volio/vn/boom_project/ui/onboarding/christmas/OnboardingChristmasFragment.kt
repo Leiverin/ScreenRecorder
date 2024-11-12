@@ -43,7 +43,11 @@ class OnboardingChristmasFragment :
             if (viewModel.currentIndex.value!! < 2) {
                 binding.viewPager2.currentItem = viewModel.currentIndex.value!! + 1
             } else {
-                navigation.navToHome()
+                if (MMKVUtils.enableFavouriteScreen){
+                    navigation.navToOnboardingChristmas()
+                }else{
+                    navigation.navToHome()
+                }
             }
         }
     }

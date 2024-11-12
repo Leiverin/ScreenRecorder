@@ -23,7 +23,7 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
     }
 
     fun navToVideoPreview(mediaModel: MediaModel) {
-        showInter(space = "Admob_Interstitial_GeneralID", nextScreen = ScreenTracking.screenOptionsEditVideo) {
+        showInter(nextScreen = ScreenTracking.screenOptionsEditVideo) {
             val directions =
                 HomeFragmentDirections.actionHomeFragmentToVideoPreviewFragment().apply {
                     this.mediaModel = mediaModel
@@ -33,7 +33,7 @@ class HomeNavigation(val fragment: HomeFragment) : BaseNavigation() {
     }
 
     fun navToImagePreview(mediaModel: MediaModel) {
-        showInter(space = "Admob_Interstitial_GeneralID", nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
+        showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
             val directions =
                 HomeFragmentDirections.actionHomeFragmentToImagePreviewFragment().apply {
                     this.mediaModel = mediaModel

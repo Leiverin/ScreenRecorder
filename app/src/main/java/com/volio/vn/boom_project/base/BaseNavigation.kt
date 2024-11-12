@@ -114,21 +114,25 @@ abstract class BaseNavigation {
     }
 
     fun showInter(space: String = "ADMOB_Interstitial_IDchung", nextScreen: String = "", action: () -> Unit){
-        AdmobInter.show(
-            space,
-            showLoadingInter = false,
-            nextActionBeforeDismiss = true,
-            nextActionBeforeDismissDelayTime = 200,
-            callback = object : TAdCallback {
-                override fun onPaidValueListener(bundle: Bundle) {
-                    super.onPaidValueListener(bundle)
-                    Tracking.logShowInterScreenParams(fragment().screenName(), nextScreen, bundle)
+        if (fragment().isNetworkConnected()){
+            AdmobInter.show(
+                space,
+                showLoadingInter = false,
+                nextActionBeforeDismiss = true,
+                nextActionBeforeDismissDelayTime = 200,
+                callback = object : TAdCallback {
+                    override fun onPaidValueListener(bundle: Bundle) {
+                        super.onPaidValueListener(bundle)
+                        Tracking.logShowInterScreenParams(fragment().screenName(), nextScreen, bundle)
+                    }
+                },
+                nextAction = {
+                    action.invoke()
                 }
-            },
-            nextAction = {
-                action.invoke()
-            }
-        )
+            )
+        }else{
+            action.invoke()
+        }
     }
 
 }

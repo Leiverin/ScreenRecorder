@@ -108,8 +108,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
     override fun onViewReady() {
         getPathData()
         mediaModel?.path?.let { path -> updateData(path) }
-//        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview", screenName())
-        loadNative(binding.layoutAds, "Admob_Native_GeneralID", R.layout.layout_native_small, screenName())
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview", screenName())
     }
 
     private fun getPathData() {

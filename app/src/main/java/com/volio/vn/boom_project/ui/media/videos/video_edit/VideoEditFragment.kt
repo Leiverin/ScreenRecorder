@@ -208,7 +208,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
         viewModel.isMute.value?.let { if (path != null) setPath(path!!, it) }
         loadNative(
             binding.layoutAds,
-            "Admob_Native_GeneralID",
+            "ADMOB_Native_Edit",
             R.layout.layout_native_small,
             screenName()
         )
@@ -266,7 +266,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
         super.onCompleted(composition, exportResult)
         binding.ivSave.isEnabled = true
-        showInter(space = "Admob_Interstitial_GeneralID", nextScreen = ScreenTracking.screenOptionsEditVideo) {
+        showInter(nextScreen = ScreenTracking.screenOptionsEditVideo) {
             pathResult?.let { path ->
                 FileUtils.getInfoPath(context, path) { mediaModel ->
                     mediaModel?.let {

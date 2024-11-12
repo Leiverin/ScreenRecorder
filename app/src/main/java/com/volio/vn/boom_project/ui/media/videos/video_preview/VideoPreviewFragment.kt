@@ -135,8 +135,7 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
     }
 
     override fun onViewReady() {
-        loadNative(binding.layoutAds, "Admob_Native_GeneralID", R.layout.layout_native_small, screenName())
-//        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview", screenName())
+        loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Preview", screenName())
     }
 
     override fun screenName(): String = ScreenTracking.screenOptionsEditVideo

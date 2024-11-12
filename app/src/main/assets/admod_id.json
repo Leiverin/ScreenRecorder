@@ -95,18 +95,6 @@
       "adsType": "native",
       "id": "ca-app-pub-8541569573502186/7781187675",
       "isEnable": "enable"
-    },
-    {
-      "spaceName": "Admob_Native_GeneralID",
-      "adsType": "native",
-      "id": "ca-app-pub-8541569573502186/1602684337",
-      "isEnable": "enable"
-    },
-    {
-      "spaceName": "Admob_Interstitial_GeneralID",
-      "adsType": "native",
-      "id": "ca-app-pub-8541569573502186/4037275985",
-      "isEnable": "enable"
     }
   ]
 }
