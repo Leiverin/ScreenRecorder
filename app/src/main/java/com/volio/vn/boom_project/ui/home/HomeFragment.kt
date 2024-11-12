@@ -269,7 +269,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun onViewReady() {
         Update.checkShowUpdate()
-        MMKVUtils.firstOpen = false
         initData()
         initRcv()
         getPermission()

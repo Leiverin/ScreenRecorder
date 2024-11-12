@@ -45,7 +45,9 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
     }
 
     override fun onViewReady() {
-        MMKVUtils.firstOpen = false
+        if (!MMKVUtils.enableFavouriteScreen){
+            MMKVUtils.firstOpen = false
+        }
         isNetworkConnected = isNetworkConnected()
         list.clear()
         list.addAll(OnboardObject.onboardObjects(isNetworkConnected, args.isTutorial))

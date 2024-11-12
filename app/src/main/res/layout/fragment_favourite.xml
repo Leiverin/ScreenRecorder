@@ -55,7 +55,7 @@
                 android:background="@drawable/bg_item_fav"
                 android:button="@null"
                 android:drawableTint="@color/color_text_item_fav"
-                android:drawableStart="@drawable/ic_fav_video_hd"
+                android:drawableStart="@drawable/ic_fav_game_highlight"
                 android:layout_marginTop="@dimen/_28sdp"
                 />
 
@@ -75,7 +75,7 @@
                 android:singleLine="true"
                 android:layout_marginTop="@dimen/_28sdp"
                 android:drawableTint="@color/color_text_item_fav"
-                android:drawableStart="@drawable/ic_fav_video_hd"
+                android:drawableStart="@drawable/ic_fav_screenshot"
                 />
 
 

@@ -4,10 +4,5 @@
 
     <string name="facebook_app_id" translatable="false">1264997874676772</string>
     <string name="facebook_client_token" translatable="false">6809e6c1c62823be5029818736cba519</string>
-    <string name="onboarding_2_christmas">Capture Screen One Click</string>
-    <string name="select_your_favourite_recording">Select your favourite recording</string>
-    <string name="video_hd">Video HD</string>
-    <string name="game_highlight">Game highlight</string>
-    <string name="please_select_your_favourite_recording">Please select your favourite recording</string>
 
 </resources>

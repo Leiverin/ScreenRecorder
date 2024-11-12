@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">请等待几秒钟</string>
     <string name="done">完成</string>
     <string name="let_s_start_using">让我们开始使用</string>
+    <string name="onboarding_2_christmas">一键截屏</string>
+    <string name="select_your_favourite_recording">选择您最喜欢的录音</string>
+    <string name="video_hd">视频高清</string>
+    <string name="game_highlight">游戏亮点</string>
+    <string name="please_select_your_favourite_recording">请选择您最喜欢的录音</string>
 </resources>

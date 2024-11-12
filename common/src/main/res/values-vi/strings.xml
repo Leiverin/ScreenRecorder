@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">Vui lòng đợi vài giây</string>
     <string name="done">Xong</string>
     <string name="let_s_start_using">Hãy bắt đầu sử dụng</string>
+    <string name="onboarding_2_christmas">Chụp màn hình bằng một cú nhấp chuột</string>
+    <string name="select_your_favourite_recording">Chọn bản ghi yêu thích của bạn</string>
+    <string name="video_hd">Video HD</string>
+    <string name="game_highlight"> Điểm nổi bật của trò chơi</string>
+    <string name="please_select_your_favourite_recording">Hãy chọn bản ghi âm yêu thích của bạn</string>
 </resources>

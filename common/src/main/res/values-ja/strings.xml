@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">数秒お待ちください</string>
     <string name="done">完了</string>
     <string name="let_s_start_using">使ってみましょう</string>
+    <string name="onboarding_2_christmas">ワンクリックで画面をキャプチャ</string>
+    <string name="select_your_favourite_recording">お気に入りの録音を選択してください</string>
+    <string name="video_hd">ビデオ HD</string>
+    <string name="game_highlight">ゲームのハイライト</string>
+    <string name="please_select_your_favourite_recording">お気に入りの録音を選択してください</string>
 </resources>

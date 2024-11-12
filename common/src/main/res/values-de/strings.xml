@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">Bitte warten Sie ein paar Sekunden</string>
     <string name="done">Fertig</string>
     <string name="let_s_start_using">Lassen Sie uns mit der Verwendung beginnen</string>
+    <string name="onboarding_2_christmas">Bildschirmaufnahme mit einem Klick</string>
+    <string name="select_your_favourite_recording">Wählen Sie Ihre Lieblingsaufnahme aus</string>
+    <string name="video_hd">Video HD</string>
+    <string name="game_highlight">Spielhighlight</string>
+    <string name="please_select_your_favourite_recording">Bitte wählen Sie Ihre Lieblingsaufnahme aus</string>
 </resources>

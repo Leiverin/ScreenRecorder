@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন</string>
     <string name="done"> সম্পন্ন</string>
     <string name="let_s_start_using">আসুন ব্যবহার করা শুরু করি</string>
+    <string name="onboarding_2_christmas"> এক ক্লিকে ক্যাপচার স্ক্রিন</string>
+    <string name="select_your_favourite_recording"> আপনার প্রিয় রেকর্ডিং নির্বাচন করুন</string>
+    <string name="video_hd">ভিডিও এইচডি</string>
+    <string name="game_highlight">গেম হাইলাইট</string>
+    <string name="please_select_your_favourite_recording">অনুগ্রহ করে আপনার প্রিয় রেকর্ডিং নির্বাচন করুন</string>
 </resources>
