@@ -171,4 +171,10 @@
     <string name="please_wait_a_few_secconds">Please wait a few secconds</string>
     <string name="done">Done</string>
     <string name="let_s_start_using">Let’s start using</string>
+
+    <string name="onboarding_2_christmas">Capture Screen One Click</string>
+    <string name="select_your_favourite_recording">Select your favourite recording</string>
+    <string name="video_hd">Video HD</string>
+    <string name="game_highlight">Game highlight</string>
+    <string name="please_select_your_favourite_recording">Please select your favourite recording</string>
 </resources>

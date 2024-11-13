@@ -15,6 +15,7 @@ import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
 import com.volio.vn.boom_project.ui.MainActivity
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.boom_project.utils.tracking.Tracking
@@ -28,12 +29,22 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
         navigateTo(R.id.splashFragment, directions)
     }
 
+    fun navToOnboardingScreen(){
+        val directions = SplashFragmentDirections.actionSplashFragmentToOnboardingChristmasFragment()
+        navigateTo(R.id.splashFragment, directions)
+    }
+
+    private fun navToFavoriteScreen(){
+        val directions = SplashFragmentDirections.actionSplashFragmentToFavouriteFragment()
+        navigateTo(R.id.splashFragment, directions)
+    }
+
     fun navToEdit(){
         val directions = SplashFragmentDirections.actionSplashFragmentToEditVideoFragment()
         navigateTo(R.id.splashFragment, directions)
     }
 
-    fun navToLanguage(){
+    private fun navToLanguage(){
         val directions = SplashFragmentDirections.actionSplashFragmentToLanguageFragment()
         navigateTo(R.id.splashFragment, directions)
     }
@@ -41,10 +52,17 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     fun changeScreen() {
         showAdsSplash {
             if (MMKVUtils.firstOpen) {
-                navToLanguage()
+                moveScreenWithFirstOpen()
             } else {
                 navToHome()
             }
+        }
+    }
+
+    private fun moveScreenWithFirstOpen() {
+        when(MMKVUtils.currentScreen){
+            Constants.LANGUAGE_SCREEN -> navToLanguage()
+            else -> navToFavoriteScreen()
         }
     }
 
@@ -53,7 +71,7 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
             fragment.activity?.let {
                 GDPRUtils.showCMP(it as MainActivity, BuildConfig.DEBUG) {
                     AdmobInter.load("ADMOB_Interstitial_IDchung")
-                    if (MMKVUtils.firstOpen) {
+                    if (MMKVUtils.firstOpen && MMKVUtils.currentScreen == Constants.LANGUAGE_SCREEN) {
                         AdmobNative.loadOnly("ADMOB_Native_Language")
                         AdmobNative.loadOnly("ADMOB_Native_Onboarding-Full")
                     }

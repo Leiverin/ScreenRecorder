@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">กรุณารอสักครู่</string>
     <string name="done">เสร็จแล้ว</string>
     <string name="let_s_start_using">มาเริ่มใช้กัน</string>
+    <string name="onboarding_2_christmas">จับภาพหน้าจอเพียงคลิกเดียว</string>
+    <string name="select_your_favourite_recording">เลือกการบันทึกที่คุณชื่นชอบ</string>
+    <string name="video_hd">วิดีโอ HD</string>
+    <string name="game_highlight">ไฮไลท์เกม</string>
+    <string name="please_select_your_favourite_recording">กรุณาเลือกการบันทึกที่คุณชื่นชอบ</string>
 </resources>

@@ -129,6 +129,7 @@ class VolioApplication : Application() {
                         }
                         MMKVUtils.timeGapNativeCollapse = getLong(Constants.TIME_GAP_NATIVE_COLLAPSE)
                         MMKVUtils.enableNativeCollapse = getBoolean(Constants.ENABLE_NATIVE_COLLAPSE)
+                        MMKVUtils.enableFavouriteScreen = getBoolean(Constants.ENABLE_FAVOURITE_SCREEN)
                     }
                 }
             }

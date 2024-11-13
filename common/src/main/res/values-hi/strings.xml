@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">कृपया कुछ सेकंड प्रतीक्षा करें</string>
     <string name="done">हो गया</string>
     <string name="let_s_start_using">आइए उपयोग शुरू करें</string>
+    <string name="onboarding_2_christmas"> एक क्लिक में स्क्रीन कैप्चर करें</string>
+    <string name="select_your_favourite_recording">अपनी पसंदीदा रिकॉर्डिंग चुनें</string>
+    <string name="video_hd">वीडियो एचडी</string>
+    <string name="game_highlight">गेम हाइलाइट</string>
+    <string name="please_select_your_favourite_recording">कृपया अपनी पसंदीदा रिकॉर्डिंग चुनें</string>
 </resources>

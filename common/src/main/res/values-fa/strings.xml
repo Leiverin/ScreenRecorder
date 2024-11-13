@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">لطفا چند ثانیه صبر کنید</string>
     <string name="done"> انجام شد</string>
     <string name="let_s_start_using"> بیایید استفاده را شروع کنیم</string>
+    <string name="onboarding_2_christmas"> تصویربرداری از صفحه با یک کلیک</string>
+    <string name="select_your_favourite_recording"> ضبط مورد علاقه خود را انتخاب کنید</string>
+    <string name="video_hd"> ویدئو HD</string>
+    <string name="game_highlight"> هایلایت بازی</string>
+    <string name="please_select_your_favourite_recording"> لطفا ضبط مورد علاقه خود را انتخاب کنید</string>
 </resources>

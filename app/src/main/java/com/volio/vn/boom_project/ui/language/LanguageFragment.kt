@@ -10,6 +10,7 @@ import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
 import com.volio.vn.boom_project.ui.loadImage
+import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setPreventDoubleClick
@@ -25,6 +26,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     override fun getLayoutId() = R.layout.fragment_language
 
     override fun initListener() {
+        MMKVUtils.currentScreen = Constants.LANGUAGE_SCREEN
         binding.ivSelect.setPreventDoubleClick {
             currentLang?.let {
                 if (it.locale.isNotEmpty()) {
@@ -97,7 +99,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToOnboard()
+            navigation.navToOnboardingChristmas()
         } else {
             navigation.popBackStack()
         }

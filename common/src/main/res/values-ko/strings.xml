@@ -166,4 +166,9 @@
     <string name="please_wait_a_few_secconds">몇 초만 기다려 주세요.</string>
     <string name="done">완료</string>
     <string name="let_s_start_using">사용해 보겠습니다.</string>
+    <string name="onboarding_2_christmas">캡처 화면 원클릭</string>
+    <string name="select_your_favourite_recording">가장 좋아하는 녹음을 선택하세요</string>
+    <string name="video_hd">비디오 HD</string>
+    <string name="game_highlight">게임 하이라이트</string>
+    <string name="please_select_your_favourite_recording">가장 좋아하는 녹음을 선택하세요.</string>
 </resources>

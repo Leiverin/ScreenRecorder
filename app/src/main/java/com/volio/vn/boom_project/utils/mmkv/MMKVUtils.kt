@@ -26,6 +26,12 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.FIRST_OPEN, value)
         }
 
+    var currentScreen: Int
+        get() = MMKV.defaultMMKV().decodeInt(MMKVKey.CURRENT_SCREEN_FIRST_OPEN, Constants.LANGUAGE_SCREEN)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.CURRENT_SCREEN_FIRST_OPEN, value)
+        }
+
     var hasRecord: Boolean
         get() = MMKV.defaultMMKV().decodeBool(MMKVKey.HAS_RECORD, true)
         set(value) {
@@ -168,6 +174,12 @@ object MMKVUtils {
         get() = MMKV.defaultMMKV().decodeBool(MMKVKey.NATIVE_COLLAPSE, true)
         set(value) {
             MMKV.defaultMMKV().encode(MMKVKey.NATIVE_COLLAPSE, value)
+        }
+
+    var enableFavouriteScreen: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_FAVOURITE_SCREEN, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_FAVOURITE_SCREEN, value)
         }
 
     var timeGapNativeCollapse: Long

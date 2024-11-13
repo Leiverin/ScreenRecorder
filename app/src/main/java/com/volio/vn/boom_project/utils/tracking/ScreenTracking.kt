@@ -30,7 +30,6 @@ object ScreenTracking {
         if (currentScreen != screenName) {
             previousScreen = currentScreen
             currentScreen = screenName
-            Log.d("TAGGGGGG", "onScreenResume: $previousScreen + $currentScreen")
         }
         currentScreenEnterTimer = System.currentTimeMillis()
     }
@@ -51,4 +50,5 @@ object ScreenTracking {
     const val screenEditScreenshot = "open_screen_14"
     const val screenPhotoView = "open_screen_15"
     const val screenCaptured = "open_screen_16"
+    const val screenFavourite = "open_screen_17"
 }

@@ -5,6 +5,7 @@ object MMKVKey {
     const val IS_FIRST_OPEN = "IS_FIRST_OPEN"
     const val VIEW_MODE = "VIEW_MODE"
     const val FIRST_OPEN = "first_open"
+    const val CURRENT_SCREEN_FIRST_OPEN = "current_screen_first_open"
     const val IS_PREMIUM = "is_premium"
     const val HAS_RECORD = "has_record"
     const val TIME_COUNTDOWN = "time_countdown"
@@ -31,5 +32,6 @@ object MMKVKey {
     const val LIST_LANDSCAPE = "list_landscape"
     const val NATIVE_COLLAPSE = "native_collapse"
     const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
+    const val ENABLE_FAVOURITE_SCREEN = "enable_favorite_screen"
 
 }
