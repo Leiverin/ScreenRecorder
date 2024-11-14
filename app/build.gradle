@@ -18,8 +18,8 @@ android {
         applicationId "com.voicerecorder.screenrecorder.videorecorder"
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName "1.0.7_1"
+        versionCode 9
+        versionName "1.0.8"
         setProperty("archivesBaseName", "ScreenRecorder_$versionName")
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
