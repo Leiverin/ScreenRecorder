@@ -2,4 +2,3 @@ include:
   - project: "govo-tech/template-ci"
     ref: master
     file: ".build-with-builder-auto.yml"
-
