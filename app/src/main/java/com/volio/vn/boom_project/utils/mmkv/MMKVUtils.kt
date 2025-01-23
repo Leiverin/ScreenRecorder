@@ -182,6 +182,12 @@ object MMKVUtils {
             MMKV.defaultMMKV().encode(MMKVKey.ENABLE_FAVOURITE_SCREEN, value)
         }
 
+    var enableNewLanguageScreen: Boolean
+        get() = MMKV.defaultMMKV().decodeBool(MMKVKey.ENABLE_NEW_LANGUAGE_SCREEN, true)
+        set(value) {
+            MMKV.defaultMMKV().encode(MMKVKey.ENABLE_NEW_LANGUAGE_SCREEN, value)
+        }
+
     var timeGapNativeCollapse: Long
         get() = MMKV.defaultMMKV().decodeLong(MMKVKey.TIME_GAP_NATIVE_COLLAPSE, 10000L)
         set(value) {

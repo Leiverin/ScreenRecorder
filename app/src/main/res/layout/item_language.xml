@@ -20,6 +20,10 @@
             type="Boolean" />
 
         <variable
+            name="defaultText"
+            type="String" />
+
+        <variable
             name="onClick"
             type="android.view.View.OnClickListener" />
     </data>
@@ -58,7 +62,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_16sdp"
-            android:text="@string/default_lang"
+            android:text="@{defaultText}"
             android:textColor="@color/color_2B3A4C"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/img_check"

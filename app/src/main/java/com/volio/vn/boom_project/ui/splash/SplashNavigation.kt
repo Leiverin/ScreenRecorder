@@ -49,6 +49,19 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
         navigateTo(R.id.splashFragment, directions)
     }
 
+    private fun navLanguageWithCondition(){
+        if (MMKVUtils.enableNewLanguageScreen){
+            navToLanguageSecond()
+        }else{
+            navToLanguage()
+        }
+    }
+
+    private fun navToLanguageSecond(){
+        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageSecondFragment()
+        navigateTo(R.id.splashFragment, directions)
+    }
+
     fun changeScreen() {
         showAdsSplash {
             if (MMKVUtils.firstOpen) {
@@ -61,7 +74,7 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
 
     private fun moveScreenWithFirstOpen() {
         when(MMKVUtils.currentScreen){
-            Constants.LANGUAGE_SCREEN -> navToLanguage()
+            Constants.LANGUAGE_SCREEN -> navLanguageWithCondition()
             else -> navToFavoriteScreen()
         }
     }
@@ -73,6 +86,7 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
                     AdmobInter.load("ADMOB_Interstitial_IDchung")
                     if (MMKVUtils.firstOpen && MMKVUtils.currentScreen == Constants.LANGUAGE_SCREEN) {
                         AdmobNative.loadOnly("ADMOB_Native_Language")
+                        AdmobNative.loadOnly("ADMOB_Native_Language-request")
                         AdmobNative.loadOnly("ADMOB_Native_Onboarding-Full")
                     }
                     showInterSplash { action.invoke() }

@@ -15,6 +15,7 @@ object Constants {
     const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
     const val ENABLE_NATIVE_COLLAPSE = "enable_native_collapse"
     const val ENABLE_FAVOURITE_SCREEN = "enable_favourite_screen"
+    const val ENABLE_NEW_LANGUAGE_SCREEN = "enable_new_language_screen"
 
     // Screen first open
     const val LANGUAGE_SCREEN = 1

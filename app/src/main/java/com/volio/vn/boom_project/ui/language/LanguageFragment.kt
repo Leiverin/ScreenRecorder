@@ -9,6 +9,7 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
+import com.volio.vn.boom_project.ui.language_second.LanguageViewModel
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -20,9 +21,11 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
 
     val viewModel: LanguageViewModel by viewModels()
 
-    var currentLang: Language.LanguageEntity? = null//Language.languages[0]
-    override val navigation = LanguageNavigation(this)
+    var currentLang: Language.LanguageEntity? = null
     var isReloadNative = false
+
+    override val navigation = LanguageNavigation(this)
+
     override fun getLayoutId() = R.layout.fragment_language
 
     override fun initListener() {

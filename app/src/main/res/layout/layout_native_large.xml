@@ -46,7 +46,7 @@
                 android:id="@+id/tvAd"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/bg_ad_mark"
                 android:elevation="@dimen/_2sdp"
                 android:fontFamily="@font/poppins_medium"

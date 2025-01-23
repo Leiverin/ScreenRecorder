@@ -33,5 +33,6 @@ object MMKVKey {
     const val NATIVE_COLLAPSE = "native_collapse"
     const val TIME_GAP_NATIVE_COLLAPSE = "time_gap_native_collapse"
     const val ENABLE_FAVOURITE_SCREEN = "enable_favorite_screen"
+    const val ENABLE_NEW_LANGUAGE_SCREEN = "enable_new_language_screen"
 
 }

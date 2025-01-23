@@ -10,7 +10,6 @@ import android.view.View
 import androidx.core.animation.doOnEnd
 import com.example.common.R
 
-
 class LoadingView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

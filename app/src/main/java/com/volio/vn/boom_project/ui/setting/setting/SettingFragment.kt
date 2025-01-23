@@ -108,7 +108,11 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
         // Settings
         binding.btnLanguage.setPreventDoubleClick {
-            navigation.navToLanguage()
+            if (MMKVUtils.enableNewLanguageScreen){
+                navigation.navToLanguageSecond()
+            }else{
+                navigation.navToLanguage()
+            }
         }
         binding.btnRate.setPreventDoubleClick {
             DialogLib.showDialogRate(requireContext(), screenName(), object : DialogNewInterface {
