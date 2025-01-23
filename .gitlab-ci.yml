@@ -1,7 +1,8 @@
 include:
   - project: "govo-tech/template-ci"
     ref: master
-    file: ".docker-with-workstation.yml"
+    file: ".build-with-builder-auto.yml"
+
 
 
 
