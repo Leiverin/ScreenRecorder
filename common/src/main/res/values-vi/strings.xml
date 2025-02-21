@@ -91,7 +91,6 @@
     <string name="onboarding_0">Quay video với chất lượng cao</string>
     <string name="onboarding_1">Chụp màn hình nhanh chóng</string>
     <string name="onboarding_2">Một cú nhấp chuột để chia sẻ và lưu</string>
-    <string name="next">Tiếp theo</string>
     <string name="get_started">Bắt đầu</string>
     <string name="default_lang">Mặc định</string>
     <string name="english">Tiếng Anh</string>
@@ -171,4 +170,10 @@
     <string name="video_hd">Video HD</string>
     <string name="game_highlight"> Điểm nổi bật của trò chơi</string>
     <string name="please_select_your_favourite_recording">Hãy chọn bản ghi âm yêu thích của bạn</string>
+    <string name="next">Tiếp theo</string>
+    <string name="please_select_your_language"> Vui lòng chọn ngôn ngữ của bạn</string>
+    <string name="active_quick_recorder"> Trình ghi nhanh đang hoạt động</string>
+    <string name="faster_record_screenshot"> Bản ghi &amp; Ảnh chụp màn hình nhanh hơn</string>
+    <string name="start"> Bắt đầu</string>
+    <string name="storage"> Lưu trữ:</string>
 </resources>

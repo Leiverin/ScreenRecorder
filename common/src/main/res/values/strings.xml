@@ -178,4 +178,8 @@
     <string name="please_select_your_favourite_recording">Please select your favourite recording</string>
     <string name="next">Next</string>
     <string name="please_select_your_language">Please select your language</string>
+    <string name="active_quick_recorder">Active Quick Recorder</string>
+    <string name="faster_record_screenshot"><![CDATA[Faster Record & Screenshot]]></string>
+    <string name="start">START</string>
+    <string name="storage">Storage:</string>
 </resources>

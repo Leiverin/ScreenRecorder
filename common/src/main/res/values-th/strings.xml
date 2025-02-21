@@ -91,7 +91,6 @@
     <string name="onboarding_0">บันทึกวิดีโอคุณภาพสูง</string>
     <string name="onboarding_1">แคปหน้าจอด่วนๆ</string>
     <string name="onboarding_2">คลิกเดียวเพื่อแชร์และบันทึก</string>
-    <string name="next">ถัดไป</string>
     <string name="get_started">เริ่มต้นใช้งาน</string>
     <string name="default_lang">ค่าเริ่มต้น</string>
     <string name="english">ภาษาอังกฤษ</string>
@@ -171,4 +170,10 @@
     <string name="video_hd">วิดีโอ HD</string>
     <string name="game_highlight">ไฮไลท์เกม</string>
     <string name="please_select_your_favourite_recording">กรุณาเลือกการบันทึกที่คุณชื่นชอบ</string>
+    <string name="next">ถัดไป</string>
+    <string name="please_select_your_language"> โปรดเลือกภาษาของคุณ</string>
+    <string name="active_quick_recorder"> Active Quick Recorder</string>
+    <string name="faster_record_screenshot"> บันทึกและภาพหน้าจอที่เร็วขึ้น</string>
+    <string name="start"> เริ่มต้น</string>
+    <string name="storage"> ที่เก็บ:</string>
 </resources>

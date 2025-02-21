@@ -91,7 +91,6 @@
     <string name="onboarding_0">تسجيل فيديو بجودة عالية</string>
     <string name="onboarding_1">التقاط الشاشة بسرعة</string>
     <string name="onboarding_2">نقرة واحدة للمشاركة والحفظ</string>
-    <string name="next">التالي</string>
     <string name="get_started">ابدأ</string>
     <string name="default_lang">افتراضي</string>
     <string name="english">الإنجليزية</string>
@@ -171,4 +170,10 @@
     <string name="video_hd">فيديو عالي الدقة</string>
     <string name="game_highlight">تسليط الضوء على اللعبة</string>
     <string name="please_select_your_favourite_recording">يرجى تحديد التسجيل المفضل لديك</string>
+    <string name="next">التالي</string>
+    <string name="please_select_your_language"> الرجاء تحديد لغتك</string>
+    <string name="active_quick_recorder"> مسجل سريع نشط</string>
+    <string name="faster_record_screenshot"> سجل أسرع ولقطة شاشة</string>
+    <string name="start"> ابدأ</string>
+    <string name="storage"> التخزين:</string>
 </resources>

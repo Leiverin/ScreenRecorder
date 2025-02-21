@@ -91,7 +91,6 @@
     <string name="onboarding_0">Video in hoher Qualität aufnehmen</string>
     <string name="onboarding_1">Bildschirm schnell erfassen</string>
     <string name="onboarding_2">Ein Klick zum Teilen und Speichern</string>
-    <string name="next">Weiter</string>
     <string name="get_started">Erste Schritte</string>
     <string name="default_lang">Standard</string>
     <string name="english">Englisch</string>
@@ -171,4 +170,10 @@
     <string name="video_hd">Video HD</string>
     <string name="game_highlight">Spielhighlight</string>
     <string name="please_select_your_favourite_recording">Bitte wählen Sie Ihre Lieblingsaufnahme aus</string>
+    <string name="next">Weiter</string>
+    <string name="please_select_your_language"> Bitte wählen Sie Ihre Sprache aus</string>
+    <string name="active_quick_recorder"> Active Quick Recorder</string>
+    <string name="faster_record_screenshot"> schnellerer Datensatz &amp; Screenshot</string>
+    <string name="start"> Start</string>
+    <string name="storage"> Speicher:</string>
 </resources>

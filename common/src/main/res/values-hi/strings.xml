@@ -91,7 +91,6 @@
     <string name="onboarding_0">उच्च गुणवत्ता के साथ वीडियो रिकॉर्ड करें</string>
     <string name="onboarding_1">स्क्रीन को तुरंत कैप्चर करें</string>
     <string name="onboarding_2">साझा करने और सहेजने के लिए एक-क्लिक</string>
-    <string name="next">अगला</string>
     <string name="get_started">आरंभ करें</string>
     <string name="default_lang">डिफ़ॉल्ट</string>
     <string name="english">अंग्रेजी</string>
@@ -171,4 +170,10 @@
     <string name="video_hd">वीडियो एचडी</string>
     <string name="game_highlight">गेम हाइलाइट</string>
     <string name="please_select_your_favourite_recording">कृपया अपनी पसंदीदा रिकॉर्डिंग चुनें</string>
+    <string name="next">अगला</string>
+    <string name="please_select_your_language"> कृपया अपनी भाषा चुनें</string>
+    <string name="active_quick_recorder"> सक्रिय त्वरित रिकॉर्डर</string>
+    <string name="faster_record_screenshot"> तेजी से रिकॉर्ड और स्क्रीनशॉट</string>
+    <string name="start"> शुरू करें</string>
+    <string name="storage"> स्टोरेज:</string>
 </resources>
