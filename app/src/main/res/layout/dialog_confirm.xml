@@ -58,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@{title}"
-                    android:textColor="@color/color_ff472e"
+                    android:textColor="@color/color_FF6D00"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:text="@string/delete_question" />
 
@@ -70,7 +70,7 @@
                     android:layout_marginTop="@dimen/_8sdp"
                     android:gravity="center"
                     android:text="@{desc}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintTop_toBottomOf="@id/tvTitle"
                     tools:text="@string/file_is_editing_do_you_want_to_cancel_and_go_back" />
 
@@ -92,7 +92,7 @@
                         android:gravity="center"
                         android:onClick="@{leftButtonClick}"
                         android:text="@{leftButtonTitle}"
-                        android:textColor="@color/color_2b3a4c"
+                        android:textColor="@color/color_44565B"
                         tools:text="@string/cancel" />
 
                     <TextView
@@ -106,7 +106,7 @@
                         android:gravity="center"
                         android:onClick="@{rightButtonClick}"
                         android:text="@{rightButtonTitle}"
-                        android:textColor="@color/color_2b3a4c"
+                        android:textColor="@color/color_44565B"
                         tools:text="@string/delete" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>

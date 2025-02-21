@@ -23,6 +23,7 @@
                 android:layout_width="@dimen/_24sdp"
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/record"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_record_notifcation" />
 
             <TextView
@@ -51,6 +52,7 @@
                 android:layout_width="@dimen/_24sdp"
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/screenshot"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_screenshot_notification" />
 
             <TextView
@@ -82,6 +84,7 @@
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/pause"
                 android:scaleType="centerCrop"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_pause_notification" />
 
             <TextView
@@ -112,6 +115,7 @@
                 android:layout_width="@dimen/_24sdp"
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/resume"
+                android:tint="@color/color_FF6D00"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_resume_notification" />
 
@@ -144,6 +148,7 @@
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/stop"
                 android:scaleType="centerCrop"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_stop_notification" />
 
             <TextView
@@ -174,6 +179,7 @@
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/home"
                 android:scaleType="centerCrop"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_home_notification" />
 
             <TextView
@@ -204,6 +210,7 @@
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/settings"
                 android:scaleType="centerCrop"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_settings_notification" />
 
             <TextView
@@ -233,6 +240,7 @@
                 android:layout_height="@dimen/_24sdp"
                 android:contentDescription="@string/exit"
                 android:scaleType="centerCrop"
+                android:tint="@color/color_FF6D00"
                 android:src="@drawable/ic_exit_notification" />
 
             <TextView

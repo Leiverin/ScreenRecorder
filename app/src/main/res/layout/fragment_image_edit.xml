@@ -13,6 +13,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_56sdp"
+            android:background="@color/color_FF6D00"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
@@ -20,6 +21,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="match_parent"
                 android:src="@drawable/ic_close_black"
+                app:tint="@color/white"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -28,6 +30,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="match_parent"
                 android:src="@drawable/ic_done"
+                app:tint="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -36,6 +39,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_rotate_left"
+                app:tint="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -45,6 +49,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_rotate_right"
+                app:tint="@color/white"
                 app:layout_constraintStart_toEndOf="@id/ivRotateLeft"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -53,6 +58,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_flip"
+                app:tint="@color/white"
                 app:layout_constraintEnd_toStartOf="@id/ivRotateLeft"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -121,7 +127,7 @@
                         android:id="@+id/color"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@color/color_FF472E" />
+                        android:background="@color/color_FF6D00" />
                 </androidx.cardview.widget.CardView>
             </RelativeLayout>
 

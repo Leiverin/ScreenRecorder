@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/cancel_editing"
-                android:textColor="@color/color_ff472e"
+                android:textColor="@color/color_FF6D00"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
@@ -42,7 +42,7 @@
                 android:layout_marginTop="@dimen/_8sdp"
                 android:gravity="center"
                 android:text="@string/string_cancel_editing"
-                android:textColor="@color/color_2b3a4c"
+                android:textColor="@color/color_44565B"
                 app:layout_constraintTop_toBottomOf="@id/tvTitle"
                 tools:text="@string/file_is_editing_do_you_want_to_cancel_and_go_back" />
 
@@ -63,7 +63,7 @@
                     android:background="@drawable/bg_f0_radius_24"
                     android:gravity="center"
                     android:text="@string/no"
-                    android:textColor="@color/color_2b3a4c" />
+                    android:textColor="@color/color_44565B" />
 
                 <TextView
                     android:id="@+id/btnOk"
@@ -75,7 +75,7 @@
                     android:background="@drawable/bg_f0_radius_24"
                     android:gravity="center"
                     android:text="@string/yes"
-                    android:textColor="@color/color_2b3a4c" />
+                    android:textColor="@color/color_44565B" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>

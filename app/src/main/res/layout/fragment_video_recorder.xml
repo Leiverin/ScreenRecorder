@@ -13,6 +13,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_56sdp"
+            android:background="@color/color_FF6D00"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
@@ -20,6 +21,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_back"
+                app:tint="@color/white"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -28,7 +30,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/videos_recorded"
-                android:textColor="@color/color_2b3a4c"
+                android:textColor="@color/white"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/ivBack"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -38,6 +40,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="match_parent"
                 android:layout_marginEnd="@dimen/_8sdp"
+                app:tint="@color/white"
                 android:src="@drawable/ic_mode_box"
                 app:layout_constraintEnd_toEndOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>

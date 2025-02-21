@@ -55,7 +55,7 @@
                 android:paddingHorizontal="5dp"
                 android:paddingVertical="2dp"
                 android:text="Ad"
-                android:textColor="@color/white"
+                android:textColor="@color/color_FF6D00"
                 android:textSize="@dimen/_8ssp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -70,7 +70,7 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/poppins_bold"
                 android:includeFontPadding="false"
-                android:textColor="@color/color_FF472E"
+                android:textColor="@color/color_FF6D00"
                 android:maxLines="1"
                 android:singleLine="true"
                 android:textSize="@dimen/_12ssp"

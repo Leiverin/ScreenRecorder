@@ -38,7 +38,7 @@
                     android:layout_marginTop="@dimen/_16sdp"
                     android:gravity="center"
                     android:text="@string/loading1"
-                    android:textColor="@color/color_ff472e"
+                    android:textColor="@color/color_FF6D00"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
@@ -49,7 +49,7 @@
                     android:layout_marginTop="@dimen/_4sdp"
                     android:gravity="center"
                     android:text="@string/please_wait_a_few_secconds"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
                 <ProgressBar

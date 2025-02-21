@@ -65,7 +65,7 @@
                     android:layout_height="@dimen/_24sdp"
                     android:layout_marginStart="@dimen/_8sdp"
                     android:text="@string/infomation"
-                    android:textColor="@color/black"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintStart_toEndOf="@id/ivInfo"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -76,7 +76,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:text="@{information}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintTop_toBottomOf="@id/ivInfo"
                     tools:text="@string/info_des" />
 
@@ -95,7 +95,7 @@
                     android:layout_marginTop="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@{size}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvDesc"
                     tools:text="15 MB" />
@@ -107,7 +107,7 @@
                     android:layout_marginTop="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@string/size"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B_80"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvDesc" />
 
@@ -118,7 +118,7 @@
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@{type}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_size"
                     tools:text="Mp4" />
@@ -129,7 +129,7 @@
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@string/format"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B_80"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_size" />
 
@@ -140,7 +140,7 @@
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@{date}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_type"
                     tools:text="10/12/2020-15:30" />
@@ -151,7 +151,7 @@
                     android:layout_height="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@string/date_created"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B_80"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_type" />
 
@@ -170,7 +170,7 @@
                     android:layout_marginTop="@dimen/_24sdp"
                     android:gravity="center"
                     android:text="@string/saved_path"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B_80"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_date" />
 
@@ -180,7 +180,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@{path}"
-                    android:textColor="@color/color_2b3a4c"
+                    android:textColor="@color/color_44565B"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvTitlePath"
                     tools:text="Storage/emulated/0/File/ImgtoPDF/img_topdf_06/01/2021_11:30:50.pdf" />
@@ -201,7 +201,7 @@
                     android:gravity="center"
                     android:onClick="@{closeOnClick}"
                     android:text="@string/close"
-                    android:textColor="@color/black"
+                    android:textColor="@color/color_44565B"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvPath" />

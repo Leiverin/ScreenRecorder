@@ -14,6 +14,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_56sdp"
+            android:background="@color/color_FF6D00"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
@@ -21,6 +22,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="match_parent"
                 android:src="@drawable/ic_back"
+                app:tint="@color/white"
                 app:layout_constraintStart_toStartOf="parent" />
 
             <ImageView
@@ -30,6 +32,7 @@
                 android:layout_marginEnd="@dimen/_8sdp"
                 android:padding="@dimen/_16sdp"
                 android:src="@drawable/ic_info"
+                app:tint="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -40,7 +43,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:singleLine="true"
-                android:textColor="@color/color_2b3a4c"
+                android:textColor="@color/white"
                 app:layout_constraintEnd_toStartOf="@id/ivInfo"
                 app:layout_constraintStart_toEndOf="@id/ivBack"
                 tools:text="@string/infomation" />

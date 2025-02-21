@@ -21,7 +21,7 @@ class ProgressSoundView @JvmOverloads constructor(
 
     private val paintCircle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         context?.let {
-            color = ContextCompat.getColor(context, R.color.color_FF472E)
+            color = ContextCompat.getColor(context, R.color.color_FF6D00)
             style = Paint.Style.FILL
         }
     }
@@ -99,7 +99,7 @@ class ProgressSoundView @JvmOverloads constructor(
                 xPos - radiusCircle,
                 canvas.height.toFloat() - padding
             )
-            paintBg.color = ContextCompat.getColor(it, R.color.color_FF472E)
+            paintBg.color = ContextCompat.getColor(it, R.color.color_FF6D00)
             canvas.drawRoundRect(rectProgress, canvas.height / 2f, canvas.height / 2f, paintBg)
         }
     }

@@ -50,8 +50,8 @@
                     android:layout_weight="7"
                     android:max="20"
                     android:progress="0"
-                    android:progressTint="@color/color_FF472E"
-                    android:thumbTint="@color/color_FF472E" />
+                    android:progressTint="@color/color_FF6D00"
+                    android:thumbTint="@color/color_FF6D00" />
 
                 <TextView
                     android:id="@+id/tv_curr_time"
