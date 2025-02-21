@@ -36,13 +36,13 @@
 
             <ImageView
                 android:id="@+id/ivRotateLeft"
+                app:layout_constraintTop_toTopOf="parent"
                 android:layout_width="@dimen/_56sdp"
+                app:layout_constraintEnd_toStartOf="@+id/ivRotateRight"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_rotate_left"
                 app:tint="@color/white"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            />
 
             <ImageView
                 android:id="@+id/ivRotateRight"
@@ -50,7 +50,8 @@
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_rotate_right"
                 app:tint="@color/white"
-                app:layout_constraintStart_toEndOf="@id/ivRotateLeft"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
@@ -59,7 +60,7 @@
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_flip"
                 app:tint="@color/white"
-                app:layout_constraintEnd_toStartOf="@id/ivRotateLeft"
+                app:layout_constraintStart_toEndOf="@+id/ivRotateRight"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
