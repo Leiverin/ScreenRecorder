@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> Registro y captura de pantalla más rápido</string>
     <string name="start"> Inicio</string>
     <string name="storage"> Almacenamiento:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> La aplicación de grabadora de pantalla necesita permiso para mostrar a través de otras aplicaciones para usar la función.</string>
+    <string name="display_over_other_apps"> Pantalla sobre otras aplicaciones</string>
+    <string name="continue_1"> Continuar</string>
+    <string name="skip"> Skip</string>
 </resources>

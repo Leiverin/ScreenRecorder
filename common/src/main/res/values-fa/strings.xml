@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> ضبط سریعتر و تصویر</string>
     <string name="start"> شروع</string>
     <string name="storage"> ذخیره سازی:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> برنامه ضبط کننده صفحه برای نمایش بیش از سایر برنامه ها برای استفاده از ویژگی به مجوز نیاز دارد.</string>
+    <string name="display_over_other_apps"> نمایش بیش از برنامه های دیگر</string>
+    <string name="continue_1"> ادامه دهید</string>
+    <string name="skip"> پرش</string>
 </resources>

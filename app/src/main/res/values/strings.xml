@@ -3,9 +3,5 @@
     <string name="admob_app_id" translatable="false">ca-app-pub-8187491187762346~2848192056</string>
     <string name="facebook_app_id" translatable="false"></string>
     <string name="facebook_client_token" translatable="false"></string>
-    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">The Screen Recorder app needs permission to display over other apps to use the feature.</string>
-    <string name="display_over_other_apps">Display over other apps</string>
-    <string name="continue_1">Continue</string>
-    <string name="skip">Skip</string>
 
 </resources>

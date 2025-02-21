@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> तेजी से रिकॉर्ड और स्क्रीनशॉट</string>
     <string name="start"> शुरू करें</string>
     <string name="storage"> स्टोरेज:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> स्क्रीन रिकॉर्डर ऐप को सुविधा का उपयोग करने के लिए अन्य ऐप्स पर प्रदर्शित करने की अनुमति की आवश्यकता है।</string>
+    <string name="display_over_other_apps"> अन्य ऐप्स पर प्रदर्शित करें</string>
+    <string name="continue_1"> जारी रखें</string>
+    <string name="skip"> छोड़ें</string>
 </resources>

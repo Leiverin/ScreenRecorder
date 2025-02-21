@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> Record e captura de tela mais rápido</string>
     <string name="start"> Iniciar</string>
     <string name="storage"> Armazenamento:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> O aplicativo Recorder de tela precisa de permissão para exibir outros aplicativos para usar o recurso.</string>
+    <string name="display_over_other_apps"> Exibir em outros aplicativos</string>
+    <string name="continue_1"> Continue</string>
+    <string name="skip"> Pule</string>
 </resources>

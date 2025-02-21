@@ -19,6 +19,8 @@ import com.volio.vn.boom_project.extension.askWriteStoragePermission
 import com.volio.vn.boom_project.extension.onGlobalLayoutListener
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemDrawColor
+import com.volio.vn.boom_project.ui.dialog.ConfirmVideoDialog
+import com.volio.vn.boom_project.ui.dialog.LoadingDialog
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.ui.visibleAnimAlpha
 import com.volio.vn.boom_project.utils.Constants
@@ -343,7 +345,13 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
         }
     }
 
+    private val loadingDialog by lazy {
+        LoadingDialog()
+    }
     private fun saveFile() {
+        if (!loadingDialog.isAdded && isAdded) {
+            loadingDialog.show(childFragmentManager, this::class.java.name)
+        }
         binding.ivSave.isEnabled = false
         if (mainBitMap == null || context == null) {
             binding.ivSave.isEnabled = true
@@ -376,6 +384,9 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                 showInter(nextScreen = ScreenTracking.screenOptionsEditScreenshot) {
 //                                    exportFileToGallery(context, file.path)
                                     runCatching {
+                                        if (loadingDialog.isAdded){
+                                            loadingDialog.dismiss()
+                                        }
                                         FileUtils.getInfoPath(context, file.path) {
                                             it?.let { mediaModel ->
                                                 binding.ivSave.isEnabled = true
@@ -388,12 +399,18 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                             }
                                         }
                                     }.onFailure {
+                                        if (loadingDialog.isAdded){
+                                            loadingDialog.dismiss()
+                                        }
                                         binding.ivSave.isEnabled = true
                                         it.printStackTrace()
                                     }
                                 }
                             }
                         }.onFailure {
+                            if (loadingDialog.isAdded){
+                                loadingDialog.dismiss()
+                            }
                             binding.ivSave.isEnabled = true
                         }
                     }
@@ -410,6 +427,10 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                 }
             }
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
     }
 
     override fun screenName(): String = ScreenTracking.screenEditScreenshot

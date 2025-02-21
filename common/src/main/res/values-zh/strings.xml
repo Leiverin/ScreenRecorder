@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot">更快的记录和屏幕截图</string>
     <string name="start">开始</string>
     <string name="storage">存储：</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">屏幕录音机应用需要许可才能通过其他应用显示以使用该功能。</string>
+    <string name="display_over_other_apps">在其他应用程序上显示</string>
+    <string name="continue_1">继续</string>
+    <string name="skip">跳过</string>
 </resources>

@@ -182,4 +182,8 @@
     <string name="faster_record_screenshot"><![CDATA[Faster Record & Screenshot]]></string>
     <string name="start">START</string>
     <string name="storage">Storage:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">The Screen Recorder app needs permission to display over other apps to use the feature.</string>
+    <string name="display_over_other_apps">Display over other apps</string>
+    <string name="continue_1">Continue</string>
+    <string name="skip">Skip</string>
 </resources>

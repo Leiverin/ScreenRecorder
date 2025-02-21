@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> Более быстрая запись и скриншот</string>
     <string name="start"> Start</string>
     <string name="storage"> Хранение:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> Приложение Screen Recorder требует разрешения на отображение над другими приложениями для использования этой функции.</string>
+    <string name="display_over_other_apps"> отображение над другими приложениями</string>
+    <string name="continue_1"> Продолжить</string>
+    <string name="skip"> Skip</string>
 </resources>
