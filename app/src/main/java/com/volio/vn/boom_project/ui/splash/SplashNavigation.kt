@@ -50,11 +50,11 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     }
 
     private fun navLanguageWithCondition(){
-        if (MMKVUtils.enableNewLanguageScreen){
-            navToLanguageSecond()
-        }else{
+//        if (MMKVUtils.enableNewLanguageScreen){
+//            navToLanguageSecond()
+//        }else{
             navToLanguage()
-        }
+//        }
     }
 
     private fun navToLanguageSecond(){
