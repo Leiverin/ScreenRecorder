@@ -97,7 +97,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
                 super.onPageSelected(position)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
-                    if (isNetworkConnected && !args.isTutorial) 3 else 2 -> getText(R.string.get_started)
+                    2 -> getText(R.string.get_started)
                     else -> getText(R.string.next)
                 }
                 if (list[position].titleRes == -1) {
