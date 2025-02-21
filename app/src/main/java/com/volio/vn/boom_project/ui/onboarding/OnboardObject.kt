@@ -11,9 +11,9 @@ data class OnboardObject(
             val list = arrayListOf<OnboardObject>()
             list.add(OnboardObject(R.drawable.img_onboarding_1, R.string.onboarding_0))
             list.add(OnboardObject(R.drawable.img_onboarding_2, R.string.onboarding_1))
-            if (isNetworkConnected && !isTutorial) {
-                list.add(OnboardObject(-1, -1))
-            }
+//            if (isNetworkConnected && !isTutorial) {
+//                list.add(OnboardObject(-1, -1))
+//            }
             list.add(OnboardObject(R.drawable.img_onboarding_3, R.string.onboarding_2))
             return list
         }

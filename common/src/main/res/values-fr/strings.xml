@@ -90,7 +90,7 @@
     <string name="select_language">Sélectionnez la langue</string>
     <string name="onboarding_0">Enregistrez des vidéos de haute qualité</string>
     <string name="onboarding_1">Capturez rapidement l\'écran</string>
-    <string name="onboarding_2">Un seul clic pour partager et enregistrer</string>
+    <string name="onboarding_2"> Un clic pour enregistrer et partager</string>
     <string name="get_started">Commencez</string>
     <string name="default_lang">Par défaut</string>
     <string name="english">anglais</string>

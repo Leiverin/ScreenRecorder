@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">ScreenRecorder</string>
+    <string name="app_name" translatable="false">XRecorder - Screen Recorder</string>
     <string name="admob_app_id" translatable="false">ca-app-pub-8187491187762346~2848192056</string>
     <string name="facebook_app_id" translatable="false"></string>
     <string name="facebook_client_token" translatable="false"></string>
