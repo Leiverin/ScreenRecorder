@@ -7,7 +7,6 @@ import com.volio.vn.boom_project.databinding.DialogLoadingBinding
 class LoadingDialog : BaseDialog<DialogLoadingBinding>() {
 
     override fun onViewReady() {
-        setLayout()
     }
 
 
