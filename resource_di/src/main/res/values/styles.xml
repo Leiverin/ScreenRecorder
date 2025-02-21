@@ -1,6 +1,11 @@
 <resources>
     <!--    Define style for app below-->
 
+    <style name="inter_800_14ssp">
+        <item name="android:fontFamily">@font/inter_extrabold</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
     <style name="inter_700_10ssp">
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textSize">@dimen/_10ssp</item>
