@@ -39,7 +39,7 @@ import java.util.TimeZone
 
 object DialogLib {
 
-    const val EMAIL_FEEDBACK = "appwave333@gmail.com"
+    const val EMAIL_FEEDBACK = "gofs.studio@gmail.com"
     private var _instance: DialogLib? = null
 
     fun openMarket2(
