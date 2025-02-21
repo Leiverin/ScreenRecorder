@@ -215,7 +215,7 @@ object DialogLib {
             }
 
             override fun afterTextChanged(s: Editable?) {
-                if (opt == 3) {
+                if (opt == 4) {
                     if (view.edFeedback.text.isEmpty()) {
                         view.btnSubmit.setBackgroundResource(R.drawable.bg_button_rate_gray)
                         view.btnSubmit.isEnabled = false
@@ -253,17 +253,17 @@ object DialogLib {
                         rateCallback?.onFBChoose(text)
                     }
 
-//                    R.id.rbFeedback3 -> {
-//                        opt = 3
-//                        view.edFeedback.visibility = View.GONE
-//                        text = view.rbFeedback3.text.toString()
-//                        view.btnSubmit.setBackgroundResource(R.drawable.radius_20)
-//                        view.btnSubmit.isEnabled = true
-//                        rateCallback?.onFBChoose(text)
-//                    }
+                    R.id.rbFeedback3 -> {
+                        opt = 3
+                        view.edFeedback.visibility = View.GONE
+                        text = view.rbFeedback3.text.toString()
+                        view.btnSubmit.setBackgroundResource(R.drawable.radius_20)
+                        view.btnSubmit.isEnabled = true
+                        rateCallback?.onFBChoose(text)
+                    }
 
                     else -> {
-                        opt = 3
+                        opt = 4
                         view.edFeedback.visibility = View.VISIBLE
                         if (view.edFeedback.text.isEmpty()) {
                             view.btnSubmit.setBackgroundResource(R.drawable.bg_button_rate_gray)
