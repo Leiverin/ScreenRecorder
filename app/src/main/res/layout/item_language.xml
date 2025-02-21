@@ -53,7 +53,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:paddingHorizontal="@dimen/_16sdp"
-            android:textColor="@color/black"
+            android:textColor="@color/color_44565B"
             app:layout_constraintStart_toEndOf="@+id/imageView" />
 
         <TextView
