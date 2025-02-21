@@ -145,7 +145,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             ) {}
         }
         binding.btnPrivacyPolicy.setPreventDoubleClick {
-            context?.openBrowser("https://superapps.site/policy.html")
+            context?.openBrowser("https://smartutilities.mobi/policy.html")
 
         }
         binding.btnShareApp.setPreventDoubleClick {
