@@ -60,7 +60,7 @@
             android:layout_height="wrap_content"
             android:background="#CECECE"
             android:paddingTop="@dimen/_4sdp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView
