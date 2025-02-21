@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot">より高速なレコードとスクリーンショット</string>
     <string name="start">開始</string>
     <string name="storage">ストレージ：</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">スクリーンレコーダーアプリには、機能を使用するために他のアプリ上に表示する許可が必要です。</string>
+    <string name="display_over_other_apps">他のアプリに表示されます</string>
+    <string name="continue_1">続行</string>
+    <string name="skip">スキップ</string>
 </resources>

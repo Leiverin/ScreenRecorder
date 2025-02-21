@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> Bản ghi &amp; Ảnh chụp màn hình nhanh hơn</string>
     <string name="start"> Bắt đầu</string>
     <string name="storage"> Lưu trữ:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> Ứng dụng Trình ghi màn hình cần quyền hiển thị qua các ứng dụng khác để sử dụng tính năng này.</string>
+    <string name="display_over_other_apps"> Hiển thị qua các ứng dụng khác</string>
+    <string name="continue_1"> Tiếp tục</string>
+    <string name="skip"> Bỏ qua</string>
 </resources>

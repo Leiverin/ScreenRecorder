@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> บันทึกและภาพหน้าจอที่เร็วขึ้น</string>
     <string name="start"> เริ่มต้น</string>
     <string name="storage"> ที่เก็บ:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> แอพตัวบันทึกหน้าจอต้องได้รับอนุญาตให้แสดงผ่านแอพอื่น ๆ เพื่อใช้คุณสมบัติ</string>
+    <string name="display_over_other_apps"> แสดงผ่านแอพอื่น ๆ</string>
+    <string name="continue_1"> ดำเนินการต่อ</string>
+    <string name="skip"> ข้าม</string>
 </resources>

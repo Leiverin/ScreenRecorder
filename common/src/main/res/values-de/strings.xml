@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> schnellerer Datensatz &amp; Screenshot</string>
     <string name="start"> Start</string>
     <string name="storage"> Speicher:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> Die Bildschirmrekorder -App muss über andere Apps angezeigt werden, um die Funktion zu verwenden.</string>
+    <string name="display_over_other_apps"> Anzeige über andere Apps</string>
+    <string name="continue_1"> Weiter</string>
+    <string name="skip"> überspringen</string>
 </resources>

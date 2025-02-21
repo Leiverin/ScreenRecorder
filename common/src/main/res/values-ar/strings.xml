@@ -176,4 +176,8 @@
     <string name="faster_record_screenshot"> سجل أسرع ولقطة شاشة</string>
     <string name="start"> ابدأ</string>
     <string name="storage"> التخزين:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> يحتاج تطبيق مسجل الشاشة إلى إذن لعرضه عبر تطبيقات أخرى لاستخدام الميزة.</string>
+    <string name="display_over_other_apps"> عرض على تطبيقات أخرى</string>
+    <string name="continue_1"> تابع</string>
+    <string name="skip"> تخطي</string>
 </resources>
