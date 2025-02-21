@@ -1,5 +1,6 @@
 package com.volio.vn.boom_project.ui.language
 
+import android.util.Log
 import android.view.View
 import androidx.fragment.app.viewModels
 import com.hjq.language.MultiLanguages
@@ -9,7 +10,6 @@ import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentLanguageBinding
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemLanguage
-import com.volio.vn.boom_project.ui.language_second.LanguageViewModel
 import com.volio.vn.boom_project.ui.loadImage
 import com.volio.vn.boom_project.utils.Constants
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
@@ -47,6 +47,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
     }
 
     override fun onViewReady() {
+        Log.d("ngoc", "language")
         if (MMKVUtils.firstOpen) {
             isUseBackPress = false
         } else {
@@ -102,7 +103,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageNavigatio
         } catch (_: java.lang.Exception) {
         }
         if (MMKVUtils.firstOpen) {
-            navigation.navToOnboardingChristmas()
+            navigation.navToOnboard()
         } else {
             navigation.popBackStack()
         }

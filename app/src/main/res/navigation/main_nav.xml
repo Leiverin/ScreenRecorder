@@ -29,11 +29,11 @@
         <action
             android:id="@+id/action_splashFragment_to_favouriteFragment"
             app:destination="@id/favouriteFragment" />
-        <action
-            android:id="@+id/action_splashFragment_to_languageSecondFragment"
-            app:destination="@id/languageSecondFragment"
-            app:popUpTo="@id/splashFragment"
-            app:popUpToInclusive="true" />
+<!--        <action-->
+<!--            android:id="@+id/action_splashFragment_to_languageSecondFragment"-->
+<!--            app:destination="@id/languageSecondFragment"-->
+<!--            app:popUpTo="@id/splashFragment"-->
+<!--            app:popUpToInclusive="true" />-->
     </fragment>
 
     <fragment
@@ -96,9 +96,9 @@
         <action
             android:id="@+id/action_settingFragment_to_languageFragment"
             app:destination="@id/languageFragment" />
-        <action
-            android:id="@+id/action_settingFragment_to_languageSecondFragment"
-            app:destination="@id/languageSecondFragment" />
+<!--        <action-->
+<!--            android:id="@+id/action_settingFragment_to_languageSecondFragment"-->
+<!--            app:destination="@id/languageSecondFragment" />-->
     </fragment>
     <fragment
         android:id="@+id/settingAudioFragment"
@@ -131,25 +131,25 @@
             app:destination="@id/onboardingChristmasFragment" />
     </fragment>
 
-    <fragment
-        android:id="@+id/languageSecondFragment"
-        android:name="com.volio.vn.boom_project.ui.language_second.LanguageSecondFragment"
-        android:label="LanguageSecondFragment"
-        tools:layout="@layout/fragment_language_second">
-        <action
-            android:id="@+id/action_languageSecondFragment_to_onboardingFragment"
-            app:destination="@id/onboardingFragment"
-            app:popUpTo="@id/languageSecondFragment"
-            app:popUpToInclusive="true" />
-        <action
-            android:id="@+id/action_languageSecondFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/languageSecondFragment"
-            app:popUpToInclusive="true" />
-        <action
-            android:id="@+id/action_languageSecondFragment_to_onboardingChristmasFragment"
-            app:destination="@id/onboardingChristmasFragment" />
-    </fragment>
+<!--    <fragment-->
+<!--        android:id="@+id/languageSecondFragment"-->
+<!--        android:name="com.volio.vn.boom_project.ui.language_second.LanguageSecondFragment"-->
+<!--        android:label="LanguageSecondFragment"-->
+<!--        tools:layout="@layout/fragment_language_second">-->
+<!--        <action-->
+<!--            android:id="@+id/action_languageSecondFragment_to_onboardingFragment"-->
+<!--            app:destination="@id/onboardingFragment"-->
+<!--            app:popUpTo="@id/languageSecondFragment"-->
+<!--            app:popUpToInclusive="true" />-->
+<!--        <action-->
+<!--            android:id="@+id/action_languageSecondFragment_to_homeFragment"-->
+<!--            app:destination="@id/homeFragment"-->
+<!--            app:popUpTo="@id/languageSecondFragment"-->
+<!--            app:popUpToInclusive="true" />-->
+<!--        <action-->
+<!--            android:id="@+id/action_languageSecondFragment_to_onboardingChristmasFragment"-->
+<!--            app:destination="@id/onboardingChristmasFragment" />-->
+<!--    </fragment>-->
     <fragment
         android:id="@+id/onboardingFragment"
         android:name="com.volio.vn.boom_project.ui.onboarding.OnboardingFragment"

@@ -90,7 +90,7 @@
     <string name="select_language">เลือกภาษา</string>
     <string name="onboarding_0">บันทึกวิดีโอคุณภาพสูง</string>
     <string name="onboarding_1">แคปหน้าจอด่วนๆ</string>
-    <string name="onboarding_2">คลิกเดียวเพื่อแชร์และบันทึก</string>
+    <string name="onboarding_2"> คลิกเดียวเพื่อบันทึกและแบ่งปัน</string>
     <string name="get_started">เริ่มต้นใช้งาน</string>
     <string name="default_lang">ค่าเริ่มต้น</string>
     <string name="english">ภาษาอังกฤษ</string>

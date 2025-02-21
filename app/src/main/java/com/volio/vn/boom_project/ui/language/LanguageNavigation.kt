@@ -3,7 +3,6 @@ package com.volio.vn.boom_project.ui.language
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.base.BaseNavigation
-import com.volio.vn.boom_project.ui.language_second.LanguageSecondFragment
 
 
 class LanguageNavigation(val fragment: LanguageFragment) : BaseNavigation() {
@@ -18,7 +17,8 @@ class LanguageNavigation(val fragment: LanguageFragment) : BaseNavigation() {
     }
 
     fun navToOnboardingChristmas() {
-        val directions = LanguageFragmentDirections.actionLanguageFragmentToOnboardingChristmasFragment()
+        val directions =
+            LanguageFragmentDirections.actionLanguageFragmentToOnboardingChristmasFragment()
         navigateTo(R.id.languageFragment, directions)
     }
 

@@ -90,7 +90,7 @@
     <string name="select_language">Seleccione idioma</string>
     <string name="onboarding_0">Grabar vídeo con alta calidad</string>
     <string name="onboarding_1">Capturar pantalla rápidamente</string>
-    <string name="onboarding_2">Un clic para compartir y guardar</string>
+    <string name="onboarding_2"> Un clic para guardar y compartir</string>
     <string name="get_started">Comenzar</string>
     <string name="default_lang">Predeterminada</string>
     <string name="english">Inglés</string>

@@ -90,7 +90,7 @@
     <string name="select_language">Выберите язык</string>
     <string name="onboarding_0"> Запись видео в высоком качестве.</string>
     <string name="onboarding_1"> Быстрый захват экрана</string>
-    <string name="onboarding_2">Поделиться и сохранить одним щелчком мыши</string>
+    <string name="onboarding_2"> один клик, чтобы сохранить и поделиться</string>
     <string name="get_started">Начать</string>
     <string name="default_lang">по умолчанию</string>
     <string name="english">Английский</string>

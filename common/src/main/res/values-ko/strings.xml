@@ -90,7 +90,7 @@
     <string name="select_language">언어 선택</string>
     <string name="onboarding_0">고화질로 비디오 녹화</string>
     <string name="onboarding_1">빠르게 화면 캡처</string>
-    <string name="onboarding_2">원클릭으로 공유 및 저장</string>
+    <string name="onboarding_2"> 저장 및 공유를 위해 원 클릭</string>
     <string name="get_started">시작하기</string>
     <string name="default_lang">기본값</string>
     <string name="english">영어</string>

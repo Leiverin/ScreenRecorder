@@ -7,7 +7,6 @@ import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 import com.admob.ads.nativead.AdmobNative
-import com.admob.ads.open.AdmobOpenResume
 import com.admob.ads.open.AdmobOpenSplash
 import com.admob.cmp.GDPRUtils
 import com.volio.vn.boom_project.BuildConfig
@@ -57,10 +56,10 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
 //        }
     }
 
-    private fun navToLanguageSecond(){
-        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageSecondFragment()
-        navigateTo(R.id.splashFragment, directions)
-    }
+//    private fun navToLanguageSecond(){
+//        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageSecondFragment()
+//        navigateTo(R.id.splashFragment, directions)
+//    }
 
     fun changeScreen() {
         showAdsSplash {
