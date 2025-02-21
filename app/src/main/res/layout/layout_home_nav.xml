@@ -20,7 +20,7 @@
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <LinearLayout
-                android:id="@+id/btn_setting"
+                android:id="@+id/btnVideo"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_60sdp"
                 android:layout_marginBottom="@dimen/_10sdp"
@@ -33,19 +33,19 @@
                 <ImageView
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
-                    android:src="@drawable/ic_setting" />
+                    android:src="@drawable/img_nav_camera" />
 
                 <TextView
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="@string/setting"
+                    android:text="@string/videos"
                     android:textColor="@color/color_2B3A4C" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/btn_tutorial"
+                android:id="@+id/btnScreenshot"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_60sdp"
                 android:layout_marginBottom="@dimen/_10sdp"
@@ -58,14 +58,14 @@
                 <ImageView
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="@dimen/_40sdp"
-                    android:src="@drawable/ic_tutorial" />
+                    android:src="@drawable/ic_nav_screen_short" />
 
                 <TextView
                     style="@style/text_style_12_bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="@string/tutorial"
+                    android:text="@string/screenshot"
                     android:textColor="@color/color_2B3A4C" />
             </LinearLayout>
 
@@ -78,8 +78,8 @@
                 android:orientation="vertical"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintDimensionRatio="120:104"
-                app:layout_constraintEnd_toStartOf="@id/btn_tutorial"
-                app:layout_constraintStart_toEndOf="@id/btn_setting">
+                app:layout_constraintEnd_toStartOf="@id/btnScreenshot"
+                app:layout_constraintStart_toEndOf="@id/btnVideo">
 
                 <ImageView
                     android:id="@+id/iv_start_record"
@@ -90,7 +90,7 @@
 
                 <TextView
                     android:id="@+id/tv_start_record"
-                    style="@style/inter_700_14ssp"
+                    style="@style/inter_800_14ssp"
                     marquee="@{true}"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_24sdp"
@@ -98,7 +98,7 @@
                     android:gravity="center"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:singleLine="true"
-                    android:text="@string/start_recording"
+                    android:text="@string/start"
                     android:textColor="@color/color_main" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>

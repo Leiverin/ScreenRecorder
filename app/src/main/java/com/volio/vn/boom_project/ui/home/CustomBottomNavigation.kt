@@ -13,18 +13,18 @@ class CustomBottomNavigation @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : FrameLayout(context, attrs, defStyleAttr) {
 
-    var settingClick: () -> Unit = {}
-    var tutorialClick: () -> Unit = {}
+    var videoClick: () -> Unit = {}
+    var screenshotClick: () -> Unit = {}
     var startRecordClick: () -> Unit = {}
     var binding: LayoutHomeNavBinding =
         LayoutHomeNavBinding.inflate(LayoutInflater.from(context), this, true)
 
     init {
-        binding.btnSetting.setPreventDoubleClick {
-            settingClick.invoke()
+        binding.btnVideo.setPreventDoubleClick {
+            videoClick.invoke()
         }
-        binding.btnTutorial.setPreventDoubleClick {
-            tutorialClick.invoke()
+        binding.btnScreenshot.setPreventDoubleClick {
+            screenshotClick.invoke()
         }
         binding.btnStartRecord.setPreventDoubleClick {
             startRecordClick.invoke()

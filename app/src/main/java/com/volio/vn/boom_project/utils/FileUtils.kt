@@ -545,7 +545,7 @@ object FileUtils {
 //    }
 
     fun getStorateValue(): String {
-        return "${getUsedStorage()}/\n${getTotalStorage()}"
+        return "${getUsedStorage()}/${getTotalStorage()}"
     }
 
     fun getStoragePercent(): Float {
@@ -580,7 +580,7 @@ object FileUtils {
     }
 
     fun getUsedStorage(): String {
-        return formatSize(getUsedStorageValue())
+        return formatSize(getUsedStorageValue(), false)
     }
 
     fun getUsedStorageValue(): Long {
@@ -593,7 +593,7 @@ object FileUtils {
         return iUsedSpace
     }
 
-    fun formatSize(size: Long): String {
+    fun formatSize(size: Long, isHasUnit:Boolean = true): String {
         var size = size
         var suffix: String? = null
         if (size >= 1024) {
@@ -614,7 +614,7 @@ object FileUtils {
             resultBuffer.insert(commaOffset, ',')
             commaOffset -= 3
         }
-        if (suffix != null) resultBuffer.append(suffix)
+        if (suffix != null && isHasUnit) resultBuffer.append(suffix)
         return resultBuffer.toString()
     }
 

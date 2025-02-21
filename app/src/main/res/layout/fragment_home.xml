@@ -11,18 +11,39 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_100sdp"
+            android:layout_height="@dimen/_112sdp"
             android:background="@color/color_main"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
+                android:id="@+id/ivTitle"
                 android:layout_width="@dimen/_200sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_24sdp"
-                android:src="@drawable/img_screen_recorder"
+                android:src="@drawable/ic_title_home"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivTutorial"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:src="@drawable/ic_home_tutorial"
+                app:layout_constraintBottom_toBottomOf="@id/ivTitle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/ivTitle" />
+
+            <ImageView
+                android:id="@+id/ivMenu"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:src="@drawable/ic_home_menu"
+                app:layout_constraintBottom_toBottomOf="@id/ivTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/ivTitle" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -31,6 +52,7 @@
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingEnd="@dimen/_20sdp"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="RtlSymmetry">
@@ -79,7 +101,7 @@
             android:layout_height="@dimen/_64sdp"
             android:layout_marginHorizontal="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_80sdp"
-            android:background="@drawable/bg_white_radius_16"
+            android:background="@drawable/bg_white_radius_40"
             android:paddingHorizontal="@dimen/_16sdp"
             android:paddingVertical="@dimen/_12sdp"
             app:layout_constraintTop_toTopOf="parent">
@@ -88,7 +110,7 @@
                 android:id="@+id/iv_floating"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:src="@drawable/ic_record"
+                android:src="@drawable/ic_record_new"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -104,13 +126,13 @@
                 app:track="@drawable/track_layer" />
 
             <TextView
-                style="@style/inter_600_14ssp"
+                style="@style/inter_700_16ssp"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:gravity="center_vertical"
-                android:text="@string/floating_record_tool"
-                android:textColor="@color/black"
+                android:text="@string/active_quick_recorder"
+                android:textColor="#FF6D00"
                 app:layout_constraintEnd_toStartOf="@id/switchFloatingButton"
                 app:layout_constraintHeight_percent="0.6"
                 app:layout_constraintStart_toEndOf="@id/iv_floating"
@@ -122,8 +144,8 @@
                 android:layout_height="0dp"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:gravity="center_vertical"
-                android:text="@string/quickly_to_record_screenshot"
-                android:textColor="@color/color_2B3A4C_50"
+                android:text="@string/faster_record_screenshot"
+                android:textColor="#485360"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/switchFloatingButton"
                 app:layout_constraintHeight_percent="0.4"
@@ -137,6 +159,7 @@
             android:layout_marginHorizontal="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_16sdp"
             android:orientation="horizontal"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/layout_floating">
 
             <LinearLayout
@@ -179,6 +202,14 @@
             </LinearLayout>
         </LinearLayout>
 
+        <com.volio.vn.boom_project.ui.home.CustomStorage
+            android:id="@+id/layoutStorage"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            app:layout_constraintTop_toBottomOf="@id/layout_floating" />
+
         <com.airbnb.epoxy.EpoxyRecyclerView
             android:id="@+id/ercMedia"
             android:layout_width="match_parent"
@@ -188,7 +219,7 @@
             android:layout_marginBottom="@dimen/_88sdp"
             app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             app:layout_constraintBottom_toTopOf="@id/layoutAds"
-            app:layout_constraintTop_toBottomOf="@id/layout_button"
+            app:layout_constraintTop_toBottomOf="@id/layoutStorage"
             app:spanCount="3" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -287,15 +318,15 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_1sdp"
             android:background="#787878"
-            app:layout_constraintBottom_toTopOf="@+id/layoutAds"
-            />
+            app:layout_constraintBottom_toTopOf="@+id/layoutAds" />
+
         <FrameLayout
             android:id="@+id/layoutAds"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@drawable/bg_f0f0f0_12"
-            app:layout_constraintDimensionRatio="360:104"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="360:104">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -310,7 +341,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_f0f0f0_12"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
