@@ -28,6 +28,7 @@
             <com.volio.vn.boom_project.ui.views.OutlineTextView
                 android:id="@+id/tvCountdown"
                 style="@style/text_style_32_bold"
+                android:paddingHorizontal="@dimen/_12sdp"
                 android:layout_gravity="center"
                 android:alpha="0"
                 android:scaleX="0"
