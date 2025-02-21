@@ -112,6 +112,7 @@ class VolioApplication : Application() {
             .init(this)
         configAds()
         getRemoteData()
+//        MMKVUtils.firstOpen = true
     }
 
     private fun getRemoteData() {

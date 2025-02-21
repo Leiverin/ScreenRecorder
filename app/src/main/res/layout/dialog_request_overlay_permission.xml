@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="@dimen/_12sdp"
         app:cardElevation="0dp">
 
         <LinearLayout
@@ -20,40 +21,72 @@
             android:paddingVertical="@dimen/_12sdp">
 
             <TextView
-                style="@style/text_style_14_bold"
-                android:text="@string/allow_permission"
-                android:textColor="#FF0000" />
+                style="@style/inter_600_16ssp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/permission_require"
+                android:textColor="#FF6D00" />
 
             <TextView
-                style="@style/text_style_14_bold"
+                style="@style/inter_500_14ssp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:layout_marginTop="@dimen/_18sdp"
                 android:gravity="center"
-                android:text="@string/string_permission"
-                android:textColor="@color/color_202020" />
+                android:lineHeight="@dimen/_24sdp"
+                android:text="@string/the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"
+                android:textColor="#485360" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp">
+
+                <TextView
+                    style="@style/inter_600_14ssp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:gravity="center_vertical"
+                    android:text="@string/display_over_other_apps"
+                    android:textColor="#5BB4FF" />
+
+                <CheckBox
+                    android:id="@+id/checkbox"
+                    android:gravity="center"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_48sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:buttonTint="#ADADAD"
+                    android:checked="false" />
+            </RelativeLayout>
 
             <TextView
                 android:id="@+id/btnAllow"
-                style="@style/text_style_14_bold"
+                style="@style/inter_600_16ssp"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_37sdp"
+                android:layout_height="@dimen/_48sdp"
                 android:layout_marginHorizontal="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_22sdp"
                 android:background="@drawable/bg_btn_0075ff"
                 android:gravity="center"
-                android:text="@string/allow"
+                android:text="@string/continue_1"
                 android:textColor="@color/white" />
 
             <TextView
                 android:id="@+id/btnCancel"
-                style="@style/text_style_14_bold"
+                style="@style/inter_600_16ssp"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_37sdp"
                 android:layout_marginHorizontal="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@drawable/bg_btn_rect_transparent"
                 android:gravity="center"
-                android:text="@string/cancel"
+                android:text="@string/skip"
                 android:textColor="@color/color_202020" />
 
         </LinearLayout>

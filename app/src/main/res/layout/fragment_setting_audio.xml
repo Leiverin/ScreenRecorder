@@ -200,7 +200,7 @@
                         android:layout_width="@dimen/_24sdp"
                         android:layout_height="@dimen/_24sdp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_mic_sound" />
+                        android:src="@drawable/ic_audio_settings" />
 
                     <TextView
                         android:id="@+id/tvMicSound"

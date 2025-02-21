@@ -20,7 +20,7 @@
                 android:layout_width="@dimen/_200sdp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_24sdp"
-                android:src="@drawable/ic_title_home"
+                android:src="@drawable/img_title_home"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
