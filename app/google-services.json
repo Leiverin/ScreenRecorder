@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "787559908063",
-    "project_id": "govo-screenrecorder",
-    "storage_bucket": "govo-screenrecorder.appspot.com"
+    "project_number": "49544561598",
+    "project_id": "govo-xrecorder",
+    "storage_bucket": "govo-xrecorder.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:787559908063:android:b020811cf9445719529f6a",
+        "mobilesdk_app_id": "1:49544561598:android:1633a365d98ef9e0aeafef",
         "android_client_info": {
-          "package_name": "com.voicerecorder.screenrecorder.videorecorder"
+          "package_name": "com.screenrecorder.videorecorder.recscreen"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCpGlQLJcZAnKqqdg3VDkWBK5JUTkp3OUY"
+          "current_key": "AIzaSyCWRUkaaxiRUpTYJEYlXWHXjjqlwqFnkDU"
         }
       ],
       "services": {
