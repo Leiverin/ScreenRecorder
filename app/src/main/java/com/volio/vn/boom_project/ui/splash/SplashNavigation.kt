@@ -7,7 +7,6 @@ import com.admob.TAdCallback
 import com.admob.ads.interstitial.AdmobInter
 import com.admob.ads.interstitial.AdmobInterSplash
 import com.admob.ads.nativead.AdmobNative
-import com.admob.ads.open.AdmobOpenResume
 import com.admob.ads.open.AdmobOpenSplash
 import com.admob.cmp.GDPRUtils
 import com.volio.vn.boom_project.BuildConfig
@@ -50,17 +49,17 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
     }
 
     private fun navLanguageWithCondition(){
-        if (MMKVUtils.enableNewLanguageScreen){
-            navToLanguageSecond()
-        }else{
+//        if (MMKVUtils.enableNewLanguageScreen){
+//            navToLanguageSecond()
+//        }else{
             navToLanguage()
-        }
+//        }
     }
 
-    private fun navToLanguageSecond(){
-        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageSecondFragment()
-        navigateTo(R.id.splashFragment, directions)
-    }
+//    private fun navToLanguageSecond(){
+//        val directions = SplashFragmentDirections.actionSplashFragmentToLanguageSecondFragment()
+//        navigateTo(R.id.splashFragment, directions)
+//    }
 
     fun changeScreen() {
         showAdsSplash {
@@ -87,6 +86,7 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
                     if (MMKVUtils.firstOpen && MMKVUtils.currentScreen == Constants.LANGUAGE_SCREEN) {
                         AdmobNative.loadOnly("ADMOB_Native_Language")
                         AdmobNative.loadOnly("ADMOB_Native_Language-request")
+                        AdmobNative.loadOnly("ADMOB_Native_OnBoading")
                         AdmobNative.loadOnly("ADMOB_Native_Onboarding-Full")
                     }
                     showInterSplash { action.invoke() }

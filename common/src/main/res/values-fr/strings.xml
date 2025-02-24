@@ -90,8 +90,7 @@
     <string name="select_language">Sélectionnez la langue</string>
     <string name="onboarding_0">Enregistrez des vidéos de haute qualité</string>
     <string name="onboarding_1">Capturez rapidement l\'écran</string>
-    <string name="onboarding_2">Un seul clic pour partager et enregistrer</string>
-    <string name="next">Suivant</string>
+    <string name="onboarding_2"> Un clic pour enregistrer et partager</string>
     <string name="get_started">Commencez</string>
     <string name="default_lang">Par défaut</string>
     <string name="english">anglais</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">Vidéo HD</string>
     <string name="game_highlight">Point culminant du jeu</string>
     <string name="please_select_your_favourite_recording">Veuillez sélectionner votre enregistrement préféré</string>
+    <string name="next">Suivant</string>
+    <string name="please_select_your_language"> Veuillez sélectionner votre langue</string>
+    <string name="active_quick_recorder"> Enregistreur rapide actif</string>
+    <string name="faster_record_screenshot"> Record et capture d\'écran plus rapides</string>
+    <string name="start"> Démarrer</string>
+    <string name="storage"> Storage:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> L\'application de l\'enregistreur d\'écran a besoin d\'autorisation pour afficher d\'autres applications pour utiliser la fonctionnalité.</string>
+    <string name="display_over_other_apps"> Afficher sur d\'autres applications</string>
+    <string name="continue_1"> Continuer</string>
+    <string name="skip"> Skip</string>
 </resources>

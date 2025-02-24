@@ -18,7 +18,7 @@ class BrushSizeViewVertical @JvmOverloads constructor(
     private var spaceThumb = resources.getDimension(R.dimen._4sdp)
     private var borderBackgroundPath = resources.getDimension(R.dimen._2sdp)
     private var backgroundColor = Color.parseColor("#5944565B")
-    private var thumbBackgroundColor = Color.parseColor("#FF472E")
+    private var thumbBackgroundColor = Color.parseColor("#5BB4FF")
     private var padding = resources.getDimension(R.dimen._3sdp)
     private var thumbColor = Color.WHITE
     private var progress: Float = 0f

@@ -162,10 +162,6 @@ class VolioApplication : Application() {
             .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
             .setIgnoreAdResume(SplashFragment::class.java, PermissionActivity::class.java, CapturedScreenActivity::class.java, CaptureScreenshotActivity::class.java)
             .setAutoTrackingPaidValueInSdk(false)
-
-        val testDeviceIds = listOf("8F804E0906B3F375A5B4CA05F4B60884")
-        val configuration = RequestConfiguration.Builder().setTestDeviceIds(testDeviceIds).build()
-        MobileAds.setRequestConfiguration(configuration)
     }
 
     private val adCallback = object : TAdCallback {
@@ -212,7 +208,7 @@ class VolioApplication : Application() {
             val type = bundle.getString("ad_type")
             val id = bundle.getString("ad_unit_id")
 
-            if (type == "OpenApp" && id == "ca-app-pub-8541569573502186/6290983396"){
+            if (type == "OpenApp" ){
                 Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
             }
         }

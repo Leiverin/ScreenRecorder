@@ -5,14 +5,14 @@
 
     <item android:id="@android:id/background">
         <shape>
-            <solid android:color="@color/color_FF472E"/>
+            <solid android:color="@color/color_FF6D00"/>
             <corners android:radius="@dimen/_42sdp"/>
         </shape>
     </item>
 
     <item android:id="@android:id/mask">
         <shape>
-            <solid android:color="@color/color_FF472E"/>
+            <solid android:color="@color/color_FF6D00"/>
             <corners android:radius="@dimen/_42sdp"/>
         </shape>
     </item>

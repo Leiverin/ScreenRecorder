@@ -108,11 +108,11 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
         // Settings
         binding.btnLanguage.setPreventDoubleClick {
-            if (MMKVUtils.enableNewLanguageScreen){
-                navigation.navToLanguageSecond()
-            }else{
+//            if (MMKVUtils.enableNewLanguageScreen){
+//                navigation.navToLanguageSecond()
+//            }else{
                 navigation.navToLanguage()
-            }
+//            }
         }
         binding.btnRate.setPreventDoubleClick {
             DialogLib.showDialogRate(requireContext(), screenName(), object : DialogNewInterface {
@@ -145,7 +145,8 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
             ) {}
         }
         binding.btnPrivacyPolicy.setPreventDoubleClick {
-            context?.openBrowser("https://superapps.site/policy.html")
+            context?.openBrowser("https://smartutilities.mobi/policy.html")
+
         }
         binding.btnShareApp.setPreventDoubleClick {
             context?.sendShareApp(BuildConfig.APPLICATION_ID)

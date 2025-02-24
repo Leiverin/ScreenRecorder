@@ -9,13 +9,13 @@
     <path
         android:pathData="M20,20m-19,0a19,19 0,1 1,38 0a19,19 0,1 1,-38 0"
         android:strokeWidth="2"
-        android:fillColor="#FF472E"
-        android:strokeColor="#ffffff"/>
+        android:fillColor="#ffffff"
+        android:strokeColor="#FF6D00"/>
     <path
         android:pathData="M16.4,12H15.6C14.716,12 14,12.716 14,13.6V26.4C14,27.284 14.716,28 15.6,28H16.4C17.284,28 18,27.284 18,26.4V13.6C18,12.716 17.284,12 16.4,12Z"
-        android:fillColor="#ffffff"/>
+        android:fillColor="#FF6D00"/>
     <path
         android:pathData="M24.4,12H23.6C22.716,12 22,12.716 22,13.6V26.4C22,27.284 22.716,28 23.6,28H24.4C25.284,28 26,27.284 26,26.4V13.6C26,12.716 25.284,12 24.4,12Z"
-        android:fillColor="#ffffff"/>
+        android:fillColor="#FF6D00"/>
   </group>
 </vector>

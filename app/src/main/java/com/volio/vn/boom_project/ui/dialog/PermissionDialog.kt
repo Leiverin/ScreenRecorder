@@ -11,7 +11,7 @@ class PermissionDialog : BaseDialog<DialogRequestOverlayPermissionBinding>() {
     var onCanceled: () -> Unit = {}
 
     override fun onViewReady() {
-        setLayout(0.7f)
+        setLayout(0.9f)
         initEvents()
     }
 

@@ -26,16 +26,9 @@
                 android:layout_height="match_parent">
 
                 <ImageView
+                    android:id="@+id/imgFab"
                     android:layout_width="@dimen/_56sdp"
                     android:layout_height="@dimen/_56sdp"
-                    android:layout_centerInParent="true"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_bg_fab" />
-
-                <ImageView
-                    android:id="@+id/imgFab"
-                    android:layout_width="@dimen/_31sdp"
-                    android:layout_height="@dimen/_21sdp"
                     android:layout_centerInParent="true"
                     android:src="@drawable/ic_cam_fab" />
             </RelativeLayout>
@@ -44,7 +37,8 @@
                 android:id="@+id/viewTime"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:visibility="gone">
+                android:visibility="gone"
+                >
 
                 <ImageView
                     android:layout_width="@dimen/_56sdp"
@@ -52,14 +46,6 @@
                     android:layout_centerInParent="true"
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_bg_fab" />
-
-                <ImageView
-                    android:id="@+id/imgFabViewTime"
-                    android:layout_width="@dimen/_31sdp"
-                    android:layout_height="@dimen/_21sdp"
-                    android:layout_centerInParent="true"
-                    android:alpha="0.3"
-                    android:src="@drawable/ic_cam_fab" />
 
                 <TextView
                     android:id="@+id/tvTimeCounting"

@@ -13,6 +13,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_56sdp"
+            android:background="@color/color_FF6D00"
             app:layout_constraintTop_toTopOf="parent">
 
             <TextView
@@ -23,7 +24,7 @@
                 android:layout_marginStart="@dimen/_12sdp"
                 android:gravity="center"
                 android:text="@string/select_language"
-                android:textColor="@color/color_2B3A4C"
+                android:textColor="@color/white"
                 app:layout_constraintStart_toEndOf="@+id/btnBack" />
 
             <RelativeLayout
@@ -43,6 +44,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
                     android:scaleType="centerCrop"
+                    android:tint="@color/white"
                     android:src="@drawable/ic_back_setting" />
             </RelativeLayout>
 
@@ -51,6 +53,7 @@
                 android:layout_width="@dimen/_56sdp"
                 android:layout_height="@dimen/_56sdp"
                 android:src="@drawable/ic_done_gray"
+                app:tint="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>

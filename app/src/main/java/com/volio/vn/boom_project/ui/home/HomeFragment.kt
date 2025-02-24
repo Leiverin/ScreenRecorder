@@ -11,7 +11,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.admob.ads.AdsSDK
-import com.admob.ads.open.AdmobOpenResume
 import com.admob.app_update.Update
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
@@ -66,10 +65,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     private val handlerCollapse = Handler(Looper.getMainLooper())
 
-    private val runnableCollapse = object : Runnable{
+    private val runnableCollapse = object : Runnable {
         override fun run() {
-            if (isAdded && view != null && Constants.nativeCollapseId != "" && isNetworkConnected() && MMKVUtils.enableNativeCollapse){
-                AdsUtils.loadNativeCollapsible(activity, viewLifecycleOwner, Constants.nativeCollapseId, binding.layoutAdsNative, false){
+            if (isAdded && view != null && Constants.nativeCollapseId != "" && isNetworkConnected() && MMKVUtils.enableNativeCollapse) {
+                AdsUtils.loadNativeCollapsible(
+                    activity,
+                    viewLifecycleOwner,
+                    Constants.nativeCollapseId,
+                    binding.layoutAdsNative,
+                    false
+                ) {
                     handlerCollapse.removeCallbacks(this)
                     handlerCollapse.postDelayed(this, MMKVUtils.timeGapNativeCollapse)
                 }
@@ -181,11 +186,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun initListener() {
         binding.bottomNav.apply {
-            settingClick = {
-                navigation.navToSetting()
+            videoClick = {
+                navigation.navToVideoRecorder()
             }
-            tutorialClick = {
-                navigation.navToOnboard()
+            screenshotClick = {
+                navigation.navToScreenShort()
             }
             startRecordClick = {
                 if (recordController.stateRecord().value != StateRecord.STOPPED) {
@@ -197,6 +202,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     }
                 }
             }
+        }
+        binding.ivTutorial.setPreventDoubleClick {
+            navigation.navToOnboard()
+        }
+        binding.ivMenu.setPreventDoubleClick {
+            navigation.navToSetting()
         }
         binding.btnVideo.setPreventDoubleClick {
             navigation.navToVideoRecorder()
@@ -276,20 +287,30 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
     }
 
     private fun initAds() {
-        if (isNetworkConnected()){
+        if (isNetworkConnected()) {
             binding.layoutAds.beVisible()
             binding.layoutAdsNative.beVisible()
             binding.viewDecorator.beVisible()
-            if (MMKVUtils.enableNativeCollapse && Constants.nativeCollapseId != ""){
-                AdsUtils.loadNativeCollapsible(activity, viewLifecycleOwner, Constants.nativeCollapseId, binding.layoutAdsNative, true){
+            if (MMKVUtils.enableNativeCollapse && Constants.nativeCollapseId != "") {
+                AdsUtils.loadNativeCollapsible(
+                    activity,
+                    viewLifecycleOwner,
+                    Constants.nativeCollapseId,
+                    binding.layoutAdsNative,
+                    true
+                ) {
                     handlerCollapse.removeCallbacks(runnableCollapse)
                     handlerCollapse.postDelayed(runnableCollapse, MMKVUtils.timeGapNativeCollapse)
                 }
-            }else{
+            } else {
                 binding.viewDecorator.beGone()
-                loadCollapsibleBanner(binding.layoutAds, "ADMOB_CollapsibleBanner_Home", screenName())
+                loadCollapsibleBanner(
+                    binding.layoutAds,
+                    "ADMOB_CollapsibleBanner_Home",
+                    screenName()
+                )
             }
-        }else{
+        } else {
             binding.viewDecorator.beGone()
             binding.layoutAds.beGone()
             binding.layoutAdsNative.beGone()
@@ -340,8 +361,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     @SuppressLint("SetTextI18n")
     private fun initData() {
-        binding.pgStorage.setProgress(FileUtils.getStoragePercent())
-        binding.tvStorage.text = FileUtils.getStorateValue()
+        binding.layoutStorage.setProgress(FileUtils.getStoragePercent(), FileUtils.getStorateValue())
+//        binding.pgStorage.setProgress(FileUtils.getStoragePercent())
+//        binding.tvStorage.text = FileUtils.getStorateValue()
         if (context?.hasNotificationPermission() == true) {
             if (!isUpsideDownCake()) {
                 viewModel.serviceManager.startForegroundService()
@@ -357,8 +379,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
 
     override fun onResume() {
         super.onResume()
-        binding.switchFloatingButton.isChecked = MMKVUtils.enableFab && Settings.canDrawOverlays(context)
-        if (isNetworkConnected() && MMKVUtils.enableNativeCollapse){
+        binding.switchFloatingButton.isChecked =
+            MMKVUtils.enableFab && Settings.canDrawOverlays(context)
+        if (isNetworkConnected() && MMKVUtils.enableNativeCollapse) {
             handlerCollapse.removeCallbacks(runnableCollapse)
             handlerCollapse.post(runnableCollapse)
         }

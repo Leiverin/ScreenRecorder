@@ -12,18 +12,20 @@
     <color name="color_ripple">#CCE1E1E1</color>
     <color name="color_FF7C0F">#FF7C0F</color>
     <color name="color_F5F5F5">#F5F5F5</color>
-    <color name="color_main">#FF472E</color>
+    <color name="color_main">#FF6D00</color>
     <color name="color_FF472E">#FF472E</color>
     <color name="color_FFDAF5">#80FF472E</color>
     <color name="black_40">#66000000</color>
     <color name="transparent">#00FFFFFF</color>
     android:textColor="@color/white"
     <color name="color_2B3A4C">#2B3A4C</color>
+    <color name="color_485360">#485360</color>
     <color name="color_2b3a4c">#2B3A4C</color>
     <color name="color_ff472e">#FF472E</color>
     <color name="color_E1E1E1">#E1E1E1</color>
     <color name="color_44565B_50">#8044565B</color>
     <color name="color_44565B">#44565B</color>
+    <color name="color_44565B_80">#D444565B</color>
     <color name="color_202020">#202020</color>
     <color name="color_2B3A4C_50">#802B3A4C</color>
     <color name="color_F0F0F0">#F0F0F0</color>
@@ -31,4 +33,5 @@
     <color name="colo_979797">#979797</color>
     <color name="color_C1C1C1">#C1C1C1</color>
     <color name="color_2BCF57">#2BCF57</color>
+    <color name="color_FF6D00">#FF6D00</color>
 </resources>

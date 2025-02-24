@@ -90,8 +90,7 @@
     <string name="select_language">言語を選択してください</string>
     <string name="onboarding_0">高品質でビデオを録画</string>
     <string name="onboarding_1">画面を素早くキャプチャ</string>
-    <string name="onboarding_2">ワンクリックで共有&amp;保存</string>
-    <string name="next">次へ</string>
+    <string name="onboarding_2">ワンクリックして保存して共有します</string>
     <string name="get_started">始めましょう</string>
     <string name="default_lang">デフォルト</string>
     <string name="english">英語</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">ビデオ HD</string>
     <string name="game_highlight">ゲームのハイライト</string>
     <string name="please_select_your_favourite_recording">お気に入りの録音を選択してください</string>
+    <string name="next">次へ</string>
+    <string name="please_select_your_language">言語を選択してください</string>
+    <string name="active_quick_recorder">アクティブなクイックレコーダー</string>
+    <string name="faster_record_screenshot">より高速なレコードとスクリーンショット</string>
+    <string name="start">開始</string>
+    <string name="storage">ストレージ：</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">スクリーンレコーダーアプリには、機能を使用するために他のアプリ上に表示する許可が必要です。</string>
+    <string name="display_over_other_apps">他のアプリに表示されます</string>
+    <string name="continue_1">続行</string>
+    <string name="skip">スキップ</string>
 </resources>

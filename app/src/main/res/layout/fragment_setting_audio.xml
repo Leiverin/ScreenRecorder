@@ -26,6 +26,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_56sdp"
+            android:background="@color/color_FF6D00"
             app:layout_constraintTop_toTopOf="parent">
 
             <RelativeLayout
@@ -42,6 +43,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
                     android:scaleType="centerCrop"
+                    app:tint="@color/white"
                     android:src="@drawable/ic_back_setting" />
             </RelativeLayout>
 
@@ -52,7 +54,7 @@
                 android:layout_toStartOf="@+id/btnDone"
                 android:layout_toEndOf="@+id/btnBack"
                 android:text="@string/audio_settings"
-                android:textColor="@color/color_2B3A4C" />
+                android:textColor="@color/white" />
 
             <RelativeLayout
                 android:id="@+id/btnDone"
@@ -67,6 +69,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
                     android:scaleType="centerCrop"
+                    android:tint="@color/white"
                     android:src="@drawable/ic_done_settings" />
             </RelativeLayout>
 
@@ -197,7 +200,7 @@
                         android:layout_width="@dimen/_24sdp"
                         android:layout_height="@dimen/_24sdp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_mic_sound" />
+                        android:src="@drawable/ic_audio_settings" />
 
                     <TextView
                         android:id="@+id/tvMicSound"

@@ -92,7 +92,7 @@ object Constants {
     const val ERROR_NOT_SUPPORT_AUDIO_ENCODER = "0x80001001"
     const val ERROR_CREATE_VISUAL = "projection_must_be_stop"
 
-    var nativeCollapseId = "ca-app-pub-8541569573502186/7781187675"
+    var nativeCollapseId = "ca-app-pub-8187491187762346/3070681191"
 }
 
 fun View.haveInternet(): Boolean {

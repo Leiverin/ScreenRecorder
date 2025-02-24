@@ -90,8 +90,7 @@
     <string name="select_language">Selecione o idioma</string>
     <string name="onboarding_0"> Grave vídeo com alta qualidade</string>
     <string name="onboarding_1">Capturar tela rapidamente</string>
-    <string name="onboarding_2">Um clique para compartilhar e salvar</string>
-    <string name="next">Próximo</string>
+    <string name="onboarding_2"> um clique para salvar e compartilhar</string>
     <string name="get_started">Comece</string>
     <string name="default_lang">Padrão</string>
     <string name="english">Inglês</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">Vídeo HD</string>
     <string name="game_highlight">Destaque do jogo</string>
     <string name="please_select_your_favourite_recording">Selecione sua gravação favorita</string>
+    <string name="next">Próximo</string>
+    <string name="please_select_your_language"> Selecione seu idioma</string>
+    <string name="active_quick_recorder"> REVEDOR CONDIMENTO ATIVO</string>
+    <string name="faster_record_screenshot"> Record e captura de tela mais rápido</string>
+    <string name="start"> Iniciar</string>
+    <string name="storage"> Armazenamento:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> O aplicativo Recorder de tela precisa de permissão para exibir outros aplicativos para usar o recurso.</string>
+    <string name="display_over_other_apps"> Exibir em outros aplicativos</string>
+    <string name="continue_1"> Continue</string>
+    <string name="skip"> Pule</string>
 </resources>

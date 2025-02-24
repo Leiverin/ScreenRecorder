@@ -90,8 +90,7 @@
     <string name="select_language">Выберите язык</string>
     <string name="onboarding_0"> Запись видео в высоком качестве.</string>
     <string name="onboarding_1"> Быстрый захват экрана</string>
-    <string name="onboarding_2">Поделиться и сохранить одним щелчком мыши</string>
-    <string name="next">Далее</string>
+    <string name="onboarding_2"> один клик, чтобы сохранить и поделиться</string>
     <string name="get_started">Начать</string>
     <string name="default_lang">по умолчанию</string>
     <string name="english">Английский</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">Видео HD</string>
     <string name="game_highlight">Основные моменты игры</string>
     <string name="please_select_your_favourite_recording">Пожалуйста, выберите любимую запись.</string>
+    <string name="next">Далее</string>
+    <string name="please_select_your_language"> Пожалуйста, выберите свой язык</string>
+    <string name="active_quick_recorder"> Активный быстрый регистратор</string>
+    <string name="faster_record_screenshot"> Более быстрая запись и скриншот</string>
+    <string name="start"> Start</string>
+    <string name="storage"> Хранение:</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> Приложение Screen Recorder требует разрешения на отображение над другими приложениями для использования этой функции.</string>
+    <string name="display_over_other_apps"> отображение над другими приложениями</string>
+    <string name="continue_1"> Продолжить</string>
+    <string name="skip"> Skip</string>
 </resources>

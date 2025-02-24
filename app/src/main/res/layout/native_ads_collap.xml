@@ -65,7 +65,7 @@
                 android:singleLine="true"
                 android:layout_marginStart="@dimen/_4sdp"
                 android:fontFamily="@font/poppins_bold"
-                android:textColor="@color/color_FF472E"
+                android:textColor="@color/color_FF6D00"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"

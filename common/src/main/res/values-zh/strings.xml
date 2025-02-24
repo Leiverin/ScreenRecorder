@@ -90,8 +90,7 @@
     <string name="select_language">选择语言</string>
     <string name="onboarding_0">录制高质量视频</string>
     <string name="onboarding_1">快速截屏</string>
-    <string name="onboarding_2">一键分享和保存</string>
-    <string name="next">下一个</string>
+    <string name="onboarding_2">一键保存和共享</string>
     <string name="get_started">开始</string>
     <string name="default_lang">默认</string>
     <string name="english">英语</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">视频高清</string>
     <string name="game_highlight">游戏亮点</string>
     <string name="please_select_your_favourite_recording">请选择您最喜欢的录音</string>
+    <string name="next">下一个</string>
+    <string name="please_select_your_language">请选择您的语言</string>
+    <string name="active_quick_recorder">主动快速录音机</string>
+    <string name="faster_record_screenshot">更快的记录和屏幕截图</string>
+    <string name="start">开始</string>
+    <string name="storage">存储：</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature">屏幕录音机应用需要许可才能通过其他应用显示以使用该功能。</string>
+    <string name="display_over_other_apps">在其他应用程序上显示</string>
+    <string name="continue_1">继续</string>
+    <string name="skip">跳过</string>
 </resources>

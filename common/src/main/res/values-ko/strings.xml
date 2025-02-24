@@ -90,8 +90,7 @@
     <string name="select_language">언어 선택</string>
     <string name="onboarding_0">고화질로 비디오 녹화</string>
     <string name="onboarding_1">빠르게 화면 캡처</string>
-    <string name="onboarding_2">원클릭으로 공유 및 저장</string>
-    <string name="next">다음</string>
+    <string name="onboarding_2"> 저장 및 공유를 위해 원 클릭</string>
     <string name="get_started">시작하기</string>
     <string name="default_lang">기본값</string>
     <string name="english">영어</string>
@@ -171,4 +170,14 @@
     <string name="video_hd">비디오 HD</string>
     <string name="game_highlight">게임 하이라이트</string>
     <string name="please_select_your_favourite_recording">가장 좋아하는 녹음을 선택하세요.</string>
+    <string name="next">다음</string>
+    <string name="please_select_your_language"> 언어를 선택하십시오</string>
+    <string name="active_quick_recorder"> 활성 빠른 레코더</string>
+    <string name="faster_record_screenshot"> 더 빠른 레코드 및 스크린 샷</string>
+    <string name="start"> 시작</string>
+    <string name="storage"> 스토리지 :</string>
+    <string name="the_screen_recorder_app_needs_permission_to_display_over_other_apps_to_use_the_feature"> 화면 레코더 앱은 다른 앱을 통해 기능을 사용하기 위해 권한이 필요합니다.</string>
+    <string name="display_over_other_apps"> 다른 앱에 표시됩니다</string>
+    <string name="continue_1"> 계속하십시오</string>
+    <string name="skip"> 건너 뛰기</string>
 </resources>
