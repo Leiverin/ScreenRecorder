@@ -11,6 +11,7 @@ import com.volio.vn.boom_project.extension.beGone
 import com.volio.vn.boom_project.extension.beVisible
 import com.volio.vn.boom_project.itemAdsNative
 import com.volio.vn.boom_project.itemOnboard
+import com.volio.vn.boom_project.ui.gone
 import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import com.volio.vn.boom_project.utils.tracking.ScreenTracking
 import com.volio.vn.common.utils.setBackPressListener
@@ -95,6 +96,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
         binding.viewPager2.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
+                binding.layoutAds.gone(list[position].imageRes == -1)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
                     2 -> getText(R.string.get_started)
