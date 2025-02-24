@@ -97,6 +97,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                     recordService.startEnableFab(true)
                 }
             } else {
+
                 if (!dialogPermission.isAdded && isAdded) dialogPermission.show(
                     childFragmentManager,
                     HomeFragment::class.java.name
