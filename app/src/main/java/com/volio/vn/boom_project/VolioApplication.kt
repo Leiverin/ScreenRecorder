@@ -112,7 +112,6 @@ class VolioApplication : Application() {
             .init(this)
         configAds()
         getRemoteData()
-//        MMKVUtils.firstOpen = true
     }
 
     private fun getRemoteData() {
@@ -158,12 +157,11 @@ class VolioApplication : Application() {
     }
 
     private fun configAds() {
-        AdsSDK.init(this,"admod_id.json", "ads_config1111", false)
+        AdsSDK.init(this,"admod_id.json", "ads_config", false)
             .setAdCallback(adCallback)
             .enableAppsflyer("4Ti9yuyaVb6BJMoy25gWUP")
             .setIgnoreAdResume(SplashFragment::class.java, PermissionActivity::class.java, CapturedScreenActivity::class.java, CaptureScreenshotActivity::class.java)
             .setAutoTrackingPaidValueInSdk(false)
-
     }
 
     private val adCallback = object : TAdCallback {
@@ -211,7 +209,7 @@ class VolioApplication : Application() {
             val id = bundle.getString("ad_unit_id")
 
             if (type == "OpenApp" ){
-//                Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
+                Tracking.logPairValueOpen(ScreenTracking.currentScreen, ScreenTracking.currentScreen, bundle)
             }
         }
     }

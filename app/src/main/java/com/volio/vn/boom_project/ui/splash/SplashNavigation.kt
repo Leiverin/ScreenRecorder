@@ -86,6 +86,7 @@ class SplashNavigation(val fragment: SplashFragment) : BaseNavigation() {
                     if (MMKVUtils.firstOpen && MMKVUtils.currentScreen == Constants.LANGUAGE_SCREEN) {
                         AdmobNative.loadOnly("ADMOB_Native_Language")
                         AdmobNative.loadOnly("ADMOB_Native_Language-request")
+                        AdmobNative.loadOnly("ADMOB_Native_OnBoading")
                         AdmobNative.loadOnly("ADMOB_Native_Onboarding-Full")
                     }
                     showInterSplash { action.invoke() }
