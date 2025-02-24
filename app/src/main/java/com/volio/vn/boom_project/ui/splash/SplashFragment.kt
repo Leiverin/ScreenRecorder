@@ -1,6 +1,8 @@
 package com.volio.vn.boom_project.ui.splash
 
 import androidx.fragment.app.viewModels
+import com.admob.Ads
+import com.admob.ads.AdsSDK
 import com.volio.vn.boom_project.R
 import com.volio.vn.boom_project.base.BaseFragment
 import com.volio.vn.boom_project.databinding.FragmentSplashBinding
