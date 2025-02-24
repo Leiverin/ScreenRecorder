@@ -151,7 +151,7 @@
                             android:layout_width="@dimen/_24sdp"
                             android:layout_height="@dimen/_24sdp"
                             android:layout_centerInParent="true"
-                            android:src="@drawable/ic_cut" />
+                            android:src="@drawable/ic_cut_result" />
 
                     </RelativeLayout>
 
@@ -166,7 +166,7 @@
                             android:layout_width="@dimen/_24sdp"
                             android:layout_height="@dimen/_24sdp"
                             android:layout_centerInParent="true"
-                            android:src="@drawable/ic_edit_photo" />
+                            android:src="@drawable/ic_edit_result" />
 
                     </RelativeLayout>
 

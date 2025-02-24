@@ -57,8 +57,8 @@ class VideoCutterView @JvmOverloads constructor(
         textAlign = Paint.Align.CENTER
         strokeWidth = context.resources.getDimension(R.dimen._2sdp)
     }
-    private val colorPrimary = Color.parseColor("#00FFFF")
-    private val colorBorder = Color.parseColor("#5BB4FF")
+    private val colorPrimary = Color.parseColor("#5BB4FF")
+    private val colorBorder = Color.parseColor("#FF6D00")
     private val colorBackground = Color.parseColor("#FF000E20")
     private val colorWhite09 = Color.parseColor("#80000000")
     private var currentTimeBoundWidth: Float = 0f
@@ -78,7 +78,7 @@ class VideoCutterView @JvmOverloads constructor(
     private val paintRectBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = borderSize
-        color = colorBorder
+        color = colorPrimary
     }
 
     fun setListener(videoCutterListener: Listener) {
