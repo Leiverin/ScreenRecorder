@@ -2,6 +2,7 @@ package com.volio.vn.common.utils
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.media.MediaScannerConnection
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -24,13 +25,26 @@ fun Context?.openMarket(packageName: String) {
 }
 
 
+private fun Context.getAppName(): String {
+    val packageManager = packageManager
+    var applicationInfo: ApplicationInfo? = null
+    runCatching {
+        applicationInfo = packageManager.getApplicationInfo(packageName, 0)
+
+    }.onFailure {
+        it.printStackTrace()
+    }
+    return (if (applicationInfo != null) packageManager.getApplicationLabel(applicationInfo!!) else "") as String
+}
+
 fun Context.sendShareApp(applicationId: String) {
     try {
         val shareIntent = Intent(Intent.ACTION_SEND)
         shareIntent.type = "text/plain"
-        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "getString(R.string.app_name)")
-        var shareMessage = "Download app " + "getString(R.string.app_name)"
-        shareMessage = "$shareMessage https://play.google.com/store/apps/details?id=$applicationId".trimIndent()
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, getAppName())
+        var shareMessage = "Download app " + getAppName()
+        shareMessage =
+            "$shareMessage https://play.google.com/store/apps/details?id=$applicationId".trimIndent()
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
         startActivity(Intent.createChooser(shareIntent, "choose one"))
     } catch (e: java.lang.Exception) {
