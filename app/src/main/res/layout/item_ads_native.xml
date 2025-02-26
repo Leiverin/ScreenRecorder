@@ -18,28 +18,28 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/btnNext"
-            style="@style/text_style_16_bold"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_12sdp"
-            android:background="@drawable/bg_ff472e_42"
-            android:onClick="@{onClickNext}"
-            android:paddingHorizontal="@dimen/_32sdp"
-            android:paddingTop="@dimen/_12sdp"
-            android:paddingBottom="@dimen/_13sdp"
-            android:text="@string/go_to_next_screen"
-            android:textColor="@color/white"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+<!--        <TextView-->
+<!--            android:id="@+id/btnNext"-->
+<!--            style="@style/text_style_16_bold"-->
+<!--            android:layout_marginTop="@dimen/_16sdp"-->
+<!--            android:layout_marginEnd="@dimen/_12sdp"-->
+<!--            android:background="@drawable/bg_ff472e_42"-->
+<!--            android:onClick="@{onClickNext}"-->
+<!--            android:paddingHorizontal="@dimen/_32sdp"-->
+<!--            android:paddingTop="@dimen/_12sdp"-->
+<!--            android:paddingBottom="@dimen/_13sdp"-->
+<!--            android:text="@string/go_to_next_screen"-->
+<!--            android:textColor="@color/white"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent" />-->
 
         <FrameLayout
             loadNative="@{space}"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/_16sdp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnNext">
+            app:layout_constraintTop_toTopOf="parent"
+            >
 
         </FrameLayout>
 

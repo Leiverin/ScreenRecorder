@@ -29,6 +29,13 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_124sdp"
+                    android:src="@drawable/bg_blur_ads"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+                
                 <FrameLayout
                     android:id="@+id/ad_choices_container"
                     android:layout_width="@dimen/_16sdp"
@@ -54,9 +61,7 @@
                     android:id="@+id/tvAd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_8sdp"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:background="@drawable/bg_ad_mark_half_round"
+                    android:background="@drawable/bg_ad_mark"
                     android:elevation="@dimen/_2sdp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
@@ -66,45 +71,44 @@
                     android:text="Ad"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/ad_icon_container"
-                    app:layout_constraintStart_toEndOf="@+id/ad_icon_container"
-                    app:layout_constraintTop_toTopOf="@+id/ad_icon_container" />
+                    android:layout_marginTop="@dimen/_3sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/ad_headline"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_8sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
                     android:ellipsize="end"
                     android:fontFamily="@font/poppins_medium"
                     android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:singleLine="true"
-                    android:textColor="@color/color_FF472E"
+                    android:maxLines="2"
+                    android:textColor="@color/white"
                     android:textSize="@dimen/_12ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvAd"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ad_icon_container"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/tvAd"
-                    app:layout_constraintTop_toTopOf="@+id/tvAd"
-                    tools:text="Advertising title advertising title adverti..." />
+                    app:layout_constraintStart_toEndOf="@+id/ad_icon_container"
+                    app:layout_constraintTop_toTopOf="@+id/ad_icon_container"
+                    tools:text="Advertising title advertising title advertissssssssssssssssssssssss" />
+
 
                 <TextView
                     android:id="@+id/ad_body"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_16sdp"
                     android:ellipsize="end"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
                     android:includeFontPadding="false"
-                    android:maxLines="3"
-                    android:minLines="3"
+                    android:visibility="gone"
                     android:textColor="#80252525"
                     android:textSize="@dimen/_10ssp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/ad_icon_container"
+                    app:layout_constraintTop_toBottomOf="@+id/ad_headline"
                     app:layout_constraintWidth_percent="0.55"
                     tools:text="Advertising is a marketing communication that employs an Advertising is a marketing com..." />
                 <!--        <TextView-->
@@ -127,9 +131,10 @@
                 <TextView
                     android:id="@+id/ad_call_to_action"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_36sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:background="@drawable/bg_ff472e_42"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:background="@drawable/bg_btn_ads_fullscreen"
                     android:fontFamily="@font/poppins_bold"
                     android:gravity="center"
                     android:includeFontPadding="false"
@@ -137,21 +142,19 @@
                     android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_16ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/ad_body"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/ad_body"
-                    app:layout_constraintTop_toTopOf="@+id/ad_body" />
+                    app:layout_constraintStart_toStartOf="parent" />
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/ad_icon_container"
                     android:layout_width="@dimen/_48sdp"
                     android:layout_height="@dimen/_48sdp"
                     android:layout_marginStart="@dimen/_12sdp"
-                    android:layout_marginTop="@dimen/_12sdp"
-                    android:layout_marginBottom="@dimen/_10sdp"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:cardElevation="1dp"
-                    app:layout_constraintBottom_toTopOf="@+id/ad_body"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    app:layout_constraintBottom_toTopOf="@+id/ad_call_to_action"
                     app:layout_constraintStart_toStartOf="parent">
 
                     <FrameLayout

@@ -99,15 +99,15 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
                 binding.layoutAds.gone(list[position].imageRes == -1)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
-                    2 -> getText(R.string.get_started)
-                    else -> getText(R.string.next)
+                    0, 1 -> getText(R.string.next)
+                    else -> getText(R.string.get_started)
                 }
                 if (list[position].titleRes == -1) {
                     binding.viewBottom.beGone()
-                    binding.viewPager2.isUserInputEnabled = false
+//                    binding.viewPager2.isUserInputEnabled = false
                 } else {
                     binding.viewBottom.beVisible()
-                    binding.viewPager2.isUserInputEnabled = true
+//                    binding.viewPager2.isUserInputEnabled = true
                 }
             }
         })
