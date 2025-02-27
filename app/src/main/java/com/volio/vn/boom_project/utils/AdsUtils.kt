@@ -150,6 +150,8 @@ object AdsUtils {
         unifiedAdBinding.adMediaRoot.visibility = View.VISIBLE
         unifiedAdBinding.ivClose.visibility = View.VISIBLE
 
+
+
         unifiedAdBinding.ivClose.setOnClickListener {
             unifiedAdBinding.adMediaRoot.visibility = View.GONE
             unifiedAdBinding.ivClose.visibility = View.GONE
