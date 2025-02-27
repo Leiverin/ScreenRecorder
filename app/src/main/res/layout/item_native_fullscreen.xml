@@ -94,23 +94,23 @@
                     tools:text="Advertising title advertising title advertissssssssssssssssssssssss" />
 
 
-                <TextView
-                    android:id="@+id/ad_body"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/_16sdp"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center|start"
-                    android:includeFontPadding="false"
-                    android:visibility="gone"
-                    android:textColor="#80252525"
-                    android:textSize="@dimen/_10ssp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/ad_icon_container"
-                    app:layout_constraintTop_toBottomOf="@+id/ad_headline"
-                    app:layout_constraintWidth_percent="0.55"
-                    tools:text="Advertising is a marketing communication that employs an Advertising is a marketing com..." />
+<!--                <TextView-->
+<!--                    android:id="@+id/ad_body"-->
+<!--                    android:layout_width="0dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginBottom="@dimen/_16sdp"-->
+<!--                    android:ellipsize="end"-->
+<!--                    android:fontFamily="@font/poppins_regular"-->
+<!--                    android:gravity="center|start"-->
+<!--                    android:includeFontPadding="false"-->
+<!--                    android:visibility="gone"-->
+<!--                    android:textColor="#80252525"-->
+<!--                    android:textSize="@dimen/_10ssp"-->
+<!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                    app:layout_constraintStart_toEndOf="@+id/ad_icon_container"-->
+<!--                    app:layout_constraintTop_toBottomOf="@+id/ad_headline"-->
+<!--                    app:layout_constraintWidth_percent="0.55"-->
+<!--                    tools:text="Advertising is a marketing communication that employs an Advertising is a marketing com..." />-->
                 <!--        <TextView-->
                 <!--            android:id="@+id/ad_body"-->
                 <!--            android:layout_width="0dp"-->

@@ -149,10 +149,15 @@ object AdsUtils {
 
         unifiedAdBinding.adMediaRoot.visibility = View.VISIBLE
         unifiedAdBinding.ivClose.visibility = View.VISIBLE
+
         unifiedAdBinding.ivClose.setOnClickListener {
+            unifiedAdBinding.adMediaRoot.visibility = View.GONE
+            unifiedAdBinding.ivClose.visibility = View.GONE
+            val lp = unifiedAdBinding.root.layoutParams
+            lp.height = unifiedAdBinding.viewContent.height
+            unifiedAdBinding.root.layoutParams = lp
+            unifiedAdBinding.root.requestLayout()
             onDismiss.invoke()
-            unifiedAdBinding.adMediaRoot.beGone()
-            unifiedAdBinding.ivClose.beGone()
         }
 
         if (nativeAd.callToAction == null) {
@@ -177,9 +182,6 @@ object AdsUtils {
             vc.videoLifecycleCallbacks =
                 object : VideoController.VideoLifecycleCallbacks() {
                     override fun onVideoEnd() {
-                        // Publishers should allow native ads to complete video playback before
-                        // refreshing or replacing them with another ad in the same UI location.
-                        "Video status: Video playback has ended."
                         super.onVideoEnd()
                     }
                 }

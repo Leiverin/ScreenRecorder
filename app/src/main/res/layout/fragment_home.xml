@@ -340,6 +340,8 @@
             android:id="@+id/layoutAdsNative"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="vertical"
             android:background="@drawable/bg_f0f0f0_12"
             app:layout_constraintBottom_toBottomOf="parent" />
 

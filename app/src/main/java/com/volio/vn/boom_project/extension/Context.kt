@@ -11,6 +11,8 @@ import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Parcelable
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -145,5 +147,11 @@ fun WindowManager.getScreenSize(): Size {
         this.defaultDisplay.getRealMetrics(metrics)
         return Size(metrics.widthPixels, metrics.heightPixels)
     }
+}
+
+fun makeDelay(time: Long = 50, action: () -> Unit){
+    Handler(Looper.getMainLooper()).postDelayed({
+        action.invoke()
+    }, time)
 }
 

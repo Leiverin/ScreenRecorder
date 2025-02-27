@@ -3,6 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:layout_gravity="top"
+    android:id="@+id/viewContainerAds"
+    android:background="@color/white"
     android:layout_height="wrap_content">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -26,21 +29,21 @@
 
         <FrameLayout
             android:id="@+id/ad_media_root"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_220sdp"
+            android:layout_marginHorizontal="@dimen/_30sdp"
             android:layout_marginTop="@dimen/_5sdp"
             app:cardCornerRadius="@dimen/_12sdp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toStartOf="@id/ivClose"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
+            app:layout_constraintTop_toTopOf="parent"
+            >
 
             <com.google.android.gms.ads.nativead.MediaView
                 android:id="@+id/ad_media"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_220sdp" />
+                android:layout_height="match_parent" />
 
         </FrameLayout>
 

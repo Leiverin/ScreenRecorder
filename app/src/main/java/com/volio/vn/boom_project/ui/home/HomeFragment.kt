@@ -26,6 +26,7 @@ import com.volio.vn.boom_project.extension.getFileName
 import com.volio.vn.boom_project.extension.getFormattedDuration
 import com.volio.vn.boom_project.extension.hasNotificationPermission
 import com.volio.vn.boom_project.extension.isUpsideDownCake
+import com.volio.vn.boom_project.extension.makeDelay
 import com.volio.vn.boom_project.extension.toast
 import com.volio.vn.boom_project.itemMedia
 import com.volio.vn.boom_project.ui.dialog.PermissionDialog
@@ -292,13 +293,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             binding.layoutAdsNative.beVisible()
             binding.viewDecorator.beVisible()
             if (MMKVUtils.enableNativeCollapse && Constants.nativeCollapseId != "") {
-                AdsUtils.loadNativeCollapsible(
-                    activity,
-                    viewLifecycleOwner,
-                    Constants.nativeCollapseId,
-                    binding.layoutAdsNative,
-                    true
-                ) {
+                AdsUtils.loadNativeCollapsible(activity, viewLifecycleOwner, Constants.nativeCollapseId, binding.layoutAdsNative, true) {
                     handlerCollapse.removeCallbacks(runnableCollapse)
                     handlerCollapse.postDelayed(runnableCollapse, MMKVUtils.timeGapNativeCollapse)
                 }
@@ -399,4 +394,5 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
             loadingDialog?.dismiss()
         }
     }
+
 }
