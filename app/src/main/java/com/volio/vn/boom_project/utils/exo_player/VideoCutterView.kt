@@ -40,22 +40,22 @@ class VideoCutterView @JvmOverloads constructor(
     private var sizeFrame: Int = 6
     private var listBitmap: MutableList<Bitmap> = mutableListOf()
     private var videoDuration: Long = 1L
-    private var cutterWidth = context.resources.getDimension(R.dimen._10sdp)
-    private var backgroundBorderWidth = context.resources.getDimension(R.dimen._2sdp)
-    private var currentTimeHeight = context.resources.getDimension(R.dimen._20sdp)
-    private var currentTimePadding = context.resources.getDimension(R.dimen._2sdp)
-    private var currentTimeRadius = context.resources.getDimension(R.dimen._4sdp)
-    private var currentTimeBorderRadius = context.resources.getDimension(R.dimen._6sdp)
-    private var currentTimeDotRadius = context.resources.getDimension(R.dimen._6sdp)
+    private var cutterWidth = context.resources.getDimension(com.admob.ads.R.dimen._10sdp)
+    private var backgroundBorderWidth = context.resources.getDimension(com.admob.ads.R.dimen._2sdp)
+    private var currentTimeHeight = context.resources.getDimension(com.admob.ads.R.dimen._20sdp)
+    private var currentTimePadding = context.resources.getDimension(com.admob.ads.R.dimen._2sdp)
+    private var currentTimeRadius = context.resources.getDimension(com.admob.ads.R.dimen._4sdp)
+    private var currentTimeBorderRadius = context.resources.getDimension(com.admob.ads.R.dimen._6sdp)
+    private var currentTimeDotRadius = context.resources.getDimension(com.admob.ads.R.dimen._6sdp)
     private var currentTimeDotPadding = 1.5f.px
     private var currentTime: Long = 6000L
     private var jobGeneratorBitmapGridCell: Job? = null
     private var bitmapGridCell: Bitmap? = null
     private val paint: Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 //        typeface = ResourcesCompat.getFont(context, R.font.inter_medium)
-        textSize = context.resources.getDimension(R.dimen._10ssp)
+        textSize = context.resources.getDimension(com.admob.ads.R.dimen._10ssp)
         textAlign = Paint.Align.CENTER
-        strokeWidth = context.resources.getDimension(R.dimen._2sdp)
+        strokeWidth = context.resources.getDimension(com.admob.ads.R.dimen._2sdp)
     }
     private val colorPrimary = Color.parseColor("#5BB4FF")
     private val colorBorder = Color.parseColor("#FF6D00")
@@ -74,7 +74,7 @@ class VideoCutterView @JvmOverloads constructor(
     private var listener: Listener? = null
     private val rectBg = RectF()
     private val radius = 12f.dp
-    private var borderSize = resources.getDimension(R.dimen._2sdp)
+    private var borderSize = resources.getDimension(com.admob.ads.R.dimen._2sdp)
     private val paintRectBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = borderSize
@@ -89,7 +89,7 @@ class VideoCutterView @JvmOverloads constructor(
         val rectText = Rect()
         val text = TimeUtils.formatMillisToTimeProgress(videoDuration)
         paint.getTextBounds(text, 0, text.length, rectText)
-        currentTimeBoundWidth = rectText.width() + context.resources.getDimension(R.dimen._16sdp)
+        currentTimeBoundWidth = rectText.width() + context.resources.getDimension(com.admob.ads.R.dimen._16sdp)
     }
 
     @SuppressLint("DrawAllocation")
@@ -104,8 +104,8 @@ class VideoCutterView @JvmOverloads constructor(
             jobGeneratorBitmapGridCell?.cancel()
             jobGeneratorBitmapGridCell = CoroutineScope(Dispatchers.Default).launch {
                 kotlin.runCatching {
-                    val borderRadius = context.resources.getDimension(R.dimen._8sdp)
-                    val borderRadiusParent = context.resources.getDimension(R.dimen._10sdp)
+                    val borderRadius = context.resources.getDimension(com.admob.ads.R.dimen._8sdp)
+                    val borderRadiusParent = context.resources.getDimension(com.admob.ads.R.dimen._10sdp)
                     val widthBitmap = width - paddingEnd - paddingStart
                     val heightBitmap = getHeightBitmap().toInt()
                     bitmapGridCell = Bitmap.createBitmap(

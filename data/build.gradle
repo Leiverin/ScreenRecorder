@@ -6,7 +6,9 @@ apply plugin: 'dagger.hilt.android.plugin'
 apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
+    namespace 'com.volio.vn.data'
     compileSdk 34
+
     defaultConfig {
         minSdkVersion 23
         targetSdk 34

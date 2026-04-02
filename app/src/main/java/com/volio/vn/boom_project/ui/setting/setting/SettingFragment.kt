@@ -195,7 +195,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
         binding.tvVideoSettings.text = getStringVideo()
         binding.tvAudioVideos.text = getStringAudio()
         binding.tvVersion.text =
-            resources.getString(R.string.version).plus(BuildConfig.VERSION_NAME)
+            resources.getString(com.example.common.R.string.version).plus(BuildConfig.VERSION_NAME)
     }
 
     override fun screenName(): String = ScreenTracking.screenSetting
@@ -217,7 +217,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding, SettingNavigation>(
 
     private fun actionWithCondition(action: () -> Unit) {
         if (recordController.stateRecord().value != StateRecord.STOPPED) {
-            context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
+            context?.toast(getString(com.example.common.R.string.cannot_adjust_settings_while_recording))
         } else {
             action.invoke()
         }

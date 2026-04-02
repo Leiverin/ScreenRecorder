@@ -16,6 +16,7 @@ import com.volio.vn.boom_project.ui.media.images.image_edit.ImageEditFragment
 import com.volio.vn.common.utils.hideKeyboard
 import com.volio.vn.common.utils.setPreventDoubleClick
 import com.volio.vn.common.utils.showKeyboard
+import com.volio.vn.boom_project.BuildConfig
 
 class TextDialogFragment : BaseDialogFragment<DialogFragmentTextBinding>() {
 

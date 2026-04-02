@@ -41,7 +41,7 @@ class VideoRecorderFragment :
     private val launchIntent =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
-                context?.toast(R.string.delete_successfully)
+                context?.toast(com.example.common.R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
                     getPermission()
                 }, 200)
@@ -131,7 +131,7 @@ class VideoRecorderFragment :
                                     }, {
                                         navigation.navToEdit(mediaModel)
                                     }, {
-                                        dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
+                                        dialogDelete?.openDialogDelete(context?.getString(com.example.common.R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
                                             deleteMedia(mediaModel)
                                         }
                                     }, {
@@ -169,7 +169,7 @@ class VideoRecorderFragment :
                                     }, {
                                         navigation.navToEdit(mediaModel)
                                     }, {
-                                        dialogDelete?.openDialogDelete(context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
+                                        dialogDelete?.openDialogDelete(context?.getString(com.example.common.R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)) {
                                             deleteMedia(mediaModel)
                                         }
                                     }, {
@@ -204,7 +204,7 @@ class VideoRecorderFragment :
         if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()
                 ?.getFileName()
         ) {
-            context?.toast(R.string.string_announce_video_recording)
+            context?.toast(com.example.common.R.string.string_announce_video_recording)
         } else {
             action.invoke(mediaModel)
         }

@@ -95,7 +95,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                 MMKVUtils.enableNoiseReduction = enableNoiseReduction
                 MMKVUtils.appVolume = volumeAppSound
                 MMKVUtils.voiceVolume = volumeMicSound
-                context?.toast(resources.getString(R.string.set_up_successfully))
+                context?.toast(resources.getString(com.example.common.R.string.set_up_successfully))
                 navigation.popBackStack()
             }
         }
@@ -115,7 +115,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                     }
                 } else {
                     viewModel.enableAppSound.value = false
-                    binding.tvVolumeAppSound.text = resources.getString(R.string.muted)
+                    binding.tvVolumeAppSound.text = resources.getString(com.example.common.R.string.muted)
                 }
             }
         }
@@ -134,7 +134,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
                     }
                 } else {
                     viewModel.enableMicSound.value = false
-                    binding.tvVolumeMicSound.text = resources.getString(R.string.muted)
+                    binding.tvVolumeMicSound.text = resources.getString(com.example.common.R.string.muted)
                 }
             }
         }
@@ -164,11 +164,11 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
         binding.swNoiseReduction.isChecked = enableNoiseReduction
         binding.tvVolumeAppSound.text =
             if (binding.swAppSound.isChecked) "${volumeAppSound.toInt()}%" else resources.getString(
-                R.string.muted
+                com.example.common.R.string.muted
             )
         binding.tvVolumeMicSound.text =
             if (binding.swMicSound.isChecked) "${volumeMicSound.toInt()}%" else resources.getString(
-                R.string.muted
+                com.example.common.R.string.muted
             )
         binding.progressAppSound.setProgress(volumeAppSound)
         binding.progressMicSound.setProgress(volumeMicSound)
@@ -181,7 +181,7 @@ class SettingAudioFragment : BaseFragment<FragmentSettingAudioBinding, SettingAu
         action: () -> Unit
     ) {
         if (recordController.stateRecord().value != StateRecord.STOPPED) {
-            context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
+            context?.toast(getString(com.example.common.R.string.cannot_adjust_settings_while_recording))
             actionWhileRecording?.invoke()
         } else {
             action.invoke()

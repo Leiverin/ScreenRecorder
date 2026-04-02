@@ -402,7 +402,7 @@ class RecordManager @Inject constructor(
                 projection?.stop()
                 projection = null
                 outputFile?.delete()
-                application.toast(application.resources.getString(R.string.something_went_wrong))
+                application.toast(application.resources.getString(com.example.common.R.string.something_went_wrong))
                 if (outputFile?.exists() == true) outputFile?.delete()
             }
         }

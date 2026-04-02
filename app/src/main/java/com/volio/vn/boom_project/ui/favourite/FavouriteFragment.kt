@@ -53,7 +53,7 @@ class FavouriteFragment : BaseFragment<FragmentFavouriteBinding, FavouriteNaviga
                 }
                 navigation.navToHome()
             }else{
-                context?.toast(getString(R.string.please_select_your_favourite_recording))
+                context?.toast(getString(com.example.common.R.string.please_select_your_favourite_recording))
             }
         }
     }

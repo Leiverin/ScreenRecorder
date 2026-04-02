@@ -99,7 +99,7 @@ object FileUtils {
                             }
                         }
                     } else {
-                        it.toast(context.resources.getString(R.string.file_not_found))
+                        it.toast(context.resources.getString(com.example.common.R.string.file_not_found))
                         onFailed.invoke()
                     }
                 } else {
@@ -107,14 +107,14 @@ object FileUtils {
                     if (file.exists()) {
                         if (file.delete()) {
                             exportFileToGallery(context, filePath)
-                            it.toast(context.resources.getString(R.string.delete_successfully))
+                            it.toast(context.resources.getString(com.example.common.R.string.delete_successfully))
                             onSuccess()
                         } else {
-                            it.toast(context.resources.getString(R.string.failed_to_delete))
+                            it.toast(context.resources.getString(com.example.common.R.string.failed_to_delete))
                             onFailed.invoke()
                         }
                     } else {
-                        it.toast(context.resources.getString(R.string.file_not_found))
+                        it.toast(context.resources.getString(com.example.common.R.string.file_not_found))
                         onFailed.invoke()
                     }
                 }
@@ -130,7 +130,7 @@ object FileUtils {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             val chooser =
-                Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+                Intent.createChooser(intent, context.resources.getString(com.example.common.R.string.share_video_via))
             context.startActivity(chooser)
         }
     }
@@ -143,7 +143,7 @@ object FileUtils {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             val chooser =
-                Intent.createChooser(intent, context.resources.getString(R.string.share_video_via))
+                Intent.createChooser(intent, context.resources.getString(com.example.common.R.string.share_video_via))
             context.startActivity(chooser)
         }
     }

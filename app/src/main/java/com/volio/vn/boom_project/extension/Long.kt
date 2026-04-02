@@ -51,17 +51,17 @@ fun Long?.toTimeFormat(pattern: String): String{
 fun Int.toOrientationString(context: Context?): String{
     context?.let {
         return when(this){
-            ExifInterface.ORIENTATION_ROTATE_90 -> it.resources.getString(R.string.landscape)
-            ExifInterface.ORIENTATION_ROTATE_180 -> it.resources.getString(R.string.portrait)
-            ExifInterface.ORIENTATION_ROTATE_270 -> it.resources.getString(R.string.landscape)
-            else -> it.resources.getString(R.string.portrait)
+            ExifInterface.ORIENTATION_ROTATE_90 -> it.resources.getString(com.example.common.R.string.landscape)
+            ExifInterface.ORIENTATION_ROTATE_180 -> it.resources.getString(com.example.common.R.string.portrait)
+            ExifInterface.ORIENTATION_ROTATE_270 -> it.resources.getString(com.example.common.R.string.landscape)
+            else -> it.resources.getString(com.example.common.R.string.portrait)
         }
     }
     return "Null"
 }
 fun String.toOrientationString(context: Context?): String{
     context?.let {
-        return if (MMKVUtils.getListLandscape().contains(this)) context.resources.getString(R.string.landscape) else context.resources.getString(R.string.portrait)
+        return if (MMKVUtils.getListLandscape().contains(this)) context.resources.getString(com.example.common.R.string.landscape) else context.resources.getString(com.example.common.R.string.portrait)
     }
     return "null"
 }

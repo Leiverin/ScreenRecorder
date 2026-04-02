@@ -169,7 +169,7 @@ class OverlayManager @Inject constructor(
             countDownView.update(timeCountdown.toString())
             nextCountdown(timeCountdown, finished)
         }else{
-            application.toast(application.resources.getString(R.string.time_is_counting_down))
+            application.toast(application.resources.getString(com.example.common.R.string.time_is_counting_down))
         }
     }
 

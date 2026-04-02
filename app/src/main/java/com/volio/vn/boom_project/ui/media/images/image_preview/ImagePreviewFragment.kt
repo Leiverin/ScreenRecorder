@@ -36,7 +36,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
     private val launchIntent =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
-                context?.toast(R.string.delete_successfully)
+                context?.toast(com.example.common.R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
                     if (fromMain || args.fromEdit) {
                         navigation.navToHome()
@@ -70,7 +70,7 @@ class ImagePreviewFragment : BaseFragment<FragmentImagePreviewBinding, ImagePrev
             }
         }
         binding.btnDelete.setPreventDoubleClick {
-            dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
+            dialogDelete?.openDialogDelete(resources.getString(com.example.common.R.string.string_delete_photo)) {
                 mediaModel?.path?.let {
                     FileUtils.deleteFile(
                         context,

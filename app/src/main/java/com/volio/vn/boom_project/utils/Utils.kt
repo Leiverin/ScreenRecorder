@@ -15,8 +15,8 @@ import java.util.Locale
 
 fun getDay(day: String, context: Context): String {
     return when (day) {
-        getToday() -> context.getString(R.string.today)
-        getYesterday() -> context.getString(R.string.yesterday)
+        getToday() -> context.getString(com.example.common.R.string.today)
+        getYesterday() -> context.getString(com.example.common.R.string.yesterday)
         else -> day
     }
 }

@@ -67,7 +67,7 @@ class ResultCaptureDialog : BaseDialog<DialogResultCapturedBinding>() {
     private fun initData() {
         binding.imgResult.loadImage(url = path)
         if (FileUtils.isImage(path.mimeType())){
-            binding.tvTitle.text = context?.resources?.getString(R.string.screenshot_saved)
+            binding.tvTitle.text = context?.resources?.getString(com.example.common.R.string.screenshot_saved)
             binding.tvTitle.isSelected = true
             binding.btnCut.beGone()
             binding.tvDuration.beGone()

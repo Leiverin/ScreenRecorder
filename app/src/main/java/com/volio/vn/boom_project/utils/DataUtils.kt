@@ -6,10 +6,10 @@ import com.volio.vn.boom_project.R
 object DataUtils {
 
     fun listMbps(context: Context?) = arrayListOf(
-        Pair(context?.resources?.getString(R.string.auto) ?: "Auto", 0),
-        Pair(context?.resources?.getString(R.string.high) ?: "High", 14 * 1000000),
-        Pair(context?.resources?.getString(R.string.medium) ?: "Medium", 8 * 1000000),
-        Pair(context?.resources?.getString(R.string.low) ?: "Low", 4 * 1000000),
+        Pair(context?.resources?.getString(com.example.common.R.string.auto) ?: "Auto", 0),
+        Pair(context?.resources?.getString(com.example.common.R.string.high) ?: "High", 14 * 1000000),
+        Pair(context?.resources?.getString(com.example.common.R.string.medium) ?: "Medium", 8 * 1000000),
+        Pair(context?.resources?.getString(com.example.common.R.string.low) ?: "Low", 4 * 1000000),
     )
 
     fun listResolutions() = arrayListOf(

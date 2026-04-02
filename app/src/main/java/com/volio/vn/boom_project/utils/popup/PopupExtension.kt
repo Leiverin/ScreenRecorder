@@ -42,7 +42,7 @@ fun PopupWindow.openPopup(
         shareClick.invoke()
         dismiss()
     }
-    val h = context.resources.getDimensionPixelSize(R.dimen._216sdp)
+    val h = context.resources.getDimensionPixelSize(com.admob.ads.R.dimen._216sdp)
     this.width = ConstraintLayout.LayoutParams.WRAP_CONTENT
     this.height = h
     this.contentView = popupBinding.root

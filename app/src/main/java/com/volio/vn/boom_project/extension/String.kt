@@ -23,5 +23,4 @@ fun String.getFileName(): String {
         return texts[texts.size - 1]
     }
     return ""
-
 }

@@ -77,8 +77,8 @@ fun Dialog.openDialogRecordLoading(callBack: () -> Unit) {
                 override fun onFinish() {
                     isDone = true
                     progressBar.progress = max
-                    tvTitle.setTextRes(R.string.done)
-                    tvDesc.setTextRes(R.string.let_s_start_using)
+                    tvTitle.setTextRes(com.example.common.R.string.done)
+                    tvDesc.setTextRes(com.example.common.R.string.let_s_start_using)
                     btnOk.setBackgroundResource(R.drawable.bg_orange_radius_50)
                 }
             }.start()
@@ -94,7 +94,7 @@ fun Dialog.openDialogRecordLoading(callBack: () -> Unit) {
 }
 
 fun Dialog.openDialogDelete(
-    des: String? = context.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone),
+    des: String? = context.getString(com.example.common.R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone),
     confirm: () -> Unit
 ) {
     val binding = DialogConfirmBinding.inflate(layoutInflater)
@@ -113,10 +113,10 @@ fun Dialog.openDialogDelete(
         show()
     }
     binding.apply {
-        title = context.getString(R.string.delete_question)
+        title = context.getString(com.example.common.R.string.delete_question)
         desc = des ?: " "
-        leftButtonTitle = context.getString(R.string.cancel)
-        rightButtonTitle = context.getString(R.string.delete)
+        leftButtonTitle = context.getString(com.example.common.R.string.cancel)
+        rightButtonTitle = context.getString(com.example.common.R.string.delete)
         setLeftButtonClick { _ ->
             dismiss()
         }
@@ -144,11 +144,11 @@ fun Dialog.openDialogCancelDelete(confirm: () -> Unit) {
         show()
     }
     binding.apply {
-        title = context.getString(R.string.cancel_editing)
+        title = context.getString(com.example.common.R.string.cancel_editing)
         desc =
-            context.getString(R.string.file_is_editing_do_you_want_to_cancel_and_go_back)
-        leftButtonTitle = context.getString(R.string.no)
-        rightButtonTitle = context.getString(R.string.yes)
+            context.getString(com.example.common.R.string.file_is_editing_do_you_want_to_cancel_and_go_back)
+        leftButtonTitle = context.getString(com.example.common.R.string.no)
+        rightButtonTitle = context.getString(com.example.common.R.string.yes)
         setLeftButtonClick { _ ->
             dismiss()
         }

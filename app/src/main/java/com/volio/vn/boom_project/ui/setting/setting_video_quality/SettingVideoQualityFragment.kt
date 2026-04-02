@@ -54,7 +54,7 @@ class SettingVideoQualityFragment :
             DataUtils.listFps().forEachIndexed { index, i ->
                 itemVideoSettings {
                     id(index)
-                    text(if (i == 0) context?.resources?.getString(R.string.auto) else i.toString())
+                    text(if (i == 0) context?.resources?.getString(com.example.common.R.string.auto) else i.toString())
                     isSelected(fpsCurrent == i)
                     onClick { _ ->
                         actionWithCondition {
@@ -112,7 +112,7 @@ class SettingVideoQualityFragment :
                 MMKVUtils.fpsCurrent = fpsCurrent
                 MMKVUtils.resolution = resolution
                 MMKVUtils.bitRate = bitRateCurrent
-                context?.toast(R.string.set_up_successfully)
+                context?.toast(com.example.common.R.string.set_up_successfully)
                 navigation.popBackStack()
             }
         }
@@ -122,7 +122,7 @@ class SettingVideoQualityFragment :
 
     private fun actionWithCondition(action: () -> Unit) {
         if (recordController.stateRecord().value != StateRecord.STOPPED) {
-            context?.toast(getString(R.string.cannot_adjust_settings_while_recording))
+            context?.toast(getString(com.example.common.R.string.cannot_adjust_settings_while_recording))
         } else {
             action.invoke()
         }

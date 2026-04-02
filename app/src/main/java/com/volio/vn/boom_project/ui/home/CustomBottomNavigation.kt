@@ -35,7 +35,7 @@ class CustomBottomNavigation @JvmOverloads constructor(
     fun setStatusRecord(stateRecord: StateRecord) {
         if (stateRecord == StateRecord.STOPPED) {
             binding.ivStartRecord.setImageResource(R.drawable.ic_start_record)
-            binding.tvStartRecord.text = context.getString(R.string.start_recording)
+            binding.tvStartRecord.text = context.getString(com.example.common.R.string.start_recording)
             binding.tvStartRecord.isSelected = true
         } else {
             binding.ivStartRecord.setImageResource(R.drawable.ic_stop_fab)

@@ -260,7 +260,7 @@ class RecordService : LifecycleService() {
                             if (MMKVUtils.enablePopupAfterCaptured) {
                                 moveToCapturedScreen(it)
                             } else {
-                                toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                                toast("${resources.getString(com.example.common.R.string.string_file_saved)} ${File(it).absolutePath}")
                             }
                             overlayManager.statusFab(true)
                         },
@@ -338,7 +338,7 @@ class RecordService : LifecycleService() {
             it.printStackTrace()
             MMKVUtils.enableMicSound = false
             recordController.getPath()?.let { it1 -> File(it1).delete() }
-            toast(R.string.audio_is_not_supported)
+            toast(com.example.common.R.string.audio_is_not_supported)
             overlayManager.setStatusRecord(StateRecord.STOPPED)
         }
     }
@@ -358,17 +358,17 @@ class RecordService : LifecycleService() {
                 if (File(it).exists()) {
                     if (File(it).length() == 0L) {
                         File(it).delete()
-                        toast(resources.getString(R.string.file_has_no_data))
+                        toast(resources.getString(com.example.common.R.string.file_has_no_data))
                     } else {
                         if (MMKVUtils.enablePopupAfterCaptured) {
                             moveToCapturedScreen(it)
                         } else {
-                            toast("${resources.getString(R.string.string_file_saved)} ${File(it).absolutePath}")
+                            toast("${resources.getString(com.example.common.R.string.string_file_saved)} ${File(it).absolutePath}")
                         }
 
                     }
                 } else {
-                    toast(resources.getString(R.string.file_not_found))
+                    toast(resources.getString(com.example.common.R.string.file_not_found))
                 }
             }
         }

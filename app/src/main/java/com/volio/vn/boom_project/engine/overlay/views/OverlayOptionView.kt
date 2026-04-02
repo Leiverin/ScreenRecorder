@@ -40,7 +40,7 @@ class OverlayOptionView(
     private var params: WindowManager.LayoutParams? = null
     private var size = context.windowManager.getScreenSize()
     private var initialPos = Pair(0, 0)
-    private var padding = context.resources.getDimension(R.dimen._8sdp)
+    private var padding = context.resources.getDimension(com.admob.ads.R.dimen._8sdp)
     private var yDisplayRange = Pair(0f, 0f)
     private var windowHeight = size.height
     private var alreadyHidden = false

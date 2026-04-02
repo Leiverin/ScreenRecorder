@@ -326,7 +326,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeNavigation>() {
                             if (recordController.stateRecord().value != StateRecord.STOPPED && mediaModel.path.getFileName() == recordController.getPath()
                                     ?.getFileName()
                             ) {
-                                context?.toast(resources.getString(R.string.string_announce_video_recording))
+                                context?.toast(resources.getString(com.example.common.R.string.string_announce_video_recording))
                             } else {
                                 navigation.navToVideoPreview(mediaModel)
                             }

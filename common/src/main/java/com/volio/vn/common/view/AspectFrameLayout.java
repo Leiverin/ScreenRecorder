@@ -5,7 +5,7 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
 
-import com.example.common.R;
+import com.volio.vn.resource_di.R;
 
 public class AspectFrameLayout extends FrameLayout {
 

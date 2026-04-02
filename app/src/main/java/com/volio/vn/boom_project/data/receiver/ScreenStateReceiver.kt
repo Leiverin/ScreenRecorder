@@ -11,7 +11,6 @@ import com.volio.vn.boom_project.utils.mmkv.MMKVUtils
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class ScreenStateReceiver: BroadcastReceiver() {
 
     @Inject

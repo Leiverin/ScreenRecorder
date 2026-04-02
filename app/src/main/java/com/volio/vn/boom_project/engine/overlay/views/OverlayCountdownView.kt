@@ -31,7 +31,7 @@ class OverlayCountdownView(
     }
 
     private fun initDataView() {
-        binding.tvCountdown.setStrokeWidth(context.resources.getDimension(R.dimen._16sdp))
+        binding.tvCountdown.setStrokeWidth(context.resources.getDimension(com.admob.ads.R.dimen._16sdp))
         binding.tvCountdown.setOutlineColor(Color.WHITE)
         binding.btnStartNow.setPreventDoubleClick {
             onStartImmediately.invoke()

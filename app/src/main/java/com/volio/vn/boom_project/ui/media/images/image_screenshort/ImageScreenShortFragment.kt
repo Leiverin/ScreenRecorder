@@ -52,7 +52,7 @@ class ImageScreenShortFragment :
     private val launchIntent =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
-                context?.toast(R.string.delete_successfully)
+                context?.toast(com.example.common.R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
                     getPermission()
                 }, 200)
@@ -118,7 +118,7 @@ class ImageScreenShortFragment :
                                     dialogInfor?.openDialogInfo(mediaModel)
                                 }, { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete(resources.getString(R.string.string_delete_photo)) {
+                                        dialogDelete?.openDialogDelete(resources.getString(com.example.common.R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,
@@ -156,7 +156,7 @@ class ImageScreenShortFragment :
                                 },
                                     { navigation.navToEdit(mediaModel) },
                                     {
-                                        dialogDelete?.openDialogDelete(context?.getString(R.string.string_delete_photo)) {
+                                        dialogDelete?.openDialogDelete(context?.getString(com.example.common.R.string.string_delete_photo)) {
                                             FileUtils.deleteFile(
                                                 context,
                                                 mediaModel.path,

@@ -100,7 +100,7 @@ class CapturedScreenActivity: AppCompatActivity() {
             path?.let {
                 FileUtils.deleteFile(this@CapturedScreenActivity, it, launchDelete, onSuccess = {
                     resultCaptureDialog?.dismissDialog()
-                    toast(resources.getString(R.string.delete_successfully))
+                    toast(resources.getString(com.example.common.R.string.delete_successfully))
                     finish()
                 }, onFailed = {})
             }

@@ -179,7 +179,7 @@ object DialogLib {
             if (text.isEmpty()) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.please_enter_feedback),
+                    context.getString(com.example.common.R.string.please_enter_feedback),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setPreventDoubleClickScaleView
@@ -349,7 +349,7 @@ object DialogLib {
         view.imThbest.isSelected = true
         view.ivStar1.setPreventDoubleClickScaleView(300) {
             view.btnRate.setBackgroundResource(R.drawable.radius_20)
-            view.tvContents.text = context.getString(R.string.oh_no_please_leave_us_some_feedback)
+            view.tvContents.text = context.getString(com.example.common.R.string.oh_no_please_leave_us_some_feedback)
 //            clickButton(view.btnRate,context)
             Glide.with(context).load(R.drawable.ic_rate_2).into(view.imgRate)
             rateCallback?.onClickStar(1)
@@ -363,7 +363,7 @@ object DialogLib {
         }
         view.ivStar2.setPreventDoubleClickScaleView(300) {
             view.btnRate.setBackgroundResource(R.drawable.radius_20)
-            view.tvContents.text = context.getString(R.string.oh_no_please_leave_us_some_feedback)
+            view.tvContents.text = context.getString(com.example.common.R.string.oh_no_please_leave_us_some_feedback)
 //            clickButton(view.btnRate,context)
             numRate = 2
             Glide.with(context).load(R.drawable.ic_rate_3).into(view.imgRate)
@@ -377,7 +377,7 @@ object DialogLib {
         }
         view.ivStar3.setPreventDoubleClickScaleView(300) {
             view.btnRate.setBackgroundResource(R.drawable.radius_20)
-            view.tvContents.text = context.getString(R.string.oh_no_please_leave_us_some_feedback)
+            view.tvContents.text = context.getString(com.example.common.R.string.oh_no_please_leave_us_some_feedback)
 //            clickButton(view.btnRate,context)
             numRate = 3
             Glide.with(context).load(R.drawable.ic_rate_4).into(view.imgRate)
@@ -392,7 +392,7 @@ object DialogLib {
         }
         view.ivStar4.setPreventDoubleClickScaleView(300) {
             view.btnRate.setBackgroundResource(R.drawable.radius_20)
-            view.tvContents.text = context.getString(R.string.we_like_too)
+            view.tvContents.text = context.getString(com.example.common.R.string.we_like_too)
 //            clickButton(view.btnRate,context)
             numRate = 4
             Glide.with(context).load(R.drawable.ic_rate_5).into(view.imgRate)
@@ -407,7 +407,7 @@ object DialogLib {
         }
         view.ivStar5.setPreventDoubleClickScaleView(300) {
             view.btnRate.setBackgroundResource(R.drawable.radius_20)
-            view.tvContents.text = context.getString(R.string.we_like_too)
+            view.tvContents.text = context.getString(com.example.common.R.string.we_like_too)
 
 //            clickButton(view.btnRate,context)
             numRate = 5
@@ -431,7 +431,7 @@ object DialogLib {
             if (numRate == 0) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.you_must_choose_star), Toast.LENGTH_SHORT
+                    context.getString(com.example.common.R.string.you_must_choose_star), Toast.LENGTH_SHORT
                 ).show()
                 return@setPreventDoubleClickScaleView
             } else {
@@ -509,7 +509,7 @@ object DialogLib {
         } catch (e: Exception) {
             Toast.makeText(
                 context,
-                context.getString(R.string.you_need_install_gmail), Toast.LENGTH_SHORT
+                context.getString(com.example.common.R.string.you_need_install_gmail), Toast.LENGTH_SHORT
             ).show()
         }
     }

@@ -273,7 +273,7 @@ class VideoEditFragment : BaseFragment<FragmentVideoEditBinding, VideoEditNaviga
                         removeOldFile(this.path)
                         Toast.makeText(
                             context,
-                            resources.getString(R.string.export_successfully),
+                            resources.getString(com.example.common.R.string.export_successfully),
                             Toast.LENGTH_SHORT
                         ).show()
                         navigation.navToPreview(it)

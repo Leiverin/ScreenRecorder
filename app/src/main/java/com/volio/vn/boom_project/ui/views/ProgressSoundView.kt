@@ -29,7 +29,7 @@ class ProgressSoundView @JvmOverloads constructor(
         context?.let {
             color = ContextCompat.getColor(context, R.color.white)
             style = Paint.Style.STROKE
-            strokeWidth = context.resources.getDimension(R.dimen._2sdp)
+            strokeWidth = context.resources.getDimension(com.admob.ads.R.dimen._2sdp)
         }
     }
     private val paintBg = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -43,8 +43,8 @@ class ProgressSoundView @JvmOverloads constructor(
     private var rectBg = RectF()
     private var rectProgress = RectF()
 
-    private val padding = context?.resources?.getDimension(R.dimen._8sdp) ?: 8f.dp
-    private val paddingDot = context?.resources?.getDimension(R.dimen._2sdp) ?: 2f.dp
+    private val padding = context?.resources?.getDimension(com.admob.ads.R.dimen._8sdp) ?: 8f.dp
+    private val paddingDot = context?.resources?.getDimension(com.admob.ads.R.dimen._2sdp) ?: 2f.dp
     private var max = 200f
     private var progress = 0f
     private var dotCount = 4

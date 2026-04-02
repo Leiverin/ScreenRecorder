@@ -392,7 +392,7 @@ class ImageEditFragment : BaseFragment<FragmentImageEditBinding, ImageEditNaviga
                                                 binding.ivSave.isEnabled = true
                                                 removeOldFile()
                                                 context.toast(
-                                                    R.string.save_successfully,
+                                                    com.example.common.R.string.save_successfully,
                                                     Toast.LENGTH_SHORT
                                                 )
                                                 navigation.navToPreview(mediaModel)

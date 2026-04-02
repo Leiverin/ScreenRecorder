@@ -8,7 +8,7 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.animation.doOnEnd
-import com.example.common.R
+import com.volio.vn.resource_di.R
 
 class LoadingView @JvmOverloads constructor(
     context: Context,

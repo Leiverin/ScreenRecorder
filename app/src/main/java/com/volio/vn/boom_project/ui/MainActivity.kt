@@ -32,6 +32,7 @@ import java.util.Locale
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>() {
+
     override fun layoutRes(): Int = R.layout.activity_main
 
     override fun initView() {
@@ -47,7 +48,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
         setUpNav()
         if (!MMKVUtils.isPremium && !Constants.adResumeLoaded) {
-            Log.d("TAGGGG", "initView: run main")
             AdmobOpenResume.load("ADMOB_AppOpenAds_Resume", object : TAdCallback {
                 override fun onAdLoaded(adUnit: String, adType: AdType) {
                     super.onAdLoaded(adUnit, adType)

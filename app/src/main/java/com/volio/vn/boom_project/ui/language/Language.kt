@@ -14,77 +14,77 @@ object Language {
             return arrayListOf(
                 LanguageEntity(
                     R.drawable.flag_united_kingdom,
-                    R.string.english,
+                    com.example.common.R.string.english,
                     "en"
                 ),
                 LanguageEntity(
                     R.drawable.flag_spain,
-                    R.string.spanish,
+                    com.example.common.R.string.spanish,
                     "es"
                 ),
                 LanguageEntity(
                     R.drawable.flag_france,
-                    R.string.france,
+                    com.example.common.R.string.france,
                     "fr"
                 ),
                 LanguageEntity(
                     R.drawable.flag_south_korea,
-                    R.string.korea,
+                    com.example.common.R.string.korea,
                     "ko"
                 ),
                 LanguageEntity(
                     R.drawable.flag_india,
-                    R.string.hindi,
+                    com.example.common.R.string.hindi,
                     "hi"
                 ),
                 LanguageEntity(
                     R.drawable.flag_portugal,
-                    R.string.portuguese,
+                    com.example.common.R.string.portuguese,
                     "pt"
                 ),
                 LanguageEntity(
                     R.drawable.flag_bangladesh,
-                    R.string.bengal,
+                    com.example.common.R.string.bengal,
                     "bn"
                 ),
                 LanguageEntity(
                     R.drawable.flag_china,
-                    R.string.chinese,
+                    com.example.common.R.string.chinese,
                     "zh"
                 ),
                 LanguageEntity(
                     R.drawable.flag_germany,
-                    R.string.german,
+                    com.example.common.R.string.german,
                     "de"
                 ),
                 LanguageEntity(
                     R.drawable.flag_russia,
-                    R.string.russia,
+                    com.example.common.R.string.russia,
                     "ru"
                 ),
                 LanguageEntity(
                     R.drawable.flag_japan,
-                    R.string.japan,
+                    com.example.common.R.string.japan,
                     "ja"
                 ),
                 LanguageEntity(
                     R.drawable.flag_saudi_arabia,
-                    R.string.arabic,
+                    com.example.common.R.string.arabic,
                     "ar"
                 ),
                 LanguageEntity(
                     R.drawable.flag_thailand,
-                    R.string.thailand,
+                    com.example.common.R.string.thailand,
                     "th"
                 ),
                 LanguageEntity(
                     R.drawable.flag_vietnam,
-                    R.string.vietnamese,
+                    com.example.common.R.string.vietnamese,
                     "vi"
                 ),
                 LanguageEntity(
                     R.drawable.flag_iran,
-                    R.string.persian,
+                    com.example.common.R.string.persian,
                     "fa"
                 )
             )

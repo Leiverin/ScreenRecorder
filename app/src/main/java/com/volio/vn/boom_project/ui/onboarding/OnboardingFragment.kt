@@ -99,8 +99,8 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding, OnboardingNav
                 binding.layoutAds.gone(list[position].imageRes == -1)
                 viewModel.currentIndex.value = position
                 binding.btnNext.text = when (position) {
-                    0, 1 -> getText(R.string.next)
-                    else -> getText(R.string.get_started)
+                    0, 1 -> getText(com.example.common.R.string.next)
+                    else -> getText(com.example.common.R.string.get_started)
                 }
                 if (list[position].titleRes == -1) {
                     binding.viewBottom.beGone()

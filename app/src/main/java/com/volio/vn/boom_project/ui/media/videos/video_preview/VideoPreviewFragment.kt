@@ -59,7 +59,7 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
     private val launchIntent =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
-                context?.toast(R.string.delete_successfully)
+                context?.toast(com.example.common.R.string.delete_successfully)
                 Handler(Looper.getMainLooper()).postDelayed({
                     if (args.fromEdit || fromMain) {
                         navigation.navToHome()
@@ -90,7 +90,7 @@ class VideoPreviewFragment : BaseFragment<FragmentVideoPreviewBinding, VideoPrev
         }
         binding.btnDelete.setPreventDoubleClick {
             dialogDelete?.openDialogDelete(
-                context?.getString(R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)
+                context?.getString(com.example.common.R.string.do_you_want_to_delete_this_video_this_action_cannot_be_undone)
                     ?: ""
             ) {
                 mediaModel?.path?.let {
